@@ -1,0 +1,70 @@
+{
+  "nota": "Prompt 36, Parte B: settore Ristorazione (pagina nuova) e da tre a quattro settori in tutte le pagine che li elencano; title e descrizioni nuovi. Le tre pagine settore esistenti cambiano perché la chiusura collega anche Ristorazione; i termini perché elencano i settori. Confronto tra la build locale di 945790d (produzione dopo la Parte A, NEXT_PUBLIC_SITE_URL di produzione, su http://localhost:3300) e agriasystem.com a 8eab2c6: le impronte in expect vengono dalle pagine pubblicate. before indica il sito su cui si invia.",
+  "commit": "8eab2c6405f27d4aebb85f78fbd2d985ae0c3cd3",
+  "before": "https://agriasystem.com",
+  "after": "https://agriasystem.com",
+  "changed": [
+    "/",
+    "/servizi",
+    "/servizi/digital-presence",
+    "/servizi/digital-commerce",
+    "/servizi/digital-automation",
+    "/soluzioni/assistente-ai",
+    "/soluzioni/gestione-richieste",
+    "/settori",
+    "/settori/hospitality",
+    "/settori/cantine",
+    "/settori/frantoi",
+    "/azienda",
+    "/termini-e-condizioni"
+  ],
+  "added": [
+    "/settori/ristorazione"
+  ],
+  "removed": [],
+  "expect": {
+    "/": {
+      "page": "99fa9d09e77a50eab41649c0f711cb17d4933b9d517189ce3550703d49ba62b5",
+      "site": "1cc04c1a4a2ba091f9175535cd522c8f7d0c4abfd2cde5f2e083c0a2d3554562"
+    },
+    "/servizi": {
+      "page": "e6763aa36d26a7913f7d3e86b833a19d55756fa30b84bcf696cbdce527b5f589"
+    },
+    "/servizi/digital-presence": {
+      "page": "016981f834831d46be9d41b39dd59f4f89814bf6a0018f2b721283a573f507b9"
+    },
+    "/servizi/digital-commerce": {
+      "page": "6dbf9b07378905abeb12072cc0fad206b0e807303fe1a4353287d0d2918fa181"
+    },
+    "/servizi/digital-automation": {
+      "page": "36b2c54a09d1416d66970b4bbde59127b65d94c2c426a40f62df1bdcebe52ac7"
+    },
+    "/soluzioni/assistente-ai": {
+      "page": "9b50d2ab25e3fa1e288d9bf1a9794125f2dcbdf07d7022da9f0fcc795dd30fbc"
+    },
+    "/soluzioni/gestione-richieste": {
+      "page": "c93ab9ad3cd778367575d4a18c58231fde8e933ffc0419bf008c9427dbf086e0"
+    },
+    "/settori": {
+      "page": "23c0942917389fc3e905f83b6e1255136c1475195d01a2299e1742fe1a46dc0e"
+    },
+    "/settori/hospitality": {
+      "page": "ab8d4af28843a40bea49e6ce4447d013ece74fce01ea6b3882ecdb673e5e94af"
+    },
+    "/settori/cantine": {
+      "page": "1d392651be4f44c9ddf6a09039338a291ea09fff6c3ec1c84c492facfd6c3573"
+    },
+    "/settori/frantoi": {
+      "page": "a03852d90fab4b5e381fd4550d3e1bc441f1b6abaa335b8923169c33fdaed478"
+    },
+    "/azienda": {
+      "page": "a0d482c28f8a389dd5f742f6c098d171b951ec13e435088d6f7bd17536a8663e"
+    },
+    "/termini-e-condizioni": {
+      "page": "3a711b7d66ee514ea75d7edec31acd8be3e98feffbb91c81eb38c8b94330c2fd"
+    },
+    "/settori/ristorazione": {
+      "page": "efb695feccca1e438f624a37fc140ba6cd55eefb0a239208582dbc7cd2acc070"
+    }
+  }
+}
