@@ -1,0 +1,33 @@
+{
+  "nota": "Prompt 36, Parte C: pagina /progetti (nuova). /settori e le pagine Hospitality, Cantine e Frantoi cambiano perché la nota sotto le anteprime illustrative ora collega la pagina Progetti. Barra, menu e piè di pagina (voce Progetti) non contano nel confronto. Confronto tra la build locale di 1763973 (produzione dopo la Parte B, NEXT_PUBLIC_SITE_URL di produzione, su http://localhost:3300) e agriasystem.com a 7639ae8: le impronte in expect vengono dalle pagine pubblicate. before indica il sito su cui si invia.",
+  "commit": "7639ae8a739df6a97a5c357af812f8a1e78cabde",
+  "before": "https://agriasystem.com",
+  "after": "https://agriasystem.com",
+  "changed": [
+    "/settori",
+    "/settori/hospitality",
+    "/settori/cantine",
+    "/settori/frantoi"
+  ],
+  "added": [
+    "/progetti"
+  ],
+  "removed": [],
+  "expect": {
+    "/settori": {
+      "page": "7f20cc72d9dcc8e0911cbad32b066be8e55366f61707e072804820877e76ecce"
+    },
+    "/settori/hospitality": {
+      "page": "33ea4f8773e8f24ac4fa93371ba83d6f0acaf222168a8c35f05432b43666f7ce"
+    },
+    "/settori/cantine": {
+      "page": "930feade225565af1583248086c90f600576e93c79c3d23584a08c232b24ba36"
+    },
+    "/settori/frantoi": {
+      "page": "811b098f3969ec44ede72a01dc0c46f7202cb75c80b88913c84b835e5ea17cee"
+    },
+    "/progetti": {
+      "page": "be48a3fc5cd3738a080407a031468343013d7a70f00970d67ba760568a058026"
+    }
+  }
+}
