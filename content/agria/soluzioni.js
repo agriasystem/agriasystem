@@ -119,6 +119,8 @@ const solutions = [
         "Tempi e costi di spedizione, disponibilità di un vino, come funziona una degustazione: bozze collegate al catalogo e al calendario delle visite. Un consiglio su un'annata lo dà chi la conosce.",
       frantoi:
         "Quando esce l'olio nuovo, quali formati ci sono, come si ordina: le domande che tornano a ogni campagna hanno una bozza pronta. Le richieste di ristorazione e rivenditori vanno a chi segue i listini professionali.",
+      ristorazione:
+        'Orari, parcheggio, piatti senza glutine, posti per stasera: le domande di ogni giorno trovano la bozza già pronta, con il menù e gli orari del locale. Chi è in sala la rivede e conferma la prenotazione.',
     },
     start: {
       text: "Da un caso solo: quello che pesa di più oggi, spesso i primi contatti o le domande dopo l'acquisto. Si prova su un canale, si leggono le correzioni di chi risponde, si sistemano le informazioni di partenza, poi si allarga. L'assistente AI è una componente di Digital Automation: lì trovate il metodo e cosa resta alla consegna.",
@@ -233,6 +235,8 @@ const solutions = [
         'Chi chiede una visita o prenota una degustazione entra in anagrafica e può essere richiamato. Oggi le degustazioni sono piene e i contatti non restano.',
       frantoi:
         'Telefono, WhatsApp ed email raccolti in un unico ingresso, anche durante la campagna, quando le prenotazioni di molitura si sommano agli ordini.',
+      ristorazione:
+        'Telefono, WhatsApp, sito e app di prenotazione finiscono nello stesso elenco, senza riscriverle sul quaderno. Oggi la stessa serata si gestisce da tre posti diversi.',
     },
     start: {
       text: "Da un processo solo. Lo seguiamo dall'inizio alla fine e contiamo i passaggi manuali e i punti in cui una richiesta si perde. Poi colleghiamo un canale alla volta e controlliamo il comportamento sui casi reali, compresi quelli anomali, prima di estendere. È un lavoro di Digital Automation: lì trovate il metodo completo.",
@@ -346,6 +350,8 @@ const solutions = [
         'Chi visita entra in anagrafica e gli acquisti fatti in cantina si legano alla sua scheda. Dove gli strumenti lo permettono, colleghiamo disponibilità e anagrafiche tra negozio ed e-commerce, per evitare doppie realtà.',
       frantoi:
         'Privati, ristorazione e rivenditori con prezzi e minimi diversi: ogni cliente vede e paga il prezzo corretto, senza controlli manuali.',
+      ristorazione:
+        'Menù digitale, sito, prenotazioni e cassa collegati, perché un piatto esaurito o un prezzo nuovo si cambi una volta sola. Dove la cassa lo permette, colleghiamo anche coperti e incassi.',
     },
     start: {
       text: 'Da un elenco: gli strumenti che usate già, dove i dati si fermano, cosa passa ancora a mano. Verifichiamo cosa espone ciascuno, poi colleghiamo un flusso solo e controlliamo il comportamento sui casi reali, compresi quelli anomali, prima di estendere. Il collegamento tra strumenti è il lavoro di Digital Automation; quando riguarda la vendita, di Digital Commerce.',
@@ -385,11 +391,7 @@ function build(solution) {
     sectors: {
       title: automation.verticals.title,
       linkLabel: sectors.linkLabel,
-      // solo i settori con il loro testo per questa soluzione: la ristorazione non ha
-      // ancora testi approvati (Prompt 36), quindi qui restano tre schede
-      items: sectors.items
-        .filter(({ key }) => solution.sectors[key])
-        .map(({ key, href }) => ({ key, name: SECTOR_LABELS[key], href, text: solution.sectors[key] })),
+      items: sectors.items.map(({ key, href }) => ({ key, name: SECTOR_LABELS[key], href, text: solution.sectors[key] })),
     },
     start: { title: START_TITLE, text: solution.start.text, areas, contact: legacy.closing.secondary },
     closing: { title: solution.closing.title, text: legacy.closing.text, secondary: legacy.closing.secondary },

@@ -92,6 +92,7 @@ export const legalPages = {
       },
       {
         h2: '5. Fornitori che trattano i dati per nostro conto',
+        // Se nel bot di Agria Commercial si riaccende OpenAI, va aggiunto qui, con il trasferimento negli Stati Uniti al punto 6.
         paragraphs: ['I dati sono trattati da persone autorizzate e da questi fornitori, nominati responsabili del trattamento dove previsto:'],
         list: [
           `**Vercel Inc.** (Stati Uniti): ospita il sito. Le funzioni che ricevono il modulo contatti girano a ${VERCEL_FUNCTIONS_REGION}; le pagine sono distribuite dalla rete di Vercel dal nodo più vicino al visitatore, che può trovarsi anche fuori dall'Unione europea. Tratta dati di navigazione e, per il tempo dell'invio, i dati del modulo.`,
@@ -99,7 +100,8 @@ export const legalPages = {
           '**HubSpot** (HubSpot, Inc. e HubSpot Ireland Ltd.): CRM e ricezione del modulo, in cui registriamo contatti, aziende e richieste; il nostro account è ospitato nel data center europeo di HubSpot (eu1). Gestisce anche il calendario delle videocall.',
           `**Google** (Google Ireland Limited e Google LLC): servizio reCAPTCHA per la sicurezza del modulo, secondo la [privacy policy di Google](${GOOGLE_PRIVACY}).`,
           `**Google Analytics 4** (Google Ireland Limited e Google LLC): statistiche di utilizzo del sito, solo dopo il vostro consenso. Le funzioni pubblicitarie non sono attive (consenso agli annunci sempre negato).`,
-          '**Google Workspace** (Google Ireland Limited): posta elettronica professionale. Ospita le caselle @agriasystem.com, in cui riceviamo le email che ci inviate e le notifiche interne con i dati di ogni nuova richiesta dal modulo.',
+          '**Google Workspace** (Google Ireland Limited): posta elettronica professionale. Ospita le caselle @agriasystem.com, in cui riceviamo le email che ci inviate e le notifiche interne con i dati di ogni nuova richiesta dal modulo, e da cui partono le email di primo contatto descritte al punto 3.',
+          '**Google Maps Platform** (Google Ireland Limited e Google LLC): la usiamo per trovare i siti pubblici delle aziende dei nostri settori. Da Google conserviamo solo l\'identificativo del luogo; nome, telefono ed email li leggiamo dal sito dell\'azienda.',
           `**Resend** (Resend, Inc., Stati Uniti): invio delle email interne con cui il team riceve ogni nuova richiesta, dalla regione ${RESEND_REGION}.`,
           '**Unsplash** (Unsplash Inc.): distribuisce alcune fotografie del sito e, per consegnarle, riceve l\'indirizzo IP e i dati tecnici del browser.',
         ],

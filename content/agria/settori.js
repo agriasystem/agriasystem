@@ -57,6 +57,22 @@ const HEROES = {
   },
 };
 
+// Sezione dopo l'apertura (etichetta, riquadri, nota) dei settori che non sono
+// nell'anteprima della home, nella stessa forma di preview.sectors (Prompt 37):
+// l'anteprima della home resta a tre schede.
+const VIEWS = {
+  ristorazione: {
+    kicker: 'Ristorante',
+    title: 'Il tavolo si prenota, il menù si aggiorna da solo.',
+    line: 'Menù digitale, prenotazioni e recensioni, collegati tra loro.',
+    tiles: [
+      { title: 'Menù', text: 'Prezzi ed esauriti dal telefono' },
+      { title: 'Tavoli', text: 'Prenotazioni in un elenco solo' },
+      { title: 'Recensioni', text: 'Richieste dopo la cena' },
+    ],
+  },
+};
+
 // meta: titolo e descrizione per Google (Prompt 33, approvati): la frase cercata e le categorie, senza marchio
 const META = {
   hospitality: {
@@ -83,9 +99,9 @@ const META = {
 
 function buildSector(key) {
   const card = sectors.items.find((item) => item.key === key);
-  // anteprima della home: solo per hospitality, cantine e frantoi (la ristorazione
-  // non ce l'ha, Prompt 36): senza, niente etichetta, riquadri e nota nell'intro
-  const view = preview.sectors.find((item) => item.key === key) ?? {};
+  // anteprima della home per hospitality, cantine e frantoi; VIEWS per gli altri
+  // (ristorazione, Prompt 37). Senza, niente etichetta, riquadri e nota nell'intro
+  const view = preview.sectors.find((item) => item.key === key) ?? VIEWS[key] ?? {};
   return {
     key,
     name: SECTOR_LABELS[key],

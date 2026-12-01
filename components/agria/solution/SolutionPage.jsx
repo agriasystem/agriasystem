@@ -22,7 +22,7 @@ const DARK_LINK =
 
 // Template delle pagine soluzione (Prompt 23): hero scuro · il problema
 // (bianco) · cosa fa (off-white) · cosa non fa (scuro, ancora del pulsante
-// secondario della hero) · come si collega (bianco) · i tre settori
+// secondario della hero) · come si collega (bianco) · i quattro settori
 // (off-white) · da dove si parte (bianco) · FAQ (off-white) · CTA finale
 // scura, più la CTA fissa. Contenuti in content/agria/soluzioni.js, nessun
 // testo qui oltre ai nomi della sezione FAQ e dei gruppi di link.
@@ -174,7 +174,7 @@ export default function SolutionPage({ solution }) {
         </Container>
       </Section>
 
-      {/* 6. I tre settori · off-white */}
+      {/* 6. I quattro settori · off-white */}
       <Section background="offwhite" aria-labelledby={id('settori')}>
         <Container>
           <Reveal>
@@ -182,7 +182,7 @@ export default function SolutionPage({ solution }) {
               {solution.sectors.title}
             </Heading>
           </Reveal>
-          <ul className="mt-10 grid grid-cols-1 gap-[18px] md:mt-12 md:grid-cols-3">
+          <ul className="mt-10 grid grid-cols-1 gap-[18px] md:mt-12 md:grid-cols-2 xl:grid-cols-4">
             {solution.sectors.items.map((sector, index) => (
               <li key={sector.key}>
                 <Reveal delay={index * 70} className="flex h-full flex-col items-start gap-4 rounded-agria-card border border-agria-border bg-agria-white p-7">

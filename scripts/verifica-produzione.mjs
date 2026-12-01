@@ -186,6 +186,23 @@ for (const [path, title] of [
   check('Nessuno di questi title apre più con "Digital Presence —", "Digital Commerce —" o "Digital Automation —"', old.length === 0, old.join(' '));
 }
 
+// Prompt 37: fornitori del bot in privacy, quarta scheda nelle soluzioni,
+// sezione con etichetta e riquadri della pagina Ristorazione
+{
+  const privacy = await page('/privacy-policy');
+  check('/privacy-policy: voce «Google Maps Platform» tra i fornitori', /<strong[^>]*>Google Maps Platform<\/strong> \(Google Ireland Limited e Google LLC\)/.test(privacy));
+  check('/privacy-policy: Google Workspace anche per le email di primo contatto', decode(privacy).includes('e da cui partono le email di primo contatto descritte al punto 3.'));
+  const sol = await page('/soluzioni/assistente-ai');
+  const sectorsSection = sol.match(/<section[^>]*aria-labelledby="assistente-ai-settori"[\s\S]*?<\/section>/)?.[0] || '';
+  const names = [...sectorsSection.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g)].map((m) => m[1]);
+  check('/soluzioni/assistente-ai: quattro schede settore (Hospitality, Cantine, Frantoi, Ristorazione)', names.join() === 'Hospitality,Cantine,Frantoi,Ristorazione', names.join());
+  const rist = decode(await page('/settori/ristorazione'));
+  check(
+    '/settori/ristorazione: sezione con l\'etichetta «Ristorante» e i riquadri Menù, Tavoli, Recensioni',
+    />Ristorante</.test(rist) && ['Prezzi ed esauriti dal telefono', 'Prenotazioni in un elenco solo', 'Richieste dopo la cena'].every((t) => rist.includes(t))
+  );
+}
+
 // Prompt 36, Parte C: pagina Progetti
 {
   const html = await page('/progetti');
