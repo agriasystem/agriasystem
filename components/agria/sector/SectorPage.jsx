@@ -14,7 +14,8 @@ import { breadcrumbNode, graph, webPageNode } from '@/lib/schema';
 const LINK_GROUPS = { sectors: 'Settori', articles: 'Approfondimenti', index: 'Tutti i settori' };
 
 // Template delle pagine settore: hero scuro · settore con foto (bianco) ·
-// le tre aree applicate al settore (off-white, bianco, off-white) · CTA finale
+// le tre aree applicate al settore (etichetta, riquadri e nota dell'intro
+// facoltativi: la ristorazione non ha l'anteprima della home, Prompt 36) (off-white, bianco, off-white) · CTA finale
 // scura con gli altri settori e gli articoli collegati. Contenuti in
 // content/agria/settori.js, nessun testo qui oltre ai nomi dei gruppi di link.
 export default function SectorPage({ sector, others }) {
@@ -39,7 +40,7 @@ export default function SectorPage({ sector, others }) {
         .filter(Boolean)
         .map((post) => ({ label: post.title, href: `/blog/${post.slug}` })),
     },
-  ];
+  ].filter((group) => group.items.length > 0); // la ristorazione non ha ancora articoli
 
   const jsonLd = graph([
     webPageNode(meta),
@@ -78,23 +79,25 @@ export default function SectorPage({ sector, others }) {
             <PhotoCredit as="figcaption" credit={sector.intro.image.credit} className="mt-3" />
           </figure>
           <Reveal className="flex flex-col items-start gap-5">
-            <Eyebrow>{sector.intro.eyebrow}</Eyebrow>
+            {sector.intro.eyebrow && <Eyebrow>{sector.intro.eyebrow}</Eyebrow>}
             <Heading level="h2" id={id('settore')}>
               {sector.intro.title}
             </Heading>
             <Text size="lg" muted>
               {sector.intro.text}
             </Text>
-            <ul className="mt-2 grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
-              {sector.intro.tiles.map((tile) => (
-                <li key={tile.title} className="rounded-agria-card border border-agria-border bg-agria-offwhite px-5 py-4">
-                  <p className="font-agria-sans text-agria-body font-medium text-agria-graphite">{tile.title}</p>
-                  <Text size="sm" muted>
-                    {tile.text}
-                  </Text>
-                </li>
-              ))}
-            </ul>
+            {sector.intro.tiles && (
+              <ul className="mt-2 grid w-full grid-cols-1 gap-3 sm:grid-cols-3">
+                {sector.intro.tiles.map((tile) => (
+                  <li key={tile.title} className="rounded-agria-card border border-agria-border bg-agria-offwhite px-5 py-4">
+                    <p className="font-agria-sans text-agria-body font-medium text-agria-graphite">{tile.title}</p>
+                    <Text size="sm" muted>
+                      {tile.text}
+                    </Text>
+                  </li>
+                ))}
+              </ul>
+            )}
             {sector.note && (
               <Text size="sm" muted>
                 {sector.note}

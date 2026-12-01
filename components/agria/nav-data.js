@@ -68,7 +68,7 @@ export const NAV_PANELS = [
     label: 'Settori',
     href: '/settori',
     feature: {
-      title: 'Tre settori che conosciamo da vicino.',
+      title: 'Quattro settori che conosciamo da vicino.',
       link: { label: 'Tutti i settori', href: '/settori' },
     },
     items: [
@@ -86,6 +86,11 @@ export const NAV_PANELS = [
         title: 'Frantoi',
         href: '/settori/frantoi',
         description: 'Frantoi e aziende olivicole.',
+      },
+      {
+        title: 'Ristorazione',
+        href: '/settori/ristorazione',
+        description: 'Ristoranti, pizzerie, trattorie e osterie.',
       },
     ],
   },

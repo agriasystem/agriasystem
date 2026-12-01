@@ -13,7 +13,7 @@ import { agriaImage } from '@/lib/agria-images';
 // collegato a tutto il resto." La prima parola è quella fissa (movimento
 // ridotto, senza JavaScript, HTML del server).
 export const hero = {
-  eyebrow: '( SITI, E-COMMERCE E AUTOMAZIONI · AGRITURISMI, HOTEL, CANTINE E FRANTOI )',
+  eyebrow: '( SITI, E-COMMERCE E AUTOMAZIONI · AGRITURISMI, HOTEL, RISTORANTI, CANTINE E FRANTOI )',
   title: {
     before: 'Il vostro',
     words: ['sito', 'e-commerce', 'gestionale', 'booking', 'calendario'],
@@ -32,7 +32,7 @@ export const glance = {
     { title: 'Cosa facciamo', text: 'Siti, e-commerce e automazioni, collegati tra loro e ai programmi che usate già.' },
     {
       title: 'Per chi',
-      text: 'Agriturismi, hotel e strutture ricettive, aziende vitivinicole, frantoi. Tre settori che conosciamo da vicino.',
+      text: 'Agriturismi, hotel e strutture ricettive, ristoranti, aziende vitivinicole, frantoi. Quattro settori che conosciamo da vicino.',
     },
     { title: 'Come', text: "Prima un'analisi di come lavorate, poi un progetto scritto, poi costruiamo noi, a Perugia." },
     { title: 'Da dove si parte', text: 'Da un pezzo solo, di solito il sito o le prenotazioni. Il resto si aggiunge quando serve.' },
@@ -379,7 +379,7 @@ export const closing = {
 // Foto dalla pipeline Unsplash (settori/* in scripts/images.config.json).
 export const sectors = {
   eyebrow: 'Settori',
-  title: 'Conosciamo tre mestieri, non tutti.',
+  title: 'Conosciamo quattro mestieri, non tutti.',
   linkLabel: 'Guardate il settore',
   items: [
     {
@@ -403,15 +403,30 @@ export const sectors = {
       image: agriaImage('settori/frantoi'),
       text: 'Frantoi e aziende olivicole. Ordini tra telefono, WhatsApp ed email, tutti da riscrivere. Listini diversi per privati, ristorazione e B2B, gestiti a memoria.',
     },
+    {
+      key: 'ristorazione',
+      title: 'Ristorazione',
+      href: '/settori/ristorazione',
+      // foto del Ristorantino della Carne (dal suo sito, con il permesso del titolare): file nel sito, non Unsplash
+      image: {
+        src: '/images/settori/ristorazione.jpg',
+        alt: 'Orecchia di elefante impanata con burrata e pomodorini su un tavolo del Ristorantino della Carne, a Milano',
+        width: 1280,
+        height: 853,
+        quality: 80,
+        credit: null,
+      },
+      text: 'Ristoranti, pizzerie, trattorie e osterie. Menù da ristampare a ogni cambio di prezzo, prenotazioni sparse tra telefono, WhatsApp e app esterne, recensioni che nessuno raccoglie.',
+    },
   ],
 };
 
 export const preview = {
   eyebrow: 'Cosa costruiamo',
   title: 'Guardate il risultato, per settore.',
-  text: 'Tre mestieri, tre sistemi diversi.',
+  text: 'Ogni mestiere, un sistema diverso.',
   tabsLabel: 'Anteprima per settore',
-  note: 'Anteprime illustrative: i progetti reali arrivano qui appena pubblicabili.',
+  note: 'Anteprime illustrative. I progetti veri sono nella pagina Progetti.',
   sectors: [
     {
       key: 'hospitality',

@@ -109,12 +109,12 @@ check('Hospitality, h1: "Siti web e prenotazioni dirette per agriturismi, hotel,
 
 const azienda = await page('/azienda');
 check(
-  'Azienda, title: "Agria System: siti web, e-commerce e AI per strutture ricettive e aziende agricole"',
-  titleOf(azienda) === 'Agria System: siti web, e-commerce e AI per strutture ricettive e aziende agricole'
+  'Azienda, title: "Agria System: siti web, e-commerce e AI per strutture ricettive, ristoranti e aziende agricole"',
+  titleOf(azienda) === 'Agria System: siti web, e-commerce e AI per strutture ricettive, ristoranti e aziende agricole'
 );
 check(
-  'Azienda, lead: "Agria System lavora in tre settori: hospitality (agriturismi, hotel e strutture ricettive), cantine e frantoi."',
-  azienda.includes('Agria System lavora in tre settori: hospitality (agriturismi, hotel e strutture ricettive), cantine e frantoi.')
+  'Azienda, lead: "Agria System lavora in quattro settori: hospitality (agriturismi, hotel e strutture ricettive), ristorazione, cantine e frantoi."',
+  azienda.includes('Agria System lavora in quattro settori: hospitality (agriturismi, hotel e strutture ricettive), ristorazione, cantine e frantoi.')
 );
 
 const home = await page('/');
@@ -123,8 +123,8 @@ const homeText = plain(home.match(/<main[\s\S]*<\/main>/)?.[0] || '');
 
 // Prompt 28, Fase A: la nuova home su base chiara
 check(
-  'Home, title: "Siti web, e-commerce e AI per agriturismi, hotel, cantine e frantoi | Agria System"',
-  titleOf(home) === 'Siti web, e-commerce e AI per agriturismi, hotel, cantine e frantoi | Agria System'
+  'Home, title: "Siti web, e-commerce e AI per hotel, ristoranti, agriturismi, cantine e frantoi | Agria System"',
+  titleOf(home) === 'Siti web, e-commerce e AI per hotel, ristoranti, agriturismi, cantine e frantoi | Agria System'
 );
 // Prompt 31: gli articoli senza "| Agria System" nel titolo (la home e le altre pagine lo tengono)
 for (const [path, title] of [
@@ -153,16 +153,16 @@ for (const [path, title] of [
 // solo dove indicato), mai più il nome del servizio in apertura
 {
   const TITLES = [
-    ['/', 'Siti web, e-commerce e AI per agriturismi, hotel, cantine e frantoi | Agria System'],
-    ['/azienda', 'Agria System: siti web, e-commerce e AI per strutture ricettive e aziende agricole'],
-    ['/settori', 'Siti e software per agriturismi, hotel, cantine e frantoi'],
+    ['/', 'Siti web, e-commerce e AI per hotel, ristoranti, agriturismi, cantine e frantoi | Agria System'],
+    ['/azienda', 'Agria System: siti web, e-commerce e AI per strutture ricettive, ristoranti e aziende agricole'],
+    ['/settori', 'Siti e software per hotel, ristoranti, agriturismi, cantine e frantoi'],
     ['/settori/hospitality', 'Siti web e booking engine per agriturismi, hotel, B&B, resort, spa, masserie e relais'],
     ['/settori/cantine', 'Siti web ed e-commerce per cantine e aziende vitivinicole'],
     ['/settori/frantoi', 'Siti web ed e-commerce per frantoi e produttori di olio'],
-    ['/servizi/digital-presence', 'Realizzazione siti web per hotel, agriturismi, B&B, cantine, frantoi e aziende agricole'],
+    ['/servizi/digital-presence', 'Realizzazione siti web per hotel, ristoranti, agriturismi, B&B, cantine, frantoi e aziende agricole'],
     ['/servizi/digital-commerce', 'E-commerce per cantine, frantoi e aziende agricole: vendere vino e olio online'],
-    ['/servizi/digital-automation', 'Intelligenza artificiale per hotel, agriturismi, cantine e frantoi'],
-    ['/soluzioni/assistente-ai', 'Chatbot e assistente AI per hotel, agriturismi, B&B, cantine e strutture turistiche'],
+    ['/servizi/digital-automation', 'Intelligenza artificiale per hotel, ristoranti, agriturismi, cantine e frantoi'],
+    ['/soluzioni/assistente-ai', 'Chatbot e assistente AI per hotel, ristoranti, agriturismi, B&B, cantine e strutture turistiche'],
     ['/soluzioni/collegare-gestionale-e-sito', 'Integrare gestionale, PMS e sito web per hotel e agriturismi'],
     ['/blog', 'Guide su siti web, e-commerce e AI per hotel, cantine e frantoi | Blog Agria System'],
     // Prompt 34
@@ -185,10 +185,23 @@ for (const [path, title] of [
   }
   check('Nessuno di questi title apre più con "Digital Presence —", "Digital Commerce —" o "Digital Automation —"', old.length === 0, old.join(' '));
 }
+
+// Prompt 36, Parte B: settore Ristorazione e quattro settori
+{
+  const html = await page('/settori/ristorazione');
+  const title = 'Siti web, menù digitale e prenotazioni per ristoranti, pizzerie e trattorie';
+  const h1 = 'Siti web e menù digitale per ristoranti, pizzerie e trattorie.';
+  check(`/settori/ristorazione, title: "${title}"`, titleOf(html) === title, titleOf(html));
+  check(`/settori/ristorazione, h1: "${h1}"`, h1Text(html) === h1, h1Text(html));
+  check(
+    'Pannello Settori: voce Ristorazione verso /settori/ristorazione',
+    /<a[^>]*href="\/settori\/ristorazione"[^>]*>[\s\S]{0,400}?Ristorazione/.test(home)
+  );
+}
 check('Home, h1: "Il vostro sito, collegato a tutto il resto."', headingText(home, 'home-hero-title') === 'Il vostro sito, collegato a tutto il resto.', headingText(home, 'home-hero-title'));
 check(
   'Home: etichetta e lead dell\'apertura',
-  homeText.includes('( SITI, E-COMMERCE E AUTOMAZIONI · AGRITURISMI, HOTEL, CANTINE E FRANTOI )') &&
+  homeText.includes('( SITI, E-COMMERCE E AUTOMAZIONI · AGRITURISMI, HOTEL, RISTORANTI, CANTINE E FRANTOI )') &&
     homeText.includes('Un dato inserito una volta arriva ovunque serve.')
 );
 const SECTIONS_28 = [
@@ -327,8 +340,8 @@ const NEW_AREAS = [
   {
     key: 'presence',
     path: '/servizi/digital-presence',
-    title: 'Realizzazione siti web per hotel, agriturismi, B&B, cantine, frantoi e aziende agricole',
-    h1: 'Realizzazione siti web per hotel, agriturismi, cantine e frantoi.',
+    title: 'Realizzazione siti web per hotel, ristoranti, agriturismi, B&B, cantine, frantoi e aziende agricole',
+    h1: 'Realizzazione siti web per hotel, ristoranti, agriturismi, cantine e frantoi.',
     subtitle: 'Il sito che porta clienti, non quello che fa bella figura.',
     sections: [
       ['problemi', 'Tre cose che costano più di un sito nuovo.'],
@@ -359,8 +372,8 @@ const NEW_AREAS = [
   {
     key: 'automation',
     path: '/servizi/digital-automation',
-    title: 'Intelligenza artificiale per hotel, agriturismi, cantine e frantoi',
-    h1: 'Intelligenza artificiale e automazioni per hotel, agriturismi e cantine.',
+    title: 'Intelligenza artificiale per hotel, ristoranti, agriturismi, cantine e frantoi',
+    h1: 'Intelligenza artificiale e automazioni per hotel, ristoranti, agriturismi e cantine.',
     subtitle: 'Il lavoro che si rifà ogni giorno lo fa il sistema.',
     sections: [
       ['problemi', 'Il costo che pagate ogni giorno senza vederlo.'],
@@ -463,9 +476,11 @@ check('Sitemap: le tre pagine soluzione', SOLUTIONS.every(([path]) => paths.incl
 const sheets = new Map(); // foglio di stile (o stile in linea) -> { css, pages }
 const poppinsLinks = [];
 const oldMethod = []; // Prompt 34: il titolo del metodo di /servizi di prima
+const threeSectors = []; // Prompt 36: «tre settori», «tre mestieri, non tutti»
 for (const path of paths) {
   const html = await page(path);
   if (html.includes('Prima capire, poi costruire')) oldMethod.push(path);
+  if (/tre settori|tre mestieri, non tutti/i.test(decode(html.replace(/<[^>]+>/g, ' ')))) threeSectors.push(path);
   for (const tag of html.match(/<link\b[^>]*>/g) || []) {
     const href = tag.match(/\bhref="([^"]*)"/)?.[1] || '';
     if (/poppins/i.test(href)) poppinsLinks.push(`${path}: ${href}`);
@@ -480,6 +495,7 @@ for (const path of paths) {
     sheets.set(`${path} (stile in linea)`, { css, pages: [path] });
   }
 }
+check(`Nessuna pagina della sitemap dice ancora «tre settori» o «tre mestieri, non tutti» (${paths.length} pagine)`, paths.length > 0 && threeSectors.length === 0, threeSectors.join(' '));
 check(`Nessuna pagina della sitemap dice ancora "Prima capire, poi costruire" (${paths.length} pagine)`, paths.length > 0 && oldMethod.length === 0, oldMethod.join(' '));
 const where = (name, { pages }) => `${name} (${pages.length === 1 ? pages[0] : `${pages.length} pagine`})`;
 const unreadable = [...sheets].filter(([, s]) => s.css === null).map(([name, s]) => `${where(name, s)} non risponde 200`);

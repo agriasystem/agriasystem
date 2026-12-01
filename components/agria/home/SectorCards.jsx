@@ -16,7 +16,7 @@ export default function SectorCards({ eyebrow = sectors.eyebrow, title = sectors
       <Container>
         <SectionIntro eyebrow={eyebrow} title={title} titleId={titleId} />
         {/* HoverGroup sugli li; Reveal dentro, così le due opacità non si sovrappongono */}
-        <HoverGroup as="ul" className="mt-8 grid grid-cols-1 gap-[18px] md:mt-12 md:grid-cols-3">
+        <HoverGroup as="ul" className="mt-8 grid grid-cols-1 gap-[18px] md:mt-12 md:grid-cols-2 xl:grid-cols-4">
           {sectors.items.map((sector, index) => (
             <li key={sector.key}>
               <Reveal delay={index * 70} className="h-full">
@@ -26,7 +26,7 @@ export default function SectorCards({ eyebrow = sectors.eyebrow, title = sectors
                       src={sector.image.src}
                       alt={sector.image.alt}
                       quality={sector.image.quality}
-                      sizes="(min-width: 768px) 33vw, 100vw"
+                      sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
                       className="h-[168px] rounded-none"
                     />
                   ) : (

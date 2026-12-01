@@ -16,7 +16,7 @@ const WRITE = { label: 'Scriveteci in due righe', href: CONTACT };
 const CLOSING_TEXT =
   'Una prima analisi serve a capire se ha senso lavorare insieme. Rispondiamo con una valutazione concreta, non con un preventivo generico.';
 
-export const SECTOR_LABELS = { hospitality: 'Hospitality', cantine: 'Cantine', frantoi: 'Frantoi' };
+export const SECTOR_LABELS = { hospitality: 'Hospitality', cantine: 'Cantine', frantoi: 'Frantoi', ristorazione: 'Ristorazione' };
 
 export const serviceAreas = {
   // Prompt 29, Fase A: struttura nuova in otto sezioni (components/agria/service/ServicePage.jsx).
@@ -25,9 +25,9 @@ export const serviceAreas = {
     key: 'presence',
     name: 'Digital Presence',
     meta: {
-      title: 'Realizzazione siti web per hotel, agriturismi, B&B, cantine, frantoi e aziende agricole',
+      title: 'Realizzazione siti web per hotel, ristoranti, agriturismi, B&B, cantine, frantoi e aziende agricole',
       description:
-        'Realizzazione siti web per hotel, agriturismi, B&B, cantine e frantoi: veloci, in più lingue, ottimizzati per Google e collegati a prenotazioni e vendita.',
+        'Realizzazione siti web per hotel, ristoranti, agriturismi, B&B, cantine e frantoi: veloci, in più lingue, ottimizzati per Google e collegati a prenotazioni e vendita.',
       path: '/servizi/digital-presence',
     },
     // etichette delle sezioni (la chiusura resta senza, come in home)
@@ -43,7 +43,7 @@ export const serviceAreas = {
     // 1. Apertura
     hero: {
       eyebrow: '( 01 · DIGITAL PRESENCE )',
-      title: { text: 'Realizzazione siti web', accent: 'per hotel, agriturismi, cantine e frantoi.' },
+      title: { text: 'Realizzazione siti web', accent: 'per hotel, ristoranti, agriturismi, cantine e frantoi.' },
       subtitle: 'Il sito che porta clienti, non quello che fa bella figura.',
       lead: 'Un sito nuovo, o quello che avete rifatto come si deve: veloce, in italiano e in inglese, facile da trovare su Google e da chi chiede consiglio agli assistenti AI. E con la prenotazione o la richiesta in primo piano, non nascosta in fondo.',
       secondary: { label: 'Guardate come lavoriamo', href: '#come-lavoriamo' },
@@ -178,6 +178,16 @@ export const serviceAreas = {
             'Trovabili da chi cerca olio nuovo, bag-in-box o forniture per la ristorazione.',
           ],
         },
+        {
+          key: 'ristorazione',
+          title: 'Ristoranti, pizzerie e trattorie',
+          points: [
+            'Menù sempre aggiornato: piatti, prezzi, allergeni e lingue cambiati dal telefono, in tempo reale.',
+            'Prenotazione del tavolo dal sito, in primo piano su telefono.',
+            'Orari, indirizzo e recensioni Google visibili subito, anche a chi chiede a un assistente AI.',
+            "Pagine per chi cerca un piatto preciso o un'esigenza, come il senza glutine.",
+          ],
+        },
       ],
     },
     // 6. Come lavoriamo: i quattro passi della homepage (method in content/agria/home.js)
@@ -284,6 +294,12 @@ export const serviceAreas = {
             text: 'Trovabili da chi cerca olio nuovo, bag-in-box o forniture per ristorazione.',
           },
         ],
+        ristorazione: [
+          { icon: 'tag', title: 'Menù dal telefono', text: 'Prezzi, piatti esauriti e novità si cambiano dal telefono e compaiono subito, sul sito e al tavolo con il QR.' },
+          { icon: 'calendar', title: 'Tavolo prenotabile', text: 'Prenotazione del tavolo in primo piano, senza piattaforme che trattengono una quota.' },
+          { icon: 'map-pin', title: 'Ricerca locale', text: 'Scheda Google, recensioni e pagine costruite per chi cerca dove mangiare in quella zona.' },
+          { icon: 'globe', title: 'Turisti e stranieri', text: 'Sito e menù in più lingue, per chi arriva da fuori e ordina senza chiedere.' },
+        ],
       },
     },
     // foto del blocco Digital Presence nell'indice /servizi (la pagina area non ha più fotografie)
@@ -296,7 +312,7 @@ export const serviceAreas = {
     meta: {
       title: 'E-commerce per cantine, frantoi e aziende agricole: vendere vino e olio online',
       description:
-        'E-commerce per cantine, frantoi e aziende agricole: vendita di vino e olio online, prenotazioni dirette senza commissioni dei portali e buoni regalo.',
+        'E-commerce per cantine, frantoi e aziende agricole, prenotazioni dirette senza commissioni dei portali per hotel e ristoranti, buoni regalo e vendita online.',
       path: '/servizi/digital-commerce',
     },
     labels: {
@@ -495,6 +511,16 @@ export const serviceAreas = {
             'I clienti abituali riordinano in pochi clic.',
           ],
         },
+        {
+          key: 'ristorazione',
+          title: 'Ristoranti, pizzerie e trattorie',
+          points: [
+            'Prenotazioni con caparra per i gruppi e le serate piene.',
+            'Buoni regalo e cene da regalare, pagati online.',
+            'Asporto e ordini dal sito, senza le commissioni delle app di consegna.',
+            'Eventi e menù speciali prenotabili a parte.',
+          ],
+        },
       ],
     },
     // 6. Come lavoriamo: i quattro passi della homepage (method in content/agria/home.js)
@@ -583,6 +609,12 @@ export const serviceAreas = {
           { icon: 'clock', title: 'Campagna e preordini', text: "L'olio nuovo si prenota prima che esca." },
           { icon: 'repeat', title: 'Ordini ricorrenti', text: 'I clienti professionali riordinano in pochi clic.' },
         ],
+        ristorazione: [
+          { icon: 'calendar', title: 'Caparra per i gruppi', text: 'Le prenotazioni dei gruppi si confermano con un acconto: meno tavoli vuoti per chi non si presenta.' },
+          { icon: 'cart', title: 'Asporto senza commissioni', text: "Gli ordini da asporto arrivano dal vostro sito, non da un'app che trattiene una quota." },
+          { icon: 'tag', title: 'Buoni regalo', text: 'Una cena da regalare, comprata online a qualunque ora.' },
+          { icon: 'users', title: 'Eventi e serate', text: 'Menù speciali, degustazioni e serate a tema, con posti contati e prenotazione online.' },
+        ],
       },
     },
   },
@@ -591,9 +623,9 @@ export const serviceAreas = {
     key: 'automation',
     name: 'Digital Automation',
     meta: {
-      title: 'Intelligenza artificiale per hotel, agriturismi, cantine e frantoi',
+      title: 'Intelligenza artificiale per hotel, ristoranti, agriturismi, cantine e frantoi',
       description:
-        'Chatbot, assistenti AI e automazioni per hotel, agriturismi, cantine e frantoi: risposte ai clienti, richieste e ordini senza ricopiare. Decidete voi.',
+        'Chatbot, assistenti AI e automazioni per hotel, ristoranti, agriturismi, cantine e frantoi: risposte ai clienti, richieste e ordini senza ricopiare. Decidete voi.',
       path: '/servizi/digital-automation',
     },
     labels: {
@@ -608,7 +640,7 @@ export const serviceAreas = {
     // 1. Apertura
     hero: {
       eyebrow: '( 03 · DIGITAL AUTOMATION )',
-      title: { text: 'Intelligenza artificiale e automazioni', accent: 'per hotel, agriturismi e cantine.' },
+      title: { text: 'Intelligenza artificiale e automazioni', accent: 'per hotel, ristoranti, agriturismi e cantine.' },
       subtitle: 'Il lavoro che si rifà ogni giorno lo fa il sistema.',
       lead: 'Colleghiamo i programmi che usate già e mettiamo un assistente dove serve: le richieste trovano risposta subito, i dati si scrivono una volta sola, i promemoria partono da soli. Le decisioni restano a una persona.',
       secondary: { label: 'Guardate come lavoriamo', href: '#come-lavoriamo' },
@@ -728,6 +760,16 @@ export const serviceAreas = {
             'Prenotazioni di molitura gestite senza agenda cartacea.',
             'Il listino giusto applicato da solo, a seconda di chi ordina.',
             'I clienti abituali riordinano con un messaggio.',
+          ],
+        },
+        {
+          key: 'ristorazione',
+          title: 'Ristoranti, pizzerie e trattorie',
+          points: [
+            'Le domande di sempre, come orari, parcheggio, senza glutine e prenotazioni, trovano risposta anche a locale chiuso.',
+            'Prenotazioni da telefono, WhatsApp e sito in un unico elenco.',
+            'Promemoria al cliente il giorno prima, e richiesta di recensione dopo la cena.',
+            'Report settimanale: coperti, prenotazioni e recensioni, senza contare a mano.',
           ],
         },
       ],
@@ -857,6 +899,12 @@ export const serviceAreas = {
             title: 'Riordini',
             text: 'I clienti professionali ricevono un promemoria al momento giusto.',
           },
+        ],
+        ristorazione: [
+          { icon: 'users', title: 'Concierge AI', text: 'Risponde alle domande di sempre anche a locale chiuso e prepara la prenotazione: conferma una persona.' },
+          { icon: 'arrow-in', title: 'Prenotazioni in un posto solo', text: 'Telefono, WhatsApp e sito finiscono nello stesso elenco, senza riscriverle.' },
+          { icon: 'badge-check', title: 'Recensioni', text: 'Dopo la cena parte la richiesta di recensione, e le nuove compaiono sul sito da sole.' },
+          { icon: 'chart', title: 'Il report del lunedì', text: 'Coperti, prenotazioni e recensioni della settimana, senza contare a mano.' },
         ],
       },
     },

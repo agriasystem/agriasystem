@@ -16,7 +16,7 @@ export const servicesIndex = {
   meta: {
     title: 'Servizi: realizzazione siti web, e-commerce, booking engine e chatbot AI | Agria System',
     description:
-      'Digital Presence, Digital Commerce e Digital Automation per hospitality (agriturismi, hotel e strutture ricettive), cantine e frantoi.',
+      'Digital Presence, Digital Commerce e Digital Automation per hospitality (agriturismi, hotel e strutture ricettive), ristorazione, cantine e frantoi.',
     path: '/servizi',
   },
   eyebrow: 'Servizi',

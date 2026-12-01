@@ -213,14 +213,14 @@ export const legalPages = {
       path: '/termini-e-condizioni',
     },
     // ultimo cambiamento del testo: 9a3edf2 (numero civico della sede, da content/site.js)
-    updated: '2026-10-10',
+    updated: '2026-12-01',
     title: 'Termini e condizioni',
     lead: 'Le condizioni di uso di questo sito.',
     sections: [
       {
         h2: '1. Oggetto',
         paragraphs: [
-          `Questo sito (il "Sito") è gestito da ${CONTROLLER}. Il Sito presenta i servizi di ${site.name} per strutture ricettive, cantine e frantoi e permette di inviare una richiesta di contatto. Non è un negozio online: sul Sito non si concludono acquisti né contratti. Navigando il Sito accettate questi termini.`,
+          `Questo sito (il "Sito") è gestito da ${CONTROLLER}. Il Sito presenta i servizi di ${site.name} per strutture ricettive, ristoranti, cantine e frantoi e permette di inviare una richiesta di contatto. Non è un negozio online: sul Sito non si concludono acquisti né contratti. Navigando il Sito accettate questi termini.`,
         ],
       },
       {

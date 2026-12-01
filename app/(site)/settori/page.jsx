@@ -7,7 +7,7 @@ import JsonLd from '@/components/agria/seo/JsonLd';
 import { agriaPageMetadata } from '@/lib/seo';
 import { breadcrumbNode, graph, webPageNode } from '@/lib/schema';
 
-// Indice dei settori AGRIA: hero scuro · tre settori (off-white) · anteprima
+// Indice dei settori AGRIA: hero scuro · quattro settori (off-white) · anteprima
 // per settore (bianco) · CTA finale scura. Componenti e testi della homepage.
 const { meta } = sectorsIndex;
 

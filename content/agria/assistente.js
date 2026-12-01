@@ -49,7 +49,7 @@ export const answers = [
     question: 'Chi siete?',
     keywords: ['chi siete', 'chi e agria', 'agria system', 'azienda', 'agenzia', 'chi c e dietro', 'team', 'chi lavora', 'siete in quanti', 'storia'],
     text: [
-      'Agria System ha sede a Perugia. Siti, e-commerce e automazioni per hospitality (agriturismi, hotel e strutture ricettive), cantine e frantoi, integrati con gli strumenti che già usate.',
+      'Agria System ha sede a Perugia. Siti, e-commerce e automazioni per hospitality (agriturismi, hotel e strutture ricettive), ristorazione, cantine e frantoi, integrati con gli strumenti che già usate.',
       'Lo sviluppo è interno, dalla progettazione alla gestione: nessun subappalto.',
     ],
     links: [{ label: 'Scoprite l’azienda', href: '/azienda' }],
@@ -71,9 +71,9 @@ export const answers = [
   {
     id: 'settori',
     question: 'Lavorate col mio settore?',
-    keywords: ['settore', 'settori', 'lavorate con', 'agriturism', 'hotel', 'relais', 'masseri', 'b&b', 'hospitality', 'struttura ricettiva', 'cantin', 'vino', 'vitivinicol', 'frantoi', 'olio', 'olivicol', 'ristorant', 'caseifici', 'agroalimentare', 'birrifici', 'miele'],
+    keywords: ['settore', 'settori', 'lavorate con', 'agriturism', 'hotel', 'relais', 'masseri', 'b&b', 'hospitality', 'struttura ricettiva', 'cantin', 'vino', 'vitivinicol', 'frantoi', 'olio', 'olivicol', 'ristorant', 'pizzeri', 'trattori', 'osteri', 'bistrot', 'caseifici', 'agroalimentare', 'birrifici', 'miele'],
     text: [
-      'Lavoriamo con tre settori: hospitality (agriturismi, hotel e strutture ricettive), cantine e frantoi. Sono quelli che conosciamo a fondo.',
+      'Lavoriamo con quattro settori: hospitality (agriturismi, hotel e strutture ricettive), ristorazione, cantine e frantoi. Sono quelli che conosciamo a fondo.',
       'Se la vostra azienda è in un altro settore, la prima analisi serve anche a dirvi con franchezza se siamo la scelta giusta.',
     ],
     links: [{ label: 'I settori', href: '/settori' }],

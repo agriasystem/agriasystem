@@ -10,9 +10,9 @@ import { agriaImage } from '@/lib/agria-images';
 const CONTACT = { label: 'Parliamo del progetto', href: '/contatti' };
 
 export const meta = {
-  title: 'Agria System: siti web, e-commerce e AI per strutture ricettive e aziende agricole',
+  title: 'Agria System: siti web, e-commerce e AI per strutture ricettive, ristoranti e aziende agricole',
   description:
-    'Agria System progetta e sviluppa siti web, e-commerce, chatbot e automazioni AI per strutture ricettive, cantine, frantoi e aziende agricole in tutta Italia.',
+    'Agria System progetta e sviluppa siti web, e-commerce, chatbot e automazioni AI per strutture ricettive, ristoranti, cantine, frantoi e aziende agricole in tutta Italia.',
   path: '/azienda',
 };
 
@@ -20,16 +20,16 @@ export const meta = {
 export const hero = {
   eyebrow: 'Azienda',
   title: 'Costruiamo i sistemi digitali di chi produce e ospita.',
-  lead: 'Agria System lavora in tre settori: hospitality (agriturismi, hotel e strutture ricettive), cantine e frantoi. Progettiamo e sviluppiamo internamente siti, sistemi di vendita e automazioni, e ci fermiamo dove finisce la nostra competenza.',
+  lead: 'Agria System lavora in quattro settori: hospitality (agriturismi, hotel e strutture ricettive), ristorazione, cantine e frantoi. Progettiamo e sviluppiamo internamente siti, sistemi di vendita e automazioni, e ci fermiamo dove finisce la nostra competenza.',
   primary: CONTACT,
   secondary: { label: 'Guardate i servizi', href: '/servizi' },
 };
 
 // 2. Posizionamento
 export const positioning = {
-  eyebrow: 'Perché tre settori',
+  eyebrow: 'Perché quattro settori',
   title: 'Conoscere un mestiere cambia il risultato più della tecnologia.',
-  text: "Un agriturismo, una cantina e un frantoio hanno problemi diversi tra loro e diversissimi da quelli di un'azienda qualsiasi. Stagionalità, canali di vendita, tipi di cliente, adempimenti. Abbiamo scelto tre settori e li seguiamo tutti i giorni: quando arriviamo, sappiamo già dove guardare.",
+  text: "Un agriturismo, un ristorante, una cantina e un frantoio hanno problemi diversi tra loro e diversissimi da quelli di un'azienda qualsiasi. Stagionalità, canali di vendita, tipi di cliente, adempimenti. Abbiamo scelto quattro settori e li seguiamo tutti i giorni: quando arriviamo, sappiamo già dove guardare.",
 };
 
 // 3. Principi: fisarmonica orizzontale (components/agria/azienda/PrinciplesAccordion.jsx)

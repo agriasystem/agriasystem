@@ -36,9 +36,9 @@ const solutions = [
     area: 'automation',
     also: [],
     meta: {
-      title: 'Chatbot e assistente AI per hotel, agriturismi, B&B, cantine e strutture turistiche',
+      title: 'Chatbot e assistente AI per hotel, ristoranti, agriturismi, B&B, cantine e strutture turistiche',
       description:
-        "Un chatbot risponde da solo. L'assistente AI che costruiamo prepara bozze per le domande ricorrenti, e chi risponde le rivede. Hospitality, cantine e frantoi.",
+        "Un chatbot risponde da solo. L'assistente AI che costruiamo prepara bozze per le domande ricorrenti, e chi risponde le rivede. Hospitality, ristorazione, cantine e frantoi.",
       path: '/soluzioni/assistente-ai',
     },
     cta: legacy.aiCta,
@@ -158,7 +158,7 @@ const solutions = [
     meta: {
       title: 'Gestione richieste: email, WhatsApp, telefono | Agria System',
       description:
-        'Richieste da email, WhatsApp, telefono e portali in un solo ingresso tracciato: ogni richiesta registrata e assegnata. Per hospitality, cantine e frantoi.',
+        'Richieste da email, WhatsApp, telefono e portali in un solo ingresso tracciato: ogni richiesta registrata e assegnata. Per hospitality, ristorazione, cantine e frantoi.',
       path: '/soluzioni/gestione-richieste',
     },
     cta: legacy.diagnosisCta,
@@ -385,7 +385,11 @@ function build(solution) {
     sectors: {
       title: automation.verticals.title,
       linkLabel: sectors.linkLabel,
-      items: sectors.items.map(({ key, href }) => ({ key, name: SECTOR_LABELS[key], href, text: solution.sectors[key] })),
+      // solo i settori con il loro testo per questa soluzione: la ristorazione non ha
+      // ancora testi approvati (Prompt 36), quindi qui restano tre schede
+      items: sectors.items
+        .filter(({ key }) => solution.sectors[key])
+        .map(({ key, href }) => ({ key, name: SECTOR_LABELS[key], href, text: solution.sectors[key] })),
     },
     start: { title: START_TITLE, text: solution.start.text, areas, contact: legacy.closing.secondary },
     closing: { title: solution.closing.title, text: legacy.closing.text, secondary: legacy.closing.secondary },
