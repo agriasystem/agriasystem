@@ -136,11 +136,13 @@ for (const [path, title] of [
   check(`${path}, title: "${title}", senza marchio`, found === title, found);
 }
 
-// Prompt 32: privacy policy, il primo contatto avviene per telefono
+// Prompt 36: privacy policy, il primo contatto torna via email (poi, se serve, una
+// telefonata); niente più «il primo contatto avviene per telefono» (Prompt 32)
 {
   const html = await page('/privacy-policy');
-  const sentence = 'Non inviamo email promozionali a chi non ce le ha chieste';
+  const sentence = 'Oltre al primo contatto descritto sopra';
   check(`/privacy-policy: "${sentence}"`, html.includes(sentence));
+  check('/privacy-policy: nessun «il primo contatto avviene per telefono»', !html.includes('il primo contatto avviene per telefono'));
   // Prompt 33: la frase introduttiva nomina anche le aziende che contattiamo noi
   const lead =
     'Come trattiamo i dati di chi visita il sito, di chi ci contatta e delle aziende che contattiamo noi, ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR).';
@@ -192,7 +194,6 @@ check(
 const SECTIONS_28 = [
   ['home-hero-title', 'Il vostro sito, collegato a tutto il resto.'],
   ['home-glance-label', null],
-  ['home-problemi-title', 'Quante di queste succedono anche da voi?'],
   ['home-piani-title', 'Si parte dal sito. Poi si sale.'],
   ['come-funziona-titolo', 'Oggi ogni programma lavora per conto suo. Con Agria si parlano.'],
   ['home-assistente-title', 'Risponde subito. Decide la reception.'],
@@ -254,13 +255,20 @@ check(
     // Prompt 34: «Il vostro prenotazioni» era un errore di concordanza
     !(home.match(/<h1[^>]*id="home-hero-title"[\s\S]*?<\/h1>/)?.[0] || '').includes('prenotazioni,')
 );
-const problemForm = home.match(/<form[^>]*action="\/contatti"[^>]*method="get"[^>]*>[\s\S]*?<\/form>/)?.[0] || '';
-const boxes = [...problemForm.matchAll(/<input[^>]*type="checkbox"[^>]*name="problemi"[^>]*value="([^"]+)"/g)].map((m) => m[1]);
+// Prompt 36: la sezione degli otto problemi («Quante ne riconoscete?») è uscita
+// dalla home; i vecchi link /contatti?problemi=… aprono il modulo e il parametro
+// si ignora
 check(
-  'Home: "Quante ne riconoscete?" come form GET verso /contatti, otto caselle "problemi", contatore "0 su 8"',
-  boxes.join() === 'prenotazioni,richieste,vendita,ordini,estero,pagamenti,stagione,fogli' && /0 su 8/.test(problemForm) && problemForm.includes('Segnate quelle che succedono da voi.'),
-  boxes.join()
+  'Home: niente più sezione «Quante di queste succedono anche da voi?» (otto schede, ?problemi=)',
+  !home.includes('id="home-problemi-title"') &&
+    !home.includes('Quante di queste succedono anche da voi?') &&
+    !/name="problemi"/.test(home) &&
+    !home.includes('permettervele')
 );
+{
+  const res = await get('/contatti?problemi=prenotazioni&problemi=richieste');
+  check('/contatti?problemi=…: risponde 200 con il modulo, il parametro si ignora', res.status === 200 && res.html.includes('Richiesta di prima analisi'), res.error || `risponde ${res.status}`);
+}
 // l'edificio dell'apertura finisce alla base (248: Prompt 30, base che sfuma)
 const buildings = (home.match(/<svg[^>]*viewBox="0 44 [0-9]+ (?:256|248)"/g) || []).length;
 check('Home: l\'edificio nell\'apertura, nella sezione 4 e nella chiusura', buildings === 3, `${buildings} edifici`);
@@ -278,15 +286,6 @@ check(
     /(^| )hidden( |$)/.test(heroWrapClass) &&
     /(^| )md:block( |$)/.test(heroWrapClass),
   heroWrapClass
-);
-check(
-  'Home: istruzione sopra le schede (toccate / segnate), pulsante "Portiamo queste in analisi" con almeno una scelta, niente frase sui soldi',
-  ['( TOCCATE QUELLE CHE SUCCEDONO DA VOI )', '( SEGNATE QUELLE CHE SUCCEDONO DA VOI )', 'Portiamo queste in analisi'].every((t) => problemForm.includes(t)) &&
-    !home.includes('permettervele')
-);
-check(
-  'Home: lista dei problemi con "le guardiamo insieme nella prima analisi" e il pulsante "Richiedete la prima analisi"',
-  homeText.includes('Segnate quelle che succedono da voi: le guardiamo insieme nella prima analisi.') && plain(problemForm).includes('Richiedete la prima analisi')
 );
 
 // Prompt 28, Fase C: schema, assistente, reparti

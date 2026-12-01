@@ -1,7 +1,6 @@
 import JsonLd from '@/components/agria/seo/JsonLd';
 import HomeHero from '@/components/agria/home/HomeHero';
 import GlanceStrip from '@/components/agria/home/GlanceStrip';
-import ProblemsSection from '@/components/agria/home/ProblemsSection';
 import FloorCards from '@/components/agria/home/FloorCards';
 import HowItWorks from '@/components/agria/home/HowItWorks';
 import AssistantSection from '@/components/agria/home/AssistantSection';
@@ -31,15 +30,14 @@ export const metadata = pageMetadata(PAGE);
 // domande frequenti (sezione 11).
 const jsonLdGraph = graph([webPageNode({ ...PAGE, breadcrumb: false, about: true }), faqNode(faq.items, PAGE.path)]);
 
-// Ordine del Prompt 28: tutte e tredici le sezioni (Fase C: schema 5,
-// assistente 6, reparti 7).
+// Ordine del Prompt 28 (Fase C: schema 5, assistente 6, reparti 7); dal
+// Prompt 36 senza la sezione «Quante ne riconoscete?»: dodici sezioni.
 export default function Home() {
   return (
     <>
       <JsonLd data={jsonLdGraph} />
       <HomeHero />
       <GlanceStrip />
-      <ProblemsSection />
       <FloorCards />
       <HowItWorks />
       <AssistantSection />

@@ -121,9 +121,9 @@ function ChoiceGroup({ id, name, legend, options, value, onChange, error, varian
 // Senza JavaScript i tre passi sono visibili uno sotto l'altro e un avviso
 // spiega che per l'invio serve JavaScript (i pulsanti non compaiono).
 // moduleLabels: { id: etichetta } dei moduli del configuratore in homepage,
-// per precompilare il messaggio quando si arriva con ?moduli=; problemLabels:
-// { id: titolo } delle situazioni di "Quante ne riconoscete?" (?problemi=).
-export default function ContactForm({ moduleLabels = {}, problemLabels = {} }) {
+// per precompilare il messaggio quando si arriva con ?moduli=. Il vecchio
+// ?problemi= della homepage (Prompt 28-35) non si legge più: si ignora.
+export default function ContactForm({ moduleLabels = {} }) {
   const baseId = useId();
   const fid = (name) => `${baseId}-${name}`;
   const [step, setStep] = useState(0);
@@ -158,19 +158,15 @@ export default function ContactForm({ moduleLabels = {}, problemLabels = {} }) {
     }
   };
 
-  // arrivo dalla homepage: moduli del vecchio configuratore (?moduli=) e
-  // situazioni segnate in "Quante ne riconoscete?" (?problemi=), nel messaggio
+  // arrivo dalla homepage: moduli del vecchio configuratore (?moduli=), nel messaggio
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const labels = params.getAll('moduli').map((id) => moduleLabels[id]).filter(Boolean);
-    const titles = [...new Set(params.getAll('problemi'))].map((id) => problemLabels[id]).filter(Boolean);
-    const note = [labels.length ? copy.modulesNote(labels) : '', titles.length ? copy.problemsNote(titles) : '']
-      .filter(Boolean)
-      .join('\n');
-    if (note) {
+    if (labels.length) {
+      const note = copy.modulesNote(labels);
       setValues((current) => (current.messaggio ? current : { ...current, messaggio: note }));
     }
-  }, [moduleLabels, problemLabels]);
+  }, [moduleLabels]);
 
   // cambio di passo: il focus va al titolo del nuovo passo
   useEffect(() => {

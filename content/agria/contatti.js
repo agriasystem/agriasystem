@@ -76,9 +76,6 @@ export const form = {
     'Per inviare il modulo serve JavaScript attivo nel browser. Potete comunque scriverci via email o WhatsApp: trovate i recapiti qui sotto.',
   // messaggio precompilato se si arriva dal configuratore della homepage (?moduli=)
   modulesNote: (labels) => `Moduli scelti in homepage: ${labels.join(', ')}.`,
-  // ?problemi=…: le situazioni segnate in "Quante ne riconoscete?" (homepage),
-  // con i loro titoli.
-  problemsNote: (titles) => `Situazioni segnalate dalla homepage: ${titles.join(' ')}`,
   // dopo l'invio con "Fissare una videocall" si apre il calendario di Alessandro
   meetingsUrl: 'https://meetings-eu1.hubspot.com/alessandro-poponi',
   success: {
