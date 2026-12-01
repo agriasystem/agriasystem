@@ -96,7 +96,11 @@ export const NAV_PANELS = [
   },
 ];
 
-export const NAV_DIRECT = [{ label: 'Azienda', href: '/azienda' }];
+// Progetti tra Settori e Azienda, senza pannello (Prompt 36)
+export const NAV_DIRECT = [
+  { label: 'Progetti', href: '/progetti' },
+  { label: 'Azienda', href: '/azienda' },
+];
 
 // Contatto rapido: nell'header da lg, a sinistra della CTA (Prompt 23, fase B), e
 // nella barra fissa sotto md (Prompt 24). Stesso numero di content/site.js, stesso

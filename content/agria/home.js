@@ -426,7 +426,8 @@ export const preview = {
   title: 'Guardate il risultato, per settore.',
   text: 'Ogni mestiere, un sistema diverso.',
   tabsLabel: 'Anteprima per settore',
-  note: 'Anteprime illustrative. I progetti veri sono nella pagina Progetti.',
+  // «Progetti» è un link alla pagina (components/agria/home/PreviewNote.jsx)
+  note: { text: 'Anteprime illustrative. I progetti veri sono nella pagina ', link: { label: 'Progetti', href: '/progetti' }, after: '.' },
   sectors: [
     {
       key: 'hospitality',

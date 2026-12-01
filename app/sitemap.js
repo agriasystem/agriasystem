@@ -24,6 +24,7 @@ const PAGES = [
   ['/settori/cantine', 0.8, '2026-12-01'],
   ['/settori/frantoi', 0.8, '2026-12-01'],
   ['/settori/ristorazione', 0.8, '2026-12-01'],
+  ['/progetti', 0.8, '2026-12-01'],
   ['/azienda', 0.7, '2026-12-01'],
   ['/contatti', 0.7, '2026-11-21'],
   ['/blog', 0.6, '2026-11-25'],

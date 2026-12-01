@@ -3,6 +3,7 @@
 import { useId, useRef, useState } from 'react';
 import { Container, Eyebrow, Heading, Reveal, Section, Text } from '@/components/agria/ui';
 import { preview } from '@/content/agria/home';
+import PreviewNote from './PreviewNote';
 import styles from './SectorPreview.module.css';
 
 // Modulo "Cosa costruiamo": tre schede (pattern WAI-ARIA Tabs) cambiano
@@ -104,7 +105,7 @@ export default function SectorPreview() {
           </div>
         </div>
         <Text size="sm" muted className="mx-auto mt-6 text-center">
-          {preview.note}
+          <PreviewNote note={preview.note} />
         </Text>
       </Container>
     </Section>

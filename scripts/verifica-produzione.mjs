@@ -186,6 +186,28 @@ for (const [path, title] of [
   check('Nessuno di questi title apre più con "Digital Presence —", "Digital Commerce —" o "Digital Automation —"', old.length === 0, old.join(' '));
 }
 
+// Prompt 36, Parte C: pagina Progetti
+{
+  const html = await page('/progetti');
+  const title = 'Progetti: siti web realizzati per agriturismi e ristoranti | Agria System';
+  const h1 = 'I nostri progetti, da esplorare.';
+  check(`/progetti, title: "${title}"`, titleOf(html) === title, titleOf(html));
+  check(`/progetti, h1: "${h1}"`, h1Text(html) === h1, h1Text(html));
+  check(
+    '/progetti: i link ai due siti (La Mora e Ristorantino) in una nuova scheda',
+    ['https://www.lamoraassisi.com', 'https://www.ilristorantinodellacarne.it'].every((url) =>
+      new RegExp(`<a[^>]*href="${url.replace(/[.]/g, '\\.')}"[^>]*target="_blank"|<a[^>]*target="_blank"[^>]*href="${url.replace(/[.]/g, '\\.')}"`).test(html)
+    )
+  );
+  check('/progetti: riga «Schermata illustrativa» sul pannello del Ristorantino', html.includes('Schermata illustrativa: il pannello vero è privato.'));
+  // barra di navigazione: Servizi, Settori, Progetti, Azienda
+  const header = home.match(/<header[\s\S]*?<\/header>/)?.[0] || '';
+  const posSettori = header.indexOf('>Settori');
+  const posProgetti = header.indexOf('href="/progetti"');
+  const posAzienda = header.indexOf('href="/azienda"');
+  check('Barra: voce Progetti tra Settori e Azienda', posSettori > 0 && posProgetti > posSettori && posAzienda > posProgetti, `${posSettori} ${posProgetti} ${posAzienda}`);
+}
+
 // Prompt 36, Parte B: settore Ristorazione e quattro settori
 {
   const html = await page('/settori/ristorazione');

@@ -9,6 +9,7 @@ import { getPost } from '@/content/blog';
 import { AREA_LINK_LABEL } from '@/content/agria/settori';
 import { SOLUTIONS_LABEL, solutionLinks } from '@/content/agria/soluzioni';
 import JsonLd from '@/components/agria/seo/JsonLd';
+import PreviewNote from '@/components/agria/home/PreviewNote';
 import { breadcrumbNode, graph, webPageNode } from '@/lib/schema';
 
 const LINK_GROUPS = { sectors: 'Settori', articles: 'Approfondimenti', index: 'Tutti i settori' };
@@ -100,7 +101,7 @@ export default function SectorPage({ sector, others }) {
             )}
             {sector.note && (
               <Text size="sm" muted>
-                {sector.note}
+                <PreviewNote note={sector.note} />
               </Text>
             )}
           </Reveal>
