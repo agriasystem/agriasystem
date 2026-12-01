@@ -1,0 +1,32 @@
+{
+  "nota": "Prompt 37: privacy (Google Workspace per le email di primo contatto, Google Maps Platform), quarta scheda Ristorazione nelle tre pagine soluzione, etichetta e riquadri di /settori/ristorazione. Confronto tra la build locale di 602d242 (produzione prima del Prompt 37, NEXT_PUBLIC_SITE_URL di produzione, su http://localhost:3300) e agriasystem.com a 6a45590: le impronte in expect vengono dalle pagine pubblicate. before indica il sito su cui si invia.",
+  "commit": "6a45590aec9d0aa327b93f0dae841968f75a0dbe",
+  "before": "https://agriasystem.com",
+  "after": "https://agriasystem.com",
+  "changed": [
+    "/soluzioni/assistente-ai",
+    "/soluzioni/gestione-richieste",
+    "/soluzioni/collegare-gestionale-e-sito",
+    "/settori/ristorazione",
+    "/privacy-policy"
+  ],
+  "added": [],
+  "removed": [],
+  "expect": {
+    "/soluzioni/assistente-ai": {
+      "page": "483315de46a42526f8db478be58c21a2484f869778c3f1e428deadb81bca9bc8"
+    },
+    "/soluzioni/gestione-richieste": {
+      "page": "78837a9687aad956c726d5e89c37d6b5117b8dc2e6f4a6f53d86084d3d96e951"
+    },
+    "/soluzioni/collegare-gestionale-e-sito": {
+      "page": "bda76ad8c7b4c6c935218bf46c54ccacd4fccf82349c3c4cb2b9128cab333ce6"
+    },
+    "/settori/ristorazione": {
+      "page": "c047c9f825feb8862e60733f6775e231b4fc6768422504ff2699257429eae59e"
+    },
+    "/privacy-policy": {
+      "page": "fa2f1c896a271444311c5cb2c128d97714b1248a3c6f65a3769fa3b1bfa9a4f2"
+    }
+  }
+}
