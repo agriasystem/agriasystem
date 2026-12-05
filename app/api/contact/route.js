@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { BOOKING_PREFERENCE, HONEYPOT, fullPhone, validateAll } from '@/lib/contact/fields';
+import { BOOKING_PREFERENCE, HONEYPOT, SECTORS, fullPhone, validateAll } from '@/lib/contact/fields';
+import { agriaCommercialPayload, sendToAgriaCommercial } from '@/lib/contact/agria-commercial';
 import { form as copy } from '@/content/agria/contatti';
 import { clientIp, forget, once, rateLimited } from '@/lib/contact/guards';
 import { log } from '@/lib/contact/http';
@@ -33,7 +34,8 @@ const reply = (body, status = 200) => NextResponse.json(body, { status, headers:
 const destination = (lead) => (lead.preferenza === BOOKING_PREFERENCE ? 'calendario' : 'grazie');
 
 // Percorso: validazione → antispam (trappola, limite per IP, reCAPTCHA v3) →
-// Forms API → contatto → azienda → associazione → trattativa con associazioni.
+// in parallelo HubSpot (Forms API → contatto → azienda → associazione →
+// trattativa) e Agria Commercial (invio firmato).
 export async function POST(request) {
   const started = Date.now();
   const raw = await request.text().catch(() => '');
@@ -90,6 +92,8 @@ export async function POST(request) {
   const lead = {
     ...values,
     phone: fullPhone(values),
+    // settore_agria di HubSpot è un elenco chiuso: la ristorazione ci va come «Altro»
+    settoreHubspot: SECTORS.find((sector) => sector.value === values.settore)?.hubspot || values.settore,
     ip,
     pageUri: /^https?:\/\//.test(pageUri) ? pageUri : undefined,
     pageName: str(input.pageName).slice(0, 200) || undefined,
@@ -111,11 +115,30 @@ export async function POST(request) {
   }
 }
 
+// reCAPTCHA prima di tutto: se non passa non si manda niente a nessuno. Poi, in
+// parallelo, HubSpot (finché è acceso) e Agria Commercial (docs/modulo-sito.md
+// del suo repository): la richiesta è registrata se almeno uno dei due l'ha
+// presa; se falliscono tutti e due, il visitatore riceve l'errore di sempre.
 async function handleLead(lead, recaptchaToken, submissionId) {
-  // reCAPTCHA prima di qualsiasi chiamata a HubSpot
   const captcha = await verifyRecaptcha(recaptchaToken, lead.ip, submissionId);
   if (!captcha.ok) return { ok: false, reason: 'recaptcha' };
 
+  const [hubspot, agriaCommercial] = await Promise.all([
+    sendToHubspot(lead, submissionId).then(
+      () => true,
+      (error) => {
+        log('error', 'hubspot_failed', { submissionId, reason: error?.message?.slice(0, 200) });
+        return false;
+      }
+    ),
+    sendToAgriaCommercial(agriaCommercialPayload(lead, submissionId)),
+  ]);
+  log('info', 'destinations', { submissionId, hubspot, agriaCommercial });
+  if (!hubspot && !agriaCommercial) throw new Error('Richiesta non registrata né su HubSpot né su Agria Commercial');
+  return { ok: true };
+}
+
+async function sendToHubspot(lead, submissionId) {
   // Forms API: se fallisce si prova comunque il CRM; se falliscono entrambi
   // la richiesta non è registrata e il visitatore riceve un errore
   let formOk = false;
