@@ -18,6 +18,8 @@ import { createManagerTask } from '@/lib/contact/manager-task';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+// caso peggiore con Agria Commercial che non risponde: 10 s + 2 s + 10 s
+export const maxDuration = 30;
 
 const MAX_BODY = 20_000; // byte
 const SUBMISSION_ID = /^[a-z0-9-]{8,64}$/i;
