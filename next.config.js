@@ -33,12 +33,12 @@ const nextConfig = {
       { source: '/soluzioni', destination: '/servizi', permanent: true },
     ];
   },
-  // /promo (email di Agria Commercial): fuori dai motori di ricerca, e il codice
+  // /promo e la sua brochure (email di Agria Commercial): fuori dai motori di ricerca, e il codice
   // personale nell'indirizzo (?t=) non esce verso altri siti.
   async headers() {
     return [
       {
-        source: '/promo',
+        source: '/promo/:path*',
         headers: [
           { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
           { key: 'Referrer-Policy', value: 'no-referrer' },

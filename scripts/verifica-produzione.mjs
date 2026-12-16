@@ -528,6 +528,16 @@ check(
   '/promo: fuori dalla sitemap e senza link dalle pagine del sito',
   !paths.includes('/promo') && !/href="[^"]*\/promo["?]/.test(home)
 );
+const brochure = await fetch(new URL('/promo/brochure.pdf', `${BASE}/`), { redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT_MS) });
+check(
+  '/promo/brochure.pdf: PDF dal nostro dominio, noindex, e nessun link della pagina verso Agria Commercial',
+  brochure.status === 200 &&
+    brochure.headers.get('content-type') === 'application/pdf' &&
+    brochure.headers.get('x-robots-tag') === 'noindex, nofollow' &&
+    promoHtml.includes('href="/promo/brochure.pdf"') &&
+    !/<a\b[^>]*href="https:\/\/commercial\./.test(promoHtml),
+  `risponde ${brochure.status}`
+);
 check('/promo: Open Graph con titolo, descrizione e immagine assoluta', ['og:title', 'og:description'].every((p) => promoHtml.includes(`property="${p}"`)) && /property="og:image" content="https:\/\//.test(promoHtml));
 const sheets = new Map(); // foglio di stile (o stile in linea) -> { css, pages }
 const poppinsLinks = [];

@@ -239,7 +239,7 @@ function Closing({ promo, contatto }) {
             {contatto.email}
           </ContactRow>
           {promo?.pdf && (
-            <ContactRow name={contact.pdf} href={promo.pdf}>
+            <ContactRow name={contact.pdf} href="/promo/brochure.pdf">
               {contact.pdfLink}
             </ContactRow>
           )}
