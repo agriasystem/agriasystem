@@ -512,6 +512,23 @@ for (const [name, html] of [['Home', home], ['/azienda', azienda]]) {
 // --font-poppins non conta: è il nome storico della variabile del font di sistema.
 const paths = [...(await get('/sitemap.xml')).html.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1].trim()).pathname);
 check('Sitemap: le tre pagine soluzione', SOLUTIONS.every(([path]) => paths.includes(path)));
+
+// /promo: online per chi arriva dalle email, mai nei motori di ricerca né nel sito
+const promoPage = await fetch(new URL('/promo', `${BASE}/`), { redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT_MS) });
+const promoHtml = decode(await promoPage.text());
+check(
+  '/promo: risponde 200, noindex e nofollow (pagina e intestazione), Referrer-Policy no-referrer',
+  promoPage.status === 200 &&
+    /<meta name="robots" content="noindex, nofollow"/.test(promoHtml) &&
+    promoPage.headers.get('x-robots-tag') === 'noindex, nofollow' &&
+    promoPage.headers.get('referrer-policy') === 'no-referrer',
+  `risponde ${promoPage.status}`
+);
+check(
+  '/promo: fuori dalla sitemap e senza link dalle pagine del sito',
+  !paths.includes('/promo') && !/href="[^"]*\/promo["?]/.test(home)
+);
+check('/promo: Open Graph con titolo, descrizione e immagine assoluta', ['og:title', 'og:description'].every((p) => promoHtml.includes(`property="${p}"`)) && /property="og:image" content="https:\/\//.test(promoHtml));
 const sheets = new Map(); // foglio di stile (o stile in linea) -> { css, pages }
 const poppinsLinks = [];
 const oldMethod = []; // Prompt 34: il titolo del metodo di /servizi di prima
