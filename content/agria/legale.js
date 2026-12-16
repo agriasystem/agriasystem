@@ -34,8 +34,8 @@ export const legalPages = {
       description: 'Come Agria System tratta i dati di chi visita il sito, di chi ci scrive e delle aziende che contattiamo noi: finalità, fornitori, conservazione e diritti.',
       path: '/privacy-policy',
     },
-    // Speed Insights (Prompt 26)
-    updated: '2026-12-01',
+    // primo contatto, pagina della promo, netcup
+    updated: '2026-12-16',
     title: 'Privacy policy',
     lead: 'Come trattiamo i dati di chi visita il sito, di chi ci contatta e delle aziende che contattiamo noi, ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR).',
     sections: [
@@ -67,7 +67,8 @@ export const legalPages = {
         after2: [
           '**Dati di sicurezza del modulo.** Alla prima interazione con il riquadro del modulo contatti, il servizio Google reCAPTCHA raccoglie dati tecnici del dispositivo e di interazione con la pagina, per distinguere le persone dai sistemi automatici (si veda il punto 5).',
           '**Dati che ci inviate per altri canali.** Email, telefonate e messaggi WhatsApp contengono i dati che scegliete di condividere. Se prenotate una videocall, i dati che inserite nel calendario (nome, email, orario scelto) sono raccolti tramite HubSpot.',
-          '**Dati delle aziende che contattiamo per prime.** Lavoriamo con strutture ricettive, ristoranti, cantine e frantoi, e a volte siamo noi a scrivere per primi. In quel caso usiamo il nome dell\'azienda, il numero di telefono e un indirizzo email che l\'azienda stessa pubblica sul proprio sito, di preferenza quello generico (come info@), insieme a informazioni pubbliche del sito, per esempio le lingue disponibili o la presenza di uno shop o di un sistema di prenotazione. Se poi parliamo al telefono, registriamo il nome e il ruolo di chi ci risponde. Non acquistiamo elenchi di indirizzi.',
+          '**Dati delle aziende che contattiamo per prime.** Lavoriamo con strutture ricettive, ristoranti, cantine e frantoi, e a volte siamo noi a scrivere per primi. Troviamo le aziende su Google Maps e leggiamo i dati da fonti pubbliche: il nome dell\'azienda, il numero di telefono e un indirizzo email pubblicati sul suo sito, di preferenza quello generico (come info@). Se l\'azienda non ha un sito, leggiamo nome e telefono dalla sua scheda pubblica su Google Maps. Se poi parliamo al telefono, registriamo il nome e il ruolo di chi ci risponde. Non acquistiamo elenchi di indirizzi.',
+          '**Dati della pagina della promo.** Il link alla promo del mese che vi mandiamo contiene un codice personale, legato alla vostra azienda: nell\'indirizzo non compaiono nomi né recapiti. Se la pagina resta aperta e visibile per qualche secondo, registriamo che l\'azienda l\'ha visitata, con il giorno, l\'ora e il numero di visite. Se premete "Mi interessa, ricontattatemi", registriamo la richiesta e vi ricontattiamo. La pagina non usa cookie. Chi la apre senza codice non viene registrato.',
         ],
       },
       {
@@ -75,7 +76,8 @@ export const legalPages = {
         list: [
           '**Rispondere alla richiesta** e valutare con voi un possibile progetto. Base giuridica: misure precontrattuali adottate su vostra richiesta (art. 6, par. 1, lett. b GDPR).',
           '**Gestire la richiesta nel nostro CRM**: registrarla, assegnarla a un referente, ricordarci di ricontattarvi. Base giuridica: misure precontrattuali e nostro legittimo interesse a organizzare le richieste ricevute (art. 6, par. 1, lett. b e f).',
-          `**Scrivere per primi ad aziende dei nostri settori** per presentare i nostri servizi, con una email e, se non c'è risposta, una telefonata. Base giuridica: legittimo interesse a far conoscere la nostra attività ad altre imprese (art. 6, par. 1, lett. f GDPR). Potete opporvi in qualsiasi momento rispondendo "rimuovi" alla nostra email, dicendolo al telefono o scrivendo a ${MAIL}: da quel momento non vi contatteremo più.`,
+          `**Scrivere per primi ad aziende dei nostri settori** per presentare i nostri servizi, con una email e, se non c'è risposta, una telefonata. Base giuridica: legittimo interesse a far conoscere la nostra attività ad altre imprese (art. 6, par. 1, lett. f GDPR). Potete opporvi in qualsiasi momento, senza spiegazioni: con il link di rimozione in fondo all'email, rispondendo "rimuovi", dicendolo al telefono o scrivendo a ${MAIL}. Da quel momento non vi contatteremo più.`,
+          '**Sapere se la promo interessa alla vostra azienda**, per decidere se e quando ricontattarvi. Base giuridica: per la visita alla pagina, legittimo interesse a capire se la nostra proposta è utile (art. 6, par. 1, lett. f), a cui potete opporvi negli stessi modi; per il pulsante "Mi interessa, ricontattatemi", misure precontrattuali adottate su vostra richiesta (art. 6, par. 1, lett. b).',
           `**Inviare materiale a chi ce lo chiede**: una presentazione o una prima analisi, a chi durante la telefonata ci chiede di riceverla. Base giuridica: il vostro consenso (art. 6, par. 1, lett. a GDPR), raccolto durante la telefonata e registrato nel CRM con la data, il nome di chi ce l'ha chiesto e che cosa ha accettato di ricevere. Il consenso è revocabile in qualsiasi momento.`,
           '**Proteggere il sito e il modulo** da abusi e invii automatici, con reCAPTCHA, un limite alle richieste per indirizzo IP e i registri tecnici. Base giuridica: legittimo interesse alla sicurezza (art. 6, par. 1, lett. f).',
           '**Misurare la velocità del sito** e migliorare le pagine più lente, con misure anonime di Vercel Speed Insights. Base giuridica: legittimo interesse a offrire un sito veloce (art. 6, par. 1, lett. f).',
@@ -101,7 +103,8 @@ export const legalPages = {
           `**Google** (Google Ireland Limited e Google LLC): servizio reCAPTCHA per la sicurezza del modulo, secondo la [privacy policy di Google](${GOOGLE_PRIVACY}).`,
           `**Google Analytics 4** (Google Ireland Limited e Google LLC): statistiche di utilizzo del sito, solo dopo il vostro consenso. Le funzioni pubblicitarie non sono attive (consenso agli annunci sempre negato).`,
           '**Google Workspace** (Google Ireland Limited): posta elettronica professionale. Ospita le caselle @agriasystem.com, in cui riceviamo le email che ci inviate e le notifiche interne con i dati di ogni nuova richiesta dal modulo, e da cui partono le email di primo contatto descritte al punto 3.',
-          '**Google Maps Platform** (Google Ireland Limited e Google LLC): la usiamo per trovare i siti pubblici delle aziende dei nostri settori. Da Google conserviamo solo l\'identificativo del luogo; nome, telefono ed email li leggiamo dal sito dell\'azienda.',
+          '**Google Maps Platform** (Google Ireland Limited e Google LLC): la usiamo per trovare le aziende dei nostri settori. Dal servizio conserviamo solo l\'identificativo del luogo; nome, telefono ed email li leggiamo dal sito dell\'azienda oppure, se non ha un sito, nome e telefono dalla sua scheda pubblica.',
+          '**netcup GmbH** (Germania): ospita, in Europa, il server del programma con cui gestiamo le aziende contattate, le richieste dal modulo e i dati della pagina della promo.',
           `**Resend** (Resend, Inc., Stati Uniti): invio delle email interne con cui il team riceve ogni nuova richiesta, dalla regione ${RESEND_REGION}.`,
           '**Unsplash** (Unsplash Inc.): distribuisce alcune fotografie del sito e, per consegnarle, riceve l\'indirizzo IP e i dati tecnici del browser.',
         ],
@@ -121,6 +124,8 @@ export const legalPages = {
         list: [
           '**Richieste di contatto** senza un rapporto commerciale: 24 mesi dall\'ultimo contatto, poi cancellate.',
           '**Aziende contattate per prime** che non rispondono o non sono interessate: 24 mesi dall\'ultimo contatto, poi cancellate. Chi chiede di non essere più contattato resta solo in un elenco di esclusione, con il nome dell\'azienda e i recapiti, per evitare di ricontattarlo.',
+          '**Visite alla pagina della promo e richieste "Mi interessa"**: insieme ai dati dell\'azienda, al massimo 24 mesi dall\'ultimo contatto. Il codice personale nel link smette di funzionare dopo 12 mesi, o subito se chiedete di non essere più contattati.',
+          '**Registri tecnici del server del programma** (compreso l\'indirizzo IP): 30 giorni.',
           '**Clienti**: per la durata del rapporto e, dopo, per i termini previsti dalla legge (per la documentazione contabile e fiscale, di norma 10 anni).',
           '**Email interne di notifica**: con gli stessi tempi della richiesta a cui si riferiscono.',
           '**Indirizzo IP per il limite alle richieste**: solo in memoria, per 10 minuti.',
@@ -131,7 +136,7 @@ export const legalPages = {
       {
         h2: '8. I vostri diritti',
         paragraphs: [
-          `Potete chiedere in qualsiasi momento l'accesso ai vostri dati, la rettifica, la cancellazione, la limitazione del trattamento e la portabilità, e opporvi ai trattamenti basati sul legittimo interesse (articoli 15-21 GDPR). Basta scrivere a ${MAIL}: rispondiamo entro un mese. Il consenso alle statistiche si revoca da "Preferenze cookie" in fondo a ogni pagina. Per non ricevere più nostre email basta rispondere "rimuovi" a qualsiasi nostro messaggio; se vi abbiamo chiamato, potete dirlo anche al telefono. Vi mettiamo nell'elenco di esclusione e non vi ricontattiamo.`,
+          `Potete chiedere in qualsiasi momento l'accesso ai vostri dati, la rettifica, la cancellazione, la limitazione del trattamento e la portabilità, e opporvi ai trattamenti basati sul legittimo interesse (articoli 15-21 GDPR). Basta scrivere a ${MAIL}: rispondiamo entro un mese. Il consenso alle statistiche si revoca da "Preferenze cookie" in fondo a ogni pagina. Per non ricevere più nostre email basta usare il link di rimozione in fondo al messaggio o rispondere "rimuovi"; se vi abbiamo chiamato, potete dirlo anche al telefono. Vi mettiamo nell'elenco di esclusione e non vi ricontattiamo.`,
           `Se ritenete che il trattamento violi il GDPR, potete proporre reclamo al [Garante per la protezione dei dati personali](${GARANTE}).`,
         ],
       },
