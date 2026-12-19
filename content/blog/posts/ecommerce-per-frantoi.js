@@ -16,7 +16,7 @@ const post = {
     keywords: ['vendere olio online', 'vendere olio extravergine di oliva', 'vendere olio di oliva', 'e-commerce olio'],
     relatedSlugs: ['ecommerce-vino-margini-vendita-diretta', 'seo-locale-agroalimentare-google-maps'],
     relatedLinks: [
-      { href: '/servizi/digital-commerce', label: 'Servizio: Digital Commerce' },
+      { href: '/servizi/sviluppo-ecommerce', label: 'Servizio: Sviluppo e-commerce' },
       { href: '/settori/frantoi', label: 'Settore Frantoi' },
     ],
     midLink: {
@@ -62,7 +62,7 @@ const post = {
           'Ristoranti, gastronomie e negozi comprano olio in modo diverso dai privati. Vogliono formati grandi, prezzi dedicati, quantità minime chiare, la fattura intestata correttamente e condizioni commerciali diverse da quelle riservate al pubblico. Se tutto questo passa da telefono ed email, ogni ordine richiede tempo e gli errori si ripetono.',
           'La soluzione è un’area riservata nello stesso e-commerce. Il cliente professionale accede con le sue credenziali, dopo che avete approvato la richiesta, e vede il suo listino: prezzi diversi, formati che al pubblico non mostrate, minimi d’ordine per prodotto o per ordine. Anche le condizioni di vendita, dalle modalità di pagamento ai tempi di consegna, possono essere diverse da quelle dei privati e si concordano cliente per cliente.',
           '**I listini devono restare separati**: il privato non deve vedere i prezzi riservati alla ristorazione, e il ristorante non deve pagare il prezzo al pubblico. I dati per la fatturazione, partita IVA e codice destinatario, vanno raccolti al momento della registrazione, non chiesti a ogni ordine. Per chi ha già un gestionale, gli ordini e le anagrafiche possono passare in automatico senza essere ricopiati a mano.',
-          'Questo canale spesso vale più di quello ai privati, per volumi e continuità. Costruirlo bene è la parte del progetto che più cambia il modo di lavorare del frantoio. È il tipo di lavoro che facciamo con il [servizio Digital Commerce](/servizi/digital-commerce): listini, accessi e condizioni pensati per chi vende davvero su più canali.',
+          'Questo canale spesso vale più di quello ai privati, per volumi e continuità. Costruirlo bene è la parte del progetto che più cambia il modo di lavorare del frantoio. È il tipo di lavoro che facciamo con il [servizio Digital Commerce](/servizi/sviluppo-ecommerce): listini, accessi e condizioni pensati per chi vende davvero su più canali.',
         ],
       },
       {

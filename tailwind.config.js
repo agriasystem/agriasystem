@@ -76,19 +76,37 @@ module.exports = {
         'agria-md': ['0.96875rem', { lineHeight: '1.6' }],
         'agria-sm': ['0.875rem', { lineHeight: '1.5' }],
         'agria-label': ['0.75rem', { lineHeight: '1.4', letterSpacing: '0.12em' }],
+        // ---- v2 (rifacimento 2027, Prompt 38): misure della reference ----
+        'v2-h1': ['clamp(2.5rem, 5.2vw, 5rem)', { lineHeight: '1.05', letterSpacing: '-0.012em', fontWeight: '500' }],
+        'v2-h2': ['clamp(2rem, 3.1vw, 3rem)', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '500' }],
+        'v2-h3': ['clamp(1.25rem, 1.7vw, 1.625rem)', { lineHeight: '1.25', letterSpacing: '-0.012em', fontWeight: '500' }],
+        'v2-sub': ['clamp(1.125rem, 1.6vw, 1.5rem)', { lineHeight: '1.5' }],
+        'v2-label': ['0.78rem', { lineHeight: '1.4', letterSpacing: '0.08em' }],
       },
       borderRadius: {
         // ---- Agria: card 20-24px, ridotto su mobile via classe responsive nel componente ----
         'agria-card': '1.5rem',
+        'v2-panel': '16px',
+        'v2-nav': '12px',
+        'v2-card': '10px',
+        'v2-tile': '8px',
+        'v2-btn': '7px',
       },
       spacing: {
         // ---- Agria: ritmo verticale fra sezioni, ~120-160px desktop, fluido su mobile ----
         'agria-section': 'clamp(4rem, 1.875rem + 9vw, 10rem)',
         // compatta: sezioni con poco contenuto (fatti, metodo, chiusura), ~48-96px
         'agria-section-compact': 'clamp(3rem, 1.875rem + 4.5vw, 6rem)',
+        'v2-sec': 'clamp(40px, 5vw, 72px)',
+      },
+      boxShadow: {
+        'v2-btn': '0 4px 4px rgba(8,8,8,.08), 0 1px 2px rgba(8,8,8,.2), inset 0 1px 0 rgba(255,255,255,.35)',
+        'v2-pop': '0 18px 40px -18px rgba(8,12,10,.28), 0 2px 6px rgba(8,12,10,.08)',
       },
       maxWidth: {
         edge: '78rem',
+        v2: '1320px',
+        'v2-text': '1040px',
       },
     },
   },

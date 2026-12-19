@@ -16,7 +16,7 @@ const post = {
     keywords: ['e-commerce vino margini', 'vendita diretta vino online', 'bypassare grossisti vino', 'pricing e-commerce cantina', 'Shopify vino'],
     relatedSlugs: [],
     relatedLinks: [
-      { href: '/servizi/digital-commerce', label: 'Servizio: Digital Commerce' },
+      { href: '/servizi/sviluppo-ecommerce', label: 'Servizio: Sviluppo e-commerce' },
       { href: '/settori/cantine', label: 'Settore Cantine' },
     ],
     body: [
@@ -152,7 +152,7 @@ const post = {
         h2: 'Da dove iniziare',
         paragraphs: [
           'Prima di costruire qualunque cosa, ha senso fare il conto vero: quanto guadagnate oggi per bottiglia venduta al grossista, e quanto potreste guadagnare vendendola direttamente, al netto di spedizione, packaging e tempo di gestione. **Solo con quel numero in mano ha senso decidere quanto investire nell’e-commerce.**',
-          'Realizziamo e-commerce per il vino, dalle spedizioni al wine club. Spesso conviene la piattaforma pronta: con un catalogo semplice e volumi contenuti è la risposta corretta, e lavoriamo anche su Shopify quando è la scelta giusta. Un progetto costruito su richiesta ha senso quando listini per tipo di cliente, preordini o integrazioni richiedono regole che la piattaforma scelta non gestisce. [Scoprite il servizio →](/servizi/digital-commerce)',
+          'Realizziamo e-commerce per il vino, dalle spedizioni al wine club. Spesso conviene la piattaforma pronta: con un catalogo semplice e volumi contenuti è la risposta corretta, e lavoriamo anche su Shopify quando è la scelta giusta. Un progetto costruito su richiesta ha senso quando listini per tipo di cliente, preordini o integrazioni richiedono regole che la piattaforma scelta non gestisce. [Scoprite il servizio →](/servizi/sviluppo-ecommerce)',
         ],
       },
     ],

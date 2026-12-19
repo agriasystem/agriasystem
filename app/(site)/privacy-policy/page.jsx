@@ -1,4 +1,4 @@
-import LegalPage from '@/components/agria/legal/LegalPage';
+import LegalPage from '@/components/v2/LegalPage';
 import { legalPages } from '@/content/agria/legale';
 import { agriaPageMetadata } from '@/lib/seo';
 

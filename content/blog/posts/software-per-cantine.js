@@ -22,7 +22,7 @@ const post = {
     keywords: ['gestionale cantina', 'software cantine', 'software gestione cantina', 'gestionale per cantine'],
     relatedSlugs: ['degustazioni-cantina-trasformare-visite-vendite', 'vendita-internazionale-vino-dtc-export-estero'],
     relatedLinks: [
-      { label: 'Servizio: Digital Automation', href: '/servizi/digital-automation' },
+      { label: 'Servizio: Chatbot e integrazioni AI', href: '/servizi/chatbot-e-integrazioni-ai' },
       { label: 'Settore Cantine', href: '/settori/cantine' },
     ],
     midLink: {
@@ -59,7 +59,7 @@ const post = {
           '**Un’anagrafica unica.** Lo stesso cliente esiste una volta sola, con il suo storico: cosa ha acquistato in cantina, cosa ha ordinato online, a quale degustazione ha partecipato, se è un ristorante o un privato. Non tre schede diverse in tre posti diversi.',
           '**Giacenze che si aggiornano da sole.** Quando una bottiglia viene venduta online, in cantina o a un ristorante, la disponibilità scende ovunque. Il negozio online non vende un’annata esaurita, e chi prepara un’offerta per un importatore vede numeri reali.',
           '**Un ordine che non si riscrive.** L’ordine nasce una volta e da lì genera ciò che serve: la conferma al cliente, lo scarico di magazzino, i dati per la fatturazione, l’aggiornamento della scheda cliente. Ogni passaggio manuale eliminato è un errore in meno.',
-          'È il lavoro di [automazione e integrazione tra gli strumenti che l’azienda già usa](/servizi/digital-automation): si parte da ciò che c’è, si individuano i passaggi manuali e si sostituiscono con flussi che girano da soli.',
+          'È il lavoro di [automazione e integrazione tra gli strumenti che l’azienda già usa](/servizi/chatbot-e-integrazioni-ai): si parte da ciò che c’è, si individuano i passaggi manuali e si sostituiscono con flussi che girano da soli.',
         ],
       },
       {

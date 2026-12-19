@@ -16,13 +16,13 @@ const post = {
     keywords: ['sito web per agriturismo', 'siti web agriturismi', 'prenotazioni dirette agriturismo', 'sito agriturismo prenotazione online'],
     relatedSlugs: ['agriturismo-booking-online-prenotazioni', 'seo-locale-agroalimentare-google-maps'],
     relatedLinks: [
-      { href: '/servizi/digital-presence', label: 'Servizio: Digital Presence' },
-      { href: '/settori/hospitality', label: 'Settore Hospitality' },
+      { href: '/servizi/sviluppo-siti-web', label: 'Servizio: Sviluppo siti web' },
+      { href: '/settori/strutture-ricettive', label: 'Settore Strutture ricettive' },
     ],
     midLink: {
       text: 'Sito, scheda sulle mappe e prenotazione diretta funzionano solo se progettati insieme, come un unico canale.',
       label: 'Come lavoriamo con agriturismi e strutture rurali',
-      href: '/settori/hospitality',
+      href: '/settori/strutture-ricettive',
     },
     cta: {
       title: 'Volete più prenotazioni dirette?',
@@ -87,7 +87,7 @@ const post = {
           '**La scheda dell’attività sul motore di ricerca e sulle mappe** è spesso il primo contatto. Va completata in ogni voce: categoria corretta, orari, foto recenti, collegamento al sito e alla pagina di prenotazione, risposte alle recensioni. Una scheda curata porta traffico diretto al vostro sito invece che al portale. Ne parliamo più a fondo nell’articolo sulla [SEO locale e le mappe](/blog/seo-locale-agroalimentare-google-maps).',
           '**I contenuti sul territorio** intercettano ricerche che i portali coprono male: cosa fare in quella valle, i sentieri, le sagre, le cantine e i frantoi vicini. Chi cerca queste informazioni sta pianificando un viaggio, e trova voi.',
           '**Le lingue** contano se ospitate stranieri. Un sito solo in italiano rimanda l’ospite straniero al portale, che gli parla nella sua lingua. Tradurre almeno le pagine principali, con traduzioni curate e non automatiche, apre il canale diretto anche a loro.',
-          'Sito, scheda e contenuti vanno progettati insieme. È il lavoro che facciamo con il servizio [Digital Presence](/servizi/digital-presence): far trovare la struttura e portare chi la cerca fino alla prenotazione.',
+          'Sito, scheda e contenuti vanno progettati insieme. È il lavoro che facciamo con il servizio [Digital Presence](/servizi/sviluppo-siti-web): far trovare la struttura e portare chi la cerca fino alla prenotazione.',
         ],
       },
       {
@@ -97,7 +97,7 @@ const post = {
           '**Il sito come canale diretto.** Disponibilità e prezzi devono essere allineati con quelli dei portali, di solito tramite un channel manager, per evitare doppie prenotazioni. Chi confronta deve trovare sul vostro sito almeno le stesse condizioni.',
           '**Vantaggi per chi prenota direttamente.** Non per forza uno sconto: la colazione inclusa, un check-out più tardi, una bottiglia di vino all’arrivo, una cancellazione più flessibile. Dichiarateli in modo chiaro, vicino al pulsante di prenotazione.',
           '**Gli ospiti che tornano.** Chi ha soggiornato da voi, anche arrivando da un portale, è l’ospite più facile da portare sul canale diretto la volta successiva. Raccogliere il contatto, mandare un messaggio dopo il soggiorno, ricordare la stagione giusta per tornare: sono gesti semplici che costruiscono prenotazioni senza commissione.',
-          'Così i portali restano uno strumento per farsi conoscere, e il sito diventa il posto dove si prenota. Come teniamo insieme sito, prenotazioni e canali per le strutture ricettive è spiegato nella pagina dedicata all’[hospitality rurale](/settori/hospitality).',
+          'Così i portali restano uno strumento per farsi conoscere, e il sito diventa il posto dove si prenota. Come teniamo insieme sito, prenotazioni e canali per le strutture ricettive è spiegato nella pagina dedicata all’[hospitality rurale](/settori/strutture-ricettive).',
         ],
       },
       {

@@ -1,9 +1,9 @@
 import '../../globals.css';
 import { Inter, IBM_Plex_Mono } from 'next/font/google';
 
-// Root layout indipendente per l'anteprima del design system: niente Nav,
-// Footer, QuizFloatingButton, QuizPopup o CookieConsentBanner (quelli del
-// sito legacy sono in app/(site)/layout.jsx, non condiviso con questo albero).
+// Root layout indipendente per l'anteprima del design system v2: senza navbar,
+// footer e statistiche (quelli del sito sono in app/(site)/layout.jsx, non
+// condiviso con questo albero).
 const agriaSans = Inter({
   subsets: ['latin'],
   variable: '--font-agria-sans',
@@ -30,7 +30,7 @@ export default function DesignSystemRootLayout({ children }) {
         <link rel="manifest" href="/site.webmanifest" />
       </head>
       <body>
-        <div className="min-h-screen bg-agria-white font-agria-sans text-agria-graphite">
+        <div className="v2 min-h-screen bg-agria-white">
           {children}
         </div>
       </body>

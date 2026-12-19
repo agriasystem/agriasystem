@@ -13,6 +13,13 @@
 //    finale su https://agriasystem.com, oppure 410.
 //  Controlla anche che ogni indirizzo della sitemap risponda 200.
 //
+//  Rifacimento 2027 (Prompt 38, punto 6): le destinazioni valide sono quelle di
+//  lib/migration.js. Della mappa v1 resta il controllo sul tipo di risposta
+//  (301 o 410); le pagine KEEP della mappa che hanno cambiato indirizzo devono
+//  avere una regola. In più il test percorre OGNI regola di REDIRECTS, sul
+//  dominio nuovo e sui due vecchi: prima risposta 301, destinazione 200, nessun
+//  altro salto.
+//
 //  Uso: node scripts/verify-migration.mjs [http://localhost:3000]
 // =====================================================================
 
@@ -21,7 +28,7 @@ import { request } from 'node:http';
 import { request as requestTls } from 'node:https';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CANONICAL_ORIGIN, OLD_HOSTS, REDIRECTS, resolvePath } from '../lib/migration.js';
+import { CANONICAL_ORIGIN, GONE, GONE_PREFIXES, OLD_HOSTS, REDIRECTS, resolvePath } from '../lib/migration.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = new URL(process.argv[2] || 'http://localhost:3000');
@@ -94,17 +101,20 @@ for (const { source, action, dest } of rows) {
     const now = await get(path);
     const old = await get(path, OLD_HOST);
 
+    if ((action === 'KEEP' || action === 'NEW') && rule?.type === 'redirect') {
+      // pagina della mappa v1 che nel rifacimento ha cambiato indirizzo: la
+      // regola è verificata più sotto, insieme a tutte le altre
+      continue;
+    }
     if (action === 'KEEP' || action === 'NEW') {
       if (rule) fail(`${path}: KEEP ma con una regola ${rule.type}`);
       if (now.status !== 200) fail(`${path}: KEEP ma risponde ${now.status}`);
       if (old.status !== 301 || old.location !== `${CANONICAL_ORIGIN}${path === '/' ? '/' : path}`)
         fail(`${path} (vecchio dominio): atteso 301 → ${CANONICAL_ORIGIN}${path}, ottenuto ${old.status} → ${old.location}`);
     } else if (action === 'MERGE' || action === '301') {
-      if (rule?.type !== 'redirect' || rule.to !== dest) fail(`${path}: attesa regola → ${dest}, trovata ${JSON.stringify(rule)}`);
-      if (now.status !== 301 || pathOf(now.location) !== dest) fail(`${path}: atteso 301 → ${dest}, ottenuto ${now.status} → ${now.location}`);
-      if (old.status !== 301 || old.location !== `${CANONICAL_ORIGIN}${dest}`)
-        fail(`${path} (vecchio dominio): atteso 301 → ${CANONICAL_ORIGIN}${dest}, ottenuto ${old.status} → ${old.location}`);
-      destinations.add(dest);
+      // la destinazione è quella della regola (lib/migration.js), verificata più sotto
+      if (rule?.type !== 'redirect') fail(`${path}: attesa una regola di redirect, trovata ${JSON.stringify(rule)}`);
+      if (now.status !== 301) fail(`${path}: atteso 301, ottenuto ${now.status} → ${now.location}`);
     } else if (action === 'DELETE') {
       if (rule?.type !== 'gone') fail(`${path}: DELETE senza regola 410`);
       if (now.status !== 410) fail(`${path}: DELETE ma risponde ${now.status}`);
@@ -119,10 +129,33 @@ for (const dest of new Set([...destinations, ...Object.values(REDIRECTS)])) {
   if (res.status !== 200) fail(`destinazione ${dest}: risponde ${res.status}${res.location ? ` → ${res.location}` : ''}`);
 }
 
-// ogni regola corrisponde a una riga della mappa
-const mapped = new Set(rows.map((r) => r.source));
-for (const source of Object.keys(REDIRECTS)) {
-  if (!mapped.has(source)) fail(`regola ${source} non presente nella mappa`);
+// OGNI regola di REDIRECTS, sul dominio nuovo e sui due vecchi: un solo 301
+// verso la destinazione, che non è a sua volta una regola e risponde 200.
+for (const [source, dest] of Object.entries(REDIRECTS)) {
+  if (resolvePath(dest)) fail(`regola ${source} → ${dest}: la destinazione ha a sua volta una regola (catena)`);
+  const now = await get(source);
+  if (now.status !== 301 || pathOf(now.location) !== dest) fail(`${source}: atteso 301 → ${dest}, ottenuto ${now.status} → ${now.location}`);
+  for (const host of OLD_HOSTS) {
+    const old = await get(source, host);
+    if (old.status !== 301 || old.location !== `${CANONICAL_ORIGIN}${dest}`)
+      fail(`${source} (${host}): atteso 301 → ${CANONICAL_ORIGIN}${dest}, ottenuto ${old.status} → ${old.location}`);
+  }
+  const final = await get(dest);
+  if (final.status !== 200) fail(`${source} → ${dest}: la destinazione risponde ${final.status}${final.location ? ` → ${final.location}` : ''}`);
+}
+
+// regole 410: indirizzi esatti e un esempio per ogni prefisso
+for (const path of [...GONE, ...GONE_PREFIXES.map((prefix) => `${prefix}esempio`)]) {
+  if (REDIRECTS[path]) continue;
+  const res = await get(path);
+  if (res.status !== 410) fail(`${path}: atteso 410, ottenuto ${res.status}`);
+}
+
+// /soluzioni non ha una pagina indice: un solo 301 a /servizi (next.config.js)
+{
+  const res = await get('/soluzioni');
+  if (res.status !== 308 && res.status !== 301) fail(`/soluzioni: atteso un redirect permanente, ottenuto ${res.status}`);
+  else if (pathOf(res.location) !== '/servizi') fail(`/soluzioni: atteso → /servizi, ottenuto ${res.location}`);
 }
 
 // sitemap: solo indirizzi che rispondono 200

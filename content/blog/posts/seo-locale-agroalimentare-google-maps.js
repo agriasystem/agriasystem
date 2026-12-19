@@ -15,8 +15,8 @@ const post = {
     keywords: ['SEO locale', 'Google Maps agroalimentare', 'farsi trovare Google territorio', 'SEO cantine', 'local search agroalimentare'],
     relatedSlugs: ['storytelling-vino-marketing-vendite'],
     relatedLinks: [
-      { href: '/servizi/digital-presence', label: 'Servizio: Digital Presence' },
-      { href: '/azienda', label: 'L’azienda' },
+      { href: '/servizi/sviluppo-siti-web', label: 'Servizio: Sviluppo siti web' },
+      { href: '/su-di-noi', label: 'Su di noi' },
     ],
     body: [
       {
@@ -164,7 +164,7 @@ const post = {
         paragraphs: [
           'Il primo passo, prima di qualunque altra ottimizzazione, è verificare che il profilo Google Business esista, sia verificato e completo. **È la base su cui si costruisce tutto il resto della visibilità locale.**',
           'Da lì, i passi successivi — recensioni raccolte con regolarità, dati coerenti su tutte le piattaforme, contenuti geolocalizzati sul sito — sono lavori progressivi, non un intervento da fare una volta sola e dimenticare: la visibilità locale si costruisce e si mantiene nel tempo, con piccole azioni costanti più che con un singolo grande sforzo iniziale.',
-          'Realizziamo siti e strategie SEO locale pensate per il territorio in cui operate, con un’attenzione specifica alle esigenze di chi, come una cantina, un frantoio o un agriturismo, deve essere trovato da chi è pronto a raggiungerlo di persona. [Scoprite il servizio Digital Presence →](/servizi/digital-presence)',
+          'Realizziamo siti e strategie SEO locale pensate per il territorio in cui operate, con un’attenzione specifica alle esigenze di chi, come una cantina, un frantoio o un agriturismo, deve essere trovato da chi è pronto a raggiungerlo di persona. [Scoprite il servizio Digital Presence →](/servizi/sviluppo-siti-web)',
         ],
       },
     ],

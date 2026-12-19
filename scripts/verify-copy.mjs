@@ -140,3 +140,14 @@ if (unused.length) {
 }
 console.log(`Errori: ${found.error.length} · avvisi: ${found.warning.length} · eccezioni: ${found.excepted.length}`);
 if (found.error.length) process.exitCode = 1;
+
+// Campi obbligatori dei file dati v2 (scripts/verify-fields.mjs): solo quando
+// si controlla tutto il contenuto.
+if (!targets.length) {
+  const { verifyFields } = await import('./verify-fields.mjs');
+  const fields = await verifyFields();
+  if (fields.warnings.length) console.log(`\nFile dati v2, avvisi: ${fields.warnings.length}\n${fields.warnings.map((w) => `  ${w}`).join('\n')}`);
+  if (fields.errors.length) console.log(`\nFile dati v2, errori: ${fields.errors.length}\n${fields.errors.map((e) => `  ${e}`).join('\n')}`);
+  console.log(`\nCampi obbligatori dei file dati v2: ${fields.errors.length} errori · ${fields.warnings.length} avvisi`);
+  if (fields.errors.length) process.exitCode = 1;
+}

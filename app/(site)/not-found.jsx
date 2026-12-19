@@ -1,7 +1,6 @@
-import Link from 'next/link';
-import { Button, Container, Eyebrow, Heading, Section, Text } from '@/components/agria/ui';
+import { ButtonLink, Label, Title, Wrap } from '@/components/v2/ui';
 
-// Pagina 404 nel layout Agria (header e footer dal layout del gruppo). Stato
+// Pagina 404 nel modello v2 (navbar e footer dal layout del gruppo). Stato
 // 404 e noindex li imposta Next. Gli indirizzi senza pagina arrivano qui
 // tramite app/(site)/[...pagina]/page.jsx.
 export const metadata = {
@@ -11,24 +10,20 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <Section background="white" className="flex min-h-[70vh] items-center pt-40">
-      <Container>
-        <Eyebrow as="p">Errore 404</Eyebrow>
-        <Heading level="h1" className="mt-5 max-w-[20ch]">
-          Questa pagina non esiste.
-        </Heading>
-        <Text size="lg" muted className="mt-5">
-          L’indirizzo potrebbe essere cambiato o non essere più attivo.
-        </Text>
+    <section className="flex min-h-[80vh] items-center bg-agria-white pb-v2-sec pt-40">
+      <Wrap>
+        <Label>Errore 404</Label>
+        <Title as="h1" size="h1" title={['Questa pagina', 'non esiste.']} className="mt-5 max-w-[10em]" />
+        <p className="mt-5 text-v2-sub text-agria-grey">L’indirizzo potrebbe essere cambiato o non essere più attivo.</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button as={Link} href="/">
-            Andate alla homepage
-          </Button>
-          <Button as={Link} href="/contatti" variant="ghost">
-            Contattateci
-          </Button>
+          <ButtonLink href="/" size="lg">
+            Andate alla home
+          </ButtonLink>
+          <ButtonLink href="/progetti" variant="secondary" size="lg">
+            Guardate i progetti
+          </ButtonLink>
         </div>
-      </Container>
-    </Section>
+      </Wrap>
+    </section>
   );
 }

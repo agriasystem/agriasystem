@@ -22,13 +22,13 @@ const post = {
     ],
     relatedSlugs: ['agriturismo-booking-online-prenotazioni', 'siti-web-per-agriturismi'],
     relatedLinks: [
-      { label: 'Servizio: Digital Automation', href: '/servizi/digital-automation' },
-      { label: 'Settore Hospitality', href: '/settori/hospitality' },
+      { label: 'Servizio: Chatbot e integrazioni AI', href: '/servizi/chatbot-e-integrazioni-ai' },
+      { label: 'Settore Strutture ricettive', href: '/settori/strutture-ricettive' },
     ],
     midLink: {
       text: 'Collegare booking engine, channel manager, email e fatturazione perché un dato si inserisca una volta sola: è il lavoro di integrazione.',
       label: 'Come colleghiamo gli strumenti che usate già',
-      href: '/servizi/digital-automation',
+      href: '/servizi/chatbot-e-integrazioni-ai',
     },
     cta: {
       title: 'Non sapete se vi serve un gestionale nuovo?',
@@ -86,7 +86,7 @@ const post = {
           'Integrare significa far passare i dati da un sistema all’altro senza che nessuno li riscriva. In pratica: **un dato inserito una volta.**',
           'Gli strumenti che si collegano di solito sono questi. Il booking engine del sito, che scrive le prenotazioni dirette. Il channel manager, che riceve quelle dei portali e aggiorna la disponibilità ovunque. Il calendario condiviso del personale. La casella email, dove arrivano richieste e conferme. Il CRM o l’anagrafica ospiti. Il software di fatturazione.',
           'Collegati, fanno questo. Una prenotazione arriva da un portale: la disponibilità si chiude anche sul sito, l’ospite entra in anagrafica, la cucina vede i coperti della cena, la fattura parte con i dati già compilati. Nessuno copia niente. Se un passaggio si blocca, qualcuno riceve un avviso invece di scoprirlo all’arrivo dell’ospite.',
-          'Non è un progetto enorme. Si parte dal collegamento che fa perdere più tempo e si aggiunge il resto dopo. È il lavoro che facciamo con la [Digital Automation](/servizi/digital-automation): partire da quello che c’è e farlo lavorare insieme.',
+          'Non è un progetto enorme. Si parte dal collegamento che fa perdere più tempo e si aggiunge il resto dopo. È il lavoro che facciamo con la [Digital Automation](/servizi/chatbot-e-integrazioni-ai): partire da quello che c’è e farlo lavorare insieme.',
         ],
       },
       {
@@ -94,7 +94,7 @@ const post = {
         paragraphs: [
           'Non esiste una risposta valida per tutti, e diffidate di chi ve ne dà una. Il gestionale migliore per un agriturismo con molte camere e un ristorante non è lo stesso di una struttura con pochi appartamenti e nessuna esperienza da vendere.',
           'Il criterio che conta è un altro: **cosa usate già e cosa deve collegare.** Un gestionale completo sulla carta che non dialoga con il vostro channel manager o con il vostro software di fatturazione vi darà più lavoro, non meno. Uno più semplice che si integra con tutto quello che avete può essere la scelta giusta.',
-          'Per questo la domanda utile non è quale sia il migliore in assoluto, ma quale funzioni meglio dentro il vostro sistema. Se volete capire come lavoriamo con le strutture ricettive rurali, trovate tutto nella pagina dedicata all’[hospitality](/settori/hospitality).',
+          'Per questo la domanda utile non è quale sia il migliore in assoluto, ma quale funzioni meglio dentro il vostro sistema. Se volete capire come lavoriamo con le strutture ricettive rurali, trovate tutto nella pagina dedicata all’[hospitality](/settori/strutture-ricettive).',
         ],
       },
       {

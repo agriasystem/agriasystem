@@ -16,9 +16,9 @@ const post = {
     keywords: ['agriturismo booking online', 'prenotazioni agriturismo', 'sistema gestione agriturismo', 'farm stay online', 'agriturismo Italia'],
     relatedSlugs: ['degustazioni-cantina-trasformare-visite-vendite', 'chatbot-cantina-ai-customer-service'],
     relatedLinks: [
-      { href: '/servizi/digital-commerce', label: 'Servizio: Digital Commerce' },
+      { href: '/servizi/sviluppo-ecommerce', label: 'Servizio: Sviluppo e-commerce' },
       { href: '/blog/software-per-agriturismi', label: 'Software per agriturismi' },
-      { href: '/settori/hospitality', label: 'Settore Hospitality' },
+      { href: '/settori/strutture-ricettive', label: 'Settore Strutture ricettive' },
     ],
     body: [
       {
@@ -188,7 +188,7 @@ const post = {
         h2: 'Da dove iniziare',
         paragraphs: [
           'Non serve sostituire tutti i canali esistenti: **il primo passo è offrire un modo diretto e semplice per prenotare sul proprio sito**, così da recuperare le richieste che oggi si perdono nell’attesa di una risposta manuale, e ridurre gradualmente la dipendenza dai portali esterni.',
-          'Per gli agriturismi realizziamo siti con prenotazione diretta, servizi extra e comunicazioni automatiche prima e dopo il soggiorno, collegati agli strumenti che già usate. [Scoprite il settore Hospitality →](/settori/hospitality)',
+          'Per gli agriturismi realizziamo siti con prenotazione diretta, servizi extra e comunicazioni automatiche prima e dopo il soggiorno, collegati agli strumenti che già usate. [Scoprite il settore Hospitality →](/settori/strutture-ricettive)',
         ],
       },
     ],

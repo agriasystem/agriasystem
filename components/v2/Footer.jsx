@@ -1,0 +1,100 @@
+import Link from 'next/link';
+import Logo from './Logo';
+import { footer } from '@/content/v2/navigation';
+import { contact, labels, whatsappHref } from '@/content/v2/site';
+import { allServices, servicePath } from '@/content/v2/services';
+import { projects, projectPath, labels as projectLabels } from '@/content/v2/projects';
+import { site } from '@/lib/data';
+
+const LINK = 'v2-focus rounded-sm text-[0.9375rem] leading-snug text-agria-graphite hover:text-agria-ink hover:underline underline-offset-4';
+
+function Column({ title, children }) {
+  return (
+    <div>
+      <p className="v2-label mb-4">{title}</p>
+      <ul className="space-y-2.5">{children}</ul>
+    </div>
+  );
+}
+
+// Footer a pannello su #E4E8E3 (Prompt 38, punto 4.2.9): voci grandi a
+// sinistra, tre colonne, riga finale con marchio e partita IVA.
+export default function Footer() {
+  return (
+    <footer className="bg-agria-white px-3 pb-3 sm:px-6 sm:pb-6">
+      <div className="mx-auto max-w-v2 rounded-v2-panel bg-agria-border p-5 sm:p-8 lg:p-10">
+        <div className="grid gap-10 lg:grid-cols-[1.1fr_2fr] lg:gap-16">
+          <ul className="space-y-1.5">
+            {footer.big.map((item, i) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className={`v2-focus v2-hover flex items-center justify-between rounded-v2-tile px-4 py-3 text-[1.375rem] font-medium tracking-[-0.01em] text-agria-ink ${i === 0 ? 'bg-agria-white' : 'hover:bg-agria-white/60'}`}
+                >
+                  {item.label}
+                  <span aria-hidden="true" className="v2-arrow text-agria-green-dark">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="grid gap-9 sm:grid-cols-3">
+            <Column title={footer.services}>
+              {allServices.map((service) => (
+                <li key={service.slug}>
+                  <Link href={servicePath(service.slug)} className={LINK}>
+                    {service.title}
+                  </Link>
+                </li>
+              ))}
+            </Column>
+            <Column title={footer.projects.label}>
+              {projects.map((project) => (
+                <li key={project.slug}>
+                  <Link href={projectPath(project.slug)} className={LINK}>
+                    {project.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/progetti" className={LINK}>
+                  {footer.projects.all || projectLabels.all}
+                </Link>
+              </li>
+            </Column>
+            <Column title={footer.contact.label}>
+              <li>
+                <a href={whatsappHref('')} target="_blank" rel="noopener noreferrer" data-kind="whatsapp" data-cta="footer" className={LINK}>
+                  {footer.contact.whatsapp}
+                  <span className="sr-only"> {labels.newTab}</span>
+                </a>
+              </li>
+              <li>
+                <a href={contact.phoneHref} data-cta="footer" className={LINK}>
+                  {contact.phone}
+                </a>
+              </li>
+              <li>
+                <Link href={footer.contact.blog.href} className={LINK}>
+                  {footer.contact.blog.label}
+                </Link>
+              </li>
+              {footer.contact.legal.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className={LINK}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </Column>
+          </div>
+        </div>
+        <div className="mt-10 flex flex-col gap-4 border-t border-agria-grey/25 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <Logo />
+          <p className="font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-grey">
+            {footer.right} · P.IVA {site.vat} · © {new Date().getFullYear()}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

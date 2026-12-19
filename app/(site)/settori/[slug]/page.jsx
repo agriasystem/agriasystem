@@ -1,0 +1,136 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import JsonLd from '@/components/agria/seo/JsonLd';
+import AgriaImage from '@/components/agria/media/AgriaImage';
+import PhotoCredit from '@/components/agria/media/PhotoCredit';
+import { Arrow, Label, Section, Wrap, ready, stagger } from '@/components/v2/ui';
+import { CtaFinal, DirectAnswer, Faq, FormDefaults, HeroButtons, Insights, PageHero, ProjectCard, SectionHead, ServiceTile } from '@/components/v2/sections';
+import { common, getSector, sectors, sectorPath } from '@/content/v2/sectors';
+import { getService } from '@/content/v2/services';
+import { getSolution, solutionPath } from '@/content/v2/solutions';
+import { getProjectByKey, labels as projectLabels } from '@/content/v2/projects';
+import { labels } from '@/content/v2/site';
+import { agriaImage } from '@/lib/agria-images';
+import { pageMetadata } from '@/lib/seo';
+import { breadcrumbNode, faqNode, graph, webPageNode } from '@/lib/schema';
+
+// Pagina di un settore (Prompt 38, punto 7.2): un solo modello, testi in
+// content/v2/sectors.js.
+export const dynamicParams = false;
+export const generateStaticParams = () => sectors.map((sector) => ({ slug: sector.slug }));
+
+export function generateMetadata({ params }) {
+  const sector = getSector(params.slug);
+  if (!sector) return {};
+  return pageMetadata({ ...sector.meta, path: sectorPath(sector.slug) });
+}
+
+function Photo({ photo, name }) {
+  const image = photo.key ? agriaImage(photo.key) : { src: photo.src, alt: photo.alt || '' };
+  return (
+    <Wrap className="mt-10 md:mt-14">
+      <figure data-reveal>
+        <div className="relative aspect-[4/3] overflow-hidden rounded-v2-panel bg-agria-offwhite sm:aspect-[21/9]">
+          <AgriaImage src={image.src} alt={image.alt || name} fill priority sizes="(min-width: 1320px) 1272px, 94vw" quality={image.quality} className="object-cover" />
+        </div>
+        {image.credit && (
+          <figcaption className="mt-2 text-right">
+            <PhotoCredit credit={image.credit} />
+          </figcaption>
+        )}
+      </figure>
+    </Wrap>
+  );
+}
+
+export default function SectorPage({ params }) {
+  const sector = getSector(params.slug);
+  if (!sector) notFound();
+  const path = sectorPath(sector.slug);
+  const crumbs = [
+    { name: labels.home, path: '/' },
+    { name: 'Settori', path: '/settori' },
+    { name: sector.name, path },
+  ];
+  const faq = sector.faq.items.filter(ready);
+  const project = sector.project ? getProjectByKey(sector.project) : null;
+  const solutionLinks = (sector.services.solutions || []).map(getSolution).filter(Boolean);
+
+  return (
+    <>
+      <JsonLd data={graph([webPageNode({ ...sector.meta, path, extra: { dateModified: sector.updated } }), breadcrumbNode(crumbs), faq.length ? faqNode(faq, path) : null])} />
+      <FormDefaults sector={sector.formSector} />
+      <PageHero crumbs={crumbs} label={sector.label} h1={sector.hero.h1} sub={sector.hero.sub} after={<Photo photo={sector.photo} name={sector.name} />} className="!pb-10">
+        <HeroButtons cta={sector.key} path={path} sector={sector.formSector} />
+      </PageHero>
+      <DirectAnswer {...sector.answer} />
+
+      <Section aria-labelledby="giornate">
+        <Wrap>
+          <SectionHead title={common.problemsTitle} id="giornate" />
+          <ol className="grid gap-3">
+            {sector.problems.map((problem, i) => (
+              <li key={problem.title} data-reveal className="v2-panel grid gap-5 p-5 sm:p-7 lg:grid-cols-[0.8fr_1fr_1fr] lg:gap-8">
+                <div className="flex gap-4">
+                  <span className="mt-1.5 font-agria-mono text-xs text-agria-green-dark">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="text-xl font-medium leading-snug text-agria-graphite sm:text-[1.375rem]">{problem.title}</h3>
+                </div>
+                <div>
+                  <Label>{common.dayLabel}</Label>
+                  <p className="mt-2 text-base leading-relaxed text-agria-grey">{problem.day}</p>
+                </div>
+                <div className="rounded-v2-tile bg-agria-white p-4">
+                  <Label className="!text-agria-green-dark">{common.changeLabel}</Label>
+                  <p className="mt-2 text-base leading-relaxed text-agria-graphite">{problem.change}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Wrap>
+      </Section>
+
+      <Section aria-labelledby="servizi">
+        <Wrap>
+          <SectionHead title={sector.services.title} id="servizi" />
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {sector.services.items.map((item, i) => {
+              const service = getService(item.service);
+              return service ? <ServiceTile key={item.service} service={service} text={item.text} i={i} /> : null;
+            })}
+          </div>
+          {solutionLinks.length > 0 && (
+            <ul data-reveal className="mt-4 grid gap-3 md:grid-cols-2">
+              {solutionLinks.map((solution) => (
+                <li key={solution.slug}>
+                  <Link href={solutionPath(solution.slug)} className="v2-focus v2-hover flex h-full items-center justify-between gap-4 rounded-v2-card border border-agria-border bg-agria-white p-5 hover:border-agria-grey/50">
+                    <span>
+                      <Label as="span">Soluzione</Label>
+                      <span className="mt-2 block text-lg font-medium leading-snug text-agria-graphite">{solution.title}</span>
+                      <span className="mt-1 block text-[0.9375rem] text-agria-grey">{solution.line}</span>
+                    </span>
+                    <span className="text-agria-green-dark">
+                      <Arrow />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Wrap>
+      </Section>
+
+      {project && (
+        <Section aria-labelledby="progetto">
+          <Wrap>
+            <SectionHead label={projectLabels.eyebrow} title={common.projectTitle} id="progetto" />
+            <ProjectCard project={project} />
+          </Wrap>
+        </Section>
+      )}
+
+      <Faq title={sector.faq.title} items={faq} />
+      <Insights slugs={sector.posts} />
+      <CtaFinal path={path} cta={`${sector.key}-finale`} sector={sector.formSector} />
+    </>
+  );
+}

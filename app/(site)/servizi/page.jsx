@@ -1,57 +1,68 @@
-import PageHero from '@/components/agria/sections/PageHero';
-import AreaBlocks from '@/components/agria/service/AreaBlocks';
-import GoalSelector from '@/components/agria/service/GoalSelector';
-import IndexSteps from '@/components/agria/service/IndexSteps';
-import FinalCta from '@/components/agria/service/FinalCta';
-import { areaSummary, servicesIndex } from '@/content/agria/servizi';
+import Link from 'next/link';
 import JsonLd from '@/components/agria/seo/JsonLd';
-import { agriaPageMetadata } from '@/lib/seo';
-import { breadcrumbNode, graph, webPageNode } from '@/lib/schema';
+import Icon from '@/components/v2/Icon';
+import { Arrow, Section, Wrap, stagger } from '@/components/v2/ui';
+import { CtaFinal, Faq, HeroButtons, PageHero, SectionHead, ServiceTile } from '@/components/v2/sections';
+import { allServices, index } from '@/content/v2/services';
+import { solutions, solutionPath } from '@/content/v2/solutions';
+import { labels } from '@/content/v2/site';
+import { pageMetadata } from '@/lib/seo';
+import { breadcrumbNode, faqNode, graph, webPageNode } from '@/lib/schema';
 
-// Indice dei servizi AGRIA (Prompt 13): struttura propria, non il template delle
-// pagine area. Fondi: scuro · bianco · off-white · bianco · off-white · bianco · scuro.
-// Le pagine legacy /servizi/[slug] restano (migration map: Prompt 14).
-const { meta } = servicesIndex;
+// Indice di servizi e soluzioni (Prompt 38, punto 7.3). /soluzioni rimanda qui
+// (#soluzioni).
+const PATH = '/servizi';
+const META = { ...index.meta, path: PATH };
+export const metadata = pageMetadata(META);
 
-export const metadata = agriaPageMetadata(meta);
-
-const BREADCRUMB = [
-  { name: 'Home', path: '/' },
-  { name: 'Servizi', path: meta.path },
+const crumbs = [
+  { name: labels.home, path: '/' },
+  { name: 'Servizi', path: PATH },
 ];
 
-export default function ServiziPage() {
+export default function ServicesIndex() {
   return (
     <>
-      <JsonLd data={graph([webPageNode({ ...meta, type: 'CollectionPage' }), breadcrumbNode(BREADCRUMB)])} />
-      {/* 1. Hero · scuro */}
-      <PageHero
-        eyebrow={servicesIndex.eyebrow}
-        title={servicesIndex.title}
-        lead={servicesIndex.lead}
-        cta={servicesIndex.cta}
-        titleId="servizi-title"
-      />
-      {/* 2. Tre aree · bianco, off-white, bianco */}
-      <AreaBlocks areas={servicesIndex.areas} linkLabel={servicesIndex.linkLabel} />
-      {/* 3. Da dove si parte · off-white */}
-      <GoalSelector
-        id="servizi-obiettivo"
-        title={servicesIndex.goals.title}
-        goals={servicesIndex.goals.items}
-        areas={areaSummary}
-        linkLabel={servicesIndex.linkLabel}
-      />
-      {/* 4. Come lavoriamo · bianco */}
-      <IndexSteps id="servizi-metodo" {...servicesIndex.method} />
-      {/* 5. CTA finale · scuro */}
-      <FinalCta
-        id="servizi-cta-titolo"
-        sectionId="servizi-cta-finale"
-        title={servicesIndex.closing.title}
-        text={servicesIndex.closing.text}
-        primary={servicesIndex.closing.cta}
-      />
+      <JsonLd data={graph([webPageNode({ ...META, type: 'CollectionPage', extra: { dateModified: index.updated } }), breadcrumbNode(crumbs), faqNode(index.faq, PATH)])} />
+      <PageHero crumbs={crumbs} h1={index.hero.title} sub={index.hero.sub}>
+        <HeroButtons cta="servizi" path={PATH} />
+      </PageHero>
+      <Section className="!pt-0" aria-label={index.servicesLabel}>
+        <Wrap>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {allServices.map((service, i) => (
+              <ServiceTile key={service.slug} service={service} i={i} heading="h2" />
+            ))}
+          </div>
+        </Wrap>
+      </Section>
+      <Section id="soluzioni" className="scroll-mt-28" aria-labelledby="soluzioni-titolo">
+        <Wrap>
+          <div className="v2-panel p-5 sm:p-8 lg:p-12">
+            <SectionHead label={index.solutions.label} title={index.solutions.title} id="soluzioni-titolo" />
+            <ul className="grid gap-3 md:grid-cols-2">
+              {solutions.map((solution, i) => (
+                <li key={solution.slug} data-reveal style={stagger(i)}>
+                  <Link href={solutionPath(solution.slug)} className="v2-focus v2-hover flex h-full items-center gap-4 rounded-v2-card border border-agria-border bg-agria-white p-5 transition-colors hover:border-agria-grey/50">
+                    <span aria-hidden="true" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-v2-tile bg-agria-offwhite text-agria-green-dark">
+                      <Icon name={solution.icon} size={22} />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-lg font-medium leading-snug text-agria-graphite">{solution.title}</span>
+                      <span className="mt-1 block text-[0.9375rem] leading-snug text-agria-grey">{solution.line}</span>
+                    </span>
+                    <span className="text-agria-green-dark">
+                      <Arrow />
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Wrap>
+      </Section>
+      <Faq items={index.faq} />
+      <CtaFinal path={PATH} cta="servizi-finale" />
     </>
   );
 }

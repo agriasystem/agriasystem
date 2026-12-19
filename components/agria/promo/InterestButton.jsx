@@ -48,7 +48,7 @@ export default function InterestButton({ email, onDark = false }) {
       {waiting && (
         <Button
           variant={onDark ? 'line' : 'primary'}
-          className="min-h-[56px] w-full !text-[1.0625rem] sm:w-auto sm:px-8"
+          className={`min-h-[56px] w-full !rounded-v2-btn !text-[1.0625rem] sm:w-auto sm:px-8 ${onDark ? '' : '!bg-agria-green-bright !text-agria-ink shadow-v2-btn before:!bg-white/40'}`}
           aria-disabled={step === 'sending'}
           onClick={() => send(email)}
         >
@@ -57,12 +57,12 @@ export default function InterestButton({ email, onDark = false }) {
       )}
       <div role="status" className={`text-agria-body ${onDark ? 'text-agria-on-dark' : 'text-agria-graphite'}`}>
         {step === 'done' && (
-          <p className={`rounded-agria-card border px-6 py-4 font-medium ${onDark ? 'border-white/20' : 'border-agria-green-dark/30 bg-agria-offwhite'}`}>
+          <p className={`rounded-v2-card border px-6 py-4 font-medium ${onDark ? 'border-white/20' : 'border-agria-green-dark/30 bg-agria-offwhite'}`}>
             {interest.done}
           </p>
         )}
         {step === 'email' && (
-          <p className={`rounded-agria-card border px-6 py-4 ${onDark ? 'border-white/20' : 'border-agria-border bg-agria-offwhite'}`}>
+          <p className={`rounded-v2-card border px-6 py-4 ${onDark ? 'border-white/20' : 'border-agria-border bg-agria-offwhite'}`}>
             {interest.email}{' '}
             <a
               href={`mailto:${replyTo}`}

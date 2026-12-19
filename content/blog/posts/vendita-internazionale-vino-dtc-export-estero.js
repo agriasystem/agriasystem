@@ -15,8 +15,8 @@ const post = {
     keywords: ['vendere vino online estero', 'export diretto vino', 'dtc vino internazionale', 'spedire vino all’estero'],
     relatedSlugs: ['ecommerce-vino-margini-vendita-diretta'],
     relatedLinks: [
-      { href: '/servizi/digital-commerce', label: 'Servizio: Digital Commerce' },
-      { href: '/servizi/digital-presence', label: 'Servizio: Digital Presence' },
+      { href: '/servizi/sviluppo-ecommerce', label: 'Servizio: Sviluppo e-commerce' },
+      { href: '/servizi/sviluppo-siti-web', label: 'Servizio: Sviluppo siti web' },
       { href: '/settori/cantine', label: 'Settore Cantine' },
     ],
     body: [

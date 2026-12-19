@@ -15,9 +15,9 @@ const post = {
     keywords: ['storytelling vino', 'marketing cantina', 'narrazione brand wine', 'content marketing vino', 'brand building agroalimentare'],
     relatedSlugs: ['seo-locale-agroalimentare-google-maps'],
     relatedLinks: [
-      { href: '/servizi/digital-presence', label: 'Servizio: Digital Presence' },
+      { href: '/servizi/sviluppo-siti-web', label: 'Servizio: Sviluppo siti web' },
       { href: '/settori/cantine', label: 'Settore Cantine' },
-      { href: '/azienda', label: 'Azienda' },
+      { href: '/su-di-noi', label: 'Su di noi' },
     ],
     body: [
       {
@@ -151,7 +151,7 @@ const post = {
         paragraphs: [
           'Non serve un ufficio marketing per iniziare: **basta mettere per iscritto le storie che già esistono in cantina**, partendo da quella delle origini, e trovare i punti del sito e dei canali social dove hanno più senso.',
           'Il passo successivo, una volta raccolto il materiale, è costruire una struttura che porti quella narrazione fino al momento della decisione d’acquisto — non solo su una pagina isolata del sito, ma nelle schede prodotto, nell’etichetta, nei contenuti ricorrenti sui social — mantenendo coerenza tra tutti i canali nel tempo.',
-          'Aiutiamo cantine a definire contenuti e narrazione di brand come parte della strategia digitale complessiva, collegando lo storytelling agli obiettivi concreti di vendita e non solo all’immagine. [Scoprite Digital Presence →](/servizi/digital-presence)',
+          'Aiutiamo cantine a definire contenuti e narrazione di brand come parte della strategia digitale complessiva, collegando lo storytelling agli obiettivi concreti di vendita e non solo all’immagine. [Scoprite Digital Presence →](/servizi/sviluppo-siti-web)',
         ],
       },
     ],

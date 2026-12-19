@@ -4,7 +4,8 @@ import { areas, contact, courtesy, how, label } from '@/content/agria/promo';
 import { site } from '@/lib/data';
 import InterestButton from './InterestButton';
 
-// Pagina /promo nello stile del kit «Promo del mese» (Foglio di stile): copertina
+// Pagina /promo nello stile del kit «Promo del mese» (Foglio di stile), con
+// titoli, raggi e pulsanti del sito v2 (Prompt 38): copertina
 // chiara, schede d'area su fondo chiaro con due aloni verdi, chiusura scura.
 const HALO_LIGHT =
   'bg-agria-offwhite bg-[radial-gradient(60%_40%_at_12%_0%,rgba(79,143,87,.12),transparent_70%),radial-gradient(55%_40%_at_100%_100%,rgba(122,224,152,.16),transparent_70%)]';
@@ -52,7 +53,7 @@ function Cover({ promo, email }) {
   return (
     <section>
       <Container className="pb-14 pt-10 md:pb-24 md:pt-20">
-        <h1 className="max-w-[16ch] text-[clamp(2.75rem,1.6rem+5vw,5.75rem)] font-light leading-[1.02] tracking-[-0.03em]">
+        <h1 className="max-w-[16ch] text-[clamp(2.75rem,1.6rem+5vw,5.75rem)] font-medium leading-[1.05] tracking-[-0.012em]">
           {first}
           {rest.length > 0 && <span className="block text-agria-green-dark">{rest.join(' ')}</span>}
         </h1>
@@ -65,7 +66,7 @@ function Cover({ promo, email }) {
               <span>{after ?? promo.sottotitolo}</span>
             </p>
           )}
-          {promo.invito && <p className="mt-8 rounded-agria-card bg-agria-offwhite px-6 py-5 text-agria-body">{promo.invito}</p>}
+          {promo.invito && <p className="mt-8 rounded-v2-card bg-agria-offwhite px-6 py-5 text-agria-body">{promo.invito}</p>}
           <div className="mt-6">
             <InterestButton email={email} />
           </div>
@@ -84,12 +85,12 @@ function AreaCard({ name }) {
         <Eyebrow as="span" className="block">
           {name}
         </Eyebrow>
-        {area && <span className="mt-3 block text-[1.75rem] font-light leading-[1.1] tracking-[-0.025em] lg:min-h-[2.2em]">{area.title}</span>}
+        {area && <span className="mt-3 block text-[1.625rem] font-medium leading-[1.2] tracking-[-0.012em] lg:min-h-[2.4em]">{area.title}</span>}
       </h3>
-      <div className="mt-6 flex-1 rounded-agria-card border border-agria-border bg-agria-white px-5 py-5 sm:px-6">
+      <div className="mt-6 flex-1 rounded-v2-card border border-agria-border bg-agria-white px-5 py-5 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pb-4">
           <Eyebrow as="span">{areas.badge}</Eyebrow>
-          <span className="whitespace-nowrap rounded-full bg-agria-green-dark px-3 py-1 text-agria-sm font-medium text-agria-white">{areas.discount}</span>
+          <span className="whitespace-nowrap rounded bg-agria-green-dark px-3 py-1 text-agria-sm font-medium text-agria-white">{areas.discount}</span>
         </div>
         <ul>
           <li className="flex gap-3 border-t border-agria-border py-3 text-agria-grey">
@@ -113,7 +114,7 @@ function Areas({ names }) {
   return (
     <section aria-labelledby="promo-aree" className={`${HALO_LIGHT} ${SECTION}`}>
       <Container>
-        <Heading id="promo-aree" className="max-w-[22ch]">
+        <Heading id="promo-aree" className="max-w-[22ch] !font-medium">
           {areas.title}
         </Heading>
         <ul className="mt-10 grid gap-12 md:mt-14 lg:grid-cols-3 lg:gap-6">
@@ -128,7 +129,7 @@ function Areas({ names }) {
 
 function Facts({ className = '' }) {
   return (
-    <ul className={`flex flex-col gap-3 rounded-agria-card bg-agria-offwhite px-6 py-5 sm:flex-row sm:gap-10 ${className}`}>
+    <ul className={`flex flex-col gap-3 rounded-v2-card bg-agria-offwhite px-6 py-5 sm:flex-row sm:gap-10 ${className}`}>
       {how.facts.map((fact) => (
         <li key={fact} className="flex items-center gap-3">
           <Icon d={CHECK} className="text-agria-green-dark" />
@@ -143,7 +144,7 @@ function HowItWorks() {
   return (
     <section aria-labelledby="promo-come-funziona" className={SECTION}>
       <Container>
-        <Heading id="promo-come-funziona">{how.title}</Heading>
+        <Heading id="promo-come-funziona" className="!font-medium">{how.title}</Heading>
         <ol className="mt-8 border-b border-agria-border md:mt-12 lg:grid lg:grid-cols-3 lg:gap-6 lg:border-b-0">
           {how.steps.map((step, index) => (
             <li key={step.title} className="flex gap-4 border-t border-agria-border py-6">
@@ -170,7 +171,7 @@ function Courtesy() {
   return (
     <section>
       <Container className="pb-14 pt-10 md:pb-24 md:pt-20">
-        <Heading level="display" className="max-w-[18ch]">
+        <Heading level="display" className="max-w-[18ch] !font-medium">
           {courtesy.title}
         </Heading>
         <Text size="lg" className="mt-8">
@@ -212,7 +213,7 @@ function Closing({ promo, contatto }) {
               />
             )}
             <div>
-              <h2 id="promo-contatti" className="text-[1.75rem] font-light leading-[1.05] tracking-[-0.025em] md:text-[2.25rem]">
+              <h2 id="promo-contatti" className="text-[1.75rem] font-medium leading-[1.1] tracking-[-0.012em] md:text-[2.25rem]">
                 {contatto.nome}
               </h2>
               {contatto.ruolo && <p className="mt-1.5 text-agria-body text-agria-on-dark-muted">{contatto.ruolo}</p>}
@@ -221,7 +222,7 @@ function Closing({ promo, contatto }) {
           {promo && <p className="mt-6 text-agria-lg">{contact.line}</p>}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             {contatto.linkWhatsapp && (
-              <Button variant="bright" href={contatto.linkWhatsapp} rel="noreferrer" className="min-h-[56px] !text-[1.0625rem] sm:px-8">
+              <Button variant="bright" href={contatto.linkWhatsapp} rel="noreferrer" className="min-h-[56px] !rounded-v2-btn !text-[1.0625rem] sm:px-8">
                 <Icon d={CHAT} />
                 {contact.whatsapp}
               </Button>

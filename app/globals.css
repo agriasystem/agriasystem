@@ -162,26 +162,6 @@ p {
   }
 }
 
-/* scroll interno del mega-menu header: sottile e discreto, si vede solo
-   quando il pannello supera l'altezza disponibile in viewport */
-.mega-scroll {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(26, 26, 26, 0.2) transparent;
-}
-.mega-scroll::-webkit-scrollbar {
-  width: 6px;
-}
-.mega-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-.mega-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(26, 26, 26, 0.2);
-  border-radius: 999px;
-}
-.mega-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(26, 26, 26, 0.35);
-}
-
 /* ---- Agria: apparizione allo scroll (components/agria/ui/Reveal.jsx) ----
    nascosto solo con JS attivo e movimento non ridotto */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
@@ -208,85 +188,6 @@ p {
   }
 }
 
-/* ZoomImage: ingrandimento leggero dell'immagine, il contenitore resta fermo */
-@media (prefers-reduced-motion: no-preference) {
-  .agria-zoom-img {
-    transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .agria-zoom:hover .agria-zoom-img,
-  .agria-zoom-trigger:hover .agria-zoom-img,
-  .agria-zoom-trigger:focus-within .agria-zoom-img {
-    transform: scale(1.05);
-  }
-}
-
-/* RotatingHeadline: cursore lampeggiante */
-.agria-caret {
-  display: inline-block;
-  width: 0.06em;
-  min-width: 2px;
-  height: 0.9em;
-  margin-left: 0.04em;
-  vertical-align: -0.08em;
-  background: currentColor;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .agria-caret {
-    animation: agria-caret 1.05s steps(1) infinite;
-  }
-}
-@keyframes agria-caret {
-  50% {
-    opacity: 0;
-  }
-}
-
-/* RotatingHeadline a parola singola (homepage): il cursore è il bordo destro
-   del testo disegnato (::before), la punteggiatura (::after) compare solo a
-   parola finita. Così niente si sposta mentre scrive: il testo che cresce non
-   conta come spostamento di layout, un cursore o una virgola spinti in avanti sì. */
-.agria-typing::before {
-  content: attr(data-text);
-  border-right: max(2px, 0.06em) solid currentColor;
-  margin-right: 0.04em;
-}
-.agria-typing[data-done]::after {
-  content: attr(data-punct);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .agria-typing::before {
-    animation: agria-caret-border 1.05s steps(1) infinite;
-  }
-}
-@keyframes agria-caret-border {
-  50% {
-    border-right-color: transparent;
-  }
-}
-
-/* AutoTabs: barra di avanzamento a tempo */
-.agria-progress {
-  animation-name: agria-progress;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
-}
-@keyframes agria-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-/* senza JavaScript: tutti i pannelli visibili, nessuna scheda */
-@media (scripting: none) {
-  [data-autotabs] [role='tablist'] {
-    display: none;
-  }
-  [data-autotabs] [role='tabpanel'][hidden] {
-    display: block;
-  }
-}
 
 /* reCAPTCHA v3 del modulo contatti: badge nascosto, sostituito dall'avviso
    testuale sotto il pulsante di invio (consentito dalle FAQ di Google) */
@@ -294,18 +195,163 @@ p {
   visibility: hidden;
 }
 
-/* reveal allo scroll */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+
+/* =====================================================================
+   v2 — rifacimento 2027 (Prompt 38). Classi dei componenti in components/v2.
+   Solo transform e opacity nelle animazioni.
+   ===================================================================== */
+.v2 {
+  font-family: var(--font-agria-sans), system-ui, sans-serif;
+  color: rgb(var(--agria-graphite));
 }
-.reveal.is-in {
-  opacity: 1;
-  transform: none;
+.v2 ::selection {
+  background: rgb(var(--agria-green-bright));
+  color: rgb(var(--agria-ink));
 }
 
-::selection {
-  background: #008b47;
-  color: #FFFFFF;
+@layer components {
+  .v2-wrap {
+    @apply mx-auto w-full max-w-v2 px-5 sm:px-6;
+  }
+  .v2-sec {
+    @apply py-v2-sec;
+  }
+  .v2-label {
+    @apply font-agria-mono text-v2-label uppercase text-agria-grey;
+  }
+  .v2-tag {
+    @apply inline-flex items-center whitespace-nowrap rounded bg-agria-border px-2 py-1 font-agria-mono text-xs uppercase leading-none tracking-[0.04em] text-agria-grey;
+  }
+  .v2-panel {
+    @apply rounded-v2-panel bg-agria-offwhite;
+  }
+  .v2-tile {
+    @apply rounded-v2-tile bg-agria-offwhite p-4 sm:p-5;
+  }
+  .v2-card {
+    @apply rounded-v2-card border border-agria-border bg-agria-white p-6;
+  }
+  .v2-btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-v2-btn px-[22px] py-[9px] text-base font-medium leading-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-dark focus-visible:ring-offset-2;
+  }
+  .v2-btn-lg {
+    @apply px-[30px] py-3 text-[1.0625rem];
+  }
+  .v2-btn-primary {
+    @apply bg-agria-green-bright text-agria-ink shadow-v2-btn hover:bg-[#8ee9a8];
+  }
+  .v2-btn-secondary {
+    @apply border border-agria-border bg-agria-white text-agria-ink hover:border-agria-grey/50;
+  }
+  .v2-btn-dark {
+    @apply bg-agria-ink text-agria-white hover:bg-[#16201b];
+  }
+  .v2-link {
+    @apply inline-flex items-center gap-1.5 rounded-sm font-medium text-agria-green-dark underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-dark;
+  }
+  .v2-focus {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-dark focus-visible:ring-offset-2;
+  }
+}
+
+/* freccia dei bottoni e dei link: 3 px all'hover */
+.v2-arrow {
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+a:hover > .v2-arrow,
+button:hover > .v2-arrow,
+.v2-hover:hover .v2-arrow {
+  transform: translateX(3px);
+}
+
+/* comparsa mentre si scorre (components/v2/SiteScripts.jsx): una volta sola */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--rd, 0ms);
+  }
+  [data-reveal][data-in] {
+    opacity: 1;
+    transform: none;
+  }
+  /* tessere della vetrina: ±6 px, solo quando sono in vista */
+  [data-in] .v2-float,
+  [data-in].v2-float {
+    animation: v2-float var(--fd, 7s) ease-in-out var(--fs, 0s) infinite alternate;
+  }
+  /* linee degli schemi: si disegnano quando entrano in vista */
+  .v2-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--rd, 0ms);
+  }
+  [data-in] .v2-draw,
+  [data-on] .v2-draw {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes v2-float {
+  from {
+    transform: translateY(-6px);
+  }
+  to {
+    transform: translateY(6px);
+  }
+}
+
+/* megamenu e pannello del modulo */
+.v2-pop {
+  opacity: 0;
+  transform: translateY(8px);
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+.v2-pop[data-open] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.v2-drawer {
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.32s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.32s;
+}
+.v2-drawer[data-open] {
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.v2-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(8, 12, 10, 0.2) transparent;
+}
+/* fila di foto e cornici scorrevoli: senza barra */
+.v2-noscroll {
+  scrollbar-width: none;
+}
+.v2-noscroll::-webkit-scrollbar {
+  display: none;
+}
+/* foto del team: bianco e nero uniforme (i file sono già in scala di grigi) */
+.v2-bw {
+  filter: grayscale(1) contrast(1.04);
+}
+/* domande frequenti: <details> senza triangolo */
+.v2-faq summary {
+  list-style: none;
+  cursor: pointer;
+}
+.v2-faq summary::-webkit-details-marker {
+  display: none;
+}
+.v2-faq[open] .v2-faq-plus {
+  transform: rotate(45deg);
+}
+.v2-faq-plus {
+  transition: transform 0.2s ease;
 }

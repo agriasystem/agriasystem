@@ -1,0 +1,76 @@
+// =====================================================================
+//  SITO v2 — recapiti, WhatsApp e collegamenti (Prompt 38, punti 7.7 e 9.5).
+//  Unica fonte del numero di telefono e di WhatsApp per tutto il sito.
+//
+//  Forma:
+//  @typedef {Object} Contact
+//  @property {string} phone        numero mostrato ("+39 366 344 5417")
+//  @property {string} phoneHref    collegamento tel:
+//  @property {string} whatsappBase messaggio precompilato, senza la pagina
+//  @property {Object<string,string>} whatsappPages percorso → testo tra parentesi
+//  I dati del titolare (P.IVA, sede) restano in content/site.js, usati anche
+//  dalle pagine legali.
+// =====================================================================
+
+export const contact = {
+  phone: '+39 366 344 5417',
+  phoneHref: 'tel:+393663445417',
+  whatsappNumber: '393663445417',
+  whatsappBase: 'Buongiorno, vorrei parlare di un progetto con Agria System.',
+  // pagine senza voce (legali, 404): nessuna parentesi
+  whatsappPages: {
+    '/': 'home',
+    '/settori': 'settori',
+    '/settori/strutture-ricettive': 'strutture ricettive',
+    '/settori/cantine': 'settore vitivinicolo',
+    '/settori/frantoi': 'frantoi e aziende olivicole',
+    '/settori/ristorazione': 'ristorazione',
+    '/servizi': 'servizi',
+    '/servizi/sviluppo-siti-web': 'sviluppo siti web',
+    '/servizi/sviluppo-ecommerce': 'sviluppo e-commerce',
+    '/servizi/chatbot-e-integrazioni-ai': 'chatbot e integrazioni AI',
+    '/servizi/gestionali-e-software': 'gestionali e software',
+    '/servizi/seo-geo-aeo': 'SEO, GEO e AEO',
+    '/servizi/agria-care': 'Agria Care',
+    '/soluzioni/prenotazioni-dirette': 'prenotazioni dirette',
+    '/soluzioni/vendita-online-e-horeca': 'vendere vino e olio online',
+    '/soluzioni/assistente-ai': 'assistente AI',
+    '/soluzioni/collegare-gestionale-e-sito': 'collegare sito e gestionale',
+    '/soluzioni/da-excel-a-gestionale': 'da Excel a un gestionale',
+    '/progetti': 'progetti',
+    '/progetti/agriturismo-la-mora': 'progetto La Mora',
+    '/progetti/il-ristorantino-della-carne': 'progetto Il Ristorantino della Carne',
+    '/su-di-noi': 'su di noi',
+    '/contatti': 'contatti',
+    '/blog': 'blog',
+  },
+};
+
+// Messaggio precompilato per la pagina: il visitatore lo vede prima di inviarlo.
+export function whatsappMessage(path = '') {
+  const clean = path.length > 1 ? path.replace(/\/+$/, '') : path;
+  const label = contact.whatsappPages[clean] || (clean.startsWith('/blog/') ? contact.whatsappPages['/blog'] : null);
+  return label ? `${contact.whatsappBase} (Pagina: ${label})` : contact.whatsappBase;
+}
+
+export const whatsappHref = (path) => `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(whatsappMessage(path))}`;
+
+// Etichette comuni dei bottoni
+export const labels = {
+  form: 'Parliamo del vostro progetto',
+  formShort: 'Parliamo del progetto',
+  whatsapp: 'Scriveteci su WhatsApp',
+  whatsappShort: 'WhatsApp',
+  newTab: '(si apre in una nuova scheda)',
+  skip: 'Vai al contenuto',
+  home: 'Home',
+  insights: 'Approfondimenti',
+  allPosts: 'Tutti gli articoli',
+  faq: 'Domande frequenti',
+};
+
+export const location = 'Perugia, Italia';
+
+// Profili ufficiali per i dati strutturati (sameAs): gli stessi già pubblicati
+// sul sito. [DATO DA INSERIRE: indirizzo della scheda Google Business Profile]
+export const sameAs = ['https://linkedin.com/company/agriasystem', 'https://instagram.com/agriasystem'];

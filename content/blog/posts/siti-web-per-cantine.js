@@ -15,8 +15,8 @@ const post = {
     keywords: ['siti web per cantine', 'siti web aziende vitivinicole', 'web design cantine', 'siti web cantine ecommerce'],
     relatedSlugs: ['ecommerce-vino-margini-vendita-diretta'],
     relatedLinks: [
-      { href: '/servizi/digital-presence', label: 'Servizio: Digital Presence' },
-      { href: '/servizi/digital-commerce', label: 'Servizio: Digital Commerce' },
+      { href: '/servizi/sviluppo-siti-web', label: 'Servizio: Sviluppo siti web' },
+      { href: '/servizi/sviluppo-ecommerce', label: 'Servizio: Sviluppo e-commerce' },
       { href: '/settori/cantine', label: 'Settore Cantine' },
     ],
     body: [
@@ -81,7 +81,7 @@ const post = {
         h2: 'Da dove iniziare',
         paragraphs: [
           'Non serve rifare tutto insieme. **Il punto di partenza più utile è capire dove il sito attuale sta facendo perdere vendite**: nessun e-commerce, prenotazioni gestite solo per telefono, o semplicemente un sito troppo lento per chi lo visita da mobile.',
-          'Progettiamo siti ed e-commerce per cantine, frantoi e aziende vitivinicole pensati per vendere, non solo per essere belli. [Scoprite il servizio →](/servizi/digital-presence)',
+          'Progettiamo siti ed e-commerce per cantine, frantoi e aziende vitivinicole pensati per vendere, non solo per essere belli. [Scoprite il servizio →](/servizi/sviluppo-siti-web)',
         ],
       },
     ],

@@ -2,34 +2,38 @@ import { KEPT_POSTS } from '@/content/blog/kept';
 import { legalPages } from '@/content/agria/legale';
 import { getPost } from '@/lib/data';
 import { SITE_URL } from '@/lib/seo';
+import * as home from '@/content/v2/home';
+import * as about from '@/content/v2/about';
+import * as contactPage from '@/content/v2/contact';
+import { sectors, sectorPath, index as sectorsIndex } from '@/content/v2/sectors';
+import { allServices, servicePath, index as servicesIndex } from '@/content/v2/services';
+import { solutions, solutionPath } from '@/content/v2/solutions';
+import { projects, projectPath, index as projectsIndex } from '@/content/v2/projects';
 
-// Sitemap: solo indirizzi indicizzabili del sito Agria (migration map, regola 5).
-// Esclusi redirect, 410 e pagine noindex (/crediti-immagini).
-// Ogni pagina ha la data dell'ultimo cambiamento reale del suo contenuto (testo,
-// titolo, descrizione, dati strutturati), ricavata dalla storia di git e dai
-// piani IndexNow (scripts/indexnow-piani). Va aggiornata A MANO quando cambia il
-// testo della pagina, non a ogni deploy: una data spostata senza un cambiamento
-// sarebbe falsa. Articoli e pagine legali prendono la data dal loro contenuto.
+// Sitemap: solo indirizzi indicizzabili (esclusi redirect, 410 e pagine noindex:
+// /crediti-immagini, /promo, /design-system). Ogni pagina ha la data
+// dell'ultimo cambiamento reale del suo contenuto: il campo `updated` del suo
+// file dati in content/v2, da aggiornare A MANO quando cambia il testo, non a
+// ogni deploy. Articoli e pagine legali prendono la data dal loro contenuto.
+// L'indice del blog cambia quando esce o si aggiorna un articolo.
+const postDates = KEPT_POSTS.map((slug) => getPost(slug))
+  .filter(Boolean)
+  .map((post) => post.updated || post.date)
+  .sort();
+
 const PAGES = [
-  ['/', 1.0, '2026-12-01'],
-  ['/servizi', 0.9, '2026-12-01'],
-  ['/servizi/digital-presence', 0.9, '2026-12-01'],
-  ['/servizi/digital-commerce', 0.9, '2026-12-01'],
-  ['/servizi/digital-automation', 0.9, '2026-12-01'],
-  ['/soluzioni/assistente-ai', 0.8, '2026-12-01'],
-  ['/soluzioni/gestione-richieste', 0.8, '2026-12-01'],
-  ['/soluzioni/collegare-gestionale-e-sito', 0.8, '2026-11-25'],
-  ['/settori', 0.8, '2026-12-01'],
-  ['/settori/hospitality', 0.8, '2026-12-01'],
-  ['/settori/cantine', 0.8, '2026-12-01'],
-  ['/settori/frantoi', 0.8, '2026-12-01'],
-  ['/settori/ristorazione', 0.8, '2026-12-01'],
-  ['/progetti', 0.8, '2026-12-01'],
-  ['/azienda', 0.7, '2026-12-01'],
-  ['/contatti', 0.7, '2026-11-21'],
-  ['/blog', 0.6, '2026-11-25'],
+  ['/', 1.0, home.updated],
+  ['/settori', 0.8, sectorsIndex.updated],
+  ...sectors.map((sector) => [sectorPath(sector.slug), 0.9, sector.updated]),
+  ['/servizi', 0.9, servicesIndex.updated],
+  ...allServices.map((service) => [servicePath(service.slug), 0.9, service.updated]),
+  ...solutions.map((solution) => [solutionPath(solution.slug), 0.8, solution.updated]),
+  ['/progetti', 0.8, projectsIndex.updated],
+  ...projects.map((project) => [projectPath(project.slug), 0.8, project.updated]),
+  ['/su-di-noi', 0.7, about.updated],
+  ['/contatti', 0.7, contactPage.updated],
+  ['/blog', 0.6, postDates[postDates.length - 1]],
 ];
-
 
 export default function sitemap() {
   const pages = PAGES.map(([path, priority, updated]) => ({

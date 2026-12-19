@@ -15,7 +15,7 @@ const post = {
     keywords: ['degustazione vino vendite', 'aumentare vendite in cantina', 'tasting room conversione', 'enoturismo vendita diretta'],
     relatedSlugs: ['storytelling-vino-marketing-vendite', 'ecommerce-vino-margini-vendita-diretta'],
     relatedLinks: [
-      { href: '/servizi/digital-presence', label: 'Servizio: Digital Presence' },
+      { href: '/servizi/sviluppo-siti-web', label: 'Servizio: Sviluppo siti web' },
       { href: '/settori/cantine', label: 'Settore Cantine' },
     ],
     body: [

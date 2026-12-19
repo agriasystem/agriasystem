@@ -1,59 +1,48 @@
-import PageHero from '@/components/agria/sections/PageHero';
-import ArticleCards from '@/components/agria/sections/ArticleCards';
-import FinalCta from '@/components/agria/service/FinalCta';
-import { Container, Section } from '@/components/agria/ui';
-import { closing, news } from '@/content/agria/home';
+import JsonLd from '@/components/agria/seo/JsonLd';
+import { Section, Wrap } from '@/components/v2/ui';
+import { CtaFinal, PageHero, PostCard } from '@/components/v2/sections';
 import { KEPT_POSTS } from '@/content/blog/kept';
 import { getPost } from '@/lib/data';
-import JsonLd from '@/components/agria/seo/JsonLd';
-import { agriaPageMetadata } from '@/lib/seo';
+import { labels } from '@/content/v2/site';
+import { pageMetadata } from '@/lib/seo';
 import { breadcrumbNode, graph, webPageNode } from '@/lib/schema';
 
-// Indice degli articoli (Insights) nel layout Agria: solo gli articoli
-// mantenuti dalla migration map, dal più recente. Etichetta e titolo della
-// sezione Insights della homepage; meta nuovi, da approvare.
+// Indice degli articoli nel modello v2: gli stessi articoli e gli stessi
+// indirizzi, dal più recente.
 const PAGE = {
   title: 'Guide su siti web, e-commerce e AI per hotel, cantine e frantoi | Blog Agria System',
   description:
     'Articoli su siti, e-commerce, prenotazioni e automazioni per hospitality, cantine e frantoi: cosa funziona, cosa evitare, da dove partire.',
   path: '/blog',
 };
+const HERO = { label: 'BLOG', title: ['Guide e approfondimenti.', 'Per chi ospita, produce e cucina.'] };
 
-export const metadata = agriaPageMetadata(PAGE);
+export const metadata = pageMetadata(PAGE);
 
-// nome della sezione in navigazione (footer)
-const INSIGHTS = 'Insights';
+const crumbs = [
+  { name: labels.home, path: '/' },
+  { name: 'Blog', path: PAGE.path },
+];
 
-const articles = KEPT_POSTS.map((slug) => getPost(slug))
+const posts = KEPT_POSTS.map((slug) => getPost(slug))
   .filter(Boolean)
-  .sort((a, b) => new Date(b.date) - new Date(a.date))
-  .map((post) => ({ slug: post.slug, alt: post.imageAlt || '' }));
+  .sort((a, b) => new Date(b.date) - new Date(a.date));
 
 export default function Blog() {
   return (
     <>
-      <JsonLd
-        data={graph([
-          webPageNode({ ...PAGE, type: 'CollectionPage' }),
-          breadcrumbNode([
-            { name: 'Home', path: '/' },
-            { name: INSIGHTS, path: PAGE.path },
-          ]),
-        ])}
-      />
-      <PageHero eyebrow={INSIGHTS} title={news.title} titleId="blog-title" />
-      <Section background="offwhite" aria-labelledby="blog-title">
-        <Container>
-          <ArticleCards articles={articles} headingLevel="h2" keepEcommerce />
-        </Container>
+      <JsonLd data={graph([webPageNode({ ...PAGE, type: 'CollectionPage' }), breadcrumbNode(crumbs)])} />
+      <PageHero crumbs={crumbs} label={HERO.label} h1={HERO.title} />
+      <Section className="!pt-0" aria-label="Articoli">
+        <Wrap>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {posts.map((post, i) => (
+              <PostCard key={post.slug} post={post} i={i % 3} heading="h2" />
+            ))}
+          </div>
+        </Wrap>
       </Section>
-      <FinalCta
-        id="blog-cta-titolo"
-        sectionId="blog-cta-finale"
-        title={closing.title}
-        text={closing.text}
-        primary={closing.cta}
-      />
+      <CtaFinal path={PAGE.path} cta="blog-finale" />
     </>
   );
 }

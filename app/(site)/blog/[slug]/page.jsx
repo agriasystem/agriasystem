@@ -1,32 +1,26 @@
 import { Fragment } from 'react';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import PageHero from '@/components/agria/sections/PageHero';
-import ArticleCards from '@/components/agria/sections/ArticleCards';
-import FinalCta from '@/components/agria/service/FinalCta';
 import AgriaImage from '@/components/agria/media/AgriaImage';
 import PhotoCredit from '@/components/agria/media/PhotoCredit';
-import { Container, Eyebrow, Heading, Reveal, Section, TextLink } from '@/components/agria/ui';
-import Link from 'next/link';
-import { closing } from '@/content/agria/home';
+import JsonLd from '@/components/agria/seo/JsonLd';
+import { Breadcrumbs, Label, Section, TextLink, Title, Wrap } from '@/components/v2/ui';
+import { CtaFinal, PostCard } from '@/components/v2/sections';
 import { KEPT_POSTS } from '@/content/blog/kept';
 import { getPost } from '@/lib/data';
-import JsonLd from '@/components/agria/seo/JsonLd';
+import { labels } from '@/content/v2/site';
 import { absoluteUrl, pageMetadata } from '@/lib/seo';
 import { blogPostingNode, breadcrumbNode, graph, webPageNode } from '@/lib/schema';
 import { RICH_TEXT_AGRIA, isBlockquote, renderRichText, stripBlockquoteMarker } from '@/lib/richtext';
 
-// Articolo nel layout Agria (migration map: KEEP + REWRITE). Solo gli articoli
-// mantenuti: gli altri sono reindirizzati o 410 (middleware.js).
-// Campi facoltativi del post, per gli articoli riscritti:
+// Articolo nel modello v2 (Prompt 38: stessi articoli e stessi indirizzi, cambia
+// solo la grafica). Solo gli articoli mantenuti: gli altri sono reindirizzati o
+// 410 (middleware.js).
+// Campi facoltativi del post:
 // - description: meta description (altrimenti excerpt);
 // - midLink: { text, label, href } rimando a servizio o settore a metà articolo;
-// - cta: { title, text } CTA finale contestuale verso /contatti;
 // - updated: data dell'ultima revisione (dateModified e sitemap);
-// - notice: [stringhe] avvertenza mostrata prima dell'immagine e del corpo
-//   (per esempio: l'articolo non sostituisce un parere professionale).
-// I clic verso /contatti nella pagina inviano contact_click (con consenso):
-// data-analytics-article sul contenitore, location sul collegamento.
-const CTA = closing.cta;
+// - notice: [stringhe] avvertenza mostrata prima dell'immagine e del corpo.
 // date 'AAAA-MM-GG' lette in UTC: stesso giorno su qualunque macchina di build
 const DATE = { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' };
 const LABELS = {
@@ -84,9 +78,9 @@ export function generateMetadata({ params }) {
 // settore. Non è una CTA commerciale.
 function MidLink({ text, label, href }) {
   return (
-    <aside className="rounded-agria-card border border-agria-border bg-agria-offwhite px-6 py-5">
-      <p className="font-agria-sans text-agria-md text-agria-graphite">{text}</p>
-      <TextLink as={Link} href={href} className="mt-3">
+    <aside className="v2-panel px-6 py-5">
+      <p className="text-base text-agria-graphite">{text}</p>
+      <TextLink href={href} className="mt-3">
         {label}
       </TextLink>
     </aside>
@@ -96,12 +90,12 @@ function MidLink({ text, label, href }) {
 function Paragraph({ text }) {
   if (isBlockquote(text)) {
     return (
-      <blockquote className="border-l-2 border-agria-green-dark pl-5 font-agria-sans text-agria-lg italic text-agria-graphite">
+      <blockquote className="border-l-2 border-agria-green-dark pl-5 text-xl italic leading-relaxed text-agria-graphite">
         {renderRichText(stripBlockquoteMarker(text), RICH_TEXT_AGRIA)}
       </blockquote>
     );
   }
-  return <p className="font-agria-sans text-agria-md leading-relaxed text-agria-graphite/85">{renderRichText(text, RICH_TEXT_AGRIA)}</p>;
+  return <p className="text-[1.0625rem] leading-[1.75] text-agria-graphite/90">{renderRichText(text, RICH_TEXT_AGRIA)}</p>;
 }
 
 export default function Post({ params }) {
@@ -122,29 +116,27 @@ export default function Post({ params }) {
     blogPostingNode({ post: p, image: p.featuredImage ? shareImage(p.featuredImage) : undefined, wordCount }),
     breadcrumbNode([
       { name: 'Home', path: '/' },
-      { name: 'Insights', path: '/blog' },
+      { name: 'Blog', path: '/blog' },
       { name: p.title, path },
     ]),
   ]);
 
   // rimando a metà articolo: dopo il blocco centrale del corpo
   const midAfter = Math.ceil(p.body.length / 2) - 1;
-  const cta = p.cta || closing;
-
-  const links = (p.relatedLinks || []).length ? [{ title: LABELS.links, items: p.relatedLinks.map((l) => ({ label: l.label, href: l.href })) }] : [];
+  const crumbs = [
+    { name: labels.home, path: '/' },
+    { name: 'Blog', path: '/blog' },
+  ];
 
   return (
     <>
       <JsonLd data={jsonLd} />
-
-      <div data-analytics-article={p.slug}>
-      {/* 1. Hero · scuro */}
-      <PageHero eyebrow={p.category} title={p.title} lead={p.excerpt} titleId="articolo-titolo" />
-
-      {/* 2. Articolo · bianco */}
-      <Section background="white" aria-labelledby="articolo-titolo">
-        <Container>
-          <p className="flex flex-wrap gap-x-4 gap-y-1 font-agria-sans text-agria-sm text-agria-grey">
+      <section className="bg-agria-white pb-10 pt-[7.25rem] md:pt-[10rem]">
+        <Wrap narrow className="text-center">
+          <Breadcrumbs items={[...crumbs, { name: p.category, path }]} className="mb-6" />
+          <Title as="h1" size="h1" title={p.title} className="mx-auto max-w-[15em] text-balance !text-[clamp(2.125rem,4vw,3.75rem)]" />
+          <p className="mx-auto mt-6 max-w-[46rem] text-pretty text-v2-sub text-agria-grey">{p.excerpt}</p>
+          <p className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-1 font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-grey">
             <time dateTime={p.date}>{formatDate(p.date)}</time>
             {p.updated && p.updated !== p.date && (
               <span>
@@ -153,38 +145,39 @@ export default function Post({ params }) {
             )}
             {p.readingMinutes && <span>{LABELS.reading(p.readingMinutes)}</span>}
           </p>
+        </Wrap>
+        {p.featuredImage && (
+          <Wrap className="mt-10">
+            <figure className="m-0">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-v2-panel bg-agria-offwhite sm:aspect-[21/9]">
+                <AgriaImage src={p.featuredImage} alt={p.imageAlt || ''} fill priority sizes="(min-width: 1320px) 1272px, 94vw" className="object-cover" />
+              </div>
+              <PhotoCredit as="figcaption" credit={p.imageCredit} className="mt-3 text-right" />
+            </figure>
+          </Wrap>
+        )}
+      </section>
 
+      <Section className="!pt-4" aria-label={p.title}>
+        <Wrap>
           {p.notice?.length > 0 && (
-            <aside role="note" className="mt-6 flex max-w-[80ch] flex-col gap-2 rounded-agria-card border-l-2 border-agria-green-dark bg-agria-offwhite px-6 py-5">
+            <aside role="note" className="v2-panel mx-auto mb-10 flex max-w-[49.5em] flex-col gap-2 border-l-2 border-agria-green-dark px-6 py-5">
               {p.notice.map((text, i) => (
-                <p key={i} className="font-agria-sans text-agria-md text-agria-graphite">
+                <p key={i} className="text-base text-agria-graphite">
                   {renderRichText(text, RICH_TEXT_AGRIA)}
                 </p>
               ))}
             </aside>
           )}
-
-          {p.featuredImage && (
-            <figure className="m-0 mt-6">
-              <div className="relative aspect-[16/7] overflow-hidden rounded-agria-card">
-                <AgriaImage src={p.featuredImage} alt={p.imageAlt || ''} fill priority sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" />
-              </div>
-              <PhotoCredit as="figcaption" credit={p.imageCredit} className="mt-3" />
-            </figure>
-          )}
-
-          <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[220px_minmax(0,1fr)]">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
             {sections.length >= 2 ? (
               <nav aria-label={LABELS.toc} className="hidden lg:block">
-                <div className="sticky top-28">
-                  <Eyebrow as="p">{LABELS.toc}</Eyebrow>
+                <div className="sticky top-32">
+                  <Label>{LABELS.toc}</Label>
                   <ul className="mt-4 flex flex-col gap-3">
                     {sections.map((s) => (
                       <li key={s.h2}>
-                        <a
-                          href={`#${slugifyHeading(s.h2)}`}
-                          className="rounded-sm font-agria-sans text-agria-sm text-agria-grey hover:text-agria-graphite focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-dark"
-                        >
+                        <a href={`#${slugifyHeading(s.h2)}`} className="v2-focus rounded-sm text-sm leading-snug text-agria-grey hover:text-agria-graphite">
                           {s.h2}
                         </a>
                       </li>
@@ -196,16 +189,14 @@ export default function Post({ params }) {
               <div className="hidden lg:block" />
             )}
 
-            <article className="flex max-w-[68ch] flex-col gap-10">
+            <article className="flex max-w-[42.25em] flex-col gap-10">
               {p.body.map((section, i) => (
                 <Fragment key={typeof section === 'string' ? i : section.h2}>
                   {typeof section === 'string' ? (
                     <Paragraph text={section} />
                   ) : (
-                    <div id={slugifyHeading(section.h2)} className="flex scroll-mt-28 flex-col gap-4">
-                      <Heading level="h3" as="h2" className="text-agria-h3">
-                        {section.h2}
-                      </Heading>
+                    <div id={slugifyHeading(section.h2)} className="flex scroll-mt-32 flex-col gap-4">
+                      <h2 className="text-v2-h3 text-agria-graphite">{section.h2}</h2>
                       {section.paragraphs.map((para, j) => (
                         <Paragraph key={j} text={para} />
                       ))}
@@ -214,40 +205,39 @@ export default function Post({ params }) {
                   {i === midAfter && p.midLink && <MidLink {...p.midLink} />}
                 </Fragment>
               ))}
+              {(p.relatedLinks || []).length > 0 && (
+                <aside className="border-t border-agria-border pt-8">
+                  <Label>{LABELS.links}</Label>
+                  <ul className="mt-4 flex flex-col gap-3">
+                    {p.relatedLinks.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} className="v2-link">
+                          {link.label} <span aria-hidden="true" className="v2-arrow">→</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </aside>
+              )}
             </article>
           </div>
-        </Container>
+        </Wrap>
       </Section>
 
-      {/* 3. Articoli correlati · off-white */}
       {related.length > 0 && (
-        <Section background="offwhite" aria-labelledby="articolo-correlati">
-          <Container>
-            <Reveal>
-              <Heading level="h2" id="articolo-correlati">
-                {LABELS.related}
-              </Heading>
-            </Reveal>
-            <ArticleCards
-              articles={related.map((slug) => ({ slug, alt: getPost(slug).imageAlt || '' }))}
-              columns={related.length === 2 ? 2 : 3}
-              className="mt-8 md:mt-10"
-            />
-          </Container>
+        <Section aria-labelledby="articolo-correlati">
+          <Wrap>
+            <Title title={LABELS.related} id="articolo-correlati" className="mb-8" />
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((slug, i) => (
+                <PostCard key={slug} post={getPost(slug)} i={i} />
+              ))}
+            </div>
+          </Wrap>
         </Section>
       )}
 
-      {/* 4. CTA finale · scuro */}
-      <FinalCta
-        id="articolo-cta-titolo"
-        sectionId="articolo-cta-finale"
-        title={cta.title}
-        text={cta.text}
-        primary={CTA}
-        primaryProps={{ 'data-analytics-location': 'article_cta' }}
-        links={links}
-      />
-      </div>
+      <CtaFinal path={path} cta="articolo-finale" />
     </>
   );
 }

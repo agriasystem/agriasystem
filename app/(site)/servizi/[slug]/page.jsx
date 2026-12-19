@@ -1,0 +1,289 @@
+import { notFound } from 'next/navigation';
+import JsonLd from '@/components/agria/seo/JsonLd';
+import { IconBox, Label, Section, Tags, TextLink, Title, Wrap, ready, stagger } from '@/components/v2/ui';
+import { CheckList, CtaFinal, DirectAnswer, Faq, FormDefaults, HeroButtons, PageHero, ProjectCard, SectionHead, StepsRow } from '@/components/v2/sections';
+import { allServices, care, common, getService, index, servicePath } from '@/content/v2/services';
+import { getProjectByKey, labels as projectLabels } from '@/content/v2/projects';
+import { labels } from '@/content/v2/site';
+import { pageMetadata } from '@/lib/seo';
+import { breadcrumbNode, faqNode, graph, serviceNode, webPageNode } from '@/lib/schema';
+
+// Pagina di un servizio (Prompt 38, punti 4.2.11 e 7.3): un solo modello per i
+// cinque servizi e per Agria Care. Testi: content/v2/services.js; le promesse
+// soggette a verifica stanno in content/v2/terms.js.
+export const dynamicParams = false;
+export const generateStaticParams = () => allServices.map((service) => ({ slug: service.slug }));
+
+const AUDIENCE = 'Strutture ricettive, cantine, frantoi e ristoranti';
+
+export function generateMetadata({ params }) {
+  const service = getService(params.slug);
+  if (!service) return {};
+  return pageMetadata({ ...service.meta, path: servicePath(service.slug) });
+}
+
+function Facts({ project }) {
+  return (
+    <dl className="mt-4 grid gap-3 sm:grid-cols-3">
+      {project.facts.map((fact) => (
+        <div key={fact.label} className="v2-tile !bg-agria-white">
+          <dt className="sr-only">{fact.label}</dt>
+          <dd>
+            <span className="block text-[2rem] font-medium leading-none tracking-[-0.02em] text-agria-graphite">{fact.value}</span>
+            <span className="mt-2 block text-sm leading-snug text-agria-graphite">{fact.label}</span>
+            {fact.source && <span className="mt-2 block font-agria-mono text-[11px] uppercase tracking-[0.04em] text-agria-grey">{fact.source}</span>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function CarePage({ service, path, crumbs }) {
+  const faq = service.faq.filter(ready);
+  return (
+    <>
+      <PageHero crumbs={crumbs} label={service.label} h1={service.hero.h1} sub={service.hero.sub}>
+        <HeroButtons cta="care" path={path} goal={service.goal} />
+      </PageHero>
+      <DirectAnswer {...service.answer} />
+      <Section aria-labelledby="care-piani">
+        <Wrap>
+          <SectionHead title={service.plans.title} id="care-piani" />
+          <ul className="grid gap-3 md:grid-cols-2">
+            {service.plans.items.map((plan, i) => (
+              <li key={plan.name} data-reveal style={stagger(i)} className="v2-panel flex flex-col p-6 sm:p-8">
+                <div className="flex items-start justify-between gap-4">
+                  <IconBox name={plan.icon} />
+                  <Tags items={plan.levels} />
+                </div>
+                <h3 className="mt-8 text-v2-h3 text-agria-graphite">{plan.name}</h3>
+                <p className="mt-3 text-base leading-relaxed text-agria-grey">{plan.text}</p>
+                <p className={`mt-auto pt-6 text-sm font-medium ${plan.required ? 'text-agria-graphite' : 'text-agria-green-dark'}`}>{plan.duty}</p>
+              </li>
+            ))}
+          </ul>
+        </Wrap>
+      </Section>
+      <Section aria-labelledby="care-tutti">
+        <Wrap className="grid gap-4 lg:grid-cols-2">
+          <div data-reveal className="rounded-v2-panel bg-agria-ink p-6 sm:p-10">
+            <h2 id="care-tutti" className="text-v2-h3 text-agria-white">
+              {service.all.title}
+            </h2>
+            <CheckList items={service.all.items.filter(ready)} dark className="mt-6" />
+          </div>
+          <div data-reveal className="v2-panel p-6 sm:p-10">
+            <h2 className="text-v2-h3 text-agria-graphite">{service.how.title}</h2>
+            <ol className="mt-6 space-y-5">
+              {service.how.steps.map((step, i) => (
+                <li key={step.title} className="flex gap-4">
+                  <span className="mt-1 font-agria-mono text-xs text-agria-green-dark">{String(i + 1).padStart(2, '0')}</span>
+                  <span>
+                    <span className="block text-lg font-medium leading-snug text-agria-graphite">{step.title}</span>
+                    <span className="mt-1 block text-base text-agria-grey">{step.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Wrap>
+      </Section>
+      <Faq title={common.faqTitle} items={faq} />
+    </>
+  );
+}
+
+export default function ServicePage({ params }) {
+  const service = getService(params.slug);
+  if (!service) notFound();
+  const path = servicePath(service.slug);
+  const crumbs = [
+    { name: labels.home, path: '/' },
+    { name: index.servicesLabel.charAt(0) + index.servicesLabel.slice(1).toLowerCase(), path: '/servizi' },
+    { name: service.title, path },
+  ];
+  const faq = service.faq.filter(ready);
+  const project = service.project ? getProjectByKey(service.project) : null;
+  const isCare = service.key === care.key;
+  const levels = service.levels ? service.levels.items.filter(ready) : [];
+
+  return (
+    <>
+      <JsonLd
+        data={graph([
+          webPageNode({ ...service.meta, path, extra: { dateModified: service.updated } }),
+          breadcrumbNode(crumbs),
+          serviceNode({ name: service.title, description: service.meta.description, path, serviceType: service.title, audience: AUDIENCE }),
+          faq.length ? faqNode(faq, path) : null,
+        ])}
+      />
+      <FormDefaults goal={service.goal} />
+      {isCare ? (
+        <CarePage service={service} path={path} crumbs={crumbs} />
+      ) : (
+        <>
+          <PageHero crumbs={crumbs} label={service.label} h1={service.hero.h1} sub={service.hero.sub}>
+            <HeroButtons cta={service.key} path={path} goal={service.goal} />
+          </PageHero>
+          <DirectAnswer {...service.answer} />
+
+          <Section aria-labelledby="per-chi">
+            <Wrap>
+              <SectionHead title={common.audienceTitle} id="per-chi" />
+              <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {service.audience.map((item, i) => (
+                  <li key={item.sector} data-reveal style={stagger(i)} className="v2-tile !p-5">
+                    <Label as="h3" className="!text-agria-green-dark">
+                      {item.sector}
+                    </Label>
+                    <p className="mt-4 text-base leading-relaxed text-agria-graphite">{item.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </Wrap>
+          </Section>
+
+          {levels.length > 0 && (
+            <Section aria-labelledby="livelli">
+              <Wrap>
+                <SectionHead title={service.levels.title} id="livelli" />
+                <ol className={`grid gap-3 ${levels.length > 1 ? 'md:grid-cols-3' : ''}`}>
+                  {levels.map((level, i) => (
+                    <li key={level.label} data-reveal style={stagger(i)} className="v2-panel flex flex-col p-6 sm:p-7">
+                      <div className="flex items-center justify-between gap-3">
+                        <Label>{level.label}</Label>
+                        <span className="font-agria-mono text-xs text-agria-green-dark">{String(i + 1).padStart(2, '0')}</span>
+                      </div>
+                      <h3 className="mt-8 text-xl font-medium leading-snug text-agria-graphite">{level.title}</h3>
+                      <p className="mt-3 text-base leading-relaxed text-agria-grey">{level.text}</p>
+                    </li>
+                  ))}
+                </ol>
+                {service.levels.note && (
+                  <p data-reveal className="mt-4 rounded-v2-tile border border-agria-border px-5 py-4 text-base text-agria-graphite">
+                    {service.levels.note}
+                  </p>
+                )}
+              </Wrap>
+            </Section>
+          )}
+
+          {service.workOn && (
+            <Section aria-labelledby="su-cosa">
+              <Wrap>
+                <SectionHead title={service.workOn.title} id="su-cosa" />
+                <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {service.workOn.items.map((item, i) => (
+                    <li key={item.title} data-reveal style={stagger(i)} className="v2-tile !p-5">
+                      <IconBox name={item.icon} />
+                      <h3 className="mt-6 text-lg font-medium leading-snug text-agria-graphite">{item.title}</h3>
+                      <p className="mt-2 text-[0.9375rem] leading-relaxed text-agria-grey">{item.text}</p>
+                    </li>
+                  ))}
+                </ul>
+              </Wrap>
+            </Section>
+          )}
+
+          {service.cases && (
+            <Section aria-labelledby="casi">
+              <Wrap>
+                <SectionHead title={service.cases.title} id="casi" />
+                <ul className="grid gap-3 md:grid-cols-3">
+                  {service.cases.items.map((item, i) => (
+                    <li key={item.title} data-reveal style={stagger(i)} className="v2-card flex flex-col">
+                      <h3 className="text-xl font-medium leading-snug text-agria-graphite">{item.title}</h3>
+                      <p className="mt-3 text-base leading-relaxed text-agria-grey">{item.text}</p>
+                      {item.link && (
+                        <TextLink href={item.link.href} className="mt-auto pt-5">
+                          {item.link.label}
+                        </TextLink>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </Wrap>
+            </Section>
+          )}
+
+          {(service.addons?.items?.length > 0 || service.box) && (
+            <Section aria-labelledby="aggiunte">
+              <Wrap className={`grid gap-4 ${service.box ? 'lg:grid-cols-2' : ''}`}>
+                {service.addons?.items?.length > 0 && (
+                  <div data-reveal className="v2-panel p-6 sm:p-10">
+                    <h2 id="aggiunte" className="text-v2-h3 text-agria-graphite">
+                      {common.addonsTitle}
+                    </h2>
+                    <CheckList items={service.addons.items} className="mt-6" />
+                  </div>
+                )}
+                {service.box && (
+                  <div data-reveal className="rounded-v2-panel bg-agria-ink p-6 sm:p-10">
+                    <h2 className="text-v2-h3 text-agria-white">{service.box.title}</h2>
+                    <CheckList items={service.box.items} dark className="mt-6" />
+                  </div>
+                )}
+              </Wrap>
+            </Section>
+          )}
+
+          <Section aria-labelledby="come-lavoriamo">
+            <Wrap>
+              <SectionHead title={common.process.title} id="come-lavoriamo" />
+              <StepsRow items={common.process.steps} />
+              <div data-reveal className="mt-4 grid gap-6 rounded-v2-panel border border-agria-border p-6 sm:p-8 lg:grid-cols-[1fr_2fr]">
+                <h3 className="text-v2-h3 text-agria-graphite">{common.facts.title}</h3>
+                <div>
+                  <CheckList items={common.facts.items} className="sm:columns-2 sm:gap-8 [&>li]:break-inside-avoid" />
+                  {service.training && (
+                    <p className="mt-6 flex flex-wrap items-center gap-3 border-t border-agria-border pt-5 text-base text-agria-graphite">
+                      <Label as="span">{common.trainingLabel}</Label>
+                      {service.training}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </Wrap>
+          </Section>
+
+          <Section aria-labelledby="care">
+            <Wrap>
+              <div data-reveal className="flex flex-col gap-6 rounded-v2-panel bg-agria-ink p-6 text-agria-white sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+                <div className="max-w-[52rem]">
+                  <Label id="care" className="!text-agria-green-bright">
+                    {service.care.label}
+                  </Label>
+                  <p className="mt-4 text-lg leading-relaxed text-agria-white/85 sm:text-xl">{service.care.text}</p>
+                </div>
+                <a href={servicePath(care.slug)} className="v2-btn v2-btn-primary shrink-0 self-start lg:self-auto">
+                  {common.careLink}
+                  <span aria-hidden="true" className="v2-arrow">→</span>
+                </a>
+              </div>
+            </Wrap>
+          </Section>
+
+          {project && (
+            <Section aria-labelledby="progetto">
+              <Wrap>
+                <SectionHead label={projectLabels.eyebrow} title={service.projectNote?.title || common.projectTitle} text={service.projectNote?.text} id="progetto">
+                  {service.projectNote?.link && (
+                    <TextLink href={service.projectNote.link.href} external className="mt-4">
+                      {service.projectNote.link.label}
+                    </TextLink>
+                  )}
+                </SectionHead>
+                <ProjectCard project={project} />
+                {service.projectNote?.showFacts && <Facts project={project} />}
+              </Wrap>
+            </Section>
+          )}
+
+          <Faq title={common.faqTitle} items={faq} />
+        </>
+      )}
+      <CtaFinal path={path} cta={`${service.key}-finale`} goal={service.goal} />
+    </>
+  );
+}

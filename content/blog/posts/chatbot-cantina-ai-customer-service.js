@@ -17,7 +17,7 @@ const post = {
     relatedSlugs: ['agriturismo-booking-online-prenotazioni'],
     relatedLinks: [
       { href: '/soluzioni/assistente-ai', label: 'Soluzione: Assistente AI per le richieste' },
-      { href: '/servizi/digital-automation', label: 'Servizio: Digital Automation' },
+      { href: '/servizi/chatbot-e-integrazioni-ai', label: 'Servizio: Chatbot e integrazioni AI' },
       { href: '/settori/cantine', label: 'Settore Cantine' },
     ],
     body: [
@@ -157,7 +157,7 @@ const post = {
         h2: 'Da dove iniziare',
         paragraphs: [
           'Non serve partire con tutti i casi d’uso insieme: **il modo più sicuro è scegliere quello che risolve il problema più urgente oggi** — spesso la qualificazione dei primi contatti o l’assistenza post-acquisto — e allargare da lì, man mano che il team verifica cosa funziona davvero nella pratica quotidiana.',
-          'Quando ha senso, un sistema come questo è una componente di quello che costruiamo con Digital Automation: bozze pronte per le domande ricorrenti, collegate al catalogo e ai processi reali della cantina, e riviste da chi risponde prima dell’invio. [Scoprite Digital Automation →](/servizi/digital-automation)',
+          'Quando ha senso, un sistema come questo è una componente di quello che costruiamo con Digital Automation: bozze pronte per le domande ricorrenti, collegate al catalogo e ai processi reali della cantina, e riviste da chi risponde prima dell’invio. [Scoprite Digital Automation →](/servizi/chatbot-e-integrazioni-ai)',
         ],
       },
     ],

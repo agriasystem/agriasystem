@@ -24,7 +24,6 @@ const VERCEL_LOG_RETENTION = '1 giorno';
 const RESEND_REGION = 'Irlanda (eu-west-1)';
 
 const GOOGLE_PRIVACY = 'https://policies.google.com/privacy';
-const GA_COOKIES = 'https://support.google.com/analytics/answer/11397207';
 const GARANTE = 'https://www.garanteprivacy.it';
 
 export const legalPages = {
@@ -34,8 +33,9 @@ export const legalPages = {
       description: 'Come Agria System tratta i dati di chi visita il sito, di chi ci scrive e delle aziende che contattiamo noi: finalità, fornitori, conservazione e diritti.',
       path: '/privacy-policy',
     },
-    // primo contatto, pagina della promo, netcup
-    updated: '2026-12-16',
+    // rifacimento 2027 (Prompt 38, punto 10): escono Google Analytics 4 e HubSpot, entra Vercel Web
+    // Analytics, il modulo scrive su Agria Commercial. Data di pubblicazione: va allineata al giorno del deploy.
+    updated: '2026-12-30',
     title: 'Privacy policy',
     lead: 'Come trattiamo i dati di chi visita il sito, di chi ci contatta e delle aziende che contattiamo noi, ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR).',
     sections: [
@@ -52,21 +52,21 @@ export const legalPages = {
         list: ['indirizzo IP', 'tipo di browser e di dispositivo', 'pagina richiesta', 'data e ora'],
         after: [
           '**Dati sulla velocità delle pagine.** Vercel Speed Insights misura quanto velocemente si carica ogni pagina, insieme al tipo di browser, di dispositivo e di connessione e al paese. Le misure sono anonime: Speed Insights non usa cookie né altre memorie del browser e non assegna un identificativo a chi visita (si veda il punto 5).',
-          '**Dati statistici, solo con il vostro consenso.** Se accettate le statistiche nell\'avviso sui cookie, Google Analytics 4 raccoglie dati di utilizzo del sito: pagine visitate, provenienza della visita, tipo di dispositivo e di browser, area geografica approssimativa, interazioni come lo scorrimento, i clic verso altri siti e l\'invio del modulo contatti. I dati sono associati a un identificativo casuale del browser, non al vostro nome. Agli eventi non inviamo mai nome, email, telefono, azienda, testo del messaggio o altri dati del modulo: per una richiesta inviata registriamo solo il tipo di richiesta e l\'area di servizio scelta. Non usiamo strumenti di profilazione o pubblicità.',
-          '**Dati inviati con il modulo contatti.** Sono i dati che inserite nel modulo, più alcune informazioni tecniche:',
+          '**Dati statistici aggregati.** Vercel Web Analytics conta le visite alle pagine e l\'uso di alcuni bottoni (modulo, WhatsApp, telefono), insieme alla provenienza della visita, al tipo di browser e di dispositivo e al paese. Le statistiche sono aggregate: Web Analytics non usa cookie né altre memorie del browser e non assegna a chi visita un identificativo persistente (si veda il punto 5). Agli eventi non inviamo mai nome, email, telefono, azienda, testo del messaggio o altri dati del modulo: registriamo solo quale bottone è stato usato e in quale pagina. Non usiamo strumenti di profilazione o pubblicità.',
+          '**Dati inviati con il modulo contatti.** Sono i dati che inserite nel modulo, più alcune informazioni tecniche. Li riceve Agria Commercial, il nostro gestionale commerciale interno (si veda il punto 5):',
         ],
         list2: [
           'nome e cognome',
           'email e telefono',
           'azienda e settore',
           'servizio di interesse, tempistica e messaggio',
-          'tipo di richiesta (informazioni o videocall)',
+          'come preferite essere ricontattati (telefonata o email)',
           'consenso al trattamento, con il testo accettato',
-          'pagina di provenienza e indirizzo IP',
+          'pagina di provenienza, bottone da cui avete aperto il modulo e indirizzo IP',
         ],
         after2: [
           '**Dati di sicurezza del modulo.** Alla prima interazione con il riquadro del modulo contatti, il servizio Google reCAPTCHA raccoglie dati tecnici del dispositivo e di interazione con la pagina, per distinguere le persone dai sistemi automatici (si veda il punto 5).',
-          '**Dati che ci inviate per altri canali.** Email, telefonate e messaggi WhatsApp contengono i dati che scegliete di condividere. Se prenotate una videocall, i dati che inserite nel calendario (nome, email, orario scelto) sono raccolti tramite HubSpot.',
+          '**Dati che ci inviate per altri canali.** Email, telefonate e messaggi WhatsApp contengono i dati che scegliete di condividere.',
           '**Dati delle aziende che contattiamo per prime.** Lavoriamo con strutture ricettive, ristoranti, cantine e frantoi, e a volte siamo noi a scrivere per primi. Troviamo le aziende su Google Maps e leggiamo i dati da fonti pubbliche: il nome dell\'azienda, il numero di telefono e un indirizzo email pubblicati sul suo sito, di preferenza quello generico (come info@). Se l\'azienda non ha un sito, leggiamo nome e telefono dalla sua scheda pubblica su Google Maps. Se poi parliamo al telefono, registriamo il nome e il ruolo di chi ci risponde. Non acquistiamo elenchi di indirizzi.',
           '**Dati della pagina della promo.** Il link alla promo del mese che vi mandiamo contiene un codice personale, legato alla vostra azienda: nell\'indirizzo non compaiono nomi né recapiti. Se la pagina resta aperta e visibile per qualche secondo, registriamo che l\'azienda l\'ha visitata, con il giorno, l\'ora e il numero di visite. Se premete "Mi interessa, ricontattatemi", registriamo la richiesta e vi ricontattiamo. La pagina non usa cookie. Chi la apre senza codice non viene registrato.',
         ],
@@ -81,7 +81,7 @@ export const legalPages = {
           `**Inviare materiale a chi ce lo chiede**: una presentazione o una prima analisi, a chi durante la telefonata ci chiede di riceverla. Base giuridica: il vostro consenso (art. 6, par. 1, lett. a GDPR), raccolto durante la telefonata e registrato nel CRM con la data, il nome di chi ce l'ha chiesto e che cosa ha accettato di ricevere. Il consenso è revocabile in qualsiasi momento.`,
           '**Proteggere il sito e il modulo** da abusi e invii automatici, con reCAPTCHA, un limite alle richieste per indirizzo IP e i registri tecnici. Base giuridica: legittimo interesse alla sicurezza (art. 6, par. 1, lett. f).',
           '**Misurare la velocità del sito** e migliorare le pagine più lente, con misure anonime di Vercel Speed Insights. Base giuridica: legittimo interesse a offrire un sito veloce (art. 6, par. 1, lett. f).',
-          '**Statistiche aggregate** sull\'uso del sito, per capire quali pagine e contenuti funzionano e migliorarli, con Google Analytics 4. Base giuridica: consenso (art. 6, par. 1, lett. a GDPR), espresso nell\'avviso sui cookie e revocabile in qualsiasi momento da "Preferenze cookie", senza conseguenze sulla navigazione. Senza consenso Google Analytics non viene caricato.',
+          '**Statistiche aggregate** sull\'uso del sito, per capire quali pagine e contenuti funzionano e migliorarli, con Vercel Web Analytics, senza cookie e senza profilazione. Base giuridica: legittimo interesse a migliorare il sito (art. 6, par. 1, lett. f).',
           '**Adempiere a obblighi di legge**, per esempio fiscali, se nasce un rapporto commerciale. Base giuridica: obbligo legale (art. 6, par. 1, lett. c).',
         ],
         after: ['Non inviamo newsletter e non cediamo i dati a terzi per finalità di marketing. Oltre al primo contatto descritto sopra, non inviamo comunicazioni promozionali a chi non ce le ha chieste.'],
@@ -99,12 +99,11 @@ export const legalPages = {
         list: [
           `**Vercel Inc.** (Stati Uniti): ospita il sito. Le funzioni che ricevono il modulo contatti girano a ${VERCEL_FUNCTIONS_REGION}; le pagine sono distribuite dalla rete di Vercel dal nodo più vicino al visitatore, che può trovarsi anche fuori dall'Unione europea. Tratta dati di navigazione e, per il tempo dell'invio, i dati del modulo.`,
           '**Vercel Speed Insights** (Vercel Inc.): misura quanto velocemente si caricano le pagine per chi le visita, così possiamo migliorarle. Registra la pagina, i tempi di caricamento, il tipo di browser, di dispositivo e di connessione e il paese, in forma anonima: non usa cookie né altre memorie del browser e non raccoglie dati che identificano chi visita.',
-          '**HubSpot** (HubSpot, Inc. e HubSpot Ireland Ltd.): CRM e ricezione del modulo, in cui registriamo contatti, aziende e richieste; il nostro account è ospitato nel data center europeo di HubSpot (eu1). Gestisce anche il calendario delle videocall.',
+          '**Vercel Web Analytics** (Vercel Inc.): statistiche aggregate sulle visite e sull\'uso dei bottoni di contatto. Registra la pagina, la provenienza della visita, il tipo di browser e di dispositivo e il paese: non usa cookie né altre memorie del browser e non usa identificativi persistenti.',
           `**Google** (Google Ireland Limited e Google LLC): servizio reCAPTCHA per la sicurezza del modulo, secondo la [privacy policy di Google](${GOOGLE_PRIVACY}).`,
-          `**Google Analytics 4** (Google Ireland Limited e Google LLC): statistiche di utilizzo del sito, solo dopo il vostro consenso. Le funzioni pubblicitarie non sono attive (consenso agli annunci sempre negato).`,
           '**Google Workspace** (Google Ireland Limited): posta elettronica professionale. Ospita le caselle @agriasystem.com, in cui riceviamo le email che ci inviate e le notifiche interne con i dati di ogni nuova richiesta dal modulo, e da cui partono le email di primo contatto descritte al punto 3.',
           '**Google Maps Platform** (Google Ireland Limited e Google LLC): la usiamo per trovare le aziende dei nostri settori. Dal servizio conserviamo solo l\'identificativo del luogo; nome, telefono ed email li leggiamo dal sito dell\'azienda oppure, se non ha un sito, nome e telefono dalla sua scheda pubblica.',
-          '**netcup GmbH** (Germania): ospita, in Europa, il server del programma con cui gestiamo le aziende contattate, le richieste dal modulo e i dati della pagina della promo.',
+          '**netcup GmbH** (Karlsruhe, Germania): ospita, in un data center nell\'Unione europea, il server di Agria Commercial, il nostro gestionale commerciale interno. Lì arrivano le richieste inviate dal modulo contatti, e lì gestiamo le aziende contattate e i dati della pagina della promo.',
           `**Resend** (Resend, Inc., Stati Uniti): invio delle email interne con cui il team riceve ogni nuova richiesta, dalla regione ${RESEND_REGION}.`,
           '**Unsplash** (Unsplash Inc.): distribuisce alcune fotografie del sito e, per consegnarle, riceve l\'indirizzo IP e i dati tecnici del browser.',
         ],
@@ -115,7 +114,7 @@ export const legalPages = {
       {
         h2: '6. Trasferimenti fuori dall\'Unione europea',
         paragraphs: [
-          'Vercel e Resend hanno sede negli Stati Uniti; HubSpot e Google appartengono a gruppi statunitensi. Anche quando i dati sono trattati in data center europei (funzioni di Vercel in Germania, invii di Resend in Irlanda, posta di Google Workspace, account HubSpot nel data center UE), come anche per le statistiche di Google Analytics e le misure di Vercel Speed Insights, questi fornitori possono accedervi dagli Stati Uniti, e la rete di distribuzione di Vercel può servire le pagine da nodi fuori dall\'Unione europea.',
+          'Vercel e Resend hanno sede negli Stati Uniti; Google appartiene a un gruppo statunitense. Anche quando i dati sono trattati in data center europei (funzioni di Vercel in Germania, invii di Resend in Irlanda, posta di Google Workspace), come anche per le statistiche di Vercel Web Analytics e le misure di Vercel Speed Insights, questi fornitori possono accedervi dagli Stati Uniti, e la rete di distribuzione di Vercel può servire le pagine da nodi fuori dall\'Unione europea.',
           'Questi trasferimenti avvengono sulla base della decisione di adeguatezza della Commissione europea sul Data Privacy Framework UE-USA, per i fornitori certificati, oppure delle clausole contrattuali standard approvate dalla Commissione.',
         ],
       },
@@ -129,14 +128,13 @@ export const legalPages = {
           '**Clienti**: per la durata del rapporto e, dopo, per i termini previsti dalla legge (per la documentazione contabile e fiscale, di norma 10 anni).',
           '**Email interne di notifica**: con gli stessi tempi della richiesta a cui si riferiscono.',
           '**Indirizzo IP per il limite alle richieste**: solo in memoria, per 10 minuti.',
-          '**Dati statistici di Google Analytics**: per il periodo di conservazione impostato nella proprietà Google Analytics, al massimo 14 mesi; i cookie di Google Analytics nel browser durano fino a 2 anni, secondo la documentazione di Google, e vengono rimossi se revocate il consenso.',
           `**Registri tecnici del sito** (log di Vercel): ${VERCEL_LOG_RETENTION}.`,
         ],
       },
       {
         h2: '8. I vostri diritti',
         paragraphs: [
-          `Potete chiedere in qualsiasi momento l'accesso ai vostri dati, la rettifica, la cancellazione, la limitazione del trattamento e la portabilità, e opporvi ai trattamenti basati sul legittimo interesse (articoli 15-21 GDPR). Basta scrivere a ${MAIL}: rispondiamo entro un mese. Il consenso alle statistiche si revoca da "Preferenze cookie" in fondo a ogni pagina. Per non ricevere più nostre email basta usare il link di rimozione in fondo al messaggio o rispondere "rimuovi"; se vi abbiamo chiamato, potete dirlo anche al telefono. Vi mettiamo nell'elenco di esclusione e non vi ricontattiamo.`,
+          `Potete chiedere in qualsiasi momento l'accesso ai vostri dati, la rettifica, la cancellazione, la limitazione del trattamento e la portabilità, e opporvi ai trattamenti basati sul legittimo interesse (articoli 15-21 GDPR). Basta scrivere a ${MAIL}: rispondiamo entro un mese. Per non ricevere più nostre email basta usare il link di rimozione in fondo al messaggio o rispondere "rimuovi"; se vi abbiamo chiamato, potete dirlo anche al telefono. Vi mettiamo nell'elenco di esclusione e non vi ricontattiamo.`,
           `Se ritenete che il trattamento violi il GDPR, potete proporre reclamo al [Garante per la protezione dei dati personali](${GARANTE}).`,
         ],
       },
@@ -157,27 +155,26 @@ export const legalPages = {
   cookie: {
     meta: {
       title: 'Cookie policy | Agria System',
-      description: 'Cookie e memorie del browser usati dal sito di Agria System: strumenti tecnici necessari e statistiche di Google Analytics 4, solo con consenso.',
+      description: 'Cookie e memorie del browser nel sito di Agria System: nessun cookie statistico o di profilazione, solo Google reCAPTCHA per la sicurezza del modulo contatti.',
       path: '/cookie-policy',
     },
-    // ultimo cambiamento del testo: 2f51ed6 ("si veda la privacy policy")
-    updated: '2026-10-10',
+    // rifacimento 2027 (Prompt 38, punto 10): escono Google Analytics 4, l'avviso sui cookie, l'assistente e
+    // il calendario di HubSpot. Data di pubblicazione: va allineata al giorno del deploy.
+    updated: '2026-12-30',
     title: 'Cookie policy',
-    lead: 'Strumenti tecnici necessari al funzionamento del sito e, solo con il vostro consenso, statistiche di utilizzo. Nessuna pubblicità, nessuna profilazione.',
+    lead: 'Solo strumenti tecnici necessari. Nessun cookie statistico, nessuna pubblicità, nessuna profilazione.',
     sections: [
       {
         h2: '1. Cosa sono',
         paragraphs: [
-          'I cookie e le memorie del browser (localStorage e sessionStorage) sono piccoli dati che un sito salva sul vostro dispositivo. Possono servire al funzionamento del sito (tecnici) oppure a misurare le visite (statistici). Questo sito usa strumenti tecnici e, solo con il vostro consenso, strumenti statistici; nessuno strumento di profilazione o pubblicitario.',
+          'I cookie e le memorie del browser (localStorage e sessionStorage) sono piccoli dati che un sito salva sul vostro dispositivo. Possono servire al funzionamento del sito (tecnici) oppure a misurare le visite (statistici). Questo sito usa solo strumenti tecnici necessari: nessun cookie statistico, nessuno strumento di profilazione o pubblicitario.',
         ],
       },
       {
         h2: '2. Strumenti tecnici del sito',
-        list: [
-          '**Scelta sulle statistiche**: la memoria **analytics_consent** (localStorage) conserva la vostra scelta (accettate o rifiutate) finché non la cambiate da "Preferenze cookie" o non cancellate i dati del sito dal browser.',
-          '**Assistente**: la memoria di sessione (sessionStorage) ricorda se il pannello dell\'assistente è aperto; si cancella chiudendo la scheda o la finestra.',
+        paragraphs: [
+          'Per funzionare, il sito non salva cookie propri né altre memorie nel browser. Per questo non trovate un avviso sui cookie: non c\'è una scelta da fare.',
         ],
-        after: ['Sono necessari al funzionamento del sito e non richiedono consenso.'],
       },
       {
         h2: '3. Sicurezza del modulo contatti: Google reCAPTCHA',
@@ -189,24 +186,19 @@ export const legalPages = {
         h2: '4. Contenuti e pagine di terze parti',
         list: [
           '**Fotografie Unsplash**: il caricamento delle foto trasmette a Unsplash l\'indirizzo IP e i dati tecnici del browser, necessari a consegnare l\'immagine.',
-          '**Calendario delle videocall**: se scegliete di fissare una videocall, si apre la pagina di prenotazione di HubSpot, che usa i propri cookie.',
           '**WhatsApp e Google Maps**: si aprono solo se cliccate i rispettivi collegamenti, con le condizioni dei rispettivi servizi.',
         ],
       },
       {
-        h2: '5. Strumenti statistici facoltativi: Google Analytics 4',
+        h2: '5. Statistiche senza cookie',
         paragraphs: [
-          'Con il vostro consenso usiamo Google Analytics 4 (Google Ireland Limited e Google LLC) per statistiche aggregate sull\'uso del sito: pagine visitate, provenienza, dispositivo, area geografica approssimativa e interazioni come lo scorrimento, i clic verso altri siti e l\'invio del modulo contatti. Nessun dato del modulo (nome, email, telefono, azienda, messaggio) viene inviato a Google Analytics.',
-          '**Quando si attiva**: solo dopo che avete scelto "Accetta statistiche". Prima della scelta, o se rifiutate, il codice di Google Analytics non viene caricato e non parte alcuna richiesta verso Google.',
-          `**Cookie**: **_ga** e **_ga_<ID>**, che distinguono i browser con un identificativo casuale; durano fino a 2 anni, secondo la [documentazione di Google](${GA_COOKIES}). Le funzioni pubblicitarie restano disattivate.`,
-          '**Base giuridica**: consenso. I dati possono essere trasferiti negli Stati Uniti, sulla base del Data Privacy Framework UE-USA o delle clausole contrattuali standard (si veda la [privacy policy](/privacy-policy)).',
-          '**Revoca**: da "Preferenze cookie" scegliete "Rifiuta": gli invii si fermano subito e i cookie di Google Analytics vengono rimossi dal browser. Pixel pubblicitari e cookie di profilazione non sono usati.',
+          'Per le statistiche aggregate sulle visite usiamo Vercel Web Analytics e, per la velocità delle pagine, Vercel Speed Insights. Nessuno dei due usa cookie o altre memorie del browser, e nessuno dei due assegna un identificativo persistente a chi visita. I dettagli sono nella [privacy policy](/privacy-policy). Pixel pubblicitari e cookie di profilazione non sono usati.',
         ],
       },
       {
-        h2: '6. Come gestire le preferenze',
+        h2: '6. Come gestire i cookie',
         paragraphs: [
-          'Potete cambiare la scelta sulle statistiche in qualsiasi momento dal collegamento "Preferenze cookie" in fondo a ogni pagina, e cancellare cookie e memorie dalle impostazioni del browser.',
+          'Potete cancellare o bloccare cookie e memorie in qualsiasi momento dalle impostazioni del browser.',
           `Titolare: ${CONTROLLER}. Contatti: ${MAIL}. Maggiori informazioni nella [privacy policy](/privacy-policy).`,
         ],
       },
