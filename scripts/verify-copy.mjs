@@ -9,6 +9,8 @@
 //  - Le occorrenze legittime si dichiarano in scripts/verify-copy.exceptions.json
 //    con percorso, termine, un frammento del testo e il motivo; non contano
 //    come errori né come avvisi, ma vengono elencate.
+//  Con uno o più percorsi come argomento controlla solo quelli, per esempio
+//  npm run verify:copy -- docs/rifacimento/fase-a-testi-v1.md
 //  Non è legato alla build.
 // =====================================================================
 
@@ -36,6 +38,15 @@ const ERRORS = [
   { term: 'il nostro staff', pattern: /\bil\s+nostro\s+staff\b/gi },
   { term: 'nessun impegno', pattern: /\bnessun\s+impegno\b/gi },
   { term: 'preventivo gratuito', pattern: /\bpreventiv[oi]\s+gratuit[oi]\b/gi },
+  // Prompt 38
+  { term: 'technology company', pattern: /\btechnology\s+compan(?:y|ies)\b/gi },
+  { term: 'Product & AI Engineering Company', pattern: /\bproduct\s*(?:&|and|e)\s*AI\s+engineering\s+company\b/gi },
+  { term: 'Architecture Audit', pattern: /\barchitecture\s+audit\b/gi },
+  { term: 'RAG', pattern: /\bRAG\b/g },
+  { term: 'Human-in-the-Loop', pattern: /\bhuman[\s-]in[\s-]the[\s-]loop\b/gi },
+  { term: 'lock-in', pattern: /\block[\s-]?in\b/gi },
+  { term: 'Agriturismo di fantasia', pattern: /\bagriturismo\s+di\s+fantasia\b/gi },
+  { term: 'Giulia Esempio', pattern: /\bGiulia\s+Esempio\b/gi },
 ];
 const WARNINGS = [
   { term: 'agenzia', pattern: /\bagenzi[ae]\b/gi },
@@ -76,7 +87,12 @@ function loadExceptions() {
 const exceptions = loadExceptions();
 const found = { error: [], warning: [], excepted: [] };
 
-for (const file of SCAN_DIRS.flatMap((d) => files(join(ROOT, d)))) {
+const targets = process.argv.slice(2);
+const scanned = targets.length
+  ? targets.flatMap((t) => (statSync(join(ROOT, t)).isDirectory() ? files(join(ROOT, t)) : [join(ROOT, t)]))
+  : SCAN_DIRS.flatMap((d) => files(join(ROOT, d)));
+
+for (const file of scanned) {
   // percorsi con / anche su Windows, come nel file delle eccezioni
   const path = relative(ROOT, file).split(sep).join('/');
   const lines = readFileSync(file, 'utf8').split('\n');
@@ -115,7 +131,8 @@ if (found.excepted.length) {
   for (const hit of found.excepted) console.log(`  ${hit.path}:${hit.line}  «${hit.term}» — ${hit.reason}`);
   console.log('');
 }
-const unused = exceptions.filter((e) => !e.used);
+// con percorsi scelti a mano le eccezioni degli altri file non possono corrispondere
+const unused = targets.length ? [] : exceptions.filter((e) => !e.used);
 if (unused.length) {
   console.log(`Eccezioni senza corrispondenza (da togliere dal file): ${unused.length}`);
   for (const e of unused) console.log(`  ${e.path}  «${e.term}»  "${e.context}"`);
