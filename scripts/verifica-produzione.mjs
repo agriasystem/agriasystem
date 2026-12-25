@@ -218,7 +218,8 @@ check('Nessuna traccia di Google Analytics, avviso sui cookie o HubSpot nelle pa
 // Statistiche: Vercel Web Analytics sul sito. Il componente inserisce lo script
 // dal browser: si cerca il file JavaScript del layout che lo contiene, e si
 // controlla che ogni pagina lo carichi (e che /promo non lo carichi, più sotto).
-const scriptsOf = (html) => [...html.matchAll(/<script[^>]*src="([^"]+\.js)"/g)].map((m) => m[1]);
+// Su Vercel gli indirizzi dei file hanno in coda ?dpl=<deploy>: non fa parte del nome.
+const scriptsOf = (html) => [...html.matchAll(/<script[^>]*src="([^"?]+\.js)(?:\?[^"]*)?"/g)].map((m) => m[1]);
 const analyticsChunks = [];
 for (const src of scriptsOf(pages.get('/'))) {
   const res = await get(src);
