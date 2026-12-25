@@ -1,5 +1,5 @@
 ﻿<#
-  Pubblica i testi del sito in un solo lancio (Lotti 1-4, 25 dicembre 2026).
+  Pubblica i testi del sito in un solo lancio (dal 25 dicembre 2026).
 
     powershell -NoProfile -ExecutionPolicy Bypass -File C:\dev\agriasystem\scripts\pubblica.ps1
 
@@ -35,10 +35,11 @@ $Canonico = 'https://agriasystem.com'
 $Sito = $Sito.TrimEnd('/')
 $Porta = 3100
 $Locale = "http://localhost:$Porta"
-$Ramo = 'testi-2027'
+$Ramo = 'rifare-il-sito'
 $Percorsi = 'app', 'components', 'content', 'lib', 'public', 'scripts'
-# frase presente solo nella nuova versione
-$Segnale = 'I siti e le piattaforme che abbiamo realizzato'
+# pagina e frase presenti solo nella nuova versione
+$PaginaSegnale = '/soluzioni/rifare-il-sito'
+$Segnale = 'Come rifare il sito senza perdere il posizionamento su Google'
 $Server = $null
 
 Set-Location (Split-Path -Parent $PSScriptRoot)
@@ -114,7 +115,7 @@ if (-not $SoloVerifica) {
   git add -A -- $Percorsi
   git diff --cached --quiet
   if ($LASTEXITCODE -ne 0) {
-    git commit -m 'feat(agria): riscrittura completa dei testi del sito' -m 'Home, Settori, Servizi, Soluzioni, Progetti, Su di noi e Contatti; title, description, llms.txt e dati strutturati aggiornati.'
+    git commit -m 'feat(agria): soluzione «Rifare il sito» e voce nel modulo'
     if ($LASTEXITCODE -ne 0) { Fermati 6 'il commit non è riuscito.' }
   }
   git push -u origin $Ramo
@@ -131,7 +132,7 @@ if (-not $SoloVerifica) {
 Passo 7 "attesa della nuova versione su $Sito"
 $Online = $false
 for ($i = 0; $i -lt 60 -and -not $Online; $i++) {
-  $Online = (Pagina "$Sito/progetti").Contains($Segnale)
+  $Online = (Pagina "$Sito$PaginaSegnale").Contains($Segnale)
   if (-not $Online) { Write-Host '.' -NoNewline; Start-Sleep -Seconds 10 }
 }
 Write-Host ''

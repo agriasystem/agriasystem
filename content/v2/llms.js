@@ -52,6 +52,7 @@ ${DISAMBIGUATION}
 
 ## Soluzioni
 - [Aumentare le prenotazioni dirette](${SITE}/soluzioni/prenotazioni-dirette): il sito porta al booking engine già in uso con un link o un widget, senza collegarsi al channel manager
+- [Rifare il sito senza perdere il posizionamento](${SITE}/soluzioni/rifare-il-sito): restyling con nuova grafica, testi rivisti e reindirizzamenti dalle vecchie pagine alle nuove
 - [Vendere vino e olio online e ai ristoranti](${SITE}/soluzioni/vendita-online-e-horeca): un solo negozio Shopify per i privati e per i professionisti, con un listino riservato
 - [Rispondere ai clienti a ogni ora](${SITE}/soluzioni/assistente-ai): prima risposta ai clienti sul sito o su WhatsApp, con passaggio a una persona
 - [Collegare il sito al gestionale](${SITE}/soluzioni/collegare-gestionale-e-sito): verifica preliminare e collegamento dei soli sistemi che lo permettono

@@ -33,6 +33,7 @@ export const contact = {
     '/servizi/seo-geo-aeo': 'SEO, GEO e AEO',
     '/servizi/agria-care': 'Agria Care',
     '/soluzioni/prenotazioni-dirette': 'prenotazioni dirette',
+    '/soluzioni/rifare-il-sito': 'rifare il sito',
     '/soluzioni/vendita-online-e-horeca': 'vendere vino e olio online',
     '/soluzioni/assistente-ai': 'assistente AI',
     '/soluzioni/collegare-gestionale-e-sito': 'collegare sito e gestionale',
