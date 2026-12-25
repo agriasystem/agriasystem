@@ -1,0 +1,181 @@
+{
+  "nota": "Prompt 39, Parte 6: rifacimento 2027. Confronto tra agriasystem.com a ec0e56a e la build locale di 57af1de (NEXT_PUBLIC_SITE_URL di produzione, su http://localhost:3100). Tutte le pagine della sitemap risultano nuove o modificate; le sei rimosse rispondono 301 verso i nuovi indirizzi.",
+  "commit": "57af1de",
+  "before": "https://agriasystem.com",
+  "after": "http://localhost:3100",
+  "changed": [
+    "/",
+    "/settori",
+    "/settori/cantine",
+    "/settori/frantoi",
+    "/settori/ristorazione",
+    "/servizi",
+    "/soluzioni/assistente-ai",
+    "/soluzioni/collegare-gestionale-e-sito",
+    "/progetti",
+    "/contatti",
+    "/blog",
+    "/blog/ecommerce-per-frantoi",
+    "/blog/software-per-agriturismi",
+    "/blog/software-per-cantine",
+    "/blog/siti-web-per-agriturismi",
+    "/blog/gestione-fiscale-ecommerce-vino-iva-fatturazione",
+    "/blog/siti-web-per-cantine",
+    "/blog/vendita-internazionale-vino-dtc-export-estero",
+    "/blog/agriturismo-booking-online-prenotazioni",
+    "/blog/degustazioni-cantina-trasformare-visite-vendite",
+    "/blog/ecommerce-vino-margini-vendita-diretta",
+    "/blog/storytelling-vino-marketing-vendite",
+    "/blog/chatbot-cantina-ai-customer-service",
+    "/blog/seo-locale-agroalimentare-google-maps",
+    "/privacy-policy",
+    "/cookie-policy",
+    "/termini-e-condizioni"
+  ],
+  "added": [
+    "/settori/strutture-ricettive",
+    "/servizi/sviluppo-siti-web",
+    "/servizi/sviluppo-ecommerce",
+    "/servizi/chatbot-e-integrazioni-ai",
+    "/servizi/gestionali-e-software",
+    "/servizi/seo-geo-aeo",
+    "/servizi/agria-care",
+    "/soluzioni/prenotazioni-dirette",
+    "/soluzioni/vendita-online-e-horeca",
+    "/soluzioni/da-excel-a-gestionale",
+    "/progetti/agriturismo-la-mora",
+    "/progetti/il-ristorantino-della-carne",
+    "/su-di-noi"
+  ],
+  "removed": [
+    "/servizi/digital-presence",
+    "/servizi/digital-commerce",
+    "/servizi/digital-automation",
+    "/soluzioni/gestione-richieste",
+    "/settori/hospitality",
+    "/azienda"
+  ],
+  "expect": {
+    "/": {
+      "page": "c9e29c61bc682e72cb935882b9cbc6f8e1afe5b9eec945101e1e0231418d23ed",
+      "site": "461426dea71f2dc1be10f9b81d4a685e2ff005ded5b340ccf8484aee79401072"
+    },
+    "/settori": {
+      "page": "cc9771633ca4c6e8621fe6dc239127c4049269af5b5805d24fe384c7b8482387"
+    },
+    "/settori/cantine": {
+      "page": "ff31b8668bdd0289f340fc42f1b85f2ed696cb3f392f03869c14864f00da821a"
+    },
+    "/settori/frantoi": {
+      "page": "006f40f0b34658e3766a6b51330b46c69af922e6a252857a49951aed60c662dd"
+    },
+    "/settori/ristorazione": {
+      "page": "8e789034db1d1184287a17500892528d05793c89c992771e532063a8f0154557"
+    },
+    "/servizi": {
+      "page": "27cfa4563baa1dcf68d1296e29b2554ee286e2822d160cc2016a302ce41edc30"
+    },
+    "/soluzioni/assistente-ai": {
+      "page": "10b74c17b6e9083686ad543513979aab3b18bfa0268f048317eb24075e4caf80"
+    },
+    "/soluzioni/collegare-gestionale-e-sito": {
+      "page": "a7bdba144e6185cae12be39941277ed2c0cbe882eec14a9cacc7a1d245bbe986"
+    },
+    "/progetti": {
+      "page": "b0b6e00371d3ee375e272e1e5cca63e7490e6b81826e157758c0a46e46c1c0b1"
+    },
+    "/contatti": {
+      "page": "13e09a4f57aa475736a39f6372aa9cab0f29f10c763e73c94ef66e3ecbf0539f"
+    },
+    "/blog": {
+      "page": "6f12f26f7f538a594be3ad5587a1066711466fe2f573102adabcddb708948a21"
+    },
+    "/blog/ecommerce-per-frantoi": {
+      "page": "287f0843ecd2403b4cb55c55dc518a6efa7f6b062c9c1a7b0ded8e6f60c6dd4a"
+    },
+    "/blog/software-per-agriturismi": {
+      "page": "fac1e04821287546eeea9f46ae6770112f85a7b304dd1a016505292983d12a80"
+    },
+    "/blog/software-per-cantine": {
+      "page": "be5c3863a20d093fcb25c8429732d604cc7186522197adf39eec7f8d4a09cc29"
+    },
+    "/blog/siti-web-per-agriturismi": {
+      "page": "8228e3e31e985ca76482ad5dab935c8cd6184d623aab1b735aa9062fb35d2508"
+    },
+    "/blog/gestione-fiscale-ecommerce-vino-iva-fatturazione": {
+      "page": "16d598219d541af87640c53e20b6860c116244d12b241a5c6fd2b9c7b1b6e6fe"
+    },
+    "/blog/siti-web-per-cantine": {
+      "page": "5655732bd480948fa2f0096637d7f95b09dff4d4dd6f94b579f2d062b7747a87"
+    },
+    "/blog/vendita-internazionale-vino-dtc-export-estero": {
+      "page": "8b85bd7c754439d16173095fd4beb3fefdc952da051294b7aba9745e5a611cc8"
+    },
+    "/blog/agriturismo-booking-online-prenotazioni": {
+      "page": "f682b9eaed70d86f1c2b8baee7bdf18fc37f4bbaadfee54ddc9d37e435746ac1"
+    },
+    "/blog/degustazioni-cantina-trasformare-visite-vendite": {
+      "page": "bef78973530cccaa4f1c26a23163993ba05e285510fb63471d9b389428927173"
+    },
+    "/blog/ecommerce-vino-margini-vendita-diretta": {
+      "page": "66f499028b2a5384a54810c8ce45e158ffcbe5532d2f859053ac1810269fc3ef"
+    },
+    "/blog/storytelling-vino-marketing-vendite": {
+      "page": "b273aa3c6075822b81ebb31bbf58101e5a9b73416f15a97aaefd547b3c1ec111"
+    },
+    "/blog/chatbot-cantina-ai-customer-service": {
+      "page": "d48380e59b572d5d0ff877f0adf9c26adcc8e570e91dabe9d78a16d6d32e63bc"
+    },
+    "/blog/seo-locale-agroalimentare-google-maps": {
+      "page": "95a9e83963ea6515a0226001996972f9cd958f2239f82f5497072213369b6db6"
+    },
+    "/privacy-policy": {
+      "page": "e6c8de55ed2e778c1a19a1c70708ff849aba2d8506c42339756b4a697e7a6791"
+    },
+    "/cookie-policy": {
+      "page": "3afadf22ce0138ffdf844b34c4f408c60ca2b416651d3d36a4a469fa776b0fa2"
+    },
+    "/termini-e-condizioni": {
+      "page": "82aa5d451fd4dda12c49d94bbc0b523f4170c7601c6d1c896ffb2a55d29c6291"
+    },
+    "/settori/strutture-ricettive": {
+      "page": "46c7d1f3d4f080f10f1ed6733ddaaaaa4f77ca56bde6186e000b7b4683924f28"
+    },
+    "/servizi/sviluppo-siti-web": {
+      "page": "bd7901259acdee66df72cd8eecb52bc65695fb240ebae56e940714aa3cd1323a"
+    },
+    "/servizi/sviluppo-ecommerce": {
+      "page": "713737cb53f385d114502e109e127494f2f0add389de1dc451e9796a41a6a99f"
+    },
+    "/servizi/chatbot-e-integrazioni-ai": {
+      "page": "015e5143a6e032cecf0152bc54738fdd9c1e2e598b083810400279dc83c3970b"
+    },
+    "/servizi/gestionali-e-software": {
+      "page": "9efb286989b5d84dd6494b8af5f51ac15a942ba07af631634ba89d74e2f08482"
+    },
+    "/servizi/seo-geo-aeo": {
+      "page": "c9c96b530a37151c77287b9506f9f88e7c1325ccd1ec323d4c587223c0fdd160"
+    },
+    "/servizi/agria-care": {
+      "page": "0b18eff8b65cc2314d14a024bf7a7ecb9ba2883027a3951a81def588b73321b9"
+    },
+    "/soluzioni/prenotazioni-dirette": {
+      "page": "7b3f596e3ab9c20194881c8af85743551f9752493fc0b0089d1b5793b3485b72"
+    },
+    "/soluzioni/vendita-online-e-horeca": {
+      "page": "7ee12f3997b1a97d67eb4dd9a4b00cbb52aa591827aec068ee2ce4b3df114e5b"
+    },
+    "/soluzioni/da-excel-a-gestionale": {
+      "page": "0a147ddb36b4d3c2339b993ad44f64ff3a9420e19404420998d265f72d243549"
+    },
+    "/progetti/agriturismo-la-mora": {
+      "page": "50374642f28d3ac9f8e142c5edac9d1100d790e1b43377a40ab0af365f97de34"
+    },
+    "/progetti/il-ristorantino-della-carne": {
+      "page": "910e27a815193d68147751cdeae927d05d4a365f37bc8cea2f69a446a5018971"
+    },
+    "/su-di-noi": {
+      "page": "94ccf998c9bfc2b640ea036de12032cb82a9cf60fc1d265bc285fd3dd5434a8b"
+    }
+  }
+}
