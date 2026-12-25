@@ -47,7 +47,7 @@ export const sectors = [
     cardLine: 'Più prenotazioni dirette, meno commissioni ai portali.',
     clients: 'Agriturismi, hotel, B&B, masserie, relais, strutture con spa',
     formSector: 'Hospitality',
-    updated: '2026-12-19',
+    updated: '2026-12-25',
     meta: {
       title: 'Siti e assistenti AI per agriturismi, hotel e B&B | Agria System',
       description:
@@ -122,7 +122,7 @@ export const sectors = [
         { q: 'Chi gestisce il sito dopo la consegna?', a: SITI.modifiche },
         {
           q: 'Quanto tempo serve per avere il sito nuovo?',
-          a: 'Dipende dal numero di pagine, dalle lingue e dai collegamenti. I tempi li scriviamo nella proposta, dopo l\'analisi.',
+          a: 'Dipende dal numero di pagine, dalle lingue e dai collegamenti. I tempi li scriviamo nella proposta.',
         },
       ],
     },

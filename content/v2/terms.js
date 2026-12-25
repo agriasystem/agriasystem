@@ -76,10 +76,10 @@ export const SOFTWARE = {
 };
 
 export const SEO = {
-  care: 'Con Agria Care continuiamo noi: controllo mensile degli strumenti dei motori di ricerca, le venti domande riposte ogni mese, le schede tenute allineate e un report scritto in modo che si capisca. Nel livello superiore aggiorniamo anche contenuti e risposte ogni mese, con un articolo di stagione a trimestre. È facoltativo, e nei livelli 2 e 3 i primi due mesi sono compresi.',
+  care: 'Con Agria Care continuiamo noi: controllo mensile degli strumenti dei motori di ricerca, le venti domande ripetute ogni mese, le schede tenute allineate e un report scritto in modo che si capisca. Nel livello superiore aggiorniamo anche contenuti e risposte ogni mese, con un articolo di stagione a trimestre. È facoltativo, e nei livelli 2 e 3 i primi due mesi sono compresi.',
   // piano «Visibilità» della pagina Agria Care
   careTable:
-    'Base: Search Console e Bing controllati ogni mese, le venti domande riposte agli assistenti AI, le vostre schede tenute allineate, un report mensile scritto in modo che si capisca. Plus: tutto il Base, due contenuti o risposte aggiornati ogni mese, un articolo di stagione a trimestre, la misura allargata a trenta domande.',
+    'Base: Search Console e Bing controllati ogni mese, le venti domande ripetute agli assistenti AI, le vostre schede tenute allineate, un report mensile scritto in modo che si capisca. Plus: tutto il Base, due contenuti o risposte aggiornati ogni mese, un articolo di stagione a trimestre, la misura allargata a trenta domande.',
   careObbligo: 'Facoltativo. Nei livelli 2 e 3 i primi due mesi sono compresi. Non comprende l\'hosting: il sito resta dove si trova.',
 };
 

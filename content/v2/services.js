@@ -75,11 +75,11 @@ export const services = [
     meta: {
       title: 'Sviluppo siti web per agriturismi, cantine e ristoranti | Agria System',
       description:
-        'Landing page, restyling e siti professionali con testi scritti da noi, collegamento al sistema di prenotazione, SEO e GEO di base. Codice e dati a nome vostro.',
+        'Landing page, restyling e siti professionali con testi scritti da noi, link o widget verso il vostro sistema di prenotazione, SEO e GEO di base. Dati vostri da subito, codice vostro al saldo.',
     },
     hero: {
       h1: 'Un sito che porta richieste e prenotazioni dirette.',
-      sub: 'Lo scriviamo, lo disegniamo e lo sviluppiamo noi, e lo colleghiamo al sistema di prenotazione che usate già.',
+      sub: 'Lo scriviamo, lo disegniamo e lo sviluppiamo noi, con il link o il widget del sistema di prenotazione che usate già.',
     },
     answer: {
       q: 'Cos\'è lo sviluppo siti web di Agria System?',
@@ -120,7 +120,7 @@ export const services = [
     faq: [
       {
         q: 'Quanto tempo serve per un sito nuovo?',
-        a: 'Dipende dal livello, dalle lingue e dai collegamenti. I tempi li scriviamo nella proposta, dopo l\'analisi, e diventano un impegno.',
+        a: 'Dipende dal livello, dalle lingue e dai collegamenti. I tempi li scriviamo nella proposta, e diventano un impegno.',
       },
       { q: 'Chi scrive i testi?', a: 'Noi, partendo da quello che ci raccontate. Voi li leggete e li approvate.' },
       {

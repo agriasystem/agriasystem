@@ -12,7 +12,7 @@ import { COMMON } from './terms.js';
 export const meta = {
   title: 'Contatti: parliamo del vostro progetto | Agria System',
   description:
-    'Scriveteci dal modulo o su WhatsApp: vi richiamiamo noi e, dopo l\'analisi, vi mandiamo una proposta scritta con perimetro, tempi e condizioni.',
+    'Scriveteci dal modulo o su WhatsApp: vi richiamiamo noi e vi mandiamo una proposta scritta con perimetro, tempi e condizioni.',
   path: '/contatti',
 };
 export const updated = '2026-12-25';
@@ -31,7 +31,7 @@ export const page = {
   faq: [
     {
       q: 'Cosa succede dopo l\'invio del modulo?',
-      a: 'Vi richiamiamo noi. Parliamo di come lavorate oggi e, dopo l\'analisi, vi mandiamo una proposta scritta.',
+      a: 'Vi richiamiamo noi. Parliamo di come lavorate oggi, poi vi mandiamo una proposta scritta.',
     },
     {
       q: 'Cosa serve per la prima telefonata?',
