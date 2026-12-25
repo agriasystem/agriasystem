@@ -16,10 +16,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const load = (name) => import(pathToFileURL(join(ROOT, 'content', 'v2', `${name}.js`)).href);
 
 const REQUIRED = {
-  service: ['slug', 'key', 'label', 'title', 'icon', 'result', 'goal', 'updated', 'meta.title', 'meta.description', 'hero.h1', 'hero.sub', 'answer.q', 'answer.a', 'audience', 'care.label', 'care.text', 'faq'],
-  care: ['slug', 'key', 'label', 'title', 'icon', 'result', 'goal', 'updated', 'meta.title', 'meta.description', 'hero.h1', 'hero.sub', 'answer.q', 'answer.a', 'plans.title', 'plans.items', 'all.items', 'how.steps', 'faq'],
-  sector: ['slug', 'key', 'name', 'label', 'strip', 'icon', 'menuLine', 'cardLine', 'clients', 'formSector', 'updated', 'meta.title', 'meta.description', 'hero.h1', 'hero.sub', 'answer.q', 'answer.a', 'problems', 'services.title', 'services.items', 'faq.title', 'faq.items', 'photo'],
-  solution: ['slug', 'key', 'title', 'crumb', 'line', 'icon', 'updated', 'meta.title', 'meta.description', 'hero.h1', 'hero.sub', 'problem', 'answer.q', 'answer.a', 'steps', 'sectors.text', 'sectors.links', 'example.text', 'faq'],
+  service: ['slug', 'key', 'label', 'title', 'icon', 'result', 'goal', 'updated', 'meta.title', 'meta.description', 'hero.h1', 'hero.sub', 'answer.q', 'answer.a', 'economics.title', 'economics.text', 'audience', 'flow.title', 'flow.steps', 'benefits.title', 'benefits.items', 'care.label', 'care.text', 'faq'],
+  care: ['slug', 'key', 'label', 'title', 'icon', 'result', 'goal', 'updated', 'meta.title', 'meta.description', 'hero.h1', 'hero.sub', 'answer.q', 'answer.a', 'economics.title', 'economics.text', 'plans.title', 'plans.items', 'all.items', 'how.steps', 'faq'],
+  sector: ['slug', 'key', 'name', 'label', 'strip', 'icon', 'menuLine', 'cardLine', 'clients', 'formSector', 'updated', 'meta.title', 'meta.description', 'hero.h1', 'hero.sub', 'answer.q', 'answer.a', 'economics.title', 'economics.text', 'problems', 'flow.title', 'flow.steps', 'benefits.title', 'benefits.items', 'schema.serviceType', 'schema.audience', 'services.title', 'services.items', 'faq.title', 'faq.items', 'photo'],
+  solution: ['slug', 'key', 'title', 'crumb', 'line', 'icon', 'updated', 'meta.title', 'meta.description', 'hero.h1', 'hero.sub', 'answer.q', 'answer.a', 'economics.title', 'economics.text', 'steps', 'benefits', 'serviceType', 'sectors.text', 'sectors.links', 'example.text', 'faq'],
   project: ['slug', 'key', 'name', 'place', 'sector', 'label', 'url', 'domain', 'business.type', 'business.name', 'tags', 'menuLine', 'card.title', 'card.text', 'card.image.src', 'card.image.alt', 'meta.title', 'meta.description', 'intro', 'cover.src', 'cover.alt', 'manifesto', 'done', 'facts', 'updated', 'tour.points'],
 };
 

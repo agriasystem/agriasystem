@@ -13,10 +13,10 @@ export default function MobileBar() {
   return (
     <nav aria-label={a11y.contactBar} className="fixed inset-x-0 bottom-0 z-40 border-t border-agria-border bg-agria-white/95 px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 backdrop-blur md:hidden">
       <div className="mx-auto flex max-w-md gap-2">
-        <a href="/contatti" data-form="" data-cta="barra-mobile" className="v2-btn v2-btn-primary min-w-0 flex-[1.6] !px-3 text-[0.9375rem]">
+        <a href="/contatti" data-form="" data-cta="barra-mobile" className="v2-btn v2-btn-primary min-w-0 flex-[2.3] !px-2 text-[0.9375rem]">
           {labels.formShort}
         </a>
-        <a href={whatsappHref(pathname)} target="_blank" rel="noopener noreferrer" data-kind="whatsapp" data-cta="barra-mobile" className="v2-btn v2-btn-secondary flex-1 !px-3 text-[0.9375rem]">
+        <a href={whatsappHref(pathname)} target="_blank" rel="noopener noreferrer" data-kind="whatsapp" data-cta="barra-mobile" className="v2-btn v2-btn-secondary flex-1 !px-2 text-[0.9375rem]">
           {labels.whatsappShort}
           <span className="sr-only"> {labels.newTab}</span>
         </a>

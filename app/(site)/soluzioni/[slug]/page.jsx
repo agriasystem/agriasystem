@@ -2,13 +2,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/agria/seo/JsonLd';
 import { Arrow, Label, Section, TextLink, Wrap, ready, stagger } from '@/components/v2/ui';
-import { CtaFinal, DirectAnswer, Faq, FormDefaults, HeroButtons, PageHero, SectionHead } from '@/components/v2/sections';
+import { BenefitsPanel, CtaFinal, DirectAnswer, Faq, FormDefaults, HeroButtons, PageHero, SectionHead } from '@/components/v2/sections';
 import { common, getSolution, solutions, solutionPath } from '@/content/v2/solutions';
 import { getService, servicePath } from '@/content/v2/services';
 import { getSector, sectorPath } from '@/content/v2/sectors';
 import { labels } from '@/content/v2/site';
 import { pageMetadata } from '@/lib/seo';
-import { breadcrumbNode, faqNode, graph, webPageNode } from '@/lib/schema';
+import { breadcrumbNode, faqNode, graph, serviceNode, webPageNode } from '@/lib/schema';
 
 // Pagina di una soluzione (Prompt 38, punto 7.4): si parte dall'obiettivo, i
 // servizi arrivano dopo. Testi: content/v2/solutions.js.
@@ -37,32 +37,31 @@ export default function SolutionPage({ params }) {
 
   return (
     <>
-      <JsonLd data={graph([webPageNode({ ...solution.meta, path, extra: { dateModified: solution.updated } }), breadcrumbNode(schemaCrumbs), faq.length ? faqNode(faq, path) : null])} />
+      <JsonLd data={graph([webPageNode({ ...solution.meta, path, extra: { dateModified: solution.updated } }), breadcrumbNode(schemaCrumbs), serviceNode({ name: solution.title, description: solution.answer.a, path, serviceType: solution.serviceType, audience: sectorLinks.map((sector) => sector.schema.audience).join('; ') }), faq.length ? faqNode(faq, path) : null])} />
       <FormDefaults sector={solution.form?.sector} goal={solution.form?.goal} />
-      <PageHero crumbs={crumbs} label={common.label} h1={solution.hero.h1} sub={solution.hero.sub}>
-        <HeroButtons cta={solution.key} path={path} sector={solution.form?.sector} goal={solution.form?.goal} />
+      <PageHero crumbs={crumbs} label={common.label} h1={solution.hero.h1} wide h1Width="max-w-[17em]" sub={solution.hero.sub}>
+        <HeroButtons cta={solution.key} path={path} sector={solution.form?.sector} goal={solution.form?.goal} link={solution.heroLink} />
       </PageHero>
 
-      <Section className="!pt-0" aria-label={common.problemLabel}>
-        <Wrap narrow>
-          <div data-reveal className="rounded-v2-panel bg-agria-ink p-6 sm:p-10">
-            <Label className="!text-agria-green-bright">{common.problemLabel}</Label>
-            <p className="mt-4 text-pretty text-[1.25rem] leading-relaxed text-agria-white sm:text-[1.5rem] sm:leading-[1.45]">{solution.problem}</p>
-          </div>
+      <DirectAnswer {...solution.answer} split />
+
+      <Section aria-labelledby="problema">
+        <Wrap>
+          <SectionHead label={common.problemLabel} title={solution.economics.title} text={solution.economics.text} id="problema" className="!mb-0" />
         </Wrap>
       </Section>
-      <DirectAnswer {...solution.answer} />
 
       <Section aria-labelledby="come">
         <Wrap>
           <SectionHead title={common.stepsTitle} id="come" />
-          <ol className="grid gap-3 md:grid-cols-3">
+          <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {solution.steps.map((step, i) => {
               const service = step.service ? getService(step.service) : null;
               return (
-                <li key={step.text} data-reveal style={stagger(i)} className="v2-panel flex flex-col p-6 sm:p-7">
+                <li key={step.title} data-reveal style={stagger(i)} className="v2-panel flex flex-col p-6 sm:p-7">
                   <span className="font-agria-mono text-xs text-agria-green-dark">{String(i + 1).padStart(2, '0')}</span>
-                  <p className="mt-8 text-lg leading-snug text-agria-graphite">{step.text}</p>
+                  <h3 className="mt-6 text-lg font-medium leading-snug text-agria-graphite">{step.title}</h3>
+                  <p className="mt-2 text-[0.9375rem] leading-relaxed text-agria-grey">{step.text}</p>
                   {service && (
                     <TextLink href={servicePath(service.slug)} className="mt-auto pt-6">
                       {service.title}
@@ -72,6 +71,7 @@ export default function SolutionPage({ params }) {
               );
             })}
           </ol>
+          <BenefitsPanel title={common.benefitsTitle} items={solution.benefits} />
         </Wrap>
       </Section>
 

@@ -13,4 +13,4 @@
 /** @type {Testimonial[]} */
 export const testimonials = [];
 
-export const section = { label: 'DICONO DI NOI', title: 'Le parole di chi lavora con noi.', prev: 'Citazione precedente', next: 'Citazione successiva' };
+export const section = { label: 'DICONO DI NOI', title: 'Che cosa dicono i titolari che lavorano con noi', prev: 'Citazione precedente', next: 'Citazione successiva' };

@@ -3,8 +3,8 @@ import { notFound } from 'next/navigation';
 import JsonLd from '@/components/agria/seo/JsonLd';
 import AgriaImage from '@/components/agria/media/AgriaImage';
 import PhotoCredit from '@/components/agria/media/PhotoCredit';
-import { Arrow, Label, Section, Wrap, ready, stagger } from '@/components/v2/ui';
-import { CtaFinal, DirectAnswer, Faq, FormDefaults, HeroButtons, Insights, PageHero, ProjectCard, SectionHead, ServiceTile } from '@/components/v2/sections';
+import { Arrow, Label, Section, Wrap, ready } from '@/components/v2/ui';
+import { BenefitsPanel, CtaFinal, DirectAnswer, Faq, FormDefaults, HeroButtons, Insights, PageHero, ProjectCard, SectionHead, ServiceTile, StepsRow } from '@/components/v2/sections';
 import { common, getSector, sectors, sectorPath } from '@/content/v2/sectors';
 import { getService } from '@/content/v2/services';
 import { getSolution, solutionPath } from '@/content/v2/solutions';
@@ -12,7 +12,7 @@ import { getProjectByKey, labels as projectLabels } from '@/content/v2/projects'
 import { labels } from '@/content/v2/site';
 import { agriaImage } from '@/lib/agria-images';
 import { pageMetadata } from '@/lib/seo';
-import { breadcrumbNode, faqNode, graph, webPageNode } from '@/lib/schema';
+import { breadcrumbNode, faqNode, graph, serviceNode, webPageNode } from '@/lib/schema';
 
 // Pagina di un settore (Prompt 38, punto 7.2): un solo modello, testi in
 // content/v2/sectors.js.
@@ -58,16 +58,16 @@ export default function SectorPage({ params }) {
 
   return (
     <>
-      <JsonLd data={graph([webPageNode({ ...sector.meta, path, extra: { dateModified: sector.updated } }), breadcrumbNode(crumbs), faq.length ? faqNode(faq, path) : null])} />
+      <JsonLd data={graph([webPageNode({ ...sector.meta, path, extra: { dateModified: sector.updated } }), breadcrumbNode(crumbs), serviceNode({ name: sector.schema.serviceType, description: sector.answer.a, path, ...sector.schema }), faq.length ? faqNode(faq, path) : null])} />
       <FormDefaults sector={sector.formSector} />
-      <PageHero crumbs={crumbs} label={sector.label} h1={sector.hero.h1} sub={sector.hero.sub} after={<Photo photo={sector.photo} name={sector.name} />} className="!pb-10">
-        <HeroButtons cta={sector.key} path={path} sector={sector.formSector} />
+      <PageHero crumbs={crumbs} label={sector.label} h1={sector.hero.h1} wide h1Width="max-w-[17em]" sub={sector.hero.sub} after={<Photo photo={sector.photo} name={sector.name} />} className="!pb-10">
+        <HeroButtons cta={sector.key} path={path} sector={sector.formSector} link={sector.heroLink} />
       </PageHero>
       <DirectAnswer {...sector.answer} />
 
-      <Section aria-labelledby="giornate">
+      <Section aria-labelledby="problema">
         <Wrap>
-          <SectionHead title={common.problemsTitle} id="giornate" />
+          <SectionHead title={sector.economics.title} text={sector.economics.text} id="problema" />
           <ol className="grid gap-3">
             {sector.problems.map((problem, i) => (
               <li key={problem.title} data-reveal className="v2-panel grid gap-5 p-5 sm:p-7 lg:grid-cols-[0.8fr_1fr_1fr] lg:gap-8">
@@ -86,6 +86,14 @@ export default function SectorPage({ params }) {
               </li>
             ))}
           </ol>
+        </Wrap>
+      </Section>
+
+      <Section aria-labelledby="come-funziona">
+        <Wrap>
+          <SectionHead title={sector.flow.title} id="come-funziona" />
+          <StepsRow items={sector.flow.steps} />
+          <BenefitsPanel {...sector.benefits} />
         </Wrap>
       </Section>
 

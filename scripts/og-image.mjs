@@ -27,7 +27,7 @@ const tree = h(
     'div',
     { display: 'flex', flexDirection: 'column' },
     h('div', { display: 'flex', fontSize: 92, color: '#ffffff', letterSpacing: -2 }, 'Agria System'),
-    h('div', { display: 'flex', fontSize: 34, color: 'rgba(255,255,255,0.72)', marginTop: 18, maxWidth: 620 }, 'Sistemi digitali per hospitality, cantine e frantoi'),
+    h('div', { display: 'flex', fontSize: 34, color: 'rgba(255,255,255,0.72)', marginTop: 18, maxWidth: 620 }, 'Siti, e-commerce e assistenti AI per hotel, agriturismi, ristoranti, cantine e frantoi'),
     h('div', { display: 'flex', width: 120, height: 6, background: '#7ae098', marginTop: 40, borderRadius: 3 })
   )
 );

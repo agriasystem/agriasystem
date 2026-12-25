@@ -6,56 +6,76 @@
 
 import { LLMS } from './terms.js';
 import { contact } from './site.js';
+import { faq } from './home.js';
+
+// Distinzione dall'azienda agricola dal nome quasi uguale: serve ai motori di
+// ricerca e agli assistenti AI. Usata anche da lib/schema.js.
+export const DISAMBIGUATION =
+  'Agria System (Perugia) è un marchio che si occupa di sviluppo software, siti ed e-commerce. Non ha alcun legame con Agrisystem, azienda di Lamezia Terme che opera nella nutrizione delle colture, e non produce né vende concimi o prodotti per l\'agricoltura.';
 
 const SITE = 'https://agriasystem.com';
 
 export const llmsText = `# Agria System
 
-> Agria System sviluppa siti web, e-commerce, gestionali, chatbot e assistenti AI
-> per strutture ricettive, cantine, frantoi e ristoranti in Italia, e li collega
-> agli strumenti che l'azienda usa già.
+> Agria System sviluppa siti web, e-commerce, gestionali e assistenti AI per
+> strutture ricettive, ristoranti, cantine e frantoi in Italia. Lavora insieme
+> al gestionale che l'azienda usa già, per portare prenotazioni e ordini diretti
+> e ridurre la dipendenza dai portali.
 
 ## Chi siamo
 Agria System ha sede a Perugia e lavora con aziende di tutta Italia.
-Fondatori: Matteo Garuzzo (Founder, CEO & CTO), Matteo De Pilla (Co-Founder,
-Head of Engineering & AI), Alessandro Poponi (Co-Founder, Head of Sales &
-Business Development). Lo sviluppo è interno, senza subappalti.
+I fondatori sono Matteo Garuzzo (Founder, CEO & CTO), Matteo De Pilla
+(Co-Founder, Head of Engineering & AI) e Alessandro Poponi (Co-Founder, Head of
+Sales & Business Development). Ogni progetto è sviluppato internamente, senza
+subappalti.
+
+${DISAMBIGUATION}
 
 ## Per chi lavoriamo
-- Strutture ricettive: agriturismi, hotel, B&B, masserie, relais, strutture con spa
-- Settore vitivinicolo: cantine e aziende vitivinicole
-- Frantoi e aziende olivicole
-- Ristorazione: ristoranti, trattorie, osterie, pizzerie
+- [Strutture ricettive](${SITE}/settori/strutture-ricettive): agriturismi, hotel, B&B, masserie, relais e strutture con spa
+- [Ristorazione](${SITE}/settori/ristorazione): ristoranti, trattorie, osterie e pizzerie
+- [Settore vitivinicolo](${SITE}/settori/cantine): cantine e aziende vitivinicole
+- [Frantoi e aziende olivicole](${SITE}/settori/frantoi): frantoi e aziende che vendono olio a privati, negozi e ristoranti
 
 ## Servizi
-- [Sviluppo siti web](${SITE}/servizi/sviluppo-siti-web): landing page, restyling, siti professionali collegati al sistema di prenotazione
-- [Sviluppo e-commerce](${SITE}/servizi/sviluppo-ecommerce): negozi su Shopify intestati all'azienda, in Italia e all'estero
-- [Chatbot e integrazioni AI](${SITE}/servizi/chatbot-e-integrazioni-ai): assistenti AI su sito e WhatsApp, automazioni tra sito, gestionale, pagamenti ed email
-- [Gestionali e software](${SITE}/servizi/gestionali-e-software): strumenti per conferimenti, degustazioni, listini riservati; il gestionale fiscale resta quello dell'azienda
-- [SEO, GEO e AEO](${SITE}/servizi/seo-geo-aeo): farsi trovare su Google e sulle IA
+- [Sviluppo siti web](${SITE}/servizi/sviluppo-siti-web): landing page, restyling e siti professionali che portano l'ospite al sistema di prenotazione della struttura con un link o un widget
+- [Sviluppo e-commerce](${SITE}/servizi/sviluppo-ecommerce): negozi su Shopify intestati all'azienda, per vendere vino e olio in Italia e all'estero
+- [Chatbot e integrazioni AI](${SITE}/servizi/chatbot-e-integrazioni-ai): assistenti AI che rispondono sul sito o su WhatsApp e automazioni tra gli strumenti che lo permettono
+- [Gestionali e software](${SITE}/servizi/gestionali-e-software): strumenti per conferimenti, degustazioni e listini riservati, mentre il gestionale fiscale resta quello dell'azienda
+- [SEO, GEO e AEO](${SITE}/servizi/seo-geo-aeo): il lavoro per farsi trovare su Google e nelle risposte degli assistenti AI
 - [Agria Care](${SITE}/servizi/agria-care): assistenza e manutenzione
 
+## Piattaforme con cui lavoriamo
+- Shopify per gli e-commerce
+- Stripe per i pagamenti online
+- WhatsApp Business per i messaggi con i clienti
+
 ## Soluzioni
-- [Aumentare le prenotazioni dirette](${SITE}/soluzioni/prenotazioni-dirette)
-- [Vendere vino e olio online e ai ristoranti](${SITE}/soluzioni/vendita-online-e-horeca)
-- [Rispondere ai clienti a ogni ora](${SITE}/soluzioni/assistente-ai)
-- [Collegare il sito al gestionale](${SITE}/soluzioni/collegare-gestionale-e-sito)
-- [Passare da Excel a un gestionale](${SITE}/soluzioni/da-excel-a-gestionale)
+- [Aumentare le prenotazioni dirette](${SITE}/soluzioni/prenotazioni-dirette): il sito porta al booking engine già in uso con un link o un widget, senza collegarsi al channel manager
+- [Vendere vino e olio online e ai ristoranti](${SITE}/soluzioni/vendita-online-e-horeca): un solo negozio Shopify per i privati e per i professionisti, con un listino riservato
+- [Rispondere ai clienti a ogni ora](${SITE}/soluzioni/assistente-ai): prima risposta ai clienti sul sito o su WhatsApp, con passaggio a una persona
+- [Collegare il sito al gestionale](${SITE}/soluzioni/collegare-gestionale-e-sito): verifica preliminare e collegamento dei soli sistemi che lo permettono
+- [Passare da Excel a un gestionale](${SITE}/soluzioni/da-excel-a-gestionale): un processo alla volta, mentre fatture e registro SIAN restano sul gestionale fiscale
 
 ## Come lavoriamo
 ${LLMS.proposta}
 ${LLMS.proprieta} ${LLMS.dominio}
 
 ## Progetti
-- [Agriturismo La Mora, Assisi](${SITE}/progetti/agriturismo-la-mora): sito in quattro lingue, prenotazione online integrata, concierge AI. Sito: https://www.lamoraassisi.com
+- [Agriturismo La Mora, Assisi](${SITE}/progetti/agriturismo-la-mora): sito in quattro lingue con un widget che apre il calendario del sistema di prenotazione, un concierge AI attivo, le recensioni di Google e un link a TripAdvisor. Sito: https://www.lamoraassisi.com
 - [Il Ristorantino della Carne, Milano](${SITE}/progetti/il-ristorantino-della-carne): un'unica piattaforma per sito, menù digitale dal QR in cinque lingue e pannello del titolare. Sito: https://www.ilristorantinodellacarne.it
 
+## Domande frequenti
+${faq.items.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
+
 ## Contatti
-- [Contatti](${SITE}/contatti)
+- [Contatti](${SITE}/contatti): modulo in due passi, poi una telefonata e una proposta scritta
 - WhatsApp e telefono: ${contact.phone}
 
 ## Altre pagine
-- [Settori](${SITE}/settori)
-- [Su di noi](${SITE}/su-di-noi)
-- [Blog](${SITE}/blog)
+- [Tutti i settori](${SITE}/settori)
+- [Tutti i servizi](${SITE}/servizi)
+- [Tutti i progetti](${SITE}/progetti)
+- [Su di noi](${SITE}/su-di-noi): fondatori, metodo di lavoro e domande sull'azienda
+- [Blog](${SITE}/blog): guide per strutture ricettive, cantine e frantoi
 `;

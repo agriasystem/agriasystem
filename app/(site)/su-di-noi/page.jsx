@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import JsonLd from '@/components/agria/seo/JsonLd';
 import { IconBox, Section, Wrap, stagger } from '@/components/v2/ui';
-import { CtaFinal, HeroButtons, PageHero, SectionHead, ServiceTile } from '@/components/v2/sections';
-import { founders, group, hero, meta, method, servicesTitle, updated } from '@/content/v2/about';
+import { CtaFinal, Faq, HeroButtons, PageHero, SectionHead, ServiceTile } from '@/components/v2/sections';
+import { faq, founders, group, hero, meta, method, servicesTitle, updated } from '@/content/v2/about';
 import { allServices } from '@/content/v2/services';
 import { labels } from '@/content/v2/site';
 import { pageMetadata } from '@/lib/seo';
-import { breadcrumbNode, graph, personNode, webPageNode } from '@/lib/schema';
+import { breadcrumbNode, faqNode, graph, personNode, webPageNode } from '@/lib/schema';
 
 // Su di noi (Prompt 38, punti 4.2.15 e 7.6). Niente età e niente numero di
 // persone. Foto in bianco e nero da public/images/team.
@@ -31,12 +31,15 @@ export default function AboutPage() {
         data={graph([
           webPageNode({ ...meta, type: 'AboutPage', about: true, extra: { dateModified: updated } }),
           breadcrumbNode(crumbs),
+          faqNode(faq.items, meta.path),
           ...founders.people.map((person) => personNode({ id: person.id, name: person.name, role: person.role, photo: person.photo?.src, linkedin: person.linkedin })),
         ])}
       />
       <PageHero
         crumbs={crumbs}
         h1={hero.h1}
+        wide
+        h1Width="max-w-[17em]"
         sub={lead}
         className="!pb-10"
         after={
@@ -85,7 +88,7 @@ export default function AboutPage() {
             {founders.people.map((person, i) => (
               <li key={person.id} id={person.id} data-reveal style={stagger(i)} className="scroll-mt-28 overflow-hidden rounded-v2-panel bg-agria-offwhite">
                 {person.photo ? (
-                  <Image src={person.photo.src} alt={person.name} width={person.photo.width} height={person.photo.height} sizes="(min-width: 1024px) 420px, (min-width: 640px) 46vw, 92vw" loading="lazy" className="v2-bw aspect-[4/5] w-full object-cover object-top" />
+                  <Image src={person.photo.src} alt={person.name} width={person.photo.width} height={person.photo.height} sizes="(min-width: 1024px) 420px, (min-width: 640px) 46vw, 92vw" loading="lazy" className={`v2-bw aspect-[4/5] w-full object-cover ${person.photo.low ? 'object-bottom' : 'object-top'}`} />
                 ) : (
                   <div aria-hidden="true" className="flex aspect-[4/5] w-full items-center justify-center bg-agria-border text-[4rem] font-medium tracking-[-0.02em] text-agria-grey/60">
                     {initials(person.name)}
@@ -118,6 +121,7 @@ export default function AboutPage() {
           </div>
         </Wrap>
       </Section>
+      <Faq title={faq.title} items={faq.items} />
       <CtaFinal path={meta.path} cta="su-di-noi-finale" />
     </>
   );

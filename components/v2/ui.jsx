@@ -90,7 +90,7 @@ export function ButtonLink({ href, variant = 'primary', size, arrow = true, clas
   );
 }
 
-// "Parliamo del vostro progetto": apre il pannello con il modulo. Senza
+// "Richiedete una consulenza" (labels.form): apre il pannello con il modulo. Senza
 // JavaScript è un collegamento a /contatti. cta: identificatore stabile.
 export function FormButton({ cta, children = labels.form, variant = 'primary', size, className = '', sector, goal }) {
   return (

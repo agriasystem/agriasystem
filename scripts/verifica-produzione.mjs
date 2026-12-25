@@ -129,13 +129,13 @@ const ldNodes = (html) =>
 const PAGES = [
   ['/', `${home.meta.title}`, home.hero.h1, ['WebPage']],
   ['/settori', sectors.index.meta.title, joined(sectors.index.hero.title), ['CollectionPage', 'BreadcrumbList']],
-  ...sectors.sectors.map((s) => [sectors.sectorPath(s.slug), s.meta.title, s.hero.h1, ['WebPage', 'BreadcrumbList', 'FAQPage']]),
+  ...sectors.sectors.map((s) => [sectors.sectorPath(s.slug), s.meta.title, s.hero.h1, ['WebPage', 'BreadcrumbList', 'Service', 'FAQPage']]),
   ['/servizi', services.index.meta.title, joined(services.index.hero.title), ['CollectionPage', 'BreadcrumbList', 'FAQPage']],
   ...services.allServices.map((s) => [services.servicePath(s.slug), s.meta.title, s.hero.h1, ['WebPage', 'BreadcrumbList', 'Service', 'FAQPage']]),
-  ...solutions.solutions.map((s) => [solutions.solutionPath(s.slug), s.meta.title, s.hero.h1, ['WebPage', 'BreadcrumbList', 'FAQPage']]),
+  ...solutions.solutions.map((s) => [solutions.solutionPath(s.slug), s.meta.title, s.hero.h1, ['WebPage', 'BreadcrumbList', 'Service', 'FAQPage']]),
   ['/progetti', projects.index.meta.title, joined(projects.index.title), ['CollectionPage', 'BreadcrumbList']],
   ...projects.projects.map((p) => [projects.projectPath(p.slug), p.meta.title, p.name, ['WebPage', 'BreadcrumbList', 'CreativeWork']]),
-  ['/su-di-noi', about.meta.title, about.hero.h1, ['AboutPage', 'BreadcrumbList', 'Person']],
+  ['/su-di-noi', about.meta.title, about.hero.h1, ['AboutPage', 'BreadcrumbList', 'Person', 'FAQPage']],
   ['/contatti', contact.meta.title, joined(contact.page.title), ['ContactPage', 'BreadcrumbList', 'FAQPage']],
 ];
 
@@ -169,7 +169,7 @@ for (const [path, title, h1, types] of PAGES) {
   if (/€|\beuro\b|\bEUR\b/i.test(text(main(html)))) prices.push(path);
   if (TRACES.some((re) => re.test(html))) traces.push(`${path}: ${TRACES.filter((re) => re.test(html)).join(' ')}`);
 }
-check(`Bottone "Parliamo del vostro progetto" (apre il modulo) su tutte le ${PAGES.length} pagine`, noForm.length === 0, noForm.join(' '));
+check(`Bottone "Richiedete una consulenza" (apre il modulo) su tutte le ${PAGES.length} pagine`, noForm.length === 0, noForm.join(' '));
 check('WhatsApp con il messaggio della pagina su tutte le pagine', noWhatsapp.length === 0, noWhatsapp.join(' '));
 check('Spazio riservato alla barra in basso sul body, su tutte le pagine', noBar.length === 0, noBar.join(' '));
 check('Nessun prezzo nel contenuto delle pagine', prices.length === 0, prices.join(' '));
@@ -196,7 +196,7 @@ check('Nessuna traccia di Google Analytics, avviso sui cookie o HubSpot nelle pa
   const bannedFound = banned.filter((word) => homeText.toLowerCase().includes(word));
   check('Home: nessuna parola vietata', bannedFound.length === 0, bannedFound.join(', '));
   check('Home: sottotitolo e titoli delle sezioni dai file dati', [home.hero.sub, joined(home.projects.title), joined(home.services.title), joined(home.demo.title), home.connect.title, joined(home.fit.title), joined(home.team.title)].every((t) => homeText.includes(t)));
-  check('Home: avviso "Esempio animato" sulla demo dell\'assistente', homeText.includes(home.demo.notice));
+  check('Home: avviso che la demo è un esempio, accanto alla demo dell\'assistente', homeText.includes(home.demo.notice));
 }
 
 // Risposte dirette, progetti, persone
@@ -239,7 +239,8 @@ for (const src of scriptsOf(pages.get('/'))) {
   check('/privacy-policy: Vercel Web Analytics, senza cookie, con il legittimo interesse', t.includes('Vercel Web Analytics (Vercel Inc.)') && t.includes('legittimo interesse a migliorare il sito'));
   check('/privacy-policy: il modulo arriva ad Agria Commercial, su un server di netcup GmbH (Karlsruhe, Germania) nell\'Unione europea', t.includes('Agria Commercial, il nostro gestionale commerciale interno') && t.includes('netcup GmbH (Karlsruhe, Germania)') && t.includes('data center nell\'Unione europea'));
   check('/privacy-policy: nessun Google Analytics, nessun HubSpot, nessuna videocall', !/Google Analytics|HubSpot|videocall|Preferenze cookie/i.test(t));
-  const cookie = text(decode(await page('/cookie-policy')));
+  // solo il contenuto: il footer nomina gli assistenti AI tra i servizi
+  const cookie = text(main(decode(await page('/cookie-policy'))));
   check('/cookie-policy: solo strumenti necessari e reCAPTCHA; nessun Google Analytics, HubSpot, assistente o "Preferenze cookie"', cookie.includes('Google reCAPTCHA') && cookie.includes('Vercel Web Analytics') && !/Google Analytics|HubSpot|assistente|Preferenze cookie|analytics_consent/i.test(cookie));
 }
 

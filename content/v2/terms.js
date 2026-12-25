@@ -12,11 +12,11 @@
 
 // Fatti comuni a tutti i servizi
 export const COMMON = {
-  revisioni: 'Tre giri di revisione inclusi.',
-  garanzia: '60 giorni di garanzia sui difetti dal collaudo.',
-  proprieta: 'I dati sono vostri da subito. Il codice passa a voi al saldo.',
-  dominio: 'Dominio e servizi a canone sempre intestati alla vostra azienda.',
-  testi: 'Per i siti e i negozi i testi li scriviamo noi.',
+  revisioni: 'Ogni progetto comprende tre giri di revisione.',
+  garanzia: 'La garanzia sui difetti dura 60 giorni dal collaudo.',
+  proprieta: 'I dati sono vostri da subito e il codice passa a voi al saldo.',
+  dominio: 'Il dominio e i servizi a canone sono sempre intestati alla vostra azienda.',
+  testi: 'Per i siti e i negozi ci occupiamo noi dei testi, che voi approvate prima della pubblicazione.',
   // usata dentro frasi più lunghe
   proposta: 'perimetro, tempi e condizioni',
 };
@@ -35,20 +35,20 @@ export const METODO = {
 export const COMMON_FACTS = [COMMON.revisioni, COMMON.garanzia, COMMON.proprieta, COMMON.dominio, COMMON.testi];
 
 export const SITI = {
-  modifiche: 'Le modifiche le facciamo noi. Con Agria Care Plus sono comprese ogni mese; senza Care le facciamo su richiesta, a ore.',
-  care: 'Hosting, controllo della disponibilità, aggiornamenti di sicurezza, correzione dei difetti e SEO e GEO ottimizzati mese per mese. Con il livello Plus, anche le modifiche a pagine e contenuti.',
+  modifiche: 'Le modifiche le facciamo noi. Con Agria Care Plus sono comprese nelle ore del piano, mentre senza Agria Care le eseguiamo su richiesta, a ore.',
+  care: 'Agria Care comprende hosting, controllo della disponibilità, aggiornamenti di sicurezza, backup, correzione dei difetti e il lavoro mensile su SEO e GEO. Il livello Plus aggiunge le modifiche a pagine e contenuti.',
   careTable:
-    'Hosting, controllo della disponibilità, aggiornamenti di sicurezza, correzione dei difetti senza consumare ore, SEO e GEO ottimizzati mese per mese. Con il Plus, modifiche a pagine e contenuti.',
+    'Il livello Base comprende hosting, controllo della disponibilità, aggiornamenti di sicurezza, backup, correzione dei difetti senza consumare ore e il lavoro mensile su SEO e GEO. Il Plus aggiunge le modifiche a pagine e contenuti.',
   careObbligo: 'Facoltativo',
 };
 
 export const ECOMMERCE = {
   intestazione: 'Il negozio è intestato alla vostra azienda: prodotti, clienti e ordini stanno nel vostro account.',
-  care: 'Controllo del negozio, correzione dei difetti, esportazione mensile di prodotti, clienti e ordini e SEO e GEO ottimizzati mese per mese. Con il livello Plus, la gestione e il miglioramento del negozio.',
+  care: 'Agria Care comprende il controllo del negozio, la correzione dei difetti, l\'esportazione mensile di prodotti, clienti e ordini e il lavoro mensile su SEO e GEO. Il livello Plus aggiunge le modifiche al negozio e un report mensile.',
   careTable:
-    'Controllo del negozio, correzione dei difetti, esportazione mensile di prodotti, clienti e ordini, SEO e GEO ottimizzati mese per mese. Con il Plus, gestione e miglioramento del negozio.',
+    'Il livello Base comprende il controllo del negozio, gli aggiornamenti di tema e app, la correzione dei difetti senza consumare ore, l\'esportazione mensile di prodotti, clienti e ordini e il lavoro mensile su SEO e GEO. Il Plus aggiunge le modifiche al negozio e un report mensile.',
   careObbligo: 'Facoltativo',
-  camere: 'Le camere restano sul vostro sistema di prenotazione: il collegamento si valuta insieme, caso per caso.',
+  camere: 'Le camere restano sul vostro sistema di prenotazione, che il negozio può richiamare con un link o un widget dopo una valutazione caso per caso.',
 };
 
 export const AI = {
@@ -57,44 +57,44 @@ export const AI = {
   tetto: 'Un tetto di spesa vi avvisa prima di superare la soglia che scegliete.',
   campione: 'Con Agria Care Plus, ogni mese controlliamo un campione di risposte vere.',
   collegamenti: 'Con Agria Care aggiorniamo noi i collegamenti quando i sistemi esterni cambiano.',
-  care: 'Con assistenti e agenti i primi tre mesi sono compresi nel progetto. Controlliamo i workflow e aggiorniamo i collegamenti quando cambiano i sistemi esterni. Dal livello Plus gestiamo il tetto di spesa con avviso, aggiorniamo il modello quando viene ritirato e controlliamo ogni mese un campione di risposte vere.',
+  care: 'Agria Care controlla le automazioni e aggiorna i collegamenti quando cambiano i sistemi esterni. Dal livello Plus gestisce il tetto di spesa, sostituisce il modello quando viene ritirato e verifica ogni mese un campione di risposte vere. Con assistenti e agenti i primi tre mesi sono compresi nel progetto.',
   careTable:
-    'Base: controllo e correzione dei workflow, aggiornamento dei collegamenti quando cambiano i sistemi esterni. Dal Plus: tetto di spesa con avviso, aggiornamento del modello quando viene ritirato, controllo mensile di un campione di risposte vere.',
-  careObbligo: 'Obbligatorio con AI Essential e AI Complete, con i primi tre mesi compresi nel progetto. Facoltativo con Automation Basic.',
+    'Il livello Base comprende il controllo e la correzione delle automazioni e l\'aggiornamento dei collegamenti quando cambiano i sistemi esterni. Dal Plus si aggiungono il tetto di spesa con avviso, la sostituzione del modello quando viene ritirato e la verifica mensile di un campione di risposte vere.',
+  careObbligo: 'Obbligatorio con AI Essential e AI Complete, con i primi tre mesi compresi nel progetto, e facoltativo con Automation Basic',
   carePerche:
-    'Perché un assistente va controllato nel tempo: i sistemi esterni cambiano, i modelli vengono ritirati, le risposte vanno verificate. I primi tre mesi sono compresi nel progetto.',
+    'Un assistente resta sempre acceso e va controllato nel tempo, perché i sistemi esterni cambiano, i modelli vengono ritirati e le risposte vanno verificate. I primi tre mesi sono compresi nel progetto.',
 };
 
 export const SOFTWARE = {
-  export: 'Ogni elenco si esporta in Excel, e i dati sono vostri.',
-  care: 'I primi tre mesi sono compresi nel progetto. Hosting, backup con prova di ripristino ogni tre mesi e aggiornamenti di sicurezza. Dal livello Base, ore per richieste e modifiche.',
+  export: 'Ogni elenco si esporta in Excel quando vi serve, e i dati sono vostri da subito.',
+  care: 'Agria Care comprende hosting, aggiornamenti di sicurezza e backup con una prova di ripristino ogni tre mesi. Dal livello Base si aggiungono le ore per richieste e modifiche. I primi tre mesi sono compresi nel progetto.',
   careTable:
-    'Light: hosting, backup su due livelli con prova di ripristino ogni tre mesi, aggiornamenti di sicurezza, senza ore incluse. Dal Base: ore per richieste e correzione dei difetti senza consumare ore.',
-  careObbligo: 'Obbligatorio dalla pubblicazione. Primi tre mesi compresi nel progetto.',
+    'Il livello Light comprende hosting, aggiornamenti di sicurezza e backup su due livelli con una prova di ripristino ogni tre mesi, senza ore incluse. Dal Base si aggiungono le ore per le vostre richieste e la correzione dei difetti senza consumarle.',
+  careObbligo: 'Obbligatorio dalla pubblicazione, con i primi tre mesi compresi nel progetto',
   carePerche:
-    'Perché un software in uso ha bisogno di hosting, backup provati e aggiornamenti di sicurezza. I primi tre mesi sono compresi nel progetto.',
+    'Un software usato ogni giorno ha bisogno di hosting, aggiornamenti di sicurezza e backup che si possano davvero ripristinare. I primi tre mesi sono compresi nel progetto.',
 };
 
 export const SEO = {
-  care: 'Con Agria Care continuiamo noi: controllo mensile degli strumenti dei motori di ricerca, le venti domande ripetute ogni mese, le schede tenute allineate e un report scritto in modo che si capisca. Nel livello superiore aggiorniamo anche contenuti e risposte ogni mese, con un articolo di stagione a trimestre. È facoltativo, e nei livelli 2 e 3 i primi due mesi sono compresi.',
+  care: 'Con Agria Care controlliamo ogni mese gli strumenti dei motori di ricerca, ripetiamo le venti domande agli assistenti AI, teniamo allineate le vostre schede e vi mandiamo un report leggibile. Il livello Plus aggiunge due contenuti aggiornati al mese e un articolo di stagione a trimestre. È facoltativo, e nei livelli Essential e Complete i primi due mesi sono compresi.',
   // piano «Visibilità» della pagina Agria Care
   careTable:
-    'Base: Search Console e Bing controllati ogni mese, le venti domande ripetute agli assistenti AI, le vostre schede tenute allineate, un report mensile scritto in modo che si capisca. Plus: tutto il Base, due contenuti o risposte aggiornati ogni mese, un articolo di stagione a trimestre, la misura allargata a trenta domande.',
-  careObbligo: 'Facoltativo. Nei livelli 2 e 3 i primi due mesi sono compresi. Non comprende l\'hosting: il sito resta dove si trova.',
+    'Il livello Base comprende il controllo mensile degli strumenti dei motori di ricerca, le venti domande ripetute agli assistenti AI, le schede tenute allineate e un report mensile leggibile. Il Plus aggiunge due contenuti aggiornati al mese, un articolo di stagione a trimestre e la misura allargata a trenta domande.',
+  careObbligo: 'Facoltativo e senza hosting, perché il sito resta dove si trova, con i primi due mesi compresi nei livelli Essential e Complete',
 };
 
 export const CARE = {
-  ore: 'Ore incluse ogni mese per le vostre richieste, nei livelli che le prevedono.',
-  difetti: 'I difetti si correggono senza consumare le vostre ore.',
+  ore: 'I livelli che le prevedono comprendono ogni mese ore di lavoro per le vostre richieste.',
+  difetti: 'Nei livelli con ore incluse, i difetti si correggono senza consumarle.',
   // durata e disdetta: una frase sola
-  disdetta: 'Nessun Agria Care ha durata minima: si disdice per email, senza penali, dalla fine del mese. I vostri dati restano vostri.',
+  disdetta: 'Agria Care non ha una durata minima e si disdice per email, senza penali, con effetto dalla fine del mese. I vostri dati restano vostri.',
   obbligo:
     'È facoltativo per siti, negozi, visibilità e Automation Basic. È obbligatorio con assistenti e agenti AI e con gestionali e software, con i primi tre mesi compresi nel progetto.',
   oreNonUsate: 'Le ore valgono per il mese in corso e non si accumulano. I difetti si correggono senza consumare ore.',
   sitiDiAltri:
-    'Il Care di siti, negozi, automazioni e software segue i progetti che consegniamo noi. Per un sito fatto da altri c\'è il Care della visibilità, dopo l\'analisi iniziale.',
+    'Il Care di siti, negozi, automazioni e software segue i progetti che consegniamo noi. Per un sito fatto da altri proponiamo il piano dedicato alla visibilità, dopo un\'analisi iniziale.',
   tempi:
-    'Prendiamo in carico ogni richiesta entro un giorno lavorativo, dal lunedì al sabato, dalle 8:30 alle 13 e dalle 14 alle 19, per email o WhatsApp. Non c\'è assistenza h24.',
+    'Prendiamo in carico ogni richiesta entro un giorno lavorativo. Rispondiamo per email o WhatsApp dal lunedì al sabato, dalle 8:30 alle 13 e dalle 14 alle 19, e non offriamo assistenza h24.',
 };
 
 // Le stesse promesse nella forma usata in /llms.txt (terza persona)

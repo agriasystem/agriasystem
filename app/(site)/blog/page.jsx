@@ -12,10 +12,10 @@ import { breadcrumbNode, graph, webPageNode } from '@/lib/schema';
 const PAGE = {
   title: 'Guide su siti web, e-commerce e AI per hotel, cantine e frantoi | Blog Agria System',
   description:
-    'Articoli su siti, e-commerce, prenotazioni e automazioni per hospitality, cantine e frantoi: cosa funziona, cosa evitare, da dove partire.',
+    'Articoli su siti, e-commerce, prenotazioni dirette e automazioni per strutture ricettive, cantine e frantoi, con indicazioni pratiche su dove partire.',
   path: '/blog',
 };
-const HERO = { label: 'BLOG', title: ['Guide e approfondimenti.', 'Per chi ospita, produce e cucina.'] };
+const HERO = { label: 'BLOG', title: ['Guide e approfondimenti', 'per chi ospita, produce e cucina'] };
 
 export const metadata = pageMetadata(PAGE);
 

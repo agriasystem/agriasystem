@@ -89,7 +89,10 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-10 flex flex-col gap-4 border-t border-agria-grey/25 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <Logo />
+          <div>
+            <Logo />
+            <p className="mt-3 max-w-[34rem] text-sm leading-relaxed text-agria-grey">{footer.about}</p>
+          </div>
           <p className="font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-grey">
             {footer.right} · P.IVA {site.vat} · © {new Date().getFullYear()}
           </p>

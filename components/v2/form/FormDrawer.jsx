@@ -6,7 +6,7 @@ import Icon from '../Icon';
 import { form as copy } from '@/content/v2/contact';
 
 // Pannello laterale con il modulo (Prompt 38, punto 9.1): si apre da ogni
-// bottone "Parliamo del vostro progetto". Esc e clic fuori lo chiudono; il
+// bottone "Richiedete una consulenza". Esc e clic fuori lo chiudono; il
 // focus resta nel pannello e alla chiusura torna al bottone di partenza.
 export default function FormDrawer({ open, request, onClose }) {
   const panelRef = useRef(null);

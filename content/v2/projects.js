@@ -1,6 +1,9 @@
 // =====================================================================
 //  PROGETTI v2 — i due progetti veri (Prompt 38, punti 7.5 e 7.8). Fatti
-//  verificati: nessun dato oltre a quelli scritti qui. Le cifre della
+//  verificati (riscrittura del 25/12/2026, Lotto 4): nessun dato oltre a quelli
+//  scritti qui. La Mora apre il calendario del booking engine con un widget: nel
+//  suo codice non c'è alcuna chiamata API a un gestionale, quindi non si parla di
+//  sincronizzazione. Le recensioni mostrate sono di Google; TripAdvisor è un link. Le cifre della
 //  striscia "In breve" (facts) compaiono solo nella pagina progetto e nel
 //  servizio SEO, mai nelle schede della home, sempre con fonte e data.
 //  Voto e numero di recensioni dei clienti non si citano.
@@ -46,8 +49,8 @@ const tours = [
     points: [
       {
         key: 'prenotazione',
-        title: 'Prenotazione online.',
-        text: "L'ospite sceglie le date e arriva al calendario con prezzi e disponibilità.",
+        title: 'Prenotazione online',
+        text: "Un pulsante apre il calendario del sistema di prenotazione della struttura, dove l'ospite trova prezzi e disponibilità.",
         desktop: shot(
           'la-mora',
           'desktop',
@@ -65,8 +68,8 @@ const tours = [
       },
       {
         key: 'concierge',
-        title: 'Concierge AI.',
-        text: 'Risponde alle domande degli ospiti sul sito.',
+        title: 'Concierge AI',
+        text: 'Un assistente AI risponde alle domande degli ospiti direttamente sul sito.',
         desktop: shot(
           'la-mora',
           'desktop',
@@ -84,8 +87,8 @@ const tours = [
       },
       {
         key: 'recensioni',
-        title: 'Recensioni.',
-        text: 'Le recensioni di Google e TripAdvisor sono mostrate sul sito.',
+        title: 'Recensioni degli ospiti',
+        text: 'Il sito mostra le recensioni pubblicate su Google e rimanda con un link alla scheda TripAdvisor.',
         desktop: shot(
           'la-mora',
           'desktop',
@@ -103,8 +106,8 @@ const tours = [
       },
       {
         key: 'whatsapp',
-        title: 'Richieste su WhatsApp.',
-        text: 'Il modulo apre WhatsApp con la richiesta già scritta, e non salva dati degli ospiti.',
+        title: 'Richieste su WhatsApp',
+        text: 'Il modulo prepara la richiesta e la apre in WhatsApp, senza salvare i dati degli ospiti.',
         desktop: shot(
           'la-mora',
           'desktop',
@@ -116,8 +119,8 @@ const tours = [
       },
       {
         key: 'lingue',
-        title: 'Quattro lingue.',
-        text: 'Italiano, inglese, francese e tedesco.',
+        title: 'Quattro lingue',
+        text: 'Le pagine si leggono in italiano, inglese, francese e tedesco.',
         desktop: shot(
           'la-mora',
           'desktop',
@@ -129,21 +132,21 @@ const tours = [
       },
       {
         key: 'pms',
-        title: 'Collegato al gestionale della struttura.',
-        text: 'Prezzi e disponibilità sono sincronizzati con il gestionale della struttura.',
+        title: 'Offerte in corso',
+        text: 'Un widget del sistema di prenotazione mostra nella pagina le offerte attive, con sconto e date di validità.',
         desktop: shot(
           'la-mora',
           'desktop',
           'pms',
           { x: 50, y: 19.3 },
-          'Le offerte attive di La Mora, lette dal gestionale della struttura, con sconto e date di validità',
+          'Le offerte attive di La Mora, mostrate dal widget del sistema di prenotazione, con sconto e date di validità',
         ),
-        mobile: shot('la-mora', 'mobile', 'pms', { x: 50, y: 20.7 }, 'Le offerte attive di La Mora sul telefono, lette dal gestionale'),
+        mobile: shot('la-mora', 'mobile', 'pms', { x: 50, y: 20.7 }, 'Le offerte attive di La Mora sul telefono, mostrate dal widget del sistema di prenotazione'),
       },
       {
         key: 'guide',
-        title: 'Guide sul territorio.',
-        text: "Articoli su Assisi e sull'Umbria, per farsi trovare da chi organizza il viaggio.",
+        title: 'Guide sul territorio',
+        text: "Gli articoli su Assisi e sull'Umbria rispondono a chi sta organizzando il viaggio e non conosce ancora la struttura.",
         desktop: shot(
           'la-mora',
           'desktop',
@@ -157,13 +160,13 @@ const tours = [
   },
   {
     key: 'ristorantino',
-    // il punto «Recensioni Google» è tolto per ora: il 1° dicembre 2026 l'API delle
-    // recensioni del sito rispondeva «non-disponibile» e la sezione era vuota
+    // nessun punto sulle recensioni: il sito ha solo il link a Google Maps, senza
+    // recensioni incorporate (verificato da Matteo il 25 dicembre 2026)
     points: [
       {
         key: 'menu',
-        title: 'Menù sempre aggiornato.',
-        text: 'La pagina menù legge il menù digitale del ristorante: prezzi, piatti esauriti e novità cambiano dal telefono del titolare e sul sito sono già aggiornati.',
+        title: 'Menù sempre aggiornato',
+        text: 'Prezzi, piatti esauriti e novità si modificano dal telefono del titolare e compaiono subito nella pagina del menù, perché sito e menù digitale leggono gli stessi dati.',
         desktop: shot(
           'ristorantino',
           'desktop',
@@ -175,14 +178,14 @@ const tours = [
       },
       {
         key: 'pannello',
-        title: 'Pannello dal telefono.',
-        text: 'Il titolare entra dal telefono come amministratore, da ovunque, e cambia il menù in tempo reale.',
+        title: 'Pannello dal telefono',
+        text: 'Il titolare entra dal telefono con il proprio accesso e modifica il menù in tempo reale, anche quando non è al ristorante.',
         illustrative: true,
       },
       {
         key: 'qr',
-        title: 'QR al tavolo.',
-        text: 'Lo stesso menù si apre dal QR sulle tovagliette, in cinque lingue e con gli allergeni.',
+        title: 'QR al tavolo',
+        text: 'Il cliente inquadra il QR sulla tovaglietta e apre lo stesso menù del sito, in cinque lingue e con gli allergeni.',
         desktop: shot(
           'ristorantino',
           'desktop',
@@ -194,8 +197,8 @@ const tours = [
       },
       {
         key: 'prenotazione',
-        title: 'Prenotazione del tavolo.',
-        text: 'In primo piano su telefono, a un tocco da qualunque pagina.',
+        title: 'Prenotazione del tavolo',
+        text: 'Dal telefono il pulsante per prenotare resta sempre in primo piano, in qualunque pagina.',
         desktop: shot(
           'ristorantino',
           'desktop',
@@ -213,8 +216,8 @@ const tours = [
       },
       {
         key: 'glutine',
-        title: 'Senza glutine.',
-        text: 'Una pagina dedicata a chi è celiaco: le orecchie si impanano senza glutine, e il sito lo dice a chi lo cerca.',
+        title: 'Senza glutine',
+        text: 'Una pagina dedicata spiega a chi è celiaco che le orecchie di elefante si possono avere con impanatura senza glutine.',
         desktop: shot(
           'ristorantino',
           'desktop',
@@ -226,8 +229,8 @@ const tours = [
       },
       {
         key: 'google',
-        title: 'Scritto per Google e per le IA.',
-        text: 'Testi pensati per chi cerca la cotoletta alla milanese a Milano.',
+        title: 'Testi per Google e per le IA',
+        text: 'Le pagine rispondono a chi cerca la cotoletta alla milanese a Milano, con informazioni che anche gli assistenti AI possono leggere.',
         desktop: shot(
           'ristorantino',
           'desktop',
@@ -272,19 +275,19 @@ const cover = (project, key, alt) => ({ src: `/progetti/${project}/desktop-${key
 
 export const labels = {
   eyebrow: 'PROGETTI',
-  cardBox: 'Cosa abbiamo fatto',
+  cardBox: 'Che cosa abbiamo realizzato',
   cardLink: 'Guardate il progetto',
   back: 'Tutti i progetti',
   services: 'Servizi',
-  done: 'Cosa abbiamo fatto',
-  preview: { title: 'Anteprima delle pagine.', text: 'Toccate i punti sulle schermate per vedere cosa fa ogni pezzo.' },
-  facts: 'In breve',
+  done: 'Che cosa abbiamo realizzato',
+  preview: { title: 'Come funziona, pagina per pagina', text: 'Toccate i punti sulle schermate per vedere a che cosa serve ogni parte del progetto.' },
+  facts: 'I numeri del progetto',
   visit: 'Visitate il sito',
   crumb: 'Progetti',
   // elenco di dati accanto al titolo della scheda progetto
-  heroFacts: { sector: 'Settore', place: 'Luogo', done: 'Cosa abbiamo fatto', site: 'Sito' },
+  heroFacts: { sector: 'Settore', place: 'Luogo', done: 'Servizi', site: 'Sito' },
   other: 'L\'altro progetto',
-  explore: 'Esplora i progetti',
+  explore: 'Altri progetti',
   all: 'Tutti i progetti',
   tour: {
     devices: { desktop: 'Computer', mobile: 'Telefono' },
@@ -292,7 +295,7 @@ export const labels = {
     pointsLabel: 'Punti del tour',
     visit: 'Visitate il sito',
     newTab: 'si apre in una nuova scheda',
-    illustrative: 'Schermata illustrativa: il pannello vero è privato.',
+    illustrative: 'La schermata è illustrativa, perché il pannello vero è privato.',
   },
 };
 
@@ -309,45 +312,46 @@ export const projects = [
     domain: 'lamoraassisi.com',
     business: { type: 'LodgingBusiness', name: 'Agriturismo La Mora' },
     tags: ['SITO WEB', 'PRENOTAZIONI', 'CONCIERGE AI', 'SEO E GEO', 'QUATTRO LINGUE'],
-    menuLine: 'Prenotazione diretta dal sito, in quattro lingue.',
+    menuLine: 'Il sito in quattro lingue che porta gli ospiti a prenotare direttamente.',
     card: {
-      title: 'Un sito in quattro lingue che porta l\'ospite fino al calendario delle prenotazioni.',
-      text: 'Dal sito si scelgono le date e si arriva al calendario con prezzi e disponibilità. Un concierge AI risponde alle domande degli ospiti, a ogni ora.',
+      title: 'Un sito in quattro lingue che accompagna l\'ospite fino alla prenotazione diretta',
+      text: 'Dal sito un widget apre il calendario del sistema di prenotazione, dove l\'ospite trova prezzi e disponibilità, mentre un concierge AI risponde alle sue domande a ogni ora.',
       image: cover('la-mora', 'prenotazione', 'Il calendario di prenotazione del sito dell\'Agriturismo La Mora, con le date libere e gli appartamenti'),
     },
     meta: {
       title: 'Agriturismo La Mora, Assisi: sito e concierge AI | Agria System',
       description:
-        'Il sito dell\'Agriturismo La Mora di Assisi: quattro lingue, prenotazione online integrata, concierge AI e contenuti fatti per Google e per le IA.',
+        'Il sito dell\'Agriturismo La Mora di Assisi accompagna gli ospiti alla prenotazione diretta in quattro lingue, con un concierge AI e guide sul territorio.',
     },
     intro:
-      'Un agriturismo a pochi chilometri da Assisi. Abbiamo rifatto il sito: oggi parla quattro lingue e porta l\'ospite fino al calendario delle prenotazioni.',
+      'Per questo agriturismo a pochi chilometri da Assisi abbiamo realizzato un nuovo sito in quattro lingue, che risponde agli ospiti e li porta fino al calendario delle prenotazioni.',
     cover: cover('la-mora', 'lingue', 'L\'apertura del sito dell\'Agriturismo La Mora, con la piscina e il menu delle lingue'),
-    manifesto: 'Un sito che si fa trovare, risponde agli ospiti e li porta a prenotare.',
+    manifesto: 'Un ospite che ha già scelto la struttura può prenotare direttamente, senza dover tornare su un portale.',
     done: [
-      { title: 'Quattro lingue', text: 'Italiano, inglese, francese e tedesco.' },
+      { title: 'Quattro lingue', text: 'Ogni ospite legge camere, servizi e indicazioni in italiano, inglese, francese o tedesco.' },
       {
-        title: 'Prenotazione online integrata',
-        text: 'Dal sito si scelgono le date e si arriva direttamente al calendario con prezzi e disponibilità.',
+        title: 'Percorso verso la prenotazione',
+        text: 'Un widget apre il calendario del sistema di prenotazione scelto dalla struttura, che continua a gestire prezzi e disponibilità.',
       },
-      { title: 'Concierge AI', text: 'Risponde alle domande degli ospiti sul sito. È attivo: potete provarlo.' },
+      { title: 'Concierge AI', text: 'L\'assistente risponde alle domande degli ospiti sul sito, dove potete provarlo anche voi.' },
       {
         title: 'Contenuti per Google e per le IA',
-        text: 'Dati strutturati, llms.txt, articoli sul territorio, recensioni Google e TripAdvisor mostrate sul sito.',
+        text: 'Abbiamo curato dati strutturati, llms.txt e articoli sul territorio, per rispondere a chi cerca un soggiorno ad Assisi.',
       },
       {
         title: 'Nuovo dominio',
-        text: 'Il passaggio da agriturismoinassisi.it a lamoraassisi.com: abbiamo recuperato il vecchio dominio e l\'abbiamo reindirizzato al nuovo.',
+        text: 'Abbiamo recuperato agriturismoinassisi.it e lo abbiamo reindirizzato a lamoraassisi.com, così chi usa il vecchio indirizzo arriva al nuovo sito.',
       },
-      { title: 'Solo foto vere', text: 'Tutte le immagini sono della struttura. Nessuna foto stock, nessuna immagine generata.' },
-      { title: 'Moduli che non salvano dati', text: 'I moduli del sito aprono WhatsApp o l\'email e non salvano dati degli ospiti.' },
+      { title: 'Recensioni in vista', text: 'Il sito mostra le recensioni pubblicate su Google e rimanda con un link alla scheda TripAdvisor.' },
+      { title: 'Fotografie della struttura', text: 'Tutte le immagini mostrano gli ambienti reali, senza foto di archivio o immagini generate.' },
+      { title: 'Richieste senza archivi', text: 'I moduli aprono WhatsApp o l\'email con la richiesta già scritta e non salvano i dati degli ospiti.' },
     ],
     facts: [
       { value: '4', label: 'lingue' },
       { value: '176', label: 'pagine indicizzate', source: 'Google Search Console, dicembre 2026' },
       { value: '2.819', label: 'clic da Google dal lancio di fine settembre', source: 'Google Search Console, dati al 17/12/2026' },
     ],
-    updated: '2026-12-19',
+    updated: '2026-12-25',
     tour: tour('la-mora'),
   },
   {
@@ -360,33 +364,32 @@ export const projects = [
     url: 'https://www.ilristorantinodellacarne.it',
     domain: 'ilristorantinodellacarne.it',
     business: { type: 'Restaurant', name: 'Il Ristorantino della Carne' },
-    tags: ['SITO WEB', 'MENÙ DIGITALE', 'PANNELLO DEL TITOLARE', 'RECENSIONI GOOGLE'],
-    menuLine: 'Sito, menù dal QR e pannello del titolare.',
+    tags: ['SITO WEB', 'MENÙ DIGITALE', 'PANNELLO DEL TITOLARE'],
+    menuLine: 'Il sito e il menù digitale che il titolare aggiorna dal telefono.',
     card: {
-      title: 'Sito, menù dal QR e pannello del titolare in un\'unica piattaforma.',
-      text: 'Il titolare aggiorna piatti e allergeni dal telefono, e sito e menù al tavolo cambiano insieme. Il menù si legge in cinque lingue.',
+      title: 'Un\'unica piattaforma per il sito e per il menù digitale, gestita dal titolare',
+      text: 'Il titolare aggiorna piatti e allergeni dal telefono e la modifica compare insieme sul sito e sul menù al tavolo, che i clienti leggono in cinque lingue dopo aver inquadrato il QR.',
       image: cover('ristorantino', 'menu', 'La pagina del menù del Ristorantino della Carne, con le sezioni del menù'),
     },
     meta: {
       title: 'Il Ristorantino della Carne, Milano: sito e menù | Agria System',
       description:
-        'Un\'unica piattaforma per sito, menù digitale dal QR in cinque lingue e pannello del titolare, che aggiorna piatti e allergeni dal telefono.',
+        'Il Ristorantino della Carne di Milano gestisce sito e menù digitale da un\'unica piattaforma, in cinque lingue e con gli allergeni aggiornati dal telefono.',
     },
-    intro: 'Un ristorante di Milano. Abbiamo costruito un\'unica piattaforma per sito, menù digitale dal QR e pannello del titolare.',
+    intro: 'Per questo ristorante di Milano abbiamo costruito un\'unica piattaforma che riunisce il sito, il menù digitale dal QR e il pannello con cui il titolare li aggiorna.',
     cover: cover('ristorantino', 'google', 'L\'apertura del sito del Ristorantino della Carne, con il titolo e il piatto della casa'),
-    manifesto: 'Un\'unica piattaforma che il titolare aggiorna dal telefono.',
+    manifesto: 'Il titolare modifica un piatto una sola volta, e il cliente legge la stessa informazione sul sito e al tavolo.',
     done: [
-      { title: 'Una piattaforma sola', text: 'Sito, menù digitale dal QR e pannello del titolare vivono nello stesso sistema.' },
-      { title: 'Menù in cinque lingue', text: 'Con allergeni e senza glutine.' },
+      { title: 'Una sola piattaforma', text: 'Sito, menù digitale dal QR e pannello del titolare usano gli stessi dati, quindi non serve aggiornarli due volte.' },
+      { title: 'Menù in cinque lingue', text: 'Il cliente sceglie la propria lingua e trova anche gli allergeni e le indicazioni sul senza glutine.' },
       {
         title: 'Gestione dal telefono',
-        text: 'Il titolare aggiorna piatti, allergeni e senza glutine in autonomia, anche più piatti insieme.',
+        text: 'Il titolare aggiorna in autonomia piatti, allergeni e indicazioni sul senza glutine, anche su più piatti insieme.',
       },
-      { title: 'Recensioni Google sul sito', text: 'Vere, aggiornate da sole e mostrate a norma.' },
-      { title: 'Schede allineate', text: 'Le stesse informazioni su Google e su TripAdvisor.' },
+      { title: 'Schede online allineate', text: 'Google e TripAdvisor riportano le stesse informazioni del sito.' },
       {
         title: 'Da Shopify a una piattaforma fatta per il ristorante',
-        text: 'Il ristorante non vende online: gli serviva uno strumento per sito e menù. Shopify resta la piattaforma con cui costruiamo gli e-commerce.',
+        text: 'Il ristorante non vende online, quindi gli serviva uno strumento per sito e menù più che un negozio. Per chi vende prodotti continuiamo a usare Shopify.',
       },
     ],
     facts: [
@@ -398,20 +401,20 @@ export const projects = [
       },
       { value: '1', label: 'piattaforma per sito, menù e pannello' },
     ],
-    updated: '2026-12-19',
+    updated: '2026-12-25',
     tour: tour('ristorantino'),
   },
 ];
 
 export const index = {
   meta: {
-    title: 'Progetti: siti realizzati per agriturismi e ristoranti | Agria System',
+    title: 'Progetti: siti per agriturismi e ristoranti | Agria System',
     description:
-      'Progetti online da aprire e provare: il sito in quattro lingue di un agriturismo ad Assisi e la piattaforma di un ristorante di Milano con menù dal QR.',
+      'Il sito in quattro lingue di un agriturismo di Assisi e la piattaforma di un ristorante di Milano con menù dal QR, online e da provare di persona.',
   },
-  updated: '2026-12-19',
-  title: ['Progetti online,', 'fatti da noi.'],
-  sub: 'Siti con clienti veri. Apriteli, provateli e guardate cosa fa ogni pezzo.',
+  updated: '2026-12-25',
+  title: ['I siti e le piattaforme che abbiamo realizzato', 'per agriturismi e ristoranti'],
+  sub: 'Ogni progetto è online e lo potete aprire, così valutate il nostro lavoro da quello che usano davvero gli ospiti e i clienti.',
 };
 
 export const getProject = (slug) => projects.find((p) => p.slug === slug);

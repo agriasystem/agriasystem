@@ -290,8 +290,8 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
               alt={done.callerPhoto.alt}
               width={done.callerPhoto.width}
               height={done.callerPhoto.height}
-              sizes="48px"
-              className="h-12 w-12 shrink-0 rounded-full object-cover object-top"
+              sizes="56px"
+              className="h-14 w-14 shrink-0 rounded-full object-cover"
             />
             {done.caller}
           </p>

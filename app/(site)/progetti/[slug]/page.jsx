@@ -58,7 +58,7 @@ export default function ProjectPage({ params }) {
         data={graph([
           webPageNode({ ...project.meta, path, extra: { dateModified: project.updated } }),
           breadcrumbNode(crumbs),
-          projectNode({ name: `Sito di ${project.name}`, description: project.meta.description, url: project.url, business: project.business, path, dateModified: project.updated }),
+          projectNode({ name: `Sito di ${project.name}`, description: project.meta.description, url: project.url, business: project.business, path, dateModified: project.updated, keywords: project.tags.map((tag) => tag.toLowerCase()), image: project.cover.src }),
         ])}
       />
       <FormDefaults sector={sector?.formSector} />

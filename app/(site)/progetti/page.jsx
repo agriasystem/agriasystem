@@ -36,7 +36,7 @@ export default function ProjectsIndex() {
           breadcrumbNode(crumbs),
         ])}
       />
-      <PageHero crumbs={crumbs} label={projectLabels.eyebrow} h1={index.title} sub={index.sub}>
+      <PageHero crumbs={crumbs} label={projectLabels.eyebrow} h1={index.title} wide h1Width="max-w-[17em]" sub={index.sub}>
         <HeroButtons cta="progetti" path={PATH} />
       </PageHero>
       <Section className="!pt-0" aria-label={projectLabels.explore}>

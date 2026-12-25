@@ -10,7 +10,7 @@ import { sectors, sectorPath, stripLabel } from '@/content/v2/sectors';
 import { services, care } from '@/content/v2/services';
 import { projects, labels as projectLabels } from '@/content/v2/projects';
 import { testimonials, section as quotes } from '@/content/v2/testimonials';
-import { row } from '@/content/v2/about';
+import { group } from '@/content/v2/about';
 
 // Sezioni della home (Prompt 38, punto 7.1), nell'ordine di app/(site)/page.jsx.
 
@@ -98,7 +98,7 @@ export function HomeProjects() {
   return (
     <Section tone="white" className="!pt-0" aria-labelledby="home-progetti">
       <Wrap>
-        <SectionHead label={home.projects.label} title={home.projects.title} id="home-progetti" />
+        <SectionHead label={home.projects.label} title={home.projects.title} text={home.projects.text} id="home-progetti" />
         <div className="grid gap-4">
           {projects.map((project, i) => (
             <ProjectCard key={project.slug} project={project} flip={i % 2 === 1} />
@@ -277,28 +277,24 @@ export function HomeQuotes() {
   );
 }
 
-// Chi c'è dietro: fila di foto in bianco e nero e tessera con il testo
+// Su di noi: foto di gruppo e testo in un solo pannello, in attesa dei nuovi scatti
 export function HomeTeam() {
   const { team } = home;
   return (
     <Section tone="white" aria-labelledby="home-team">
       <Wrap>
-        <SectionHead label={team.label} title={team.title} id="home-team" />
-      </Wrap>
-      <div data-reveal className="v2-noscroll mx-auto flex max-w-v2 snap-x gap-3 overflow-x-auto px-5 sm:px-6">
-        {row.map((photo) => (
-          <Image key={photo.src} src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 1024px) 260px, 44vw" loading="lazy" className="v2-bw aspect-[2/3] w-[44vw] shrink-0 snap-start rounded-v2-card object-cover sm:w-[30vw] lg:w-[calc((100%-60px)/6)] lg:min-w-0 lg:shrink" />
-        ))}
-      </div>
-      <Wrap className="mt-4">
-        <div data-reveal className="v2-panel flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-          <p className="max-w-[40rem] text-v2-h3 text-agria-graphite">{team.tile}</p>
-          <ButtonLink href={team.cta.href} variant="dark" className="self-start sm:self-auto">
-            {team.cta.label}
-          </ButtonLink>
+        <div data-reveal className="v2-panel grid gap-7 p-3 sm:p-4 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
+          <Image src={group.src} alt={group.alt} width={group.width} height={group.height} sizes="(min-width: 1024px) 720px, 92vw" loading="lazy" className="v2-bw aspect-[3/2] w-full rounded-v2-card object-cover" />
+          <div className="flex flex-col justify-center px-3 pb-5 sm:px-5 lg:py-8 lg:pl-0 lg:pr-8">
+            <Label className="mb-3">{team.label}</Label>
+            <Title title={team.title} id="home-team" className="text-balance" />
+            <p className="mt-5 text-lg leading-relaxed text-agria-grey">{team.tile}</p>
+            <ButtonLink href={team.cta.href} variant="dark" className="mt-7 self-start">
+              {team.cta.label}
+            </ButtonLink>
+          </div>
         </div>
       </Wrap>
     </Section>
   );
 }
-

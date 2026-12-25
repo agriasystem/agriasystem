@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/agria/seo/JsonLd';
-import { IconBox, Label, Section, Tags, TextLink, Title, Wrap, ready, stagger } from '@/components/v2/ui';
-import { CheckList, CtaFinal, DirectAnswer, Faq, FormDefaults, HeroButtons, PageHero, ProjectCard, SectionHead, StepsRow } from '@/components/v2/sections';
+import { IconBox, Label, Section, Tags, TextLink, Wrap, ready, stagger } from '@/components/v2/ui';
+import { BenefitsPanel, CheckList, CtaFinal, DirectAnswer, Faq, FormDefaults, HeroButtons, PageHero, ProjectCard, SectionHead, StepsRow } from '@/components/v2/sections';
 import { allServices, care, common, getService, index, servicePath } from '@/content/v2/services';
 import { getProjectByKey, labels as projectLabels } from '@/content/v2/projects';
 import { labels } from '@/content/v2/site';
@@ -43,10 +43,15 @@ function CarePage({ service, path, crumbs }) {
   const faq = service.faq.filter(ready);
   return (
     <>
-      <PageHero crumbs={crumbs} label={service.label} h1={service.hero.h1} sub={service.hero.sub}>
+      <PageHero crumbs={crumbs} label={service.label} h1={service.hero.h1} wide h1Width="max-w-[17em]" sub={service.hero.sub}>
         <HeroButtons cta="care" path={path} goal={service.goal} />
       </PageHero>
       <DirectAnswer {...service.answer} split />
+      <Section aria-labelledby="problema">
+        <Wrap>
+          <SectionHead title={service.economics.title} text={service.economics.text} id="problema" className="!mb-0" />
+        </Wrap>
+      </Section>
       <Section aria-labelledby="care-piani">
         <Wrap>
           <SectionHead title={service.plans.title} id="care-piani" />
@@ -114,7 +119,7 @@ export default function ServicePage({ params }) {
         data={graph([
           webPageNode({ ...service.meta, path, extra: { dateModified: service.updated } }),
           breadcrumbNode(crumbs),
-          serviceNode({ name: service.title, description: service.meta.description, path, serviceType: service.title, audience: AUDIENCE }),
+          serviceNode({ name: service.title, description: service.answer.a, path, serviceType: service.title, audience: AUDIENCE }),
           faq.length ? faqNode(faq, path) : null,
         ])}
       />
@@ -123,14 +128,14 @@ export default function ServicePage({ params }) {
         <CarePage service={service} path={path} crumbs={crumbs} />
       ) : (
         <>
-          <PageHero crumbs={crumbs} label={service.label} h1={service.hero.h1} sub={service.hero.sub}>
-            <HeroButtons cta={service.key} path={path} goal={service.goal} />
+          <PageHero crumbs={crumbs} label={service.label} h1={service.hero.h1} wide h1Width="max-w-[17em]" sub={service.hero.sub}>
+            <HeroButtons cta={service.key} path={path} goal={service.goal} link={service.heroLink} />
           </PageHero>
           <DirectAnswer {...service.answer} split />
 
-          <Section aria-labelledby="per-chi">
+          <Section aria-labelledby="problema">
             <Wrap>
-              <SectionHead title={common.audienceTitle} id="per-chi" />
+              <SectionHead title={service.economics.title} text={service.economics.text} id="problema" />
               <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {service.audience.map((item, i) => (
                   <li key={item.sector} data-reveal style={stagger(i)} className="v2-tile !p-5">
@@ -141,6 +146,14 @@ export default function ServicePage({ params }) {
                   </li>
                 ))}
               </ul>
+            </Wrap>
+          </Section>
+
+          <Section aria-labelledby="come-funziona">
+            <Wrap>
+              <SectionHead title={service.flow.title} id="come-funziona" />
+              <StepsRow items={service.flow.steps} />
+              <BenefitsPanel {...service.benefits} />
             </Wrap>
           </Section>
 

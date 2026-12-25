@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Icon from './Icon';
 import LazyForm from './form/LazyForm';
 import AgriaImage from '@/components/agria/media/AgriaImage';
-import { Arrow, Breadcrumbs, FormButton, IconBox, Label, Section, Tags, TextLink, Title, WhatsAppButton, Wrap, cx, stagger } from './ui';
+import { Arrow, Breadcrumbs, ButtonLink, FormButton, IconBox, Label, Section, Tags, TextLink, Title, WhatsAppButton, Wrap, cx, stagger } from './ui';
 import { labels } from '@/content/v2/site';
 import { finalCta } from '@/content/v2/contact';
 import { labels as projectLabels, projectPath } from '@/content/v2/projects';
@@ -23,13 +23,14 @@ export function FormDefaults({ sector, goal }) {
 
 // Apertura di pagina: briciole, etichetta, H1 (testo, elemento LCP), sottotitolo
 // e bottoni. Lo spazio in alto tiene conto della navbar fissa.
-export function PageHero({ crumbs, label, h1, sub, children, after, wide = false, className = '' }) {
+// h1Width: larghezza massima del titolo (home: H1 più lungo, righe più larghe)
+export function PageHero({ crumbs, label, h1, sub, children, after, wide = false, h1Width = 'max-w-[13.75em]', className = '' }) {
   return (
     <section className={cx('bg-agria-white pb-v2-sec pt-[7.25rem] md:pt-[10rem]', className)}>
       <Wrap narrow={!wide} className="text-center">
         {crumbs && <Breadcrumbs items={crumbs} className="mb-6" />}
         {label && <Label className="mb-4">{label}</Label>}
-        <Title as="h1" size="h1" title={h1} className="mx-auto max-w-[13.75em] text-balance" />
+        <Title as="h1" size="h1" title={h1} className={cx('mx-auto text-balance', h1Width)} />
         {sub && <p className="mx-auto mt-6 max-w-[46rem] text-pretty text-v2-sub text-agria-grey">{sub}</p>}
         {children && <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">{children}</div>}
       </Wrap>
@@ -38,11 +39,17 @@ export function PageHero({ crumbs, label, h1, sub, children, after, wide = false
   );
 }
 
-export function HeroButtons({ cta, path, sector, goal }) {
+export function HeroButtons({ cta, path, sector, goal, link }) {
   return (
     <>
       <FormButton cta={`${cta}-hero`} size="lg" sector={sector} goal={goal} />
-      <WhatsAppButton cta={`${cta}-hero`} path={path} size="lg" />
+      {link ? (
+        <ButtonLink href={link.href} variant="secondary" size="lg" arrow={false} external data-cta={`${cta}-hero-assistente`}>
+          {link.label}
+        </ButtonLink>
+      ) : (
+        <WhatsAppButton cta={`${cta}-hero`} path={path} size="lg" />
+      )}
     </>
   );
 }
@@ -122,7 +129,7 @@ export function CtaFinal({ path, cta = 'cta-finale', sector, goal }) {
                 <p className="mt-4 max-w-[34rem] text-lg text-agria-grey">{finalCta.form.text}</p>
               </div>
               <div className="mt-8">
-                <FormButton cta={cta} size="lg" sector={sector} goal={goal} />
+                <FormButton cta={cta} size="lg" sector={sector} goal={goal} className="w-full !px-3 sm:w-auto sm:!px-6" />
               </div>
             </div>
           </LazyForm>
@@ -187,13 +194,12 @@ export function ProjectCard({ project, flip = false, priority = false, heading: 
   );
 }
 
-// Tessera di un servizio: icona, titolo, riga, etichetta interna in Plex Mono
+// Tessera di un servizio: icona, titolo, riga di risultato
 export function ServiceTile({ service, text, i = 0, heading: Heading = 'h3' }) {
   return (
     <Link href={servicePath(service.slug)} data-reveal style={stagger(i)} className="v2-tile v2-focus v2-hover group flex min-h-[190px] flex-col !p-5 transition-colors hover:bg-agria-border/70 sm:!p-6">
       <span className="flex items-start justify-between gap-4">
         <IconBox name={service.icon} />
-        <span className="v2-label !text-[11px]">{service.label}</span>
       </span>
       <Heading className="mt-auto pt-8 text-xl font-medium leading-snug text-agria-graphite">{service.title}</Heading>
       <span className="mt-2 flex items-end justify-between gap-4">
@@ -209,7 +215,7 @@ export function ServiceTile({ service, text, i = 0, heading: Heading = 'h3' }) {
 // Passi numerati: [{ title, text }]
 export function StepsRow({ items, className = '' }) {
   return (
-    <ol className={cx('grid gap-3 sm:grid-cols-2', items.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-5', className)}>
+    <ol className={cx('grid gap-3 sm:grid-cols-2', { 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' }[items.length] || 'lg:grid-cols-5', className)}>
       {items.map((item, i) => (
         <li key={item.title} data-reveal style={stagger(i)} className="v2-tile !p-5">
           <span className="font-agria-mono text-xs text-agria-green-dark">{String(i + 1).padStart(2, '0')}</span>
@@ -218,6 +224,16 @@ export function StepsRow({ items, className = '' }) {
         </li>
       ))}
     </ol>
+  );
+}
+
+// Vantaggi: pannello scuro con titolo a sinistra ed elenco a destra
+export function BenefitsPanel({ title, items, className = 'mt-3' }) {
+  return (
+    <div data-reveal className={cx('grid gap-6 rounded-v2-panel bg-agria-ink p-6 sm:p-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16', className)}>
+      <Title size="h3" title={title} dark className="text-balance" />
+      <CheckList items={items} dark className="grid gap-x-10 gap-y-4 !space-y-0 sm:grid-cols-2" />
+    </div>
   );
 }
 

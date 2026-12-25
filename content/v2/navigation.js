@@ -25,7 +25,7 @@ export const megamenu = {
   sectors: {
     title: 'Settori',
     all: { label: 'Tutti i settori', href: '/settori' },
-    featured: { label: 'PROGETTO', link: 'Guardate il progetto' },
+    featured: { label: 'UN NOSTRO PROGETTO', link: 'Guardate il progetto' },
   },
   services: {
     title: 'Servizi',
@@ -67,6 +67,8 @@ export const footer = {
       { label: 'Crediti fotografici', href: '/crediti-immagini' },
     ],
   },
+  // riga sotto il marchio, uguale in tutte le pagine
+  about: 'Agria System sviluppa siti, e-commerce, gestionali e assistenti AI per strutture ricettive, ristoranti, cantine e frantoi in tutta Italia.',
   right: 'Agria System · Perugia',
 };
 

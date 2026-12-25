@@ -57,8 +57,8 @@ export const whatsappHref = (path) => `https://wa.me/${contact.whatsappNumber}?t
 
 // Etichette comuni dei bottoni
 export const labels = {
-  form: 'Parliamo del vostro progetto',
-  formShort: 'Parliamo del progetto',
+  form: 'Richiedete una consulenza',
+  formShort: 'Richiedete una consulenza',
   whatsapp: 'Scriveteci su WhatsApp',
   whatsappShort: 'WhatsApp',
   newTab: '(si apre in una nuova scheda)',
