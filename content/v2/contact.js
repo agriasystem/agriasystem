@@ -15,7 +15,7 @@ export const meta = {
     'Scriveteci dal modulo o su WhatsApp: vi richiamiamo noi e, dopo l\'analisi, vi mandiamo una proposta scritta con perimetro, tempi e condizioni.',
   path: '/contatti',
 };
-export const updated = '2026-12-19';
+export const updated = '2026-12-25';
 
 export const page = {
   title: ['Parliamo del vostro', 'progetto'],
@@ -25,8 +25,9 @@ export const page = {
     { title: 'Vi richiamiamo noi.', text: 'Parliamo di come lavorate oggi e di cosa vi serve.' },
     { title: 'Vi mandiamo la proposta scritta.', text: `Con ${COMMON.proposta}, nero su bianco.` },
   ],
-  whatsapp: 'Preferite scrivere? WhatsApp:',
-  phone: 'Oppure chiamateci:',
+  // telefono e WhatsApp sono lo stesso numero: un solo riquadro, due pulsanti
+  contactLabel: 'Telefono e WhatsApp',
+  call: 'Chiamateci',
   faq: [
     {
       q: 'Cosa succede dopo l\'invio del modulo?',
@@ -121,6 +122,12 @@ export const finalCta = {
   whatsapp: {
     title: 'Scriveteci su WhatsApp',
     text: 'Vi risponde una persona. Raccontateci in due righe cosa vi serve: da lì fissiamo la telefonata.',
+    // tre passi numerati nel riquadro scuro
+    steps: [
+      'Scrivete su WhatsApp o compilate il modulo.',
+      'Vi richiamiamo per capire come lavorate.',
+      'Vi mandiamo la proposta scritta, con perimetro, tempi e condizioni.',
+    ],
     button: 'Aprite WhatsApp',
   },
 };

@@ -17,10 +17,9 @@ import { defaultLocale } from '@/lib/i18n';
 const agriaSans = Inter({
   subsets: ['latin'],
   variable: '--font-agria-sans',
-  // optional: se Inter non arriva subito, la pagina resta sul carattere di
-  // ripiego fino alla visita successiva. Con swap i titoli cambiavano gli a capo
-  // all'arrivo del carattere (CLS fino a 0,09 su mobile).
-  display: 'optional',
+  // swap con il ripiego adattato di next/font (adjustFontFallback attivo):
+  // Inter compare sempre (Prompt 39, 3.7).
+  display: 'swap',
 });
 const agriaMono = IBM_Plex_Mono({
   subsets: ['latin'],

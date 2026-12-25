@@ -15,11 +15,11 @@ export default function Header() {
     nav: nav.filter((item) => !item.hidden),
     copy: megamenu,
     a11y,
-    labels: { form: labels.form, formShort: labels.formShort },
+    labels: { form: labels.form, formShort: labels.formShort, whatsappShort: labels.whatsappShort, newTab: labels.newTab },
     sectors: sectors.map((s) => ({ href: sectorPath(s.slug), title: s.name, line: s.menuLine, icon: s.icon })),
     services: allServices.map((s) => ({ href: servicePath(s.slug), title: s.menuTitle || s.title, line: s.result, icon: s.icon })),
     solutions: solutions.map((s) => ({ href: solutionPath(s.slug), title: s.title, line: s.line })),
     featured: { href: projectPath(featured.slug), name: featured.name, line: featured.menuLine, image: featured.card.image },
   };
-  return <Navbar data={data} logo={<Logo />} />;
+  return <Navbar data={data} logo={<Logo dark />} />;
 }

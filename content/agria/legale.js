@@ -34,8 +34,8 @@ export const legalPages = {
       path: '/privacy-policy',
     },
     // rifacimento 2027 (Prompt 38, punto 10): escono Google Analytics 4 e HubSpot, entra Vercel Web
-    // Analytics, il modulo scrive su Agria Commercial. Data di pubblicazione: va allineata al giorno del deploy.
-    updated: '2026-12-30',
+    // Analytics, il modulo scrive su Agria Commercial.
+    updated: '2026-12-25',
     title: 'Privacy policy',
     lead: 'Come trattiamo i dati di chi visita il sito, di chi ci contatta e delle aziende che contattiamo noi, ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR).',
     sections: [
@@ -159,8 +159,8 @@ export const legalPages = {
       path: '/cookie-policy',
     },
     // rifacimento 2027 (Prompt 38, punto 10): escono Google Analytics 4, l'avviso sui cookie, l'assistente e
-    // il calendario di HubSpot. Data di pubblicazione: va allineata al giorno del deploy.
-    updated: '2026-12-30',
+    // il calendario di HubSpot.
+    updated: '2026-12-25',
     title: 'Cookie policy',
     lead: 'Solo strumenti tecnici necessari. Nessun cookie statistico, nessuna pubblicità, nessuna profilazione.',
     sections: [
@@ -212,7 +212,7 @@ export const legalPages = {
       path: '/termini-e-condizioni',
     },
     // ultimo cambiamento del testo: 9a3edf2 (numero civico della sede, da content/site.js)
-    updated: '2026-12-01',
+    updated: '2026-12-25',
     title: 'Termini e condizioni',
     lead: 'Le condizioni di uso di questo sito.',
     sections: [
@@ -238,7 +238,7 @@ export const legalPages = {
       {
         h2: '4. Servizi di terze parti',
         paragraphs: [
-          'Alcune funzioni del Sito si appoggiano a servizi di terze parti: HubSpot per la ricezione delle richieste e il calendario delle videocall, Google reCAPTCHA per la sicurezza del modulo, WhatsApp per il contatto diretto. Il loro uso è regolato anche dai rispettivi termini e informative.',
+          'Le richieste inviate dal modulo contatti le riceve Agria Commercial, il nostro gestionale commerciale interno, ospitato su un server di netcup GmbH in Germania (si veda la [privacy policy](/privacy-policy)). Alcune funzioni del Sito si appoggiano a servizi di terze parti: Google reCAPTCHA per la sicurezza del modulo, WhatsApp per il contatto diretto. Il loro uso è regolato anche dai rispettivi termini e informative.',
         ],
       },
       {

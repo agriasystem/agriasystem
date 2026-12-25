@@ -140,7 +140,7 @@ export const solutions = [
     crumb: 'Assistente AI',
     line: 'Un assistente che risponde subito, in più lingue.',
     icon: 'chat',
-    updated: '2026-12-19',
+    updated: '2026-12-25',
     form: { goal: 'Chatbot e integrazioni AI' },
     meta: {
       title: 'Assistente AI che risponde ai clienti a ogni ora | Agria System',

@@ -86,7 +86,7 @@ const post = {
           'Integrare significa far passare i dati da un sistema all’altro senza che nessuno li riscriva. In pratica: **un dato inserito una volta.**',
           'Gli strumenti che si collegano di solito sono questi. Il booking engine del sito, che scrive le prenotazioni dirette. Il channel manager, che riceve quelle dei portali e aggiorna la disponibilità ovunque. Il calendario condiviso del personale. La casella email, dove arrivano richieste e conferme. Il CRM o l’anagrafica ospiti. Il software di fatturazione.',
           'Collegati, fanno questo. Una prenotazione arriva da un portale: la disponibilità si chiude anche sul sito, l’ospite entra in anagrafica, la cucina vede i coperti della cena, la fattura parte con i dati già compilati. Nessuno copia niente. Se un passaggio si blocca, qualcuno riceve un avviso invece di scoprirlo all’arrivo dell’ospite.',
-          'Non è un progetto enorme. Si parte dal collegamento che fa perdere più tempo e si aggiunge il resto dopo. È il lavoro che facciamo con la [Digital Automation](/servizi/chatbot-e-integrazioni-ai): partire da quello che c’è e farlo lavorare insieme.',
+          'Non è un progetto enorme. Si parte dal collegamento che fa perdere più tempo e si aggiunge il resto dopo. È il lavoro che facciamo con il servizio [chatbot e integrazioni AI](/servizi/chatbot-e-integrazioni-ai): partire da quello che c’è e farlo lavorare insieme.',
         ],
       },
       {

@@ -97,7 +97,7 @@ module.exports = {
         'agria-section': 'clamp(4rem, 1.875rem + 9vw, 10rem)',
         // compatta: sezioni con poco contenuto (fatti, metodo, chiusura), ~48-96px
         'agria-section-compact': 'clamp(3rem, 1.875rem + 4.5vw, 6rem)',
-        'v2-sec': 'clamp(40px, 5vw, 72px)',
+        'v2-sec': 'clamp(32px, 4vw, 56px)',
       },
       boxShadow: {
         'v2-btn': '0 4px 4px rgba(8,8,8,.08), 0 1px 2px rgba(8,8,8,.2), inset 0 1px 0 rgba(255,255,255,.35)',

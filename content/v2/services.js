@@ -17,14 +17,16 @@
 //  @property {{h1:string, sub:string}} hero
 //  @property {{q:string, a:string}} answer   risposta diretta, 40–60 parole
 //  @property {{sector:string, text:string}[]} audience
-//  @property {{title:string|string[], items:{label:string,title:string,text:string}[], note?:string}} levels
+//  @property {{title:string|string[], items:Level[], note?:string, noteLabel?:string, extras?:{label:string, items:string[]}}} levels
+//      Level: { label, title, text?, includes?: string[] (elenco puntato), note?: string }
 //  @property {{title:string, items:string[]}} [addons]
 //  @property {{title:string, items:string[]}} [box]  riquadro di chiarimento
 //  @property {{label:string, text:string}} care   riga Agria Care del servizio
 //  @property {string|null} project   chiave del progetto collegato (content/v2/projects.js)
 //  @property {{text:string, link?:{label:string, href:string}}} [projectNote]
 //  @property {{q:string, a:string}[]} faq
-//  @property {string} [training]  formazione alla consegna, dove è prevista
+//  @property {string} [training]  formazione, dove è prevista (terms.js, FORMAZIONE)
+//  @property {{title:string, text:string}} [measure]  sezione «Come misuriamo»
 // =====================================================================
 
 import { AI, CARE, COMMON, COMMON_FACTS, ECOMMERCE, FORMAZIONE, SEO, SITI, SOFTWARE } from './terms.js';
@@ -69,7 +71,7 @@ export const services = [
     icon: 'web',
     result: 'Un sito che porta richieste e prenotazioni dirette.',
     goal: 'Sviluppo siti web',
-    updated: '2026-12-19',
+    updated: '2026-12-25',
     meta: {
       title: 'Sviluppo siti web per agriturismi, cantine e ristoranti | Agria System',
       description:
@@ -81,7 +83,7 @@ export const services = [
     },
     answer: {
       q: 'Cos\'è lo sviluppo siti web di Agria System?',
-      a: 'È la progettazione e lo sviluppo di siti per strutture ricettive, cantine, frantoi e ristoranti: una landing page, il restyling di un sito esistente o un sito professionale in due lingue. I testi li scriviamo noi. Ogni sito ha sitemap, dati strutturati, redirect dal vecchio sito e prestazioni curate da telefono. Codice e dati passano all\'azienda.',
+      a: 'È la progettazione e lo sviluppo di siti per strutture ricettive, cantine, frantoi e ristoranti: una landing page, il restyling di un sito esistente o un sito professionale in due lingue. I testi li scriviamo noi. Ogni sito ha sitemap, dati strutturati, redirect dal vecchio sito e prestazioni curate da telefono. I dati sono dell\'azienda da subito; il codice passa all\'azienda al saldo.',
     },
     audience: [
       { sector: SECTOR.ricettive, text: 'Il sito porta l\'ospite fino al calendario con prezzi e disponibilità.' },
@@ -95,17 +97,17 @@ export const services = [
         {
           label: 'LANDING PAGE',
           title: 'Per lanciare un vino, un olio, un evento o un\'offerta di stagione',
-          text: 'Una pagina, testi nostri, modulo di richiesta o prenotazione, SEO e GEO di base.',
+          text: 'Una pagina in una lingua, testi nostri, modulo di richiesta o prenotazione, SEO e GEO di base.',
         },
         {
           label: 'RESTYLING COMPLETO',
           title: 'Per chi ha già un sito e vuole rimetterlo a nuovo',
-          text: 'Nuova grafica, contenuti riorganizzati, reindirizzamenti per conservare il posizionamento, SEO e GEO di base.',
+          text: 'Nuova grafica, contenuti riorganizzati, fino a 8 pagine in una lingua, reindirizzamenti per conservare il posizionamento, SEO e GEO di base.',
         },
         {
           label: 'SITO PROFESSIONALE',
           title: 'Per raccontare l\'azienda e ricevere prenotazioni dirette',
-          text: 'Contenuti e storytelling nuovi, due lingue, catalogo di vini, oli, prodotti o camere, collegamento al vostro sistema di prenotazione, SEO e GEO di base.',
+          text: 'Contenuti e storytelling nuovi, fino a 8 pagine in due lingue, catalogo fino a 7 schede di vini, oli, prodotti o camere, link o widget verso il sistema di prenotazione che usate già, SEO e GEO di base.',
         },
       ],
       note: 'In tutti: sitemap, dati strutturati, redirect dal vecchio sito, prestazioni da telefono.',
@@ -132,7 +134,7 @@ export const services = [
       { q: 'Chi gestisce il sito dopo la consegna?', a: SITI.modifiche },
       {
         q: 'Di chi sono il sito e il dominio?',
-        a: 'Vostri. Il dominio è sempre intestato alla vostra azienda, e codice e dati passano a voi al saldo.',
+        a: `Vostri. ${COMMON.dominio} ${COMMON.proprieta}`,
       },
     ],
   },
@@ -144,7 +146,7 @@ export const services = [
     icon: 'cart',
     result: 'Vendete online, in Italia e all\'estero.',
     goal: 'Sviluppo e-commerce',
-    updated: '2026-12-19',
+    updated: '2026-12-25',
     meta: {
       title: 'Sviluppo e-commerce su Shopify per vino e olio | Agria System',
       description:
@@ -163,7 +165,7 @@ export const services = [
       { sector: SECTOR.olio, text: 'L\'olio nuovo in vendita nei mesi della campagna, con box e formati diversi.' },
       {
         sector: SECTOR.ricettive,
-        text: 'I prodotti dell\'azienda in vendita online. Le camere si prenotano dal vostro sistema di prenotazione, che colleghiamo.',
+        text: `I prodotti dell\'azienda in vendita online. ${ECOMMERCE.camere}`,
       },
       { sector: SECTOR.ristorazione, text: 'Per chi vuole vendere i propri prodotti anche fuori dalla sala.' },
     ],
@@ -173,17 +175,17 @@ export const services = [
         {
           label: 'SHOP BASIC',
           title: 'Per chi inizia a vendere online in Italia',
-          text: 'Vetrina, prodotti con testi scritti da noi, pagamenti, spedizioni in Italia, verifica della maggiore età.',
+          text: 'Vetrina di 3 pagine in una lingua, fino a 20 prodotti con testi scritti da noi, pagamenti, spedizioni in Italia, verifica della maggiore età.',
         },
         {
           label: 'SHOP ESSENTIAL',
           title: 'Per chi vende già e vuole far tornare i clienti',
-          text: 'Due lingue, varianti e box regalo, recupero dei carrelli abbandonati, newsletter, recensioni, coupon.',
+          text: 'Fino a 6 pagine in due lingue, fino a 40 prodotti, varianti e box regalo, recupero dei carrelli abbandonati, newsletter, recensioni, coupon.',
         },
         {
           label: 'SHOP COMPLETE',
           title: 'Per chi vende all\'estero e su più canali',
-          text: 'Mercati e valute UE, spedizioni all\'estero, wine club e abbonamenti, Google Shopping e misura delle conversioni.',
+          text: 'Fino a 60 prodotti, mercati e valute UE, spedizioni all\'estero, wine club e abbonamenti, Google Shopping e misura delle conversioni.',
         },
       ],
     },
@@ -203,7 +205,7 @@ export const services = [
       items: [
         'Mercati, valute e spedizioni li configuriamo noi.',
         'Accise e dogane restano al vostro commercialista.',
-        'Le camere si prenotano dal vostro sistema di prenotazione, che colleghiamo al sito.',
+        ECOMMERCE.camere,
       ],
     },
     training: FORMAZIONE,
@@ -238,7 +240,7 @@ export const services = [
     icon: 'chat',
     result: 'Risposte ai clienti a ogni ora, dati che passano da soli.',
     goal: 'Chatbot e integrazioni AI',
-    updated: '2026-12-19',
+    updated: '2026-12-25',
     meta: {
       title: 'Chatbot e assistenti AI per hotel, agriturismi e cantine | Agria System',
       description:
@@ -264,17 +266,17 @@ export const services = [
         {
           label: 'AUTOMATION BASIC',
           title: 'Per togliere di mezzo i passaggi ripetitivi',
-          text: 'Arriva una prenotazione, il contatto entra nel CRM, parte l\'email. Regole fisse, registro delle operazioni.',
+          text: 'Arriva una prenotazione, il contatto entra nel CRM, parte l\'email. Regole fisse, registro delle operazioni, fino a 2 workflow e 2 sistemi collegati.',
         },
         {
           label: 'AI ESSENTIAL',
           title: 'Per rispondere subito a chi vi scrive',
-          text: `Un assistente AI che conosce la vostra azienda e risponde sul sito o su WhatsApp, passa a una persona quando serve, ha un tetto di spesa. ${AI.prova}`,
+          text: `Un assistente AI che conosce la vostra azienda e risponde sul sito o su WhatsApp, passa a una persona quando serve, ha un tetto di spesa. Un canale, sito oppure WhatsApp, base di conoscenza fino a 15 documenti. ${AI.prova}`,
         },
         {
           label: 'AI COMPLETE',
           title: 'Per far eseguire i passaggi, oltre a rispondere',
-          text: 'Agenti che controllano il calendario, aggiornano il CRM e preparano il preventivo, solo con azioni autorizzate, mentre voi confermate.',
+          text: 'Agenti che controllano il calendario, aggiornano il CRM e preparano il preventivo, solo con azioni autorizzate, mentre voi confermate. Fino a 2 agenti, 6 workflow, 5 sistemi collegati e 2 canali.',
         },
       ],
     },
@@ -289,8 +291,7 @@ export const services = [
       ],
     },
     box: { title: 'Consumi a nome vostro', items: [AI.consumi, AI.tetto] },
-    training: FORMAZIONE,
-    care: { label: 'AGRIA CARE · OBBLIGATORIO DOVE C\'È UN ASSISTENTE O UN AGENTE', text: AI.care },
+    care: { label: 'AGRIA CARE · OBBLIGATORIO CON ASSISTENTI E AGENTI', text: AI.care },
     project: 'la-mora',
     projectNote: {
       text: 'Il concierge AI del sito risponde agli ospiti.',
@@ -322,7 +323,7 @@ export const services = [
     icon: 'software',
     result: 'Il lavoro che oggi fate su Excel, in un unico strumento.',
     goal: 'Gestionali e software',
-    updated: '2026-12-19',
+    updated: '2026-12-25',
     meta: {
       title: 'Gestionali e software per cantine, frantoi e agriturismi | Agria System',
       description:
@@ -343,7 +344,7 @@ export const services = [
       { sector: SECTOR.ristorazione, text: 'Il pannello da cui aggiornate menù, allergeni e piatti esauriti.' },
     ],
     levels: {
-      title: ['Cinque situazioni.', 'Si parte sempre dall\'analisi.'],
+      title: ['Quattro situazioni.', 'Si parte sempre dall\'analisi.'],
       items: [
         {
           label: 'ANALISI DEI PROCESSI',
@@ -365,12 +366,10 @@ export const services = [
           title: 'Per più reparti sullo stesso sistema',
           text: 'Perimetro definito nella proposta, dopo l\'analisi.',
         },
-        {
-          label: 'CONFIGURAZIONE CRM',
-          title: 'Per chi chiede un CRM',
-          text: 'Configuriamo un CRM pronto, con pipeline, viste, importazione dei contatti e due automazioni.',
-        },
       ],
+      // la configurazione di un CRM non è un pacchetto: servizio aggiuntivo
+      noteLabel: 'SERVIZIO AGGIUNTIVO',
+      note: 'Se usate già un CRM, possiamo configurarlo: proprietà, pipeline, viste, importazione dei contatti e due automazioni.',
     },
     addons: {
       items: ['Altri processi', 'Altri ruoli e permessi', 'Altri report', 'Altri collegamenti con i sistemi che usate già'],
@@ -412,7 +411,7 @@ export const services = [
     icon: 'search',
     result: 'Fatevi trovare su Google e sulle IA.',
     goal: 'SEO, GEO e AEO',
-    updated: '2026-12-19',
+    updated: '2026-12-25',
     meta: {
       title: 'SEO, GEO e AEO: farsi trovare su Google e ChatGPT | Agria System',
       description:
@@ -427,32 +426,75 @@ export const services = [
       a: 'La SEO fa trovare il vostro sito su Google. La GEO e la AEO lo rendono chiaro alle IA, come ChatGPT, Gemini, Perplexity e le risposte AI di Google, che così possono capirvi e citarvi. Agria System lavora su velocità, indicizzazione, dati strutturati, contenuti in forma di domanda e risposta e schede allineate, e misura i risultati nel tempo.',
     },
     audience: [
-      { sector: SECTOR.ricettive, text: 'Per chi cerca dove dormire nel vostro territorio, in italiano e nelle altre lingue.' },
-      { sector: SECTOR.vino, text: 'Per chi cerca il vostro vino, una degustazione o una cantina da visitare.' },
-      { sector: SECTOR.olio, text: 'Per chi cerca olio extravergine del vostro territorio.' },
-      { sector: SECTOR.ristorazione, text: 'Per chi cerca un piatto o una richiesta precisa, come il senza glutine.' },
+      { sector: SECTOR.ricettive, text: 'Chi vi cerca chiede "dove dormire vicino a" prima ancora di aprire un portale.' },
+      { sector: SECTOR.vino, text: 'Chi organizza una degustazione parte da una domanda, non da una ricerca.' },
+      { sector: SECTOR.olio, text: 'L\'olio nuovo si cerca per stagione, e la stagione dura poche settimane.' },
+      { sector: SECTOR.ristorazione, text: 'La scelta del locale si decide in pochi minuti, spesso dal telefono.' },
     ],
-    // I LIVELLI DEL PACCHETTO SEO: li definisce Matteo (entro il 27/12/2026).
-    // Per inserirli basta sostituire le tre voci [DATO DA INSERIRE] qui sotto.
     levels: {
       title: 'Si parte sempre da un\'analisi.',
       items: [
         {
-          label: 'ANALISI INIZIALE',
-          title: 'Per capire da dove partire',
-          text: 'Obbligatoria, anche per i siti fatti da altri. Guardiamo velocità, indicizzazione, contenuti, dati strutturati e schede, e vi diciamo cosa conviene fare.',
+          label: 'ANALISI DI VISIBILITÀ',
+          title: 'Per chi vuole sapere a che punto è prima di spendere.',
+          includes: [
+            'Dove compare oggi il vostro nome quando qualcuno fa le domande dei vostri clienti',
+            'Lo stato tecnico del sito: velocità da telefono, struttura, lingue',
+            'Lo stato delle vostre schede e dei portali del settore',
+            'Cosa si può fare sulla piattaforma che usate, e cosa no',
+            'Il nostro consiglio: quale livello, oppure rifare il sito',
+          ],
+          note: 'Il costo dell\'analisi si scala dal lavoro, se decidete di procedere.',
         },
         {
-          label: '[DATO DA INSERIRE: nome del livello 1]',
-          title: '[DATO DA INSERIRE: situazione del livello 1]',
-          text: '[DATO DA INSERIRE: contenuto del livello 1]',
+          label: 'VISIBILITY BASIC',
+          title: 'Per chi ha un sito ma non compare quando i clienti chiedono.',
+          includes: [
+            'Il sito sistemato dove conta: velocità da telefono, struttura, indirizzi, titoli e descrizioni',
+            'Le informazioni dell\'azienda scritte in un formato che le IA leggono senza sbagliare',
+            'Un file che spiega agli assistenti AI chi siete e cosa fate',
+            'Le vostre schede allineate: stesso nome, stesso indirizzo, stessi orari, stesse categorie ovunque',
+            'Le pagine principali riscritte come domanda e risposta, con la risposta diretta in cima',
+            'La prima misura: venti domande vere poste agli assistenti AI e a Google',
+          ],
         },
         {
-          label: '[DATO DA INSERIRE: nome del livello 2]',
-          title: '[DATO DA INSERIRE: situazione del livello 2]',
-          text: '[DATO DA INSERIRE: contenuto del livello 2]',
+          label: 'VISIBILITY ESSENTIAL',
+          title: 'Per chi vuole rispondere alle domande dei clienti prima che le facciano a qualcun altro.',
+          includes: [
+            'Tutto il livello Basic',
+            'Le domande vere dei vostri clienti trasformate in risposte pubblicate sul sito',
+            'Due pagine nuove sui temi che portano richieste',
+            'Due articoli di stagione, più il calendario di dodici mesi del vostro settore',
+            'Una seconda lingua sulle pagine principali e sulle risposte',
+            'Un\'ora insieme in videochiamata per leggere i risultati',
+          ],
+          note: FORMAZIONE,
+        },
+        {
+          label: 'VISIBILITY COMPLETE',
+          title: 'Per chi vuole esserci anche fuori dal proprio sito.',
+          includes: [
+            'Tutto il livello Essential',
+            'La vostra presenza sui portali e sulle guide del settore e del territorio',
+            'I profili che avete già, controllati e resi coerenti fra loro',
+            'Due articoli di stagione in più',
+            'La misura allargata: trenta domande e il confronto con due concorrenti',
+            'Un\'ora insieme in videochiamata per leggere i risultati',
+          ],
+          note: FORMAZIONE,
         },
       ],
+      extras: {
+        label: 'Si può aggiungere',
+        items: [
+          'una lingua in più',
+          'una pagina o un articolo in più',
+          'cinque risposte in più',
+          'una scheda o un portale in più',
+          'un concorrente in più nel confronto',
+        ],
+      },
     },
     workOn: {
       title: 'Su cosa lavoriamo',
@@ -468,17 +510,24 @@ export const services = [
         { icon: 'target', title: 'Misura nel tempo', text: 'Guardiamo insieme i dati, mese per mese.' },
       ],
     },
+    measure: {
+      title: 'Come misuriamo',
+      text: 'Ogni mese poniamo agli assistenti AI e a Google le domande vere dei vostri clienti e annotiamo se comparite, in che posizione e con quale fonte. Agli strumenti gratuiti dei motori di ricerca si aggiunge il quadro di quante persone vi trovano e come. Nessuno può garantire una posizione su Google o una citazione in una risposta AI: noi garantiamo il lavoro consegnato e una misura onesta, mese per mese.',
+    },
     cases: {
       title: 'Tre casi, tre risposte',
       items: [
-        { title: 'Il sito l\'abbiamo fatto noi.', text: 'La SEO e GEO di base è già inclusa. Questo servizio è il livello successivo.' },
         {
-          title: 'Il sito l\'ha fatto qualcun altro.',
-          text: 'Partiamo dall\'analisi iniziale. Se il sito si può migliorare con profitto, lavoriamo su quello.',
+          title: 'Il sito l\'abbiamo fatto noi.',
+          text: 'I siti e i negozi che costruiamo nascono già con le fondamenta a posto: struttura, indirizzi, informazioni leggibili dalle IA e velocità da telefono. Questo servizio serve per andare oltre.',
         },
         {
-          title: 'Il sito è troppo vecchio per essere migliorato con profitto.',
-          text: 'Ve lo diciamo dopo l\'analisi e vi proponiamo il restyling.',
+          title: 'Il sito l\'ha fatto qualcun altro.',
+          text: 'Si parte sempre dall\'analisi: senza sapere cosa permette la piattaforma che usate, qualsiasi preventivo sarebbe un\'ipotesi.',
+        },
+        {
+          title: 'Il sito non si può toccare o è troppo vecchio.',
+          text: 'Ve lo diciamo durante l\'analisi e vi proponiamo di rifarlo: spendere sulla visibilità di un sito chiuso sarebbe buttare i vostri soldi.',
           link: { label: 'Sviluppo siti web', href: '/servizi/sviluppo-siti-web' },
         },
       ],
@@ -500,18 +549,33 @@ export const services = [
         q: 'Che differenza c\'è tra SEO, GEO e AEO?',
         a: 'La SEO riguarda i risultati di Google. La GEO e la AEO riguardano le risposte delle IA: perché vi citino, devono poter leggere con chiarezza chi siete, cosa fate e per chi.',
       },
-      { q: 'Lavorate anche su siti fatti da altri?', a: 'Sì, sempre dopo l\'analisi iniziale.' },
-      {
-        q: 'Il nostro sito l\'avete fatto voi: ci serve questo servizio?',
-        a: 'La SEO e GEO di base è già inclusa nei siti e nei negozi fatti da noi. Questo servizio è il livello successivo, per chi vuole più contenuti e più misura.',
-      },
-      {
-        q: 'Quanto tempo serve per vedere i risultati della SEO?',
-        a: 'Dipende dal punto di partenza e dalla concorrenza nel vostro territorio. Per questo li misuriamo insieme, mese per mese.',
-      },
       {
         q: 'Cos\'è il file llms.txt?',
         a: 'È un file di testo che spiega alle IA chi siete, cosa fate e dove trovare le pagine principali del vostro sito.',
+      },
+      {
+        q: 'Funziona anche se il sito non l\'avete fatto voi?',
+        a: 'Sì, ed è il caso più frequente. Si parte dall\'analisi, che ci dice cosa permette la vostra piattaforma. Da lì sappiamo cosa si può fare e cosa conviene fare.',
+      },
+      {
+        q: 'Quanto tempo ci vuole per vedere qualcosa?',
+        a: 'Le prime differenze si vedono nel giro di qualche settimana sulle schede e sulle risposte delle IA, più lentamente su Google. Per questo misuriamo ogni mese: così vedete il movimento, non una promessa.',
+      },
+      {
+        q: 'Mi garantite che comparirò su ChatGPT?',
+        a: 'No, e nessuno può farlo onestamente. Quello che facciamo è mettere le vostre informazioni nella forma che quegli assistenti leggono e citano più volentieri, e misurare ogni mese se succede.',
+      },
+      {
+        q: 'Devo darvi le password del mio sito?',
+        a: 'No. Ci create un utente con i permessi minimi, intestato a noi. Facciamo un backup completo prima di toccare qualsiasi cosa, e le password restano vostre.',
+      },
+      {
+        q: 'Se ho già un sito fatto da voi, questo servizio mi serve?',
+        a: 'Le fondamenta le avete già. Vi serve se volete le risposte alle domande dei clienti, i contenuti di stagione e la presenza sui portali del settore: è il livello Essential o il Complete.',
+      },
+      {
+        q: 'E se il mio sito non si può toccare?',
+        a: 'Succede con i siti costruiti dentro portali e gestionali chiusi. Si lavora su quello che resta: schede, portali e contenuti fuori dal sito. Ve lo diciamo durante l\'analisi, prima che spendiate.',
       },
     ],
   },
@@ -527,7 +591,7 @@ export const care = {
   icon: 'care',
   result: 'Il sistema resta acceso, sicuro e aggiornato.',
   goal: 'Agria Care',
-  updated: '2026-12-19',
+  updated: '2026-12-25',
   meta: {
     title: 'Agria Care: assistenza e manutenzione di siti e software | Agria System',
     description:
@@ -539,7 +603,7 @@ export const care = {
   },
   answer: {
     q: 'Cos\'è Agria Care?',
-    a: 'È il piano di assistenza e manutenzione di Agria System per siti, e-commerce, automazioni, assistenti AI e software. Comprende hosting dove serve, controlli, aggiornamenti di sicurezza e correzione dei difetti. Nei livelli che le prevedono ci sono ore ogni mese per le vostre richieste. È facoltativo per siti ed e-commerce, obbligatorio per assistenti AI e software.',
+    a: 'È il piano di assistenza e manutenzione di Agria System per siti, e-commerce, automazioni, assistenti AI e software. Comprende hosting dove serve, controlli, aggiornamenti di sicurezza e correzione dei difetti. Nei livelli che le prevedono ci sono ore ogni mese per le vostre richieste. ' + CARE.obbligo,
   },
   plans: {
     title: 'Un piano per ogni servizio.',
@@ -555,9 +619,10 @@ export const care = {
         duty: SOFTWARE.careObbligo,
         required: true,
       },
+      { name: 'Visibilità', icon: 'search', levels: ['BASE', 'PLUS'], text: SEO.careTable, duty: SEO.careObbligo, required: false },
     ],
   },
-  all: { title: 'Cosa vale per tutti i piani', items: [CARE.ore, CARE.difetti, CARE.durata, CARE.disdetta] },
+  all: { title: 'Cosa vale per tutti i piani', items: [CARE.ore, CARE.difetti, CARE.disdetta] },
   how: {
     title: 'Come funziona',
     steps: [
@@ -568,16 +633,10 @@ export const care = {
   },
   faq: [
     { q: 'Agria Care è obbligatorio?', a: CARE.obbligo },
-    { q: 'Cosa succede se disdiciamo Agria Care?', a: `${CARE.disdetta} ${CARE.durata}` },
-    { q: 'Cosa succede alle ore non usate?', a: '[DATO DA INSERIRE: cosa succede alle ore non usate nel mese, secondo le condizioni generali]' },
-    {
-      q: 'Potete seguire un sito fatto da altri?',
-      a: '[DATO DA INSERIRE: se Agria Care si può attivare su siti e negozi non fatti da noi, e a quali condizioni]',
-    },
-    {
-      q: 'Entro quanto rispondete a una richiesta?',
-      a: '[DATO DA INSERIRE: tempi di risposta di Agria Care, se sono scritti nelle condizioni generali]',
-    },
+    { q: 'Cosa succede se disdiciamo Agria Care?', a: CARE.disdetta },
+    { q: 'Cosa succede alle ore non usate?', a: CARE.oreNonUsate },
+    { q: 'Potete seguire un sito fatto da altri?', a: CARE.sitiDiAltri },
+    { q: 'Entro quanto rispondete a una richiesta?', a: CARE.tempi },
   ],
 };
 
@@ -588,7 +647,7 @@ export const index = {
     description:
       'Sviluppo siti web, e-commerce, chatbot e integrazioni AI, gestionali e software, SEO, GEO e AEO, assistenza. Per strutture ricettive, cantine, frantoi e ristoranti.',
   },
-  updated: '2026-12-19',
+  updated: '2026-12-25',
   hero: {
     title: ['Servizi e soluzioni.', 'Dal sito al gestionale, collegati.'],
     sub: 'Sei servizi che funzionano da soli e insieme. Partite da quello che vi serve oggi.',

@@ -175,15 +175,21 @@ check('Spazio riservato alla barra in basso sul body, su tutte le pagine', noBar
 check('Nessun prezzo nel contenuto delle pagine', prices.length === 0, prices.join(' '));
 check('Nessuna traccia di Google Analytics, avviso sui cookie o HubSpot nelle pagine', traces.length === 0, traces.join('\n    '));
 
-// Home: WebSite con il nome, Organization con knowsAbout e founder
+// Home: WebSite con il nome, Organization con knowsAbout e i tre fondatori;
+// nell'indirizzo solo località, provincia e paese (Prompt 39, 4.3)
 {
   const nodes = ldNodes(pages.get('/'));
   const website = nodes.find((node) => node['@type'] === 'WebSite');
   const organization = nodes.find((node) => [].concat(node['@type']).includes('Organization'));
   check('Home: dati strutturati WebSite con name "Agria System"', website?.name === 'Agria System');
   check(
-    'Home: Organization + ProfessionalService con @id, knowsAbout e founder',
-    organization?.['@id'] === `${CANONICAL_ORIGIN}/#organization` && [].concat(organization['@type']).includes('ProfessionalService') && organization.knowsAbout?.length > 0 && !!organization.founder?.name
+    'Home: Organization + ProfessionalService con @id, knowsAbout e tre fondatori con il ruolo',
+    organization?.['@id'] === `${CANONICAL_ORIGIN}/#organization` && [].concat(organization['@type']).includes('ProfessionalService') && organization.knowsAbout?.length > 0 && organization.founder?.length === 3 && organization.founder.every((person) => person.name && person.jobTitle)
+  );
+  const address = organization?.address || {};
+  check(
+    'Home: indirizzo con sole località, provincia e paese; niente coordinate, mappa né orari',
+    address.addressLocality === 'Perugia' && address.addressRegion === 'PG' && address.addressCountry === 'IT' && !address.streetAddress && !address.postalCode && !organization.geo && !organization.hasMap && !organization.openingHours && !organization.openingHoursSpecification
   );
   const homeText = text(main(pages.get('/')));
   const banned = ['passione', 'eccellenza', 'su misura', 'a 360 gradi', 'soluzioni innovative', 'partner ideale', 'giovani e dinamici', 'agenzia', 'la nostra società', 'il nostro staff', 'nessun impegno', 'preventivo gratuito', 'technology company', 'lock-in'];

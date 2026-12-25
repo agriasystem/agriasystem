@@ -47,14 +47,16 @@ export function HeroButtons({ cta, path, sector, goal }) {
   );
 }
 
-// Risposta diretta (AEO): domanda in H2, risposta di 40-60 parole
-export function DirectAnswer({ q, a, tone = 'white' }) {
+// Risposta diretta (AEO): domanda in H2, risposta di 40-60 parole.
+// split: da desktop due colonne, domanda a sinistra e risposta a destra
+// (pagine servizio).
+export function DirectAnswer({ q, a, tone = 'white', split = false }) {
   return (
     <Section tone={tone}>
-      <Wrap narrow>
-        <div data-reveal className="v2-panel p-6 sm:p-10">
-          <h2 className="text-v2-h3 text-agria-graphite">{q}</h2>
-          <p className="mt-4 max-w-[62rem] text-pretty text-[1.125rem] leading-relaxed text-agria-graphite sm:text-[1.25rem]">{a}</p>
+      <Wrap narrow={!split}>
+        <div data-reveal className={cx('v2-panel p-6 sm:p-10', split && 'grid gap-4 lg:grid-cols-[1fr_1.6fr] lg:gap-16')}>
+          <h2 className={cx('text-agria-graphite', split ? 'text-v2-h3 text-balance lg:text-v2-h2' : 'text-v2-h3')}>{q}</h2>
+          <p className={cx('max-w-[62rem] text-pretty text-[1.125rem] leading-relaxed text-agria-graphite sm:text-[1.25rem]', !split && 'mt-4')}>{a}</p>
         </div>
       </Wrap>
     </Section>
@@ -132,6 +134,14 @@ export function CtaFinal({ path, cta = 'cta-finale', sector, goal }) {
             </span>
             <h2 className="mt-6 text-v2-h3 text-agria-white">{finalCta.whatsapp.title}</h2>
             <p className="mt-3 text-base leading-relaxed text-agria-white/70">{finalCta.whatsapp.text}</p>
+            <ol className="mt-8 space-y-4 border-t border-agria-white/15 pt-6">
+              {finalCta.whatsapp.steps.map((step, i) => (
+                <li key={step} className="flex gap-4 text-base leading-snug text-agria-white/85">
+                  <span aria-hidden="true" className="mt-0.5 font-agria-mono text-xs text-agria-green-bright">{String(i + 1).padStart(2, '0')}</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
           </div>
           <div className="mt-8">
             <WhatsAppButton cta={cta} path={path} variant="primary" arrow>

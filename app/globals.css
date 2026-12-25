@@ -252,6 +252,10 @@ p {
   .v2-focus {
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-dark focus-visible:ring-offset-2;
   }
+  /* su fondo scuro (navbar, megamenu) */
+  .v2-focus-dark {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-bright focus-visible:ring-offset-2 focus-visible:ring-offset-agria-ink;
+  }
 }
 
 /* freccia dei bottoni e dei link: 3 px all'hover */

@@ -2,8 +2,8 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/agria/seo/JsonLd';
 import ProjectTour from '@/components/agria/progetti/ProjectTour';
-import { ButtonLink, Label, Section, Tags, TextLink, Wrap, stagger } from '@/components/v2/ui';
-import { CtaFinal, FormDefaults, PageHero, ProjectCard, SectionHead } from '@/components/v2/sections';
+import { Breadcrumbs, ButtonLink, FormButton, Label, Section, Tags, TextLink, Title, Wrap, stagger } from '@/components/v2/ui';
+import { CtaFinal, FormDefaults, ProjectCard, SectionHead } from '@/components/v2/sections';
 import { getProject, labels as projectLabels, projects, projectPath } from '@/content/v2/projects';
 import { getSector } from '@/content/v2/sectors';
 import { labels } from '@/content/v2/site';
@@ -12,6 +12,8 @@ import { breadcrumbNode, graph, projectNode, webPageNode } from '@/lib/schema';
 
 // Pagina di un progetto (Prompt 38, punti 4.2.13 e 7.5): apertura, copertina,
 // cosa abbiamo fatto, tour sulle schermate vere, numeri con la fonte.
+// Apertura su due colonne da desktop (Prompt 39, 3.2): a sinistra titolo e
+// pulsanti, a destra i dati del progetto, tutti da content/v2/projects.js.
 export const dynamicParams = false;
 export const generateStaticParams = () => projects.map((project) => ({ slug: project.slug }));
 
@@ -27,11 +29,18 @@ export default function ProjectPage({ params }) {
   const path = projectPath(project.slug);
   const crumbs = [
     { name: labels.home, path: '/' },
-    { name: 'Progetti', path: '/progetti' },
+    { name: projectLabels.crumb, path: '/progetti' },
     { name: project.name, path },
   ];
   const others = projects.filter((item) => item.slug !== project.slug);
   const sector = getSector(project.sector);
+
+  const heroFacts = [
+    sector && { label: projectLabels.heroFacts.sector, value: sector.name },
+    { label: projectLabels.heroFacts.place, value: project.place },
+    { label: projectLabels.heroFacts.done, tags: project.tags },
+    { label: projectLabels.heroFacts.site, link: project.url, value: project.domain },
+  ].filter(Boolean);
 
   const cover = (
     <Wrap className="mt-10 md:mt-14">
@@ -53,11 +62,42 @@ export default function ProjectPage({ params }) {
         ])}
       />
       <FormDefaults sector={sector?.formSector} />
-      <PageHero crumbs={crumbs} label={project.label} h1={project.name} sub={project.intro} after={cover} className="!pb-10">
-        <ButtonLink href={project.url} external size="lg" data-cta={`${project.key}-visita`}>
-          {projectLabels.visit}
-        </ButtonLink>
-      </PageHero>
+      <section className="bg-agria-white pb-10 pt-[7.25rem] md:pt-[10rem]">
+        <Wrap className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16">
+          <div className="min-w-0">
+            <Breadcrumbs items={crumbs} className="mb-6 [&>ol]:justify-start" />
+            <Label className="mb-4">{project.label}</Label>
+            <Title as="h1" size="h1" title={project.name} className="text-balance" />
+            <p className="mt-6 max-w-[40rem] text-pretty text-v2-sub text-agria-grey">{project.intro}</p>
+            <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+              <FormButton cta={`${project.key}-hero`} size="lg" sector={sector?.formSector} />
+              <ButtonLink href={project.url} external variant="secondary" size="lg" arrow={false} data-cta={`${project.key}-visita`}>
+                {projectLabels.visit}
+              </ButtonLink>
+            </div>
+          </div>
+          <dl className="v2-panel divide-y divide-agria-border px-6 py-2 sm:px-8">
+            {heroFacts.map((fact) => (
+              <div key={fact.label} className="grid gap-2 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                <dt className="v2-label pt-0.5">{fact.label}</dt>
+                <dd className="min-w-0 text-base leading-snug text-agria-graphite">
+                  {fact.tags ? (
+                    <Tags items={fact.tags} />
+                  ) : fact.link ? (
+                    <a href={fact.link} target="_blank" rel="noopener noreferrer" className="v2-link break-all">
+                      {fact.value}
+                      <span className="sr-only"> {labels.newTab}</span>
+                    </a>
+                  ) : (
+                    fact.value
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Wrap>
+        {cover}
+      </section>
 
       <Section aria-labelledby="fatto">
         <Wrap className="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">

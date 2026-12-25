@@ -157,7 +157,7 @@ const post = {
         h2: 'Da dove iniziare',
         paragraphs: [
           'Non serve partire con tutti i casi d’uso insieme: **il modo più sicuro è scegliere quello che risolve il problema più urgente oggi** — spesso la qualificazione dei primi contatti o l’assistenza post-acquisto — e allargare da lì, man mano che il team verifica cosa funziona davvero nella pratica quotidiana.',
-          'Quando ha senso, un sistema come questo è una componente di quello che costruiamo con Digital Automation: bozze pronte per le domande ricorrenti, collegate al catalogo e ai processi reali della cantina, e riviste da chi risponde prima dell’invio. [Scoprite Digital Automation →](/servizi/chatbot-e-integrazioni-ai)',
+          'Quando ha senso, un sistema come questo è una componente di quello che costruiamo con il servizio chatbot e integrazioni AI: bozze pronte per le domande ricorrenti, collegate al catalogo e ai processi reali della cantina, e riviste da chi risponde prima dell’invio. [Scoprite chatbot e integrazioni AI →](/servizi/chatbot-e-integrazioni-ai)',
         ],
       },
     ],

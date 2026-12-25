@@ -14,17 +14,18 @@ const MARK_STYLE = {
   maskPosition: '56% 89%',
 };
 
-export default function Logo({ className = '', ...rest }) {
+// dark: sulla navbar scura
+export default function Logo({ className = '', dark = false, ...rest }) {
   return (
     <Link
       href="/"
       aria-label={a11y.home}
-      className={`v2-focus inline-flex shrink-0 items-center gap-2.5 rounded-md text-[19px] tracking-[-0.02em] text-agria-ink ${className}`}
+      className={`${dark ? 'v2-focus-dark text-agria-white' : 'v2-focus text-agria-ink'} inline-flex shrink-0 items-center gap-2.5 rounded-md text-[19px] tracking-[-0.02em] ${className}`}
       {...rest}
     >
       <span aria-hidden="true" className="block h-[26px] w-[26px] bg-current" style={MARK_STYLE} />
       <span aria-hidden="true" className="leading-none">
-        <span className="font-medium">Agria</span> <span className="font-light text-agria-grey">System</span>
+        <span className="font-medium">Agria</span> <span className={`font-light ${dark ? 'text-white/65' : 'text-agria-grey'}`}>System</span>
       </span>
     </Link>
   );

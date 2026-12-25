@@ -87,7 +87,7 @@ const post = {
         h2: 'Ordini, documenti e contabilità: collegare invece di ricopiare',
         paragraphs: [
           'Gli errori più frequenti non nascono dalle regole, nascono dai passaggi a mano. Un ordine arriva sul sito, qualcuno lo ricopia nel gestionale, poi nel documento di trasporto, poi nel file per il commercialista. Ogni passaggio è un punto in cui un dato si perde o si sbaglia.',
-          'Il principio è uno: **il dato si inserisce una volta e passa da solo agli strumenti successivi**. L\'ordine genera la fattura quando serve, alimenta il documento di trasporto, e finisce in un riepilogo per periodo e per Paese che il commercialista può usare così com\'è. È il tipo di lavoro che facciamo nei progetti di [Digital Commerce](/servizi/sviluppo-ecommerce): collegare il negozio agli strumenti che la cantina già usa, invece di aggiungerne altri.',
+          'Il principio è uno: **il dato si inserisce una volta e passa da solo agli strumenti successivi**. L\'ordine genera la fattura quando serve, alimenta il documento di trasporto, e finisce in un riepilogo per periodo e per Paese che il commercialista può usare così com\'è. È il tipo di lavoro che facciamo nei progetti di [e-commerce](/servizi/sviluppo-ecommerce): collegare il negozio agli strumenti che la cantina già usa, invece di aggiungerne altri.',
           'Il controllo umano non sparisce. Si sposta dal ricalcolare ogni ordine al verificare che il sistema abbia fatto la cosa giusta.',
         ],
       },

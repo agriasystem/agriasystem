@@ -280,6 +280,9 @@ export const labels = {
   preview: { title: 'Anteprima delle pagine.', text: 'Toccate i punti sulle schermate per vedere cosa fa ogni pezzo.' },
   facts: 'In breve',
   visit: 'Visitate il sito',
+  crumb: 'Progetti',
+  // elenco di dati accanto al titolo della scheda progetto
+  heroFacts: { sector: 'Settore', place: 'Luogo', done: 'Cosa abbiamo fatto', site: 'Sito' },
   other: 'L\'altro progetto',
   explore: 'Esplora i progetti',
   all: 'Tutti i progetti',

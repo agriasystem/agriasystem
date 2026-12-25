@@ -12,7 +12,7 @@
 //  @typedef {{src:string, width:number, height:number, alt:string}} Photo
 // =====================================================================
 
-import { COMMON } from './terms.js';
+import { COMMON, METODO } from './terms.js';
 
 export const meta = {
   title: 'Su di noi: chi c\'è dietro Agria System | Agria System',
@@ -20,7 +20,7 @@ export const meta = {
     'Agria System unisce i sistemi digitali delle aziende di ospitalità, vino, olio e ristorazione. Sviluppo interno, sede a Perugia, progetti in tutta Italia.',
   path: '/su-di-noi',
 };
-export const updated = '2026-12-19';
+export const updated = '2026-12-25';
 
 export const hero = {
   h1: 'Uniamo i sistemi digitali di chi ospita, produce e cucina.',
@@ -47,8 +47,8 @@ export const method = {
     { icon: 'target', title: 'Quattro settori e basta', text: 'Strutture ricettive, vino, olio e ristorazione. Lavoriamo dove conosciamo il mestiere.' },
     {
       icon: 'doc',
-      title: 'Prima l\'analisi, poi la proposta',
-      text: `Guardiamo come lavorate oggi, poi scriviamo ${COMMON.proposta}.`,
+      title: METODO.title,
+      text: METODO.text,
     },
     { icon: 'key', title: 'Codice e dati restano vostri', text: `${COMMON.proprieta} ${COMMON.dominio}` },
     {
@@ -69,8 +69,6 @@ export const founders = {
       name: 'Matteo Garuzzo',
       role: 'Founder, CEO & CTO',
       text: 'Guida la strategia e l\'architettura tecnica dei progetti.',
-      // Ritratto già pubblicato sul sito, in attesa di sapere a quale serie dei nuovi scatti
-      // (B, C, D, E) corrisponde: [DATO DA INSERIRE: serie di ritratti]
       photo: { src: '/images/team/matteo-garuzzo.jpg', width: 800, height: 800 },
       linkedin: null,
     },
@@ -79,8 +77,6 @@ export const founders = {
       name: 'Matteo De Pilla',
       role: 'Co-Founder, Head of Engineering & AI',
       text: 'Segue lo sviluppo del software, le integrazioni e i componenti AI.',
-      // Ritratto già pubblicato sul sito, in attesa di sapere a quale serie dei nuovi scatti
-      // (B, C, D, E) corrisponde: [DATO DA INSERIRE: serie di ritratti]
       photo: { src: '/images/team/matteo-de-pilla.jpg', width: 800, height: 800 },
       linkedin: null,
     },

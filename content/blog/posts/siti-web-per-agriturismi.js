@@ -87,7 +87,7 @@ const post = {
           '**La scheda dell’attività sul motore di ricerca e sulle mappe** è spesso il primo contatto. Va completata in ogni voce: categoria corretta, orari, foto recenti, collegamento al sito e alla pagina di prenotazione, risposte alle recensioni. Una scheda curata porta traffico diretto al vostro sito invece che al portale. Ne parliamo più a fondo nell’articolo sulla [SEO locale e le mappe](/blog/seo-locale-agroalimentare-google-maps).',
           '**I contenuti sul territorio** intercettano ricerche che i portali coprono male: cosa fare in quella valle, i sentieri, le sagre, le cantine e i frantoi vicini. Chi cerca queste informazioni sta pianificando un viaggio, e trova voi.',
           '**Le lingue** contano se ospitate stranieri. Un sito solo in italiano rimanda l’ospite straniero al portale, che gli parla nella sua lingua. Tradurre almeno le pagine principali, con traduzioni curate e non automatiche, apre il canale diretto anche a loro.',
-          'Sito, scheda e contenuti vanno progettati insieme. È il lavoro che facciamo con il servizio [Digital Presence](/servizi/sviluppo-siti-web): far trovare la struttura e portare chi la cerca fino alla prenotazione.',
+          'Sito, scheda e contenuti vanno progettati insieme. È il lavoro che facciamo con il servizio [sviluppo siti web](/servizi/sviluppo-siti-web): far trovare la struttura e portare chi la cerca fino alla prenotazione.',
         ],
       },
       {

@@ -46,7 +46,7 @@ function CarePage({ service, path, crumbs }) {
       <PageHero crumbs={crumbs} label={service.label} h1={service.hero.h1} sub={service.hero.sub}>
         <HeroButtons cta="care" path={path} goal={service.goal} />
       </PageHero>
-      <DirectAnswer {...service.answer} />
+      <DirectAnswer {...service.answer} split />
       <Section aria-labelledby="care-piani">
         <Wrap>
           <SectionHead title={service.plans.title} id="care-piani" />
@@ -126,7 +126,7 @@ export default function ServicePage({ params }) {
           <PageHero crumbs={crumbs} label={service.label} h1={service.hero.h1} sub={service.hero.sub}>
             <HeroButtons cta={service.key} path={path} goal={service.goal} />
           </PageHero>
-          <DirectAnswer {...service.answer} />
+          <DirectAnswer {...service.answer} split />
 
           <Section aria-labelledby="per-chi">
             <Wrap>
@@ -148,7 +148,7 @@ export default function ServicePage({ params }) {
             <Section aria-labelledby="livelli">
               <Wrap>
                 <SectionHead title={service.levels.title} id="livelli" />
-                <ol className={`grid gap-3 ${levels.length > 1 ? 'md:grid-cols-3' : ''}`}>
+                <ol className={`grid gap-3 ${levels.length === 4 ? 'md:grid-cols-2' : levels.length > 1 ? 'md:grid-cols-3' : ''}`}>
                   {levels.map((level, i) => (
                     <li key={level.label} data-reveal style={stagger(i)} className="v2-panel flex flex-col p-6 sm:p-7">
                       <div className="flex items-center justify-between gap-3">
@@ -156,13 +156,21 @@ export default function ServicePage({ params }) {
                         <span className="font-agria-mono text-xs text-agria-green-dark">{String(i + 1).padStart(2, '0')}</span>
                       </div>
                       <h3 className="mt-8 text-xl font-medium leading-snug text-agria-graphite">{level.title}</h3>
-                      <p className="mt-3 text-base leading-relaxed text-agria-grey">{level.text}</p>
+                      {level.text && <p className="mt-3 text-base leading-relaxed text-agria-grey">{level.text}</p>}
+                      {level.includes?.length > 0 && <CheckList items={level.includes} className="mt-5" />}
+                      {level.note && <p className="mt-auto pt-6 text-sm leading-snug text-agria-grey">{level.note}</p>}
                     </li>
                   ))}
                 </ol>
                 {service.levels.note && (
-                  <p data-reveal className="mt-4 rounded-v2-tile border border-agria-border px-5 py-4 text-base text-agria-graphite">
+                  <p data-reveal className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-v2-tile border border-agria-border px-5 py-4 text-base text-agria-graphite">
+                    {service.levels.noteLabel && <Label as="span">{service.levels.noteLabel}</Label>}
                     {service.levels.note}
+                  </p>
+                )}
+                {service.levels.extras && (
+                  <p data-reveal className="mt-4 text-sm leading-relaxed text-agria-grey">
+                    <span className="font-medium text-agria-graphite">{service.levels.extras.label}:</span> {service.levels.extras.items.join(', ')}.
                   </p>
                 )}
               </Wrap>
@@ -182,6 +190,19 @@ export default function ServicePage({ params }) {
                     </li>
                   ))}
                 </ul>
+              </Wrap>
+            </Section>
+          )}
+
+          {service.measure && (
+            <Section aria-labelledby="come-misuriamo">
+              <Wrap>
+                <div data-reveal className="v2-panel grid gap-4 p-6 sm:p-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+                  <h2 id="come-misuriamo" className="text-v2-h3 text-agria-graphite lg:text-v2-h2">
+                    {service.measure.title}
+                  </h2>
+                  <p className="max-w-[62rem] text-pretty text-[1.0625rem] leading-relaxed text-agria-graphite sm:text-lg">{service.measure.text}</p>
+                </div>
               </Wrap>
             </Section>
           )}
