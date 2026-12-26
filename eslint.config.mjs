@@ -11,6 +11,6 @@ const config = [
       'react-hooks/set-state-in-effect': 'warn',
     },
   },
-  { ignores: ['.next/**', 'node_modules/**', 'public/**'] },
+  { ignores: ['.next/**', 'node_modules/**', 'public/**', 'docs/**'] },
 ];
 export default config;

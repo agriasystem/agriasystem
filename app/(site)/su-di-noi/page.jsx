@@ -1,8 +1,7 @@
-import Image from 'next/image';
 import JsonLd from '@/components/agria/seo/JsonLd';
 import Filari from '@/components/v2/Filari';
 import BrandFilm from '@/components/v2/about/BrandFilm';
-import Swipe from '@/components/v2/Swipe';
+import Founders from '@/components/v2/Founders';
 import ChapterNav from '@/components/v2/about/ChapterNav';
 import { IconBox, Label, Rise, Section, Title, Wrap, stagger, whole } from '@/components/v2/ui';
 import { CtaFinal, Faq, HeroButtons, PageHero, SectionHead, ServiceTile } from '@/components/v2/sections';
@@ -29,12 +28,6 @@ const INDEX = [
   ['principi', chapters.principles],
   ['team', chapters.team],
 ];
-
-const initials = (name) =>
-  name
-    .split(' ')
-    .map((part) => part[0])
-    .join('');
 
 function Chapter({ id, label, title, children }) {
   return (
@@ -131,30 +124,7 @@ export default function AboutPage() {
             </Chapter>
 
             <Chapter id="team" label={chapters.team} title={founders.title}>
-              <Swipe label={founders.title} item="w-[80%]" grid="sm:grid-cols-2 sm:gap-x-4 sm:gap-y-10 xl:grid-cols-3" className="mt-8">
-                {founders.people.map((person, i) => (
-                  <div key={person.id} id={person.id} data-reveal style={stagger(i)} className="scroll-mt-28">
-                    {person.photo ? (
-                      <div className="overflow-hidden rounded-v2-panel">
-                        <Image src={person.photo.src} alt={person.name} width={person.photo.width} height={person.photo.height} sizes="(min-width: 1280px) 320px, (min-width: 640px) 46vw, 80vw" loading="lazy" className={`v2-bw v2-zoom aspect-[4/5] w-full object-cover ${person.photo.low ? 'object-bottom' : 'object-top'}`} />
-                      </div>
-                    ) : (
-                      <div aria-hidden="true" className="flex aspect-[4/5] w-full items-center justify-center rounded-v2-panel bg-agria-border text-[4rem] font-medium tracking-[-0.02em] text-agria-grey/60">
-                        {initials(person.name)}
-                      </div>
-                    )}
-                    <h3 className="mt-5 text-xl font-medium text-agria-graphite">{person.name}</h3>
-                    <p className="mt-1 text-[0.9375rem] font-medium leading-snug text-agria-green-dark">{person.role}</p>
-                    <p className="mt-3 text-base leading-relaxed text-agria-grey">{person.text}</p>
-                    {person.linkedin && (
-                      <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className="v2-link mt-4">
-                        {founders.linkedin}
-                        <span className="sr-only"> di {person.name} {labels.newTab}</span>
-                      </a>
-                    )}
-                  </div>
-                ))}
-              </Swipe>
+              <Founders ids className="mt-8" />
             </Chapter>
           </div>
         </Wrap>

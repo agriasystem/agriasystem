@@ -20,6 +20,7 @@ import {
   validateAll,
 } from '@/lib/contact/fields';
 import { loadRecaptcha, newId, recaptchaToken } from '@/lib/contact/recaptcha-client';
+import { visitOrigin } from '@/lib/origin';
 
 // Modulo contatti a domande. Un solo componente in tre forme: pagina /contatti,
 // finestra al centro dello schermo, scheda della CTA finale.
@@ -191,7 +192,10 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
   }, [step, variant]);
 
   useEffect(() => {
-    if (status === 'done') successRef.current?.focus();
+    if (status !== 'done') return;
+    // il messaggio di conferma torna in vista sotto la barra fissa
+    successRef.current?.focus({ preventScroll: true });
+    successRef.current?.scrollIntoView({ block: 'nearest' });
   }, [status]);
 
   const eventProps = () => ({ ...(cta ? { cta } : {}), pagina: pagePath() });
@@ -261,6 +265,7 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
           cta,
           submissionId: submissionIdRef.current,
           pageUri: window.location.origin + window.location.pathname,
+          origine: visitOrigin(),
           recaptchaToken: token,
         }),
       });
@@ -294,7 +299,7 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
     const project = done.project[values.settore] || done.project.default;
     return (
       <div className={shell}>
-        <div ref={successRef} tabIndex={-1} role="status" className="outline-none">
+        <div ref={successRef} tabIndex={-1} role="status" className="scroll-mt-32 outline-none">
           <span aria-hidden="true" className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-agria-green-bright text-agria-ink">
             <Icon name="check" size={22} />
           </span>

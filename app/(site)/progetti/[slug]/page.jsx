@@ -2,16 +2,19 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/agria/seo/JsonLd';
 import ProjectTour from '@/components/agria/progetti/ProjectTour';
+import VillaStage from '@/components/v2/villa/VillaStage';
 import { Breadcrumbs, ButtonLink, FormButton, Label, Rise, Section, Tags, TextLink, Title, Wrap, stagger } from '@/components/v2/ui';
 import { CtaFinal, FormDefaults, ProjectCard, SectionHead, StepsRow } from '@/components/v2/sections';
 import { getProject, labels as projectLabels, projects, projectPath } from '@/content/v2/projects';
 import { getSector } from '@/content/v2/sectors';
+import { villa3d } from '@/content/v2/villa3d';
 import { labels } from '@/content/v2/site';
 import { pageMetadata } from '@/lib/seo';
 import { breadcrumbNode, graph, projectNode, webPageNode } from '@/lib/schema';
 
 // Pagina di un progetto (Prompt 38, punti 4.2.13 e 7.5): apertura, copertina,
-// cosa abbiamo fatto, tour sulle schermate vere, numeri con la fonte.
+// la vicenda in quattro passi, cosa abbiamo fatto, tour sulle schermate vere,
+// numeri con la fonte. Villa Relax apre con il modello 3D al posto della copertina.
 // Apertura su due colonne da desktop (Prompt 39, 3.2): a sinistra titolo e
 // pulsanti, a destra i dati del progetto, tutti da content/v2/projects.js.
 export const dynamicParams = false;
@@ -98,8 +101,33 @@ export default async function ProjectPage(props) {
             ))}
           </dl>
         </Wrap>
-        {cover}
+        {project.model ? (
+          <Wrap className="mt-10 md:mt-14">
+            <div data-reveal className="rounded-v2-panel bg-[#F3EEE3] p-3 sm:p-5">
+              <VillaStage copy={villa3d} />
+            </div>
+          </Wrap>
+        ) : (
+          cover
+        )}
       </section>
+
+      {/* la vicenda in quattro passi: contesto, ostacolo, scelta, risultato */}
+      <Section aria-labelledby="caso">
+        <Wrap>
+          <h2 id="caso" className="v2-label mb-4">
+            {projectLabels.caso}
+          </h2>
+          <ol className="grid border-t border-agria-border md:grid-cols-2 lg:grid-cols-4 lg:gap-x-8">
+            {project.caso.map((step, i) => (
+              <li key={step.title} data-reveal style={stagger(i)} className="border-b border-agria-border py-6 md:odd:pr-8 lg:border-b-0 lg:pr-0">
+                <h3 className="text-lg font-medium text-agria-graphite">{step.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-agria-grey">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </Wrap>
+      </Section>
 
       <Section aria-labelledby="fatto">
         <Wrap className="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-16">

@@ -67,6 +67,7 @@ export async function POST(request) {
     phone: fullPhone(values),
     ip,
     pageUri: pageUrl(input.pageUri),
+    origine: input.origine,
     // identificatore della CTA da cui è partito il modulo (campo nascosto)
     cta: CTA_ID.test(cta) ? cta : undefined,
   };

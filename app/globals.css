@@ -562,11 +562,25 @@ button:hover > .v2-arrow,
     animation: v2-arrive 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     animation-delay: var(--sd, 0ms);
   }
-  /* trama dell'apertura: lenta e continua solo da tablet in su */
-  @media (min-width: 768px) {
-    .v2-drift {
-      animation: v2-drift 26s ease-in-out infinite alternate;
-    }
+  /* trama dell'apertura: tre strati di linee, ognuno con il suo passo, e un
+     quarto più chiaro che si accende e si spegne (Filari.jsx, drift) */
+  .v2-scene > svg.v2-filari.v2-onda {
+    animation: v2-onda calc(9s + var(--o, 0) * 2.6s) ease-in-out calc(var(--o, 0) * -3.1s) infinite alternate;
+    will-change: transform;
+  }
+  .v2-scene > svg.v2-filari.v2-onda-luce {
+    animation: v2-onda 11.6s ease-in-out -3.1s infinite alternate, v2-luce 7s ease-in-out infinite;
+  }
+  /* apertura della home e palco dei settori: le parti entrano quando la scena si accende */
+  .v2-scena[data-on] .v2-scena-in {
+    animation: v2-arrive 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--sd, 0ms);
+  }
+  .v2-scena-tempo {
+    animation: v2-tempo var(--d, 7s) linear both;
+  }
+  .v2-scena-tempo[data-paused] {
+    animation-play-state: paused;
   }
 
   /* --- scena in vista ([data-play], SiteScripts) -------------------------
@@ -653,13 +667,176 @@ tr.v2-row > *::before {
 @keyframes v2-beat { 0%, 22%, 100% { transform: none; } 9% { transform: scale(1.14); } }
 @keyframes v2-ping { 0% { opacity: 0.7; transform: none; } 70%, 100% { opacity: 0; transform: scale(3); } }
 @keyframes v2-tap { 0%, 12%, 100% { transform: none; } 6% { transform: scale(0.94); } }
-@keyframes v2-drift { from { transform: translate3d(-1.5%, 0, 0) scale(1.06); } to { transform: translate3d(1.5%, -2%, 0) scale(1.06); } }
+@keyframes v2-onda { from { transform: translate3d(-1.8%, -1.7%, 0) scale(1.07, 1.03); } to { transform: translate3d(1.8%, 1.9%, 0) scale(1.07, 1.12); } }
+@keyframes v2-luce { 0%, 100% { opacity: 0; } 50% { opacity: 0.75; } }
+@keyframes v2-tempo { from { transform: scaleX(0); } }
+
+/* scene che si alternano nella stessa cella: se ne vede una sola */
+.v2-scena {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+.v2-scena[data-on] {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+.v2-scena-tempo {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: rgb(var(--agria-green-bright));
+  transform-origin: left;
+}
+/* fotografie del palco dei settori */
+/* ritaglio che non si può scorrere, nemmeno portando il fuoco su un pulsante */
+.v2-ritaglio {
+  overflow: hidden;
+  overflow: clip;
+}
+.v2-palco {
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.6s ease, transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.v2-palco[data-on] {
+  opacity: 1;
+  transform: none;
+}
+/* il video sta attaccato al riquadro sopra */
+.v2-attaccato {
+  margin-top: calc(1rem - clamp(32px, 4vw, 56px));
+}
+/* nomi sul modello 3D (public/villa-3d/villa-3d.js) */
+.v2-spot {
+  min-height: 34px;
+  border-radius: 8px;
+  background: rgb(var(--agria-white));
+  color: rgb(var(--agria-graphite));
+  padding: 6px 11px;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgb(60 45 15 / 0.22);
+}
+.v2-spot:hover,
+.v2-spot[aria-pressed='true'] {
+  background: rgb(var(--agria-ink));
+  color: rgb(var(--agria-white));
+}
+.v2-spot:focus-visible {
+  outline: 2px solid rgb(var(--agria-green-dark));
+  outline-offset: 2px;
+}
+@media (min-width: 640px) {
+  .v2-spot {
+    font-size: 0.9375rem;
+    padding: 7px 13px;
+  }
+}
+
+/* ---- apertura del sito (components/v2/Intro.jsx) ---- */
+.v2-intro {
+  display: none;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html[data-intro] .v2-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  /* pannello inclinato come la gamba del segno, più largo dello schermo */
+  .v2-intro-panel,
+  .v2-intro-edge {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -70vh;
+    width: calc(100vw + 140vh);
+    transform: skewX(27.8deg);
+    animation: v2-intro-via 0.62s cubic-bezier(0.7, 0, 0.25, 1) 0.86s both;
+  }
+  .v2-intro-panel {
+    background: linear-gradient(120deg, #08110d, #143a2d);
+  }
+  .v2-intro-edge {
+    background: rgb(var(--agria-green-bright));
+    z-index: -1;
+    animation-delay: 0.94s;
+  }
+  .v2-intro-mark {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(var(--agria-green-bright));
+    animation: v2-intro-segno 0.3s ease-in 0.84s both;
+  }
+  .v2-intro .v2-segno-gamba {
+    animation: v2-gamba 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.06s both;
+  }
+  .v2-intro .v2-segno-foglia {
+    transform-origin: 320px 328px;
+    animation: v2-foglia 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 0.28s both;
+  }
+}
+@keyframes v2-intro-via { to { transform: translate3d(calc(-100vw - 145vh), 0, 0) skewX(27.8deg); } }
+@keyframes v2-intro-segno { to { opacity: 0; transform: translate3d(-7vw, 0, 0) scale(0.94); } }
+@keyframes v2-gamba { from { opacity: 0; transform: translate(-105px, -200px); } }
+@keyframes v2-foglia { from { opacity: 0; transform: rotate(-70deg) scale(0.01); } }
+
+/* ---- cambio pagina lento (components/v2/Attesa.jsx) ---- */
+.v2-attesa {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 85;
+  display: flex;
+  height: 108px;
+  width: 108px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  background: rgb(var(--agria-ink));
+  color: rgb(var(--agria-green-bright));
+  box-shadow: 0 24px 60px rgb(8 12 10 / 0.35);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.9);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.25s;
+}
+.v2-attesa[data-on] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%);
+  transition-delay: 0s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* la gamba respira, la foglia gira intorno al suo attacco */
+  .v2-attesa .v2-segno-gamba {
+    animation: v2-attesa-gamba 1.3s ease-in-out infinite;
+  }
+  .v2-attesa .v2-segno-foglia {
+    transform-origin: 320px 328px;
+    animation: v2-attesa-foglia 1.3s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+  }
+}
+@keyframes v2-attesa-gamba { 0%, 100% { transform: none; } 50% { transform: translate(10px, 18px); } }
+@keyframes v2-attesa-foglia { 0% { transform: rotate(0) scale(1); } 45% { transform: rotate(-38deg) scale(0.72); } 100% { transform: rotate(0) scale(1); } }
 
 /* trama dei filari: segue lo scorrimento della pagina, senza script. Dove il
    browser non lo permette resta ferma. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .v2-scene > svg.v2-filari {
+    .v2-scene > svg.v2-filari:not(.v2-onda) {
       top: -9%;
       height: 118%;
       animation: v2-parallax linear both;

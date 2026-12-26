@@ -5,6 +5,7 @@ import { whole } from './ui';
 import { contact, labels, whatsappHref } from '@/content/v2/site';
 import { allServices, servicePath } from '@/content/v2/services';
 import { projects, projectPath, labels as projectLabels } from '@/content/v2/projects';
+import { guidePath, guides } from '@/content/v2/guides';
 import { site } from '@/lib/data';
 
 // dal telefono ogni voce occupa 44 px, da sm in su resta una riga di testo
@@ -61,6 +62,18 @@ export default function Footer() {
                 <Link href="/progetti" className={LINK}>
                   {footer.projects.all || projectLabels.all}
                 </Link>
+              </li>
+              <li className="pt-5 sm:pt-6">
+                <p className="v2-label mb-1.5 sm:mb-4">{footer.guides}</p>
+                <ul className="sm:space-y-2.5">
+                  {guides.map((guide) => (
+                    <li key={guide.slug}>
+                      <Link href={guidePath(guide.slug)} className={LINK}>
+                        {guide.crumb}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </li>
             </Column>
             <Column title={footer.contact.label} className="order-2 row-span-2 sm:order-none sm:row-span-1">

@@ -7,6 +7,8 @@ import Footer from '@/components/v2/Footer';
 import MobileBar from '@/components/v2/MobileBar';
 import Concierge from '@/components/v2/concierge/Concierge';
 import SiteScripts from '@/components/v2/SiteScripts';
+import Intro, { INTRO } from '@/components/v2/Intro';
+import Attesa from '@/components/v2/Attesa';
 import JsonLd from '@/components/agria/seo/JsonLd';
 import { meta as homeMeta } from '@/content/v2/home';
 import { labels } from '@/content/v2/site';
@@ -58,7 +60,7 @@ const REVEAL = `(function(){var a=document.querySelectorAll('[data-reveal],[data
 // i propri nodi collegati tramite @id.
 export default function RootLayout({ children }) {
   return (
-    <html lang={defaultLocale} className={`${agriaSans.variable} ${agriaMono.variable}`}>
+    <html lang={defaultLocale} suppressHydrationWarning className={`${agriaSans.variable} ${agriaMono.variable}`}>
       <head>
         {/* Favicon con percorsi nuovi: Google teneva in cache l'icona del vecchio
             marchio allo stesso indirizzo. /favicon.ico (Agria) resta servita per i
@@ -68,6 +70,8 @@ export default function RootLayout({ children }) {
         <link rel="icon" type="image/png" sizes="192x192" href="/icons/agria-icon-192.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
+        {/* apertura animata: decide prima del disegno se mostrarla (components/v2/Intro.jsx) */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO }} />
       </head>
       {/* --contact-bar: altezza della barra in basso sotto md (MobileBar), zero da
           md. Riserva lo spazio in fondo alla pagina dal primo disegno. */}
@@ -75,6 +79,7 @@ export default function RootLayout({ children }) {
         <a href="#contenuto" className="v2-btn v2-btn-dark sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80]">
           {labels.skip}
         </a>
+        <Intro />
         <JsonLd data={siteGraph()} />
         <Header />
         <main id="contenuto">{children}</main>
@@ -84,6 +89,7 @@ export default function RootLayout({ children }) {
         <Concierge />
         <script dangerouslySetInnerHTML={{ __html: REVEAL }} />
         <SiteScripts />
+        <Attesa />
         {/* Statistiche aggregate di Vercel, senza cookie e senza profilazione
             (Prompt 38, punto 10). Non sono nel layout di /promo. */}
         <Analytics />

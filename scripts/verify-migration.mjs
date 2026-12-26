@@ -29,6 +29,7 @@ import { request as requestTls } from 'node:https';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CANONICAL_ORIGIN, GONE, GONE_PREFIXES, OLD_HOSTS, REDIRECTS, resolvePath } from '../lib/migration.js';
+import { readSitemap } from './sitemap-lettura.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = new URL(process.argv[2] || 'http://localhost:3000');
@@ -159,17 +160,7 @@ for (const path of [...GONE, ...GONE_PREFIXES.map((prefix) => `${prefix}esempio`
 }
 
 // sitemap: solo indirizzi che rispondono 200
-const sitemapRes = await new Promise((resolve, reject) => {
-  const send = BASE.protocol === 'https:' ? requestTls : request;
-  send({ hostname: BASE.hostname, port: BASE.port, path: '/sitemap.xml' }, (res) => {
-    let body = '';
-    res.on('data', (c) => (body += c));
-    res.on('end', () => resolve(body));
-  })
-    .on('error', reject)
-    .end();
-});
-const locs = [...sitemapRes.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+const locs = (await readSitemap(BASE.origin)).map((url) => url.pathname);
 for (const path of locs) {
   const res = await get(path);
   if (res.status !== 200) fail(`sitemap ${path}: risponde ${res.status}`);

@@ -524,7 +524,7 @@ export const index = {
     description:
       'Siti, e-commerce, gestionali e assistenti AI per hotel, agriturismi, cantine, frantoi e ristoranti, con i problemi che risolvono in ogni settore.',
   },
-  updated: '2026-12-26',
+  updated: '2026-12-27',
   hero: {
     title: ['Strumenti digitali pensati', 'per ospitalità, ristorazione, vino e olio'],
     sub: 'Ogni settore ha le sue stagioni, i suoi canali di vendita e i suoi programmi. Scegliete il vostro per vedere quali problemi affrontiamo e come lavorano i nostri strumenti accanto a quelli che usate già.',

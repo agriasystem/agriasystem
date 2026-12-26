@@ -21,23 +21,74 @@ export const meta = {
     'Agria System sviluppa siti, e-commerce, gestionali e AI per agriturismi, hotel, B&B, relais, masserie, strutture con spa, ristoranti, cantine e frantoi.',
   path: '/',
 };
-export const updated = '2026-12-26';
+export const updated = '2026-12-27';
 
 export const hero = {
   h1: 'Siti, software e AI per hotel, ristoranti, cantine e frantoi',
   sub: 'Progettiamo e sviluppiamo gli strumenti digitali che portano prenotazioni e ordini diretti e tolgono alla vostra azienda il lavoro ripetitivo.',
   secondary: ASSISTANT_DEMO,
-  // scena animata (components/v2/home/HeroScene.jsx): dati di esempio
-  scene: {
-    alt: 'Esempio animato: un cliente scrive di sera, l\'assistente risponde, la richiesta arriva nel gestionale, una persona la conferma e il cliente paga la caparra.',
-    chat: { title: 'Assistente sul sito', time: '22:40' },
-    question: 'Buonasera, cerchiamo due notti a giugno con una degustazione. Siamo in due.',
-    reply: 'Buonasera! Dal 12 al 14 giugno c\'è posto. Preparo la richiesta con la degustazione del sabato?',
-    record: { title: 'Nuova richiesta', rows: [['Soggiorno', '12–14 giugno, 2 ospiti'], ['Extra', 'Degustazione, sabato']], status: 'Da confermare' },
-    confirm: { title: 'Confermate voi', text: 'Con un clic, quando volete' },
-    payment: { title: 'Caparra ricevuta', text: 'La conferma è partita' },
-    caption: 'Esempio illustrativo',
-  },
+  // tre scene che si alternano (components/v2/home/HeroScene.jsx): dati di
+  // esempio. results: le due tessere sotto la finestra, sempre il risultato di
+  // quello che la finestra mostra.
+  scenesLabel: 'Esempi di quello che sviluppiamo',
+  caption: 'Esempi illustrativi',
+  scenes: [
+    {
+      key: 'assistente',
+      tab: 'Assistente AI',
+      icon: 'chat',
+      type: 'chat',
+      alt: 'Esempio: alle 22:40 un cliente chiede due notti a giugno con una degustazione. L\'assistente risponde e prepara la richiesta, che una persona conferma.',
+      title: 'Assistente sul sito',
+      time: '22:40',
+      field: 'Scrivete un messaggio',
+      messages: [
+        { me: true, text: 'Buonasera, cerchiamo due notti a giugno con una degustazione. Siamo in due.' },
+        { text: 'Buonasera! Dal 12 al 14 giugno c\'è posto. Preparo la richiesta con la degustazione del sabato?' },
+      ],
+      results: [
+        { icon: 'inbox', title: 'Richiesta pronta', text: 'Due ospiti, 12–14 giugno' },
+        { icon: 'click', title: 'Confermate voi', text: 'Con un clic, quando volete' },
+      ],
+    },
+    {
+      key: 'software',
+      tab: 'Software',
+      icon: 'software',
+      type: 'table',
+      alt: 'Esempio: il gestionale di una cantina mostra in un solo elenco degustazioni, ordini e visite del giorno, con lo stato di ognuno.',
+      title: 'Gestionale della cantina',
+      tabs: ['Oggi', 'Ordini', 'Clienti'],
+      rows: [
+        ['Degustazione, 4 persone', 'Ore 11:00, sala grande', 'Confermata', true],
+        ['Ordine Enoteca Miralago', '36 bottiglie, dal listino riservato', 'Da spedire', false],
+        ['Visita di gruppo', 'Ore 16:00, 12 persone', 'Confermata', true],
+      ],
+      results: [
+        { icon: 'layers', title: 'Un solo elenco', text: 'Per ufficio, sala e magazzino' },
+        { icon: 'phone', title: 'Si apre dal telefono', text: 'Ognuno vede ciò che gli serve' },
+      ],
+    },
+    {
+      key: 'sito',
+      tab: 'Sito web',
+      icon: 'web',
+      type: 'page',
+      alt: 'Esempio: la pagina di un casale con le date, gli ospiti e il pulsante per verificare la disponibilità.',
+      url: 'vostrodominio.it',
+      eyebrow: 'Camere e cucina',
+      heading: 'Un casale tra gli ulivi, a venti minuti dalla città',
+      fields: [
+        ['Arrivo', '12 giugno'],
+        ['Partenza', '14 giugno'],
+      ],
+      button: 'Verificate la disponibilità',
+      results: [
+        { icon: 'globe', title: 'Parla la sua lingua', text: 'L\'ospite legge e capisce subito' },
+        { icon: 'bed', title: 'Prenota da voi', text: 'Senza passare dal portale' },
+      ],
+    },
+  ],
 };
 
 // Definizione dell'azienda, per chi legge e per gli assistenti AI. La
@@ -48,71 +99,91 @@ export const definition = {
   a: 'Agria System sviluppa siti web, e-commerce, gestionali e assistenti AI per strutture ricettive, ristoranti, cantine e frantoi. Ha sede a Perugia, lavora con aziende di tutta Italia e si occupa esclusivamente di soluzioni tecnologiche per il settore ricettivo ed enogastronomico. Sviluppiamo internamente ogni progetto, garantendo alla vostra azienda la piena proprietà dei dati e del codice sorgente.',
 };
 
+// Video di presentazione, subito sotto la definizione (components/v2/Film.jsx).
+// Fotografie vere di strutture e aziende, modello 3D di Villa Relax, schermate di
+// esempio. Sorgenti e montaggio: docs/video.md
+export const film = {
+  name: 'Agria System: tecnologia per chi ospita, cucina e produce',
+  description:
+    'In diciotto secondi, che cosa sviluppa Agria System per strutture ricettive, ristoranti, cantine e frantoi: siti, e-commerce, gestionali, assistenti AI e posizionamento.',
+  src: '/video/agria-system',
+  tall: '/video/agria-system-verticale',
+  poster: '/video/agria-system.webp',
+  posterTall: '/video/agria-system-verticale.webp',
+  duration: 'PT18S',
+  uploadDate: '2026-12-27',
+  alt: 'Video di presentazione senza audio: una prenotazione diretta in agriturismo, la visita di una villa in 3D, il menù aggiornato dal telefono, la degustazione prenotata dal sito, l\'olio nuovo venduto online e i servizi di Agria System collegati tra loro.',
+};
+
 // I quattro settori, ognuno con il percorso che porta valore all'azienda.
 // slug: content/v2/sectors.js
 export const worlds = {
   label: 'SETTORI',
-  title: ['Lavoriamo solo in quattro settori,', 'perché ognuno vende in modo diverso'],
-  text: 'Un ospite, un tavolo, una bottiglia e una latta d\'olio non si vendono allo stesso modo. Per ogni settore costruiamo il percorso che porta il cliente dalla ricerca alla vostra cassa.',
+  title: ['Quattro settori,', 'quattro modi diversi di vendere'],
+  pick: 'Scegliete il vostro settore',
   link: 'Scoprite che cosa facciamo',
   items: [
     {
       slug: 'strutture-ricettive',
+      tone: 'bosco',
       title: 'L\'ospite prenota da voi, non dal portale',
-      text: 'Un sito nelle lingue dei vostri ospiti, risposte immediate e un percorso breve fino al calendario.',
-      scene: {
-        type: 'flow',
-        tone: 'bosco',
-        steps: [
-          { icon: 'search', title: 'Vi trova su Google', text: 'Nella sua lingua' },
-          { icon: 'chat', title: 'Riceve una risposta', text: 'Anche di sera, sul sito o su WhatsApp' },
-          { icon: 'bed', title: 'Prenota direttamente', text: 'Senza commissioni del portale', human: true },
-        ],
-      },
+      text: 'Un sito nelle lingue dei vostri ospiti e un percorso breve fino al calendario.',
+      photo: { src: '/images/settori/strutture-ricettive.webp', width: 1800, height: 1200, position: '60% 50%' },
+      steps: [
+        { icon: 'search', title: 'Vi trova su Google', text: 'Nella sua lingua' },
+        { icon: 'chat', title: 'Riceve una risposta', text: 'Anche di sera, sul sito o su WhatsApp' },
+        { icon: 'bed', title: 'Prenota direttamente', text: 'Senza commissioni del portale' },
+      ],
     },
     {
       slug: 'ristorazione',
+      tone: 'terra',
       title: 'Il menù è aggiornato, la sala resta concentrata',
-      text: 'Menù digitale, allergeni e richieste di prenotazione si gestiscono da un solo pannello.',
-      scene: {
-        type: 'flow',
-        tone: 'terra',
-        steps: [
-          { icon: 'qr', title: 'Inquadra il codice', text: 'Dal tavolo o da casa' },
-          { icon: 'fork', title: 'Legge piatti e allergeni', text: 'Aggiornati dal vostro telefono' },
-          { icon: 'calendar', title: 'Chiede un tavolo', text: 'Con numero di persone e intolleranze', human: true },
-        ],
-      },
+      text: 'Menù, allergeni e richieste di prenotazione si gestiscono da un solo pannello.',
+      photo: { src: '/images/settori/ristorazione-sala.webp', width: 1680, height: 1120, position: '50% 60%' },
+      steps: [
+        { icon: 'qr', title: 'Inquadra il codice', text: 'Dal tavolo o da casa' },
+        { icon: 'fork', title: 'Legge piatti e allergeni', text: 'Aggiornati dal vostro telefono' },
+        { icon: 'calendar', title: 'Chiede un tavolo', text: 'Con persone e intolleranze' },
+      ],
     },
     {
       slug: 'cantine',
+      tone: 'vino',
       title: 'La visita in cantina continua online',
-      text: 'Degustazioni, negozio per i privati e listino riservato alle enoteche lavorano insieme.',
-      scene: {
-        type: 'flow',
-        tone: 'vino',
-        steps: [
-          { icon: 'calendar', title: 'Prenota la degustazione', text: 'Dal sito, con data e persone' },
-          { icon: 'wine', title: 'Ritrova i vini online', text: 'E li riceve a casa' },
-          { icon: 'users', title: 'L\'enoteca riordina', text: 'Dal listino riservato', human: true },
-        ],
-      },
+      text: 'Degustazioni, negozio per i privati e listino per le enoteche lavorano insieme.',
+      photo: { src: '/images/blog/degustazioni-cantina-trasformare-visite-vendite.jpg', width: 1600, height: 1065, position: '50% 50%' },
+      steps: [
+        { icon: 'calendar', title: 'Prenota la degustazione', text: 'Dal sito, con data e persone' },
+        { icon: 'wine', title: 'Ritrova i vini online', text: 'E li riceve a casa' },
+        { icon: 'users', title: 'L\'enoteca riordina', text: 'Dal listino riservato' },
+      ],
     },
     {
       slug: 'frantoi',
+      short: 'Frantoi',
+      tone: 'olio',
       title: 'Dalla molitura alla vendita, senza ricopiare',
       text: 'Prenotazioni, conferimenti e vendita dell\'olio stanno in strumenti che si parlano.',
-      scene: {
-        type: 'flow',
-        tone: 'olio',
-        steps: [
-          { icon: 'calendar', title: 'Prenota la molitura', text: 'Con quantità e giorno' },
-          { icon: 'database', title: 'Il peso si scrive una volta', text: 'Allo scarico, dal telefono' },
-          { icon: 'olive', title: 'L\'olio nuovo si vende online', text: 'Nelle settimane in cui è più cercato', human: true },
-        ],
-      },
+      photo: { src: '/images/software/sector-frantoi-hero.jpg', width: 1600, height: 1200, position: '35% 40%' },
+      steps: [
+        { icon: 'calendar', title: 'Prenota la molitura', text: 'Con quantità e giorno' },
+        { icon: 'database', title: 'Il peso si scrive una volta', text: 'Allo scarico, dal telefono' },
+        { icon: 'olive', title: 'L\'olio nuovo si vende online', text: 'Quando è più cercato' },
+      ],
     },
   ],
+};
+
+// Villa Relax: il progetto in evidenza, con il modello 3D da esplorare. Testi
+// del modello in content/v2/villa3d.js
+export const villa = {
+  label: 'PROGETTO IN EVIDENZA',
+  title: ['Una villa intera da visitare in 3D,', 'prima ancora di prenotarla'],
+  text: 'Villa Relax accoglie gruppi fino a sedici persone vicino ad Assisi. Chi organizza il soggiorno vuole sapere chi dorme dove, così abbiamo ricostruito la casa in 3D: si apre un piano alla volta e ogni stanza si può toccare.',
+  project: 'villa-relax',
+  link: 'Leggete il progetto',
+  ask: { text: 'Volete un modello 3D della vostra struttura?', link: 'Parliamone' },
 };
 
 // Progetti: schede di testo con le cifre vere del progetto e la loro fonte
@@ -348,7 +419,7 @@ export const connect = {
     { icon: 'sparkle', title: 'Assistente AI', text: 'Risponde alle domande e passa a voi le richieste importanti.' },
   ],
   note: 'Prima della proposta verifichiamo che cosa il vostro gestionale permette di collegare e ve lo scriviamo.',
-  link: { label: 'Come collegare il sito al gestionale', href: '/soluzioni/collegare-gestionale-e-sito' },
+  link: { label: 'Tutte le integrazioni, con che cosa serve e che cosa non fanno', href: '/integrazioni' },
   alt: 'Schema con la vostra azienda al centro, circondata da sito ed e-commerce, sistema di prenotazione, pagamenti, email, WhatsApp Business e assistente AI.',
 };
 
@@ -364,11 +435,10 @@ export const method = {
   link: { label: 'Come lavoriamo', href: '/su-di-noi' },
 };
 
+// Le tre fotografie arrivano da content/v2/about.js (founders)
 export const team = {
   label: 'SU DI NOI',
   title: ['Il team di Agria System', 'segue il progetto dall\'inizio alla consegna'],
-  photo: { src: '/images/team/agria-system-sede.webp', width: 1536, height: 1024, alt: 'Due persone del team di Agria System attraversano la sala riunioni con il computer in mano' },
-  tile: 'Chi sviluppa il vostro progetto resta il vostro referente tecnico, anche dopo la pubblicazione.',
   cta: { label: 'Conoscete Agria System', href: '/su-di-noi' },
 };
 
@@ -391,6 +461,7 @@ export const faq = {
     {
       q: 'Con quali piattaforme lavorate?',
       a: 'Costruiamo gli e-commerce su Shopify, gestiamo i pagamenti online con Stripe e usiamo WhatsApp Business per i messaggi con i clienti. I siti e i gestionali li sviluppiamo internamente.',
+      link: { label: 'Tutte le integrazioni e i loro limiti', href: '/integrazioni' },
     },
     {
       q: 'Quanto costa un progetto con Agria System?',

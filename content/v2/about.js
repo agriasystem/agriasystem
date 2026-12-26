@@ -22,7 +22,7 @@ export const meta = {
     'Agria System progetta e sviluppa siti, e-commerce, gestionali e assistenti AI per ospitalità, ristorazione, vino e olio. Sede a Perugia, clienti in Italia.',
   path: '/su-di-noi',
 };
-export const updated = '2026-12-26';
+export const updated = '2026-12-27';
 
 export const hero = {
   label: 'L\'AZIENDA',

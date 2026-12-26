@@ -41,6 +41,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CANONICAL_ORIGIN } from '../lib/migration.js';
+import { readSitemap } from './sitemap-lettura.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ENV_FILE = join(ROOT, '.env.local');
@@ -128,9 +129,12 @@ async function getStable(url) {
 }
 
 async function sitemap(base) {
-  const { status, text } = await getStable(`${base}/sitemap.xml`);
-  if (status !== 200) fail(`${base}/sitemap.xml risponde ${status}`);
-  const locs = [...text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1].trim()));
+  // file unico o indice con più file (scripts/sitemap-lettura.mjs)
+  const locs = await readSitemap(base, async (url) => {
+    const { status, text } = await getStable(url);
+    if (status !== 200) fail(`${url} risponde ${status}`);
+    return text;
+  });
   return { paths: locs.map((u) => u.pathname || '/'), origins: new Set(locs.map((u) => u.origin)) };
 }
 

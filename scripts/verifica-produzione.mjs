@@ -27,13 +27,14 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { CANONICAL_ORIGIN, GONE, GONE_PREFIXES, OLD_HOSTS, REDIRECTS, resolvePath } from '../lib/migration.js';
+import { readSitemap } from './sitemap-lettura.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = (process.argv[2] || 'https://agriasystem.com').replace(/\/+$/, '');
 const TIMEOUT_MS = 20000;
 const data = (name) => import(pathToFileURL(join(ROOT, 'content', 'v2', `${name}.js`)).href);
-const [services, sectors, solutions, projects, home, about, contact, site, llms, subs] = await Promise.all(
-  ['services', 'sectors', 'solutions', 'projects', 'home', 'about', 'contact', 'site', 'llms', 'subservices'].map(data)
+const [services, sectors, solutions, projects, home, about, contact, site, llms, subs, guides] = await Promise.all(
+  ['services', 'sectors', 'solutions', 'projects', 'home', 'about', 'contact', 'site', 'llms', 'subservices', 'guides'].map(data)
 );
 
 const decode = (s) =>
@@ -134,6 +135,7 @@ const PAGES = [
   ...services.allServices.map((s) => [services.servicePath(s.slug), s.meta.title, s.hero.h1, ['WebPage', 'BreadcrumbList', 'Service', 'FAQPage']]),
   ...subs.subServices.map((s) => [subs.subServicePath(s), s.meta.title, s.hero.h1, ['WebPage', 'BreadcrumbList', 'Service', 'FAQPage']]),
   ...solutions.solutions.map((s) => [solutions.solutionPath(s.slug), s.meta.title, s.hero.h1, ['WebPage', 'BreadcrumbList', 'Service', 'FAQPage']]),
+  ...guides.guides.map((g) => [guides.guidePath(g.slug), g.meta.title, g.hero.h1, ['WebPage', 'BreadcrumbList', 'FAQPage']]),
   ['/progetti', projects.index.meta.title, joined(projects.index.title), ['CollectionPage', 'BreadcrumbList']],
   ...projects.projects.map((p) => [projects.projectPath(p.slug), p.meta.title, p.name, ['WebPage', 'BreadcrumbList', 'CreativeWork']]),
   ['/su-di-noi', about.meta.title, about.hero.h1, ['AboutPage', 'BreadcrumbList', 'Person', 'FAQPage']],
@@ -238,7 +240,7 @@ check('Nessuna traccia di Google Analytics, avviso sui cookie o HubSpot nelle pa
 
 // Risposte dirette, progetti, persone
 {
-  const missing = [...sectors.sectors.map((s) => [sectors.sectorPath(s.slug), s.answer]), ...services.allServices.map((s) => [services.servicePath(s.slug), s.answer]), ...subs.subServices.map((s) => [subs.subServicePath(s), s.answer]), ...solutions.solutions.map((s) => [solutions.solutionPath(s.slug), s.answer])]
+  const missing = [...sectors.sectors.map((s) => [sectors.sectorPath(s.slug), s.answer]), ...services.allServices.map((s) => [services.servicePath(s.slug), s.answer]), ...subs.subServices.map((s) => [subs.subServicePath(s), s.answer]), ...solutions.solutions.map((s) => [solutions.solutionPath(s.slug), s.answer]), ...guides.guides.map((g) => [guides.guidePath(g.slug), g.answer])]
     .filter(([path, answer]) => !text(pages.get(path)).includes(answer.a) || !new RegExp('<h2[^>]*>' + answer.q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</h2>').test(decode(pages.get(path))))
     .map(([path]) => path);
   check('Risposta diretta (domanda in h2 e risposta) su settori, servizi e soluzioni', missing.length === 0, missing.join(' '));
@@ -292,7 +294,7 @@ for (const src of scriptsOf(pages.get('/'))) {
 }
 
 // Sitemap, robots e llms.txt
-const paths = [...(await get('/sitemap.xml')).html.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1].trim()).pathname);
+const paths = (await readSitemap(BASE, async (url) => (await get(new URL(url).pathname)).html)).map((url) => url.pathname);
 {
   const missing = PAGES.map(([path]) => path).filter((path) => !paths.includes(path));
   const extra = paths.filter((path) => resolvePath(path) || ['/promo', '/design-system', '/crediti-immagini'].includes(path));
@@ -302,7 +304,9 @@ const paths = [...(await get('/sitemap.xml')).html.matchAll(/<loc>([^<]+)<\/loc>
   const file = await fetch(new URL('/llms.txt', `${BASE}/`), { redirect: 'manual', signal: AbortSignal.timeout(TIMEOUT_MS) });
   const body = await file.text();
   check('/llms.txt: testo dei file dati, come text/plain', file.status === 200 && (file.headers.get('content-type') || '').startsWith('text/plain') && body.trim() === llms.llmsText.trim(), `risponde ${file.status}`);
-  const linked = [...body.matchAll(/\]\((https:\/\/agriasystem\.com[^)]*)\)/g)].map((m) => new URL(m[1]).pathname).filter((path) => !paths.includes(path));
+  const full = await get('/llms-full.txt');
+  check('/llms-full.txt: risposte di tutte le pagine', full.status === 200 && services.allServices.every((s) => full.html.includes(s.answer.q)) && guides.guides.every((g) => full.html.includes(g.answer.q)), `risponde ${full.status}`);
+  const linked = [...body.matchAll(/\]\((https:\/\/agriasystem\.com[^)]*)\)/g)].map((m) => new URL(m[1]).pathname).filter((path) => path !== '/llms-full.txt' && !paths.includes(path));
   check('/llms.txt: ogni pagina citata è nella sitemap', linked.length === 0, linked.join(' '));
 }
 

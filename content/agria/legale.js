@@ -34,7 +34,7 @@ export const legalPages = {
     },
     // rifacimento 2027 (Prompt 38, punto 10): escono Google Analytics 4 e HubSpot, entra Vercel Web
     // Analytics, il modulo scrive su Agria Commercial.
-    updated: '2026-12-26',
+    updated: '2026-12-27',
     title: 'Privacy policy',
     lead: 'Come trattiamo i dati di chi visita il sito, di chi ci contatta e delle aziende che contattiamo noi, ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR).',
     sections: [
@@ -61,10 +61,10 @@ export const legalPages = {
           'servizio di interesse, tempistica e messaggio',
           'come preferite essere ricontattati (telefonata o email)',
           'conferma di avere letto questa informativa, con la data della versione letta',
-          'pagina di provenienza e bottone da cui avete aperto il modulo',
+          'pagina e bottone da cui avete aperto il modulo, e tipo di canale da cui siete arrivati sul sito (per esempio Google, un assistente AI o LinkedIn), senza l\'indirizzo della pagina di partenza',
         ],
         after2: [
-          '**Dati lasciati nel concierge.** Il concierge in basso a destra risponde in automatico con testi scritti da noi: non usa un modello di intelligenza artificiale. La ricerca della risposta avviene nel vostro browser. Le domande ci arrivano solo in due casi: la prima scritta da voi, insieme ai recapiti che vi chiediamo prima di rispondere, e l\'intera conversazione, se chiedete di parlare con una persona. I recapiti sono nome e cognome, azienda, settore, email e telefono: li riceve Agria Commercial, come per il modulo. La conversazione resta nella pagina aperta: si cancella chiudendola, ricaricandola o con il pulsante "Cancellate tutto". Vi chiediamo di non scrivere dati sanitari, bancari o password.',
+          '**Dati lasciati nel concierge.** Il concierge in basso a destra risponde in automatico con testi scritti da noi: non usa un modello di intelligenza artificiale. La ricerca della risposta avviene nel vostro browser. Le domande ci arrivano solo in due casi: la prima scritta da voi, insieme ai recapiti che vi chiediamo prima di rispondere, e l\'intera conversazione, se chiedete di parlare con una persona. I recapiti sono nome e cognome, azienda, settore, email e telefono, con la pagina e il tipo di canale da cui siete arrivati: li riceve Agria Commercial, come per il modulo. La conversazione resta nella pagina aperta: si cancella chiudendola, ricaricandola o con il pulsante "Cancellate tutto". Vi chiediamo di non scrivere dati sanitari, bancari o password.',
           '**Dati di sicurezza del modulo e del concierge.** Quando usate un campo dei recapiti, e solo allora, il servizio Google reCAPTCHA raccoglie dati tecnici del dispositivo e di interazione con la pagina, per distinguere le persone dai sistemi automatici (si veda il punto 5). L\'indirizzo IP serve a questa verifica e a limitare gli invii ripetuti: non viene registrato nel gestionale.',
           '**Dati che ci inviate per altri canali.** Email, telefonate e messaggi WhatsApp contengono i dati che scegliete di condividere.',
           '**Dati delle aziende che contattiamo per prime.** Lavoriamo con strutture ricettive, ristoranti, cantine e frantoi, e a volte siamo noi a scrivere per primi. Troviamo le aziende su Google Maps e leggiamo i dati da fonti pubbliche: il nome dell\'azienda, il numero di telefono e un indirizzo email pubblicati sul suo sito, di preferenza quello generico (come info@). Se l\'azienda non ha un sito, leggiamo nome e telefono dalla sua scheda pubblica su Google Maps. Se poi parliamo al telefono, registriamo il nome e il ruolo di chi ci risponde. Non acquistiamo elenchi di indirizzi.',

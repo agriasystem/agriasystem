@@ -1,0 +1,164 @@
+{
+  "nota": "Home con video, settori e Villa Relax in 3D, pagine Integrazioni e Costi e tempi, sitemap a indice, tre articoli aggiornati (27/12/2026). Confronto tra main a a86778d, cioè il sito pubblicato, e il ramo giro-2-villa-video.",
+  "before": "https://agriasystem.com",
+  "after": "http://localhost:3107",
+  "changed": [
+    "/",
+    "/su-di-noi",
+    "/contatti",
+    "/privacy-policy",
+    "/servizi/sviluppo-siti-web",
+    "/servizi/sviluppo-ecommerce",
+    "/servizi/chatbot-e-integrazioni-ai",
+    "/servizi/gestionali-e-software",
+    "/servizi/seo-geo-aeo",
+    "/servizi/sviluppo-siti-web/restyling-sito-web",
+    "/servizi/sviluppo-siti-web/landing-page",
+    "/servizi/sviluppo-ecommerce/restyling-ecommerce",
+    "/servizi/sviluppo-ecommerce/ecommerce-monopagina",
+    "/servizi/gestionali-e-software/software-su-misura",
+    "/servizi/gestionali-e-software/portale-clienti",
+    "/servizi/gestionali-e-software/web-app",
+    "/servizi/chatbot-e-integrazioni-ai/chatbot-ai",
+    "/servizi/chatbot-e-integrazioni-ai/agenti-ai",
+    "/servizi/chatbot-e-integrazioni-ai/automazione-processi",
+    "/soluzioni/prenotazioni-dirette",
+    "/soluzioni/vendita-online-e-horeca",
+    "/soluzioni/assistente-ai",
+    "/soluzioni/collegare-gestionale-e-sito",
+    "/soluzioni/da-excel-a-gestionale",
+    "/settori",
+    "/settori/strutture-ricettive",
+    "/settori/cantine",
+    "/settori/frantoi",
+    "/settori/ristorazione",
+    "/progetti",
+    "/progetti/agriturismo-la-mora",
+    "/progetti/il-ristorantino-della-carne",
+    "/blog/ecommerce-per-frantoi",
+    "/blog/software-per-agriturismi",
+    "/blog/software-per-cantine"
+  ],
+  "added": [
+    "/integrazioni",
+    "/costi-e-tempi",
+    "/progetti/villa-relax"
+  ],
+  "removed": [],
+  "expect": {
+    "/": {
+      "page": "06d1c14ece9a2179e9d09930f4ad22fe5247109769b561addfc1e43d5f6545a1"
+    },
+    "/su-di-noi": {
+      "page": "19beccc77936ec6a4266cace7f9f578969fea72833a805baea9029da424717cb"
+    },
+    "/contatti": {
+      "page": "121e67c763f8c5e1d782a9d8e2f991db4d65953b682c3d7708200f1743ca95d9"
+    },
+    "/privacy-policy": {
+      "page": "ae3d42127dbbaeea53399e0458df3484eff98003cb97b820b0f10113b53a6dbb"
+    },
+    "/servizi/sviluppo-siti-web": {
+      "page": "a0eb63e1c2b2c81493f460c84b563fe65500019d08b3a49a44d4e18fd98653ca"
+    },
+    "/servizi/sviluppo-ecommerce": {
+      "page": "6c982e93f0340be401e1bdefe883594b77eaf11d27454e69a643523bfdd04cb2"
+    },
+    "/servizi/chatbot-e-integrazioni-ai": {
+      "page": "9d72277b8268e91e9996b30f4a7958bf5b2f58b3a1f36fafbe456daa3cd05a4b"
+    },
+    "/servizi/gestionali-e-software": {
+      "page": "46cfa358040d0d23a1e31f5e2b6ac3113fe1d1f1d4e807a6d19ce5daedcf181a"
+    },
+    "/servizi/seo-geo-aeo": {
+      "page": "adb5a2d0f9ce1addfcacb9ac046b7b20c535d3017de7355a61f8fc588b21d568"
+    },
+    "/servizi/sviluppo-siti-web/restyling-sito-web": {
+      "page": "6d191562d9bd700f03f0d28b6deda9c113a76a758118a232175b6d7ecfcdf141"
+    },
+    "/servizi/sviluppo-siti-web/landing-page": {
+      "page": "a8fa1f36d5ea10aec27311845d5b236138b0926d645f5a2e3ce4afa587dfd21f"
+    },
+    "/servizi/sviluppo-ecommerce/restyling-ecommerce": {
+      "page": "201647181fca90502eef0d2ad1e5acd2dc4acfd30032c30823390534f6bfa084"
+    },
+    "/servizi/sviluppo-ecommerce/ecommerce-monopagina": {
+      "page": "ae6073e58fd6eedc5be1bcfd77a37bf7d31221f1ef4ca98441f5594ac3a46173"
+    },
+    "/servizi/gestionali-e-software/software-su-misura": {
+      "page": "4bf8c0f40b7efb533821463fea73b9462f4e72b9326ddbbca3fe9a36b2d2df90"
+    },
+    "/servizi/gestionali-e-software/portale-clienti": {
+      "page": "d23a1974140c91d20210ddfef3c6e368bdac51359bcd4465cb2c06b68123d374"
+    },
+    "/servizi/gestionali-e-software/web-app": {
+      "page": "f0e87aff9b93d31e8acce886555399d3c48f081e79be194d29752536fb57b735"
+    },
+    "/servizi/chatbot-e-integrazioni-ai/chatbot-ai": {
+      "page": "4f6152f17c3c9065eea954fbe0fdd262e636b1d2af0f480f01e5650e64658ce2"
+    },
+    "/servizi/chatbot-e-integrazioni-ai/agenti-ai": {
+      "page": "d340c2a15de560ab0e75dbac3cfeaa6872981b48d5dcfdf5a2ee00788b489b4f"
+    },
+    "/servizi/chatbot-e-integrazioni-ai/automazione-processi": {
+      "page": "92eed8bac6081469d89174bfb69fc43a28aef24f3308160cbd5335f9b828d1b3"
+    },
+    "/soluzioni/prenotazioni-dirette": {
+      "page": "92af7de8d07ff450b39e3b50228603d9c232a14dfe7ab381a54d0b7557d47ac2"
+    },
+    "/soluzioni/vendita-online-e-horeca": {
+      "page": "887fb0f58a65526c4025adbc9b0d334dbb70e496221f9ffb86d3ee05f07af210"
+    },
+    "/soluzioni/assistente-ai": {
+      "page": "aceb747a438a24cd01afb5148b1bf6b7eb2ceecf808ffc77ef8a0da403729773"
+    },
+    "/soluzioni/collegare-gestionale-e-sito": {
+      "page": "8611ef2c987f4f4cb15a8c0bce30aedc7f7882065e165d0413f3a24f5fb1717c"
+    },
+    "/soluzioni/da-excel-a-gestionale": {
+      "page": "546b3d10b31407ba6578aeabfe65400d0d1df45d10d1307fc0dad792c58e06b3"
+    },
+    "/settori": {
+      "page": "7fc02276c5e77320337489d9daff482174580226d8fd59b9ea62fbe9bb30fc24"
+    },
+    "/settori/strutture-ricettive": {
+      "page": "ab3c7d8e9155f2ed81584fe80377aaebc4d825788c3ad14d32051b5fa915dcdb"
+    },
+    "/settori/cantine": {
+      "page": "038dfa2e75fd884fe244c8e7e41de3dfab07665d94a4325408359b58c67c783e"
+    },
+    "/settori/frantoi": {
+      "page": "0c605ce381af993dbb1f4fc6b511ed0052f5f3d434cef6996f52338573cbf0f4"
+    },
+    "/settori/ristorazione": {
+      "page": "7280fd534fd5bbfe4038cec1c7408e0513453b44679aef3951d677f820c74206"
+    },
+    "/progetti": {
+      "page": "0c71f7937f1835d0eb64039183dd18300cbdd3a99e144911130ffe8ef059c08b"
+    },
+    "/progetti/agriturismo-la-mora": {
+      "page": "d0fec70356014835cf87d895e889e848b1df9d4b4176afd8d37e2e8407490632"
+    },
+    "/progetti/il-ristorantino-della-carne": {
+      "page": "a0cd6100b505a17c3d4db178541e97eba55340b2fdd78b0521fd2dbbd0065a89"
+    },
+    "/blog/ecommerce-per-frantoi": {
+      "page": "b42c7cf6d9a5c49486f9377b8bb64b8fbcf8332f508b6975f344aecfad0fc244"
+    },
+    "/blog/software-per-agriturismi": {
+      "page": "a697001b80b5898261358f50b24a2c97c5fd9b82a488b6b4430c43c3118b007f"
+    },
+    "/blog/software-per-cantine": {
+      "page": "0800ac3fe565a9296419b5dae99fb0394b7da268877c347e03f7202efec517c8"
+    },
+    "/integrazioni": {
+      "page": "4bd09df504c6dd7a12d615e8a27f203d68d2e212dd9fc6cff0527ce1e43ffb8e"
+    },
+    "/costi-e-tempi": {
+      "page": "b9dec7a29ac1918a086ca55c01bb706a847039d5b2e04983138ba3a6451106e1"
+    },
+    "/progetti/villa-relax": {
+      "page": "0b100fc8f27e7e52bf7e8c7c6383466bbd49354257159b67ad1cf2e9f0d051be"
+    }
+  }
+}

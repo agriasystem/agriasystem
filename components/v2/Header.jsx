@@ -4,6 +4,7 @@ import { nav, megamenu, a11y } from '@/content/v2/navigation';
 import { labels } from '@/content/v2/site';
 import { sectors, sectorPath } from '@/content/v2/sectors';
 import { allServices, servicePath } from '@/content/v2/services';
+import { guidePath, guides } from '@/content/v2/guides';
 import { solutions, solutionPath } from '@/content/v2/solutions';
 import { menuExtras, subServicePath, subServicesOf } from '@/content/v2/subservices';
 
@@ -37,6 +38,7 @@ export default function Header() {
     sectors: sectors.map((s) => ({ href: sectorPath(s.slug), title: s.name, line: s.menuLine, icon: s.icon })),
     services: allServices.map(serviceItem),
     solutions: solutions.map((s) => ({ href: solutionPath(s.slug), title: s.title, line: s.line })),
+    guides: guides.map((g) => ({ href: guidePath(g.slug), title: g.menu })),
   };
   return <Navbar data={data} logo={<Logo dark />} />;
 }

@@ -4,9 +4,11 @@ import Icon from '../Icon';
 import Filari from '../Filari';
 import Scene from '../Scene';
 import HeroScene from './HeroScene';
+import SectorStage from './SectorStage';
 import ServiceExplorer from './ServiceExplorer';
 import AssistantPlayground from './AssistantPlayground';
-import Swipe from '../Swipe';
+import Film from '../Film';
+import Founders from '../Founders';
 import { Arrow, ButtonLink, FormButton, IconBox, Label, Rise, Section, StepNumber, TextLink, Title, Wrap, cx, stagger, whole } from '../ui';
 import { CheckList, SectionHead } from '../sections';
 import * as home from '@/content/v2/home';
@@ -37,7 +39,7 @@ export function HomeHero() {
               </a>
             </div>
           </div>
-          <HeroScene scene={hero.scene} />
+          <HeroScene scenes={hero.scenes} caption={hero.caption} label={hero.scenesLabel} />
         </Wrap>
       </div>
     </section>
@@ -69,33 +71,36 @@ export function SectorStrip() {
   );
 }
 
-// I quattro settori: scena con il percorso del cliente e titolo sul risultato
+// Definizione dell'azienda e, subito sotto, il video di presentazione
+export function HomeFilm() {
+  return (
+    <section className="bg-agria-white pb-v2-sec" aria-label={home.film.name}>
+      <Wrap className="v2-attaccato">
+        <Film film={home.film} event="presentazione" />
+      </Wrap>
+    </section>
+  );
+}
+
+// Settori: si sceglie a sinistra, il percorso del cliente compare a destra
 export function HomeWorlds() {
   const { worlds } = home;
+  const items = worlds.items.map((item) => {
+    const sector = getSector(item.slug);
+    return { slug: item.slug, name: sector.name, short: item.short, icon: sector.icon, href: sectorPath(item.slug), title: item.title, text: item.text, steps: item.steps };
+  });
   return (
     <Section tone="white" aria-labelledby="home-settori">
       <Wrap>
-        <SectionHead label={worlds.label} title={worlds.title} text={worlds.text} id="home-settori" />
-        <Swipe label={worlds.label} item="w-[86%]" grid="sm:grid-cols-2 sm:gap-x-4 sm:gap-y-10 lg:gap-y-12">
-          {worlds.items.map((item, i) => {
-            const sector = getSector(item.slug);
-            return (
-              <div key={item.slug} data-reveal style={stagger(i % 2)} className="v2-hover relative flex flex-col">
-                <Scene scene={item.scene} compact caption={false} className="min-h-[300px] sm:min-h-[340px]" />
-                <Label className="mt-6">{sector.name}</Label>
-                <h3 className="mt-3 text-v2-h3 text-agria-graphite">
-                  <Link href={sectorPath(item.slug)} className="v2-focus rounded-sm after:absolute after:inset-0">
-                    {item.title}
-                  </Link>
-                </h3>
-                <p className="mt-2 max-w-[34rem] text-[1.0625rem] leading-relaxed text-agria-grey">{item.text}</p>
-                <p className="mt-auto inline-flex items-center gap-1.5 pt-4 font-medium text-agria-green-dark">
-                  {worlds.link} <Arrow />
-                </p>
-              </div>
-            );
-          })}
-        </Swipe>
+        <SectionHead label={worlds.label} title={worlds.title} id="home-settori" />
+        <SectorStage
+          items={items}
+          label={worlds.pick}
+          link={worlds.link}
+          images={worlds.items.map(({ slug, photo }) => (
+            <Image key={slug} src={photo.src} alt="" width={photo.width} height={photo.height} sizes="(min-width: 1320px) 1232px, 96vw" loading="lazy" style={{ objectPosition: photo.position }} className="h-full w-full object-cover" />
+          ))}
+        />
       </Wrap>
     </Section>
   );
@@ -317,25 +322,22 @@ export function HomeQuotes() {
   );
 }
 
-// Su di noi: foto della sede e testo in un solo pannello
+// Il team, in fondo alla pagina: le stesse fotografie di "Su di noi"
 export function HomeTeam() {
   const { team } = home;
   return (
     <Section tone="white" aria-labelledby="home-team">
       <Wrap>
-        <div data-reveal className="v2-panel grid gap-7 p-3 sm:p-4 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
-          <div className="overflow-hidden rounded-v2-card">
-            <Image src={team.photo.src} alt={team.photo.alt} width={team.photo.width} height={team.photo.height} sizes="(min-width: 1024px) 720px, 92vw" loading="lazy" className="v2-zoom aspect-[3/2] w-full object-cover" />
-          </div>
-          <div className="flex flex-col justify-center px-3 pb-5 sm:px-5 lg:py-8 lg:pl-0 lg:pr-8">
+        <div data-reveal className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-5 md:mb-12">
+          <div className="max-w-[46rem]">
             <Label className="mb-3">{team.label}</Label>
             <Title title={team.title} id="home-team" className="text-balance" />
-            <p className="mt-5 text-lg leading-relaxed text-agria-grey">{team.tile}</p>
-            <ButtonLink href={team.cta.href} variant="dark" className="mt-7 self-start">
-              {team.cta.label}
-            </ButtonLink>
           </div>
+          <ButtonLink href={team.cta.href} variant="secondary">
+            {team.cta.label}
+          </ButtonLink>
         </div>
+        <Founders grid="sm:grid-cols-3 sm:gap-x-4" sizes="(min-width: 1320px) 400px, (min-width: 640px) 31vw, 80vw" />
       </Wrap>
     </Section>
   );
