@@ -7,8 +7,8 @@ import Filari from '../Filari';
 // sul marchio. Con meno movimento, o senza animazioni, si vede solo l'ultima.
 // Con film.video compilato (content/v2/about.js) mostra il video vero.
 const MARK = {
-  WebkitMaskImage: 'url(/images/brand/agria-logo-black-centered.svg)',
-  maskImage: 'url(/images/brand/agria-logo-black-centered.svg)',
+  WebkitMaskImage: 'url(/images/brand/agria-segno.webp)',
+  maskImage: 'url(/images/brand/agria-segno.webp)',
   WebkitMaskRepeat: 'no-repeat',
   maskRepeat: 'no-repeat',
   WebkitMaskSize: '120%',

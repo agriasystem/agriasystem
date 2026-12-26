@@ -4,8 +4,8 @@ import { a11y } from '@/content/v2/navigation';
 // Il marchio esiste solo come raster con fondo trasparente: è usato come
 // maschera CSS, così prende il colore del testo.
 const MARK_STYLE = {
-  WebkitMaskImage: 'url(/images/brand/agria-logo-black-centered.svg)',
-  maskImage: 'url(/images/brand/agria-logo-black-centered.svg)',
+  WebkitMaskImage: 'url(/images/brand/agria-segno.webp)',
+  maskImage: 'url(/images/brand/agria-segno.webp)',
   WebkitMaskRepeat: 'no-repeat',
   maskRepeat: 'no-repeat',
   WebkitMaskSize: '120%',
