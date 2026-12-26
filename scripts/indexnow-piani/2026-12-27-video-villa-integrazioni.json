@@ -1,5 +1,6 @@
 {
-  "before": "http://localhost:3106",
+  "nota": "Home con video, settori e Villa Relax in 3D, pagine Integrazioni e Costi e tempi, sitemap a indice, tre articoli aggiornati (27/12/2026). Confronto tra main a a86778d, cioè il sito pubblicato, e il ramo giro-2-villa-video.",
+  "before": "https://agriasystem.com",
   "after": "http://localhost:3107",
   "changed": [
     "/",
