@@ -12,7 +12,7 @@ const post = {
     excerpt:
       'Per chi guida una cantina e deve decidere se cambiare gestionale: area per area, cosa richiede uno strumento dedicato e cosa si risolve collegando quello che già usate.',
     date: '2026-08-05',
-    updated: '2026-09-28',
+    updated: '2026-12-27',
     readingMinutes: 11,
     category: 'Agribusiness AI',
     featuredImage: image.src,
@@ -22,7 +22,9 @@ const post = {
     keywords: ['gestionale cantina', 'software cantine', 'software gestione cantina', 'gestionale per cantine'],
     relatedSlugs: ['degustazioni-cantina-trasformare-visite-vendite', 'vendita-internazionale-vino-dtc-export-estero'],
     relatedLinks: [
-      { label: 'Servizio: Chatbot e integrazioni AI', href: '/servizi/chatbot-e-integrazioni-ai' },
+      { label: 'Servizio: Gestionali e software', href: '/servizi/gestionali-e-software' },
+      { label: 'Integrazioni: cosa si collega e cosa no', href: '/integrazioni' },
+      { label: 'Quanto costa un gestionale e da cosa dipende', href: '/costi-e-tempi' },
       { label: 'Settore Cantine', href: '/settori/cantine' },
     ],
     midLink: {
@@ -38,6 +40,7 @@ const post = {
       {
         h2: 'Perché scegliere un gestionale per cantine è più difficile che in altri settori',
         paragraphs: [
+          '**In breve.** Per produzione, registri e fatture una cantina ha bisogno di un programma specializzato. Per clienti, degustazioni, listini e vendita online conviene invece partire dagli strumenti che ci sono già e collegarli, oppure costruire solo la parte che manca.',
           'Una cantina non fa un solo mestiere. Trasforma l’uva in vino, lo conserva per mesi o anni, lo imbottiglia in formati e annate diversi, lo vende a privati, ristoranti, enoteche e importatori, e spesso accoglie visitatori in azienda. Ognuna di queste attività ha regole, tempi e persone diverse.',
           'Per questo le esigenze sono frammentate. Chi segue la cantina ragiona per vasche e lotti. Chi segue la vendita ragiona per clienti e ordini. Chi segue l’accoglienza ragiona per date e posti disponibili. Chi segue gli adempimenti ragiona per registri e documenti. Un unico software che faccia bene tutto questo è raro, e quando esiste è spesso pensato per aziende molto più grandi.',
           'Il risultato, nella maggior parte delle cantine, è una combinazione di strumenti scelti in momenti diversi: un programma per il registro di cantina, un foglio di calcolo per le giacenze, un negozio online, un calendario per le degustazioni, una rubrica di contatti sparsa tra telefoni e caselle email. Ognuno funziona. Nessuno parla con gli altri.',

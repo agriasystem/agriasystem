@@ -1,14 +1,14 @@
 const post = {
     slug: 'ecommerce-per-frantoi',
     title: 'Vendere olio online: come costruire l’e-commerce di un frantoio',
-    seoTitle: 'Vendere olio online: cosa serve a un frantoio',
+    seoTitle: 'Vendere olio online: requisiti, spedizioni, prezzi',
     description:
-      'Spedizioni che non mangiano il margine, listini per privati e ristorazione, preordini dell’olio nuovo: come un frantoio imposta la vendita online.',
+      'Partita IVA agricola, recipienti fino a 5 litri, spedizioni e listini: cosa serve a chi produce olio per venderlo online a privati e ristoranti.',
     excerpt:
       'Una guida per frantoi e aziende olivicole che vogliono vendere olio online: formati e spedizioni, listini per privati e ristorazione, preordini dell’olio nuovo.',
     date: '2026-08-05',
-    updated: '2026-09-28',
-    readingMinutes: 8,
+    updated: '2026-12-27',
+    readingMinutes: 10,
     category: 'E-commerce',
     featuredImage: '/images/blog/ecommerce-per-frantoi.jpg',
     imageAlt: 'Olive su un cucchiaio da cui cola un filo d’olio',
@@ -17,6 +17,7 @@ const post = {
     relatedSlugs: ['ecommerce-vino-margini-vendita-diretta', 'seo-locale-agroalimentare-google-maps'],
     relatedLinks: [
       { href: '/servizi/sviluppo-ecommerce', label: 'Servizio: Sviluppo e-commerce' },
+      { href: '/costi-e-tempi', label: 'Quanto costa un e-commerce e da cosa dipende' },
       { href: '/settori/frantoi', label: 'Settore Frantoi' },
     ],
     midLink: {
@@ -38,9 +39,21 @@ const post = {
         ],
       },
       {
+        h2: 'Cosa serve per vendere olio online, prima ancora del sito',
+        paragraphs: [
+          'Prima di pensare alla piattaforma conviene mettere in ordine cinque punti. Valgono per il frantoio e per chi produce olio dai propri oliveti.',
+          '**Partita IVA.** Chi vende l’olio dei propri terreni svolge di norma un’attività rilevante ai fini IVA, anche quando ha un altro lavoro. Sotto i 7.000 euro di volume d’affari l’anno esiste un regime di esonero che toglie quasi tutti gli adempimenti, ma la partita IVA serve comunque.',
+          '**Comunicazione al Comune.** La vendita diretta dei prodotti agricoli, anche online, è regolata dal decreto legislativo 228 del 2001. Si può iniziare quando si invia la comunicazione al Comune in cui ha sede l’azienda, e i prodotti devono venire in prevalenza dalla propria produzione.',
+          '**Recipienti.** Al consumatore finale l’olio si vende in recipienti chiusi fino a 5 litri, con una chiusura che non si può ripristinare dopo la prima apertura. La vendita sfusa è vietata, compresa quella alla spina. Per ristoranti e mense sono ammessi formati fino a 25 litri.',
+          '**Etichetta.** L’olio ha regole proprie, fissate a livello europeo dal [regolamento 2022/2104](https://eur-lex.europa.eu/eli/reg_del/2022/2104/oj): categoria, origine e indicazioni di conservazione vanno scritte in un certo modo. Conviene farla controllare prima di stamparne mille.',
+          '**Registro telematico.** Verificate se siete tenuti a registrare produzione e movimenti sul SIAN. Le regole sono in aggiornamento e prevedono esoneri per chi produce poco.',
+          'Sono indicazioni per orientarsi, aggiornate a dicembre 2026. **Prima di partire controllatele con il commercialista o con la vostra associazione agricola**, perché dipendono dalla situazione di ogni azienda.',
+        ],
+      },
+      {
         h2: 'Formati, peso e spedizioni: i problemi specifici dell’olio',
         paragraphs: [
-          'Il formato decide molto più della grafica. La bottiglia in vetro è il formato del regalo e della tavola, ma è fragile e pesante. La latta protegge dalla luce, regge meglio il trasporto ed è il formato di chi consuma molto olio in casa. Il bag-in-box è comodo per le quantità grandi e per chi vuole un rapporto tra prezzo e quantità più favorevole. Offrire più formati significa servire clienti diversi con lo stesso olio.',
+          'Il formato decide molto più della grafica. La bottiglia in vetro è il formato del regalo e della tavola, ma è fragile e pesante. La latta protegge dalla luce, regge meglio il trasporto ed è il formato di chi consuma molto olio in casa. Il bag-in-box protegge bene l’olio e conviene a chi ne consuma molto, purché per i privati resti entro i 5 litri e sigillato. Offrire più formati significa servire clienti diversi con lo stesso olio.',
           'Il vetro richiede imballaggi pensati per resistere agli urti: separatori, scatole rigide, protezioni per il tappo. Una bottiglia rotta non è solo un rimborso. È olio sul resto del pacco, un cliente scontento e un’altra spedizione da pagare. Conviene decidere gli imballaggi prima di aprire il negozio, non dopo i primi reclami.',
           'Il peso incide sul costo della spedizione più di qualsiasi altra voce. Su un ordine piccolo la spedizione può pesare in proporzione quanto il prodotto. Per questo servono regole chiare: soglia per la spedizione gratuita, costi che salgono con il peso e non a forfait, confezioni multiple che rendono conveniente ordinare di più. **Il prezzo al cliente va calcolato tenendo conto della spedizione, non aggiunto dopo.**',
           'Poi c’è la conservazione. L’olio teme luce, calore e aria. Un pacco che resta ore in un furgone d’estate non fa bene al prodotto. Si può scegliere di limitare le spedizioni nei periodi più caldi, preferire formati che proteggono dalla luce e scrivere nella pagina come conservare l’olio una volta arrivato. È un’informazione utile, e dice al cliente che l’olio è trattato con cura.',
@@ -85,6 +98,8 @@ const post = {
       {
         h2: 'Domande frequenti su come vendere olio online',
         paragraphs: [
+          '**Si può vendere olio senza partita IVA?** Di norma no, se l’olio viene dai propri terreni ed è destinato alla vendita. Per i piccoli produttori c’è però il regime di esonero, che fino a 7.000 euro l’anno riduce gli adempimenti al minimo. Un commercialista vi dice in poco tempo se fa al caso vostro.',
+          '**Quale piattaforma serve per vendere olio?** Una che calcoli la spedizione in base al peso, gestisca formati e lotti e permetta un listino riservato ai ristoranti. Noi costruiamo i negozi su Shopify, con l’account intestato all’azienda. Se avete un solo olio può bastare un [e-commerce monopagina](/servizi/sviluppo-ecommerce/ecommerce-monopagina).',
           '**Serve una piattaforma e-commerce diversa per privati e ristorazione?** No. Lo stesso negozio può gestire listini separati, accesso riservato ai clienti professionali e condizioni differenziate tra privati e clienti professionali. Due siti separati significano due cataloghi e due magazzini da tenere allineati.',
           '**Conviene vendere anche sui marketplace?** Possono dare visibilità e portare clienti nuovi, ma restano un canale complementare. Sul proprio e-commerce non si pagano commissioni al marketplace sul venduto e i dati dei clienti restano vostri.',
           '**Come si evita che le spedizioni mangino il margine?** Calcolando il costo per peso e formato, fissando una soglia per la spedizione gratuita coerente con i prezzi e proponendo confezioni multiple che rendono conveniente un ordine più grande.',

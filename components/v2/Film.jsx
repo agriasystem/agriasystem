@@ -69,7 +69,7 @@ export default function Film({ film, loop = false, className = '', ratio = 'aspe
     <div className={cx('v2-ritaglio relative rounded-v2-panel bg-agria-ink', ratio, className)}>
       <picture>
         <source media="(max-width: 639px)" srcSet={film.posterTall} />
-        <img src={film.poster} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={film.poster} width={film.width || 1600} height={film.height || 900} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
       </picture>
       <video
         ref={video}

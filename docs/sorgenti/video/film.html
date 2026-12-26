@@ -1,0 +1,172 @@
+<!doctype html><meta charset=utf8>
+<style>
+@font-face{font-family:Inter;src:url(inter.woff2);font-weight:100 900}
+@font-face{font-family:Mono;src:url(mono.woff2);font-weight:500}
+*{margin:0;box-sizing:border-box}
+html,body{background:#08110d;overflow:hidden}
+#f{position:relative;width:1920px;height:1080px;overflow:hidden;font-family:Inter;color:#fff;--u:1px;background:#08110d}
+#f.p{width:1080px;height:1350px}
+.full{position:absolute;inset:0}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.sc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.velo{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,10,8,.86) 0%,rgba(5,10,8,.42) 32%,rgba(5,10,8,.02) 62%),linear-gradient(to right,rgba(5,10,8,.5),rgba(5,10,8,0) 55%)}
+.tx{position:absolute;left:96px;bottom:92px;width:1120px}
+.p .tx{left:64px;right:64px;bottom:76px;width:auto}
+.lab{font:500 24px/1 Mono;letter-spacing:.07em;color:#7AE098;overflow:hidden;height:46px}
+.lab span{background:#080C0A;border-radius:9px;padding:11px 15px}
+.tit{font-size:88px;line-height:1.06;font-weight:500;letter-spacing:-.026em;margin-top:18px;text-wrap:balance}
+.p .tit{font-size:80px}
+.r{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.r>span{display:block}
+.ui{position:absolute;right:110px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.p .ui{left:64px;right:64px;top:84px;bottom:auto;width:auto;gap:18px}
+.card{background:#fff;color:#111;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.34);padding:26px 28px;font-size:27px;line-height:1.34}
+.riga{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.bol{width:max-content;max-width:88%;border-radius:20px;padding:20px 26px;font-size:28px;line-height:1.3;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.me{background:#3A6E44;color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+.lui{background:#fff;color:#111;border-bottom-left-radius:5px}
+.g{color:#616662}
+.pill{border-radius:10px;padding:8px 14px;font-size:22px;font-weight:500;white-space:nowrap}
+.ver{background:#DDF6E4;color:#1F5A2D}.oro{background:#F6E7BF;color:#5E4308}
+.scuro{background:#080C0A;color:#fff}.verde{background:#7AE098;color:#080C0A}
+.ic{width:46px;height:46px;border-radius:12px;background:#7AE098;color:#080C0A;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.et{position:absolute;transform:translate(-50%,-50%);background:#fff;color:#111;border-radius:12px;padding:10px 18px;font-size:26px;font-weight:500;box-shadow:0 14px 34px rgba(30,20,0,.22);white-space:nowrap}
+.taglio{position:absolute;inset:0;background:#7AE098;visibility:hidden}
+#fil{position:absolute;inset:-4%;width:108%;height:108%}
+#marchio{position:absolute;left:0;top:0;width:640px;height:640px;transform-origin:0 0;overflow:visible}
+#nome{position:absolute;white-space:nowrap;letter-spacing:-.02em;line-height:1;font-weight:500}
+#nome span{font-weight:300;color:rgba(255,255,255,.72)}
+#clu{position:absolute;overflow:hidden}
+#slo{position:absolute;left:0;right:0;text-align:center;font-weight:400;letter-spacing:-.015em;color:rgba(255,255,255,.9)}
+#buco{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}
+.sch{position:absolute;width:26px;height:26px;background:#7AE098;visibility:hidden;clip-path:polygon(0 0,46% 0,100% 100%,54% 100%)}
+.nodo{position:absolute;display:flex;flex-direction:column;align-items:center;gap:18px;transform:translate(-50%,-50%);width:330px;text-align:center}
+.nodo .t{width:128px;height:128px;border-radius:30px;background:#16352a;border:1px solid #2f5a49;display:flex;align-items:center;justify-content:center;color:#7AE098}
+.nodo .t svg{width:62px;height:62px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+#centro{position:absolute;width:210px;height:210px;border-radius:48px;background:#08110d;border:1px solid #2f5a49;transform:translate(-50%,-50%);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.nodo.su{flex-direction:column-reverse}
+.nodo b{font-weight:500;font-size:32px;letter-spacing:-.012em}
+.p .nodo{width:300px}.p .nodo b{font-size:29px}
+</style>
+<div id=f>
+ <div class=full id=fondo style="background:radial-gradient(120% 90% at 85% 0%,#1f4d3a 0%,transparent 60%),linear-gradient(135deg,#08110d,#0e2119)"></div>
+ <svg id=fil viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"></svg>
+ <div class=sc id=s1><img src=mora.jpg><div class=velo></div><div class=tx><div class=lab><span>STRUTTURE RICETTIVE</span></div><div class=tit></div></div>
+  <div class=ui><div class="bol lui" data-a>Buonasera, avete posto dal 12 al 14 giugno?</div><div class="bol me" data-a>Sì, la camera sul giardino è libera. Preparo la richiesta?</div><div class=card data-a><div class=riga><b style="font-weight:500">Nuova richiesta</b><span class="pill oro" id=stato>Da confermare</span></div><div class="riga g" style="margin-top:14px"><span>12–14 giugno</span><span>2 ospiti</span></div></div></div></div>
+ <div class=sc id=s2><canvas id=tre class=full style="width:100%;height:100%"></canvas><div class=velo style="background:linear-gradient(to top,rgba(5,10,8,.78) 0%,rgba(5,10,8,.3) 26%,rgba(5,10,8,0) 48%)"></div><div id=nomi class=full></div><div class=tx><div class=lab><span>MODELLO 3D</span></div><div class=tit></div></div></div>
+ <div class=sc id=s3><img src=piatto.jpg><div class=velo></div><div class=tx><div class=lab><span>RISTORAZIONE</span></div><div class=tit></div></div>
+  <div class=ui><div class=card data-a><div class=riga><b style="font-weight:500">Menù</b><span class=riga style="gap:8px;font:500 20px Mono"><span class="pill ver">IT</span><span class="pill" style="background:#F1F3EF">EN</span><span class="pill" style="background:#F1F3EF">DE</span></span></div>
+   <div class=riga style="margin-top:20px;border-top:1px solid #E4E8E3;padding-top:18px"><span>Rucola e pomodorini</span><span class="pill ver">Disponibile</span></div>
+   <div class=riga style="margin-top:18px;border-top:1px solid #E4E8E3;padding-top:18px"><span>Fiori di zucca</span><span class="pill oro" id=esaurito>Esaurito</span></div></div>
+   <div class="card scuro riga" data-a style="justify-content:flex-start"><span class=ic id=icQr></span><span><b style="font-weight:500">Il menù è aggiornato</b><br><span style="color:rgba(255,255,255,.68);font-size:23px">sul sito e al tavolo</span></span></div></div></div>
+ <div class=sc id=s4><img src=cantina.jpg><div class=velo></div><div class=tx><div class=lab><span>CANTINE</span></div><div class=tit></div></div>
+  <div class=ui><div class=card data-a><b style="font-weight:500">Degustazioni di sabato</b><div class=riga style="margin-top:18px;border-top:1px solid #E4E8E3;padding-top:16px"><span>11:00 · 4 persone</span><span class="pill ver">Confermata</span></div><div class=riga style="margin-top:16px;border-top:1px solid #E4E8E3;padding-top:16px"><span>16:00 · 6 persone</span><span class="pill oro" id=deg>Nuova</span></div></div>
+  <div class="card verde riga" data-a style="justify-content:flex-start"><span class=ic style="background:#080C0A;color:#7AE098" id=icVino></span><span><b style="font-weight:500">Tre bottiglie, spedite a casa</b><br><span style="font-size:23px">dopo la visita</span></span></div></div></div>
+ <div class=sc id=s5><img src=olio.jpg><div class=velo></div><div class=tx><div class=lab><span>FRANTOI</span></div><div class=tit></div></div>
+  <div class=ui><div class=card data-a><b style="font-weight:500">Olio extravergine nuovo</b><div class=g style="font-size:23px;margin-top:4px">Raccolto dell'anno</div><div class=riga style="margin-top:20px;justify-content:flex-start;gap:10px"><span class=pill style="border:1px solid #E4E8E3">1 litro</span><span class=pill style="border:2px solid #3A6E44;color:#1F5A2D">3 litri</span><span class=pill style="border:1px solid #E4E8E3">5 litri</span></div><div id=compra class=verde style="margin-top:22px;border-radius:12px;text-align:center;padding:17px;font-weight:500">Acquistate</div></div>
+  <div class="card scuro riga" data-a style="justify-content:flex-start"><span class=ic id=icCard></span><span><b style="font-weight:500">Pagamento ricevuto</b><br><span style="color:rgba(255,255,255,.68);font-size:23px">Ordine pronto per il corriere</span></span></div></div></div>
+ <div class=taglio id=t1></div>
+ <div class=sc id=s6><div class=full style="background:radial-gradient(120% 90% at 85% 0%,#1f4d3a 0%,transparent 60%),linear-gradient(135deg,#08110d,#0e2119)"></div><svg id=fil2 viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:-4%;width:108%;height:108%"></svg><svg id=rete class=full width=100% height=100%></svg><div id=nodi class=full></div><div id=centro></div></div>
+ <canvas id=buco></canvas>
+ <div id=schegge class=full></div>
+ <svg id=marchio viewBox="0 0 640 640"><g id=gG><path id=gamba fill="#7AE098" d=""/></g><g id=gF><path id=foglia fill="#7AE098" d=""/></g></svg>
+ <div id=clu><div id=nome>Agria <span>System</span></div></div>
+ <div id=slo><span class=r style="display:inline-block"><span id=slt>Tecnologia per chi ospita, cucina e produce</span></span></div>
+</div>
+<script>
+const GAMBA="M211.4 286.2C211.6 285.4 211.4 284.4 211.6 283.6C214 275 229.8 246.5 234.7 236.7C252.5 201.7 269.2 161.7 313.3 155.9C329.3 153.8 345.4 157.8 359 166.6C367.7 172.2 375.4 179.9 381.5 188.3C388.5 198 393.6 209.1 399.3 219.5C415 248.4 430.4 277.5 446 306.4C471.4 353.4 496.3 400.5 521.2 447.7C541.1 485.1 561.6 522.2 580.4 560.2C532.5 569.1 475.6 556.4 439.8 521.9C419.1 502 407.4 475.4 393.8 450.6C375.3 417 357.4 383 339.1 349.3C327.9 328.5 318 305.8 303.3 287.1C296.7 278.6 288.3 270.6 278.3 266.1C252.1 254.3 230.4 269.4 211.4 286.2Z";
+const FOGLIA="M72 568.9C72.2 568.2 71.9 567.4 72.1 566.6C73.8 559.2 78.5 551.6 81.6 544.7C88.5 528.7 95.7 512.7 102.8 496.8C114.9 469.5 126 441.3 142.5 416.3C181.8 356.5 250.3 328.5 320.2 327.8C332.1 359.5 332.5 395.2 322.1 427.6C299.8 496.8 249.2 522.9 184.5 544.4C168 549.9 151.3 555.5 134.5 559.8C139.9 541.1 147 523.1 155.8 505.7C179.6 459.1 208.7 439 250.6 410.3C261.4 403 295.8 378.5 301.8 368.8C302.2 368.1 302 367.1 302.4 366.5C263.5 388.3 227.1 403.4 193.3 434.3C179 447.5 166.3 462.6 156.3 479.4C130.8 521.9 128.2 556 72 568.9Z";
+const IC={qr:'M4.5 4.5H10V10H4.5zM14 4.5h5.500V10H14zM4.500 14H10v5.500H4.500zM14 14h2.500v2.500H14zM17 17h2.500v2.500H17z',wine:'M8 3.500h8c.4 4.500-1 8-4 8s-4.400-3.500-4-8zM12 11.500v8M8.500 19.500h7M8.300 7.200h7.400',card:'M3.500 7a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM3.500 10h17M7 15h3.500',
+web:'M3.500 6.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2zM3.500 9h17M7 13h6M7 16h4',cart:'M3 4.500h2.200l2 10.500h10.300l1.800-7.500H6.200M9.200 19.200h.01M16.200 19.200h.01',software:'M4 5.500a1.500 1.500 0 0 1 1.500-1.500h13A1.500 1.500 0 0 1 20 5.500v13a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 18.500zM4 9.500h16M9.500 9.500V20M12.500 13H17M12.500 16.500h3',chat:'M4 6.500a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2V14a2 2 0 0 1-2 2h-6.500L7 19.500V16H6a2 2 0 0 1-2-2zM12 7.600l.8 1.900 1.900.8-1.900.8-.8 1.900-.8-1.900-1.900-.8 1.900-.8z',search:'M10.500 17a6.500 6.500 0 1 1 0-13 6.500 6.500 0 0 1 0 13zM15.200 15.200 20 20'};
+const svg=n=>`<svg viewBox="0 0 24 24"><path d="${IC[n]}"/></svg>`;
+const $=i=>document.getElementById(i), F=$('f');
+if(location.search.includes('p')) F.classList.add('p');
+const P=F.classList.contains('p'), W=P?1080:1920, H=P?1350:1080, SL=.527;
+$('gamba').setAttribute('d',GAMBA); $('foglia').setAttribute('d',FOGLIA);
+$('icQr').innerHTML=svg('qr'); $('icVino').innerHTML=svg('wine'); $('icCard').innerHTML=svg('card');
+// titoli: righe rivelate dal basso
+const TIT={s1:P?["L'ospite prenota","direttamente da voi"]:["L'ospite prenota","direttamente da voi"],s2:P?["La casa si visita","prima di arrivare"]:["La casa si visita","prima di arrivare"],s3:["Il menù si aggiorna","dal telefono"],s4:["La degustazione","si prenota dal sito"],s5:["L'olio nuovo","si vende online"]};
+for(const k in TIT) $(k).querySelector('.tit').innerHTML=TIT[k].map(r=>`<span class=r><span>${r}</span></span>`).join('');
+// filari
+const NL=15; $('fil').innerHTML=Array.from({length:NL},(_,i)=>`<path fill=none stroke="#fff" stroke-opacity=".12" stroke-width="2"/>`).join('');
+const fil=[...$('fil').children]; $('fil2').innerHTML=$('fil').innerHTML; const fil2=[...$('fil2').children];
+function filari(t){fil.forEach((p,i)=>{const y=i*92-140, a=Math.sin(t*.9+i*.5)*16, b=Math.cos(t*.7+i*.4)*20; p.setAttribute('d',`M-60 ${y+150+a} C 380 ${y-110+b}, 800 ${y+310-a}, 1280 ${y+80+b} S 1920 ${y-130-a}, 2000 ${y+30+b}`); fil2[i].setAttribute('d',p.getAttribute('d'))})}
+// schegge: la stessa inclinazione della gamba del marchio
+const RND=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(77);
+const SCH=Array.from({length:26},()=>{const a=RND()*Math.PI*2; return {a,v:.55+RND()*.9,d:26+RND()*(RND()>.75?150:60),r:RND()>.72?'#fff':RND()>.5?'#7AE098':'#3A6E44',o:RND()*.16}});
+$('schegge').innerHTML=SCH.map(()=>'<div class=sch></div>').join(''); const sch=[...$('schegge').children];
+// rete dei servizi
+const NOD=[['web','Siti web'],['cart','E-commerce'],['software','Gestionali e software'],['chat','Assistenti AI'],['search','SEO, GEO e AEO']];
+let POS=P?[[.24,.17],[.76,.17],[.2,.8],[.8,.8],[.5,.92]]:[[.14,.3],[.29,.74],[.5,.2],[.71,.74],[.86,.3]];
+if(P){POS[0]=[.25,.2];POS[1]=[.75,.2];POS[2]=[.2,.62];POS[3]=[.8,.62];POS[4]=[.5,.84]}
+$('nodi').innerHTML=NOD.map(([i,n])=>`<div class=nodo><span class=t>${svg(i)}</span><b>${n}</b></div>`).join(''); const nod=[...$('nodi').children]; if(!P) nod[2].classList.add('su');
+$('rete').innerHTML=NOD.map(()=>'<path fill=none stroke="#7AE098" stroke-width="2.5"/><circle r="7" fill="#7AE098"/>').join(''); const ret=[...$('rete').children];
+const CEN=[W/2,P?H*.42:H*.5];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), seg=(t,a,b)=>clamp((t-a)/(b-a));
+const out=x=>1-Math.pow(1-x,3), out5=x=>1-Math.pow(1-x,5), io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, inn=x=>x*x*x, back=x=>{const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const mix=(a,b,t)=>a+(b-a)*t;
+// tempi
+const T={esplode:1.62,s1:1.72,s2:4.35,s3:7.4,s4:9.4,s5:11.35,s6:13.3,fine:15.6,tot:18.2};
+const SCENE=[['s1',T.s1,T.s2],['s2',T.s2,T.s3],['s3',T.s3,T.s4],['s4',T.s4,T.s5],['s5',T.s5,T.s6],['s6',T.s6,T.fine+.25]];
+const KB={s1:{a:[1.0,0,0],b:[1.09,-1.2,-.6]},s3:{a:[1.16,1.5,1],b:[1.05,-.6,-.4]},s4:{a:[1.02,0,0],b:[1.2,0,1.2]},s5:{a:[1.14,0,-2.2],b:[1.05,0,1.2]}};
+const TAG=.5; // durata del taglio in diagonale
+let foto3d=[], punti3d=[];
+async function carica(){const n=108, dir=P?'v3d-p':'v3d-l'; punti3d=await (await fetch(dir+'/punti.json')).json(); foto3d=await Promise.all(Array.from({length:n},(_,i)=>new Promise(r=>{const m=new Image();m.onload=()=>r(m);m.src=`${dir}/${String(i).padStart(4,'0')}.jpg`})));
+ $('tre').width=W;$('tre').height=H; $('buco').width=W;$('buco').height=H; await document.fonts.load('500 30px Inter'); await document.fonts.load('500 30px Mono'); await Promise.all([...document.images].map(i=>i.decode()));}
+const gb=()=>$('buco').getContext('2d'), pG=new Path2D(GAMBA), pF=new Path2D(FOGLIA);
+function sfondo(g){const l=g.createLinearGradient(0,0,W,H); l.addColorStop(0,'#08110d'); l.addColorStop(1,'#0e2119'); g.fillStyle=l; g.fillRect(0,0,W,H); g.save(); g.translate(.85*W,0); g.scale(1.2*W,.9*H); const r=g.createRadialGradient(0,0,0,0,0,1); r.addColorStop(0,'#1f4d3a'); r.addColorStop(.6,'rgba(31,77,58,0)'); g.fillStyle=r; g.fillRect(-2,-2,4,4); g.restore(); g.save(); const k=Math.max(1.08*W/1920,1.08*H/1080); g.translate(W/2-960*k,H/2-540*k); g.scale(k,k); g.strokeStyle='rgba(255,255,255,.12)'; g.lineWidth=2; fil.forEach(p=>g.stroke(new Path2D(p.getAttribute('d')))); g.restore()}
+function testo(el,l,uscita){const la=el.querySelector('.lab span'); if(la){la.style.display='inline-block'; la.style.transform=`translateY(${(1-out(seg(l,.34,.8)))*130}%)`}
+ el.querySelectorAll('.tit .r>span').forEach((s,i)=>s.style.transform=`translateY(${(1-out5(seg(l,.4+i*.09,1.15+i*.09)))*115}%)`)}
+function carte(el,l,passi){el.querySelectorAll('[data-a]').forEach((c,i)=>{const k=out5(seg(l,passi[i],passi[i]+.6)); c.style.opacity=seg(l,passi[i],passi[i]+.22); c.style.transform=`translateY(${(1-k)*70}px) scale(${mix(.94,1,k)})`})}
+function marchio(cx,cy,lato,{gx=0,gy=0,fr=0,fs=1,fx=0,fy=0,go=1,fo=1,rot=0}={}){const s=lato/520; const m=$('marchio'); m.style.transform=`translate(${cx-326*s}px,${cy-362*s}px) scale(${s})`; $('gG').setAttribute('transform',`rotate(${rot} 326 362) translate(${gx} ${gy})`); $('gG').setAttribute('opacity',go); $('gF').setAttribute('transform',`rotate(${rot} 326 362) translate(${fx} ${fy}) translate(320 328) rotate(${fr}) scale(${fs}) translate(-320 -328)`); $('gF').setAttribute('opacity',fo)}
+window.render=t=>{
+ filari(t);
+ for(const [id,a,b] of SCENE) $(id).style.visibility='hidden';
+ $('t1').style.visibility='hidden';
+ // scene con taglio diagonale: la nuova entra sopra la vecchia
+ SCENE.forEach(([id,a,b],i)=>{const el=$(id); const fineVis=i<SCENE.length-1?b+TAG:b; if(t<a||t>fineVis) return; el.style.visibility='visible'; const l=t-a;
+  el.style.zIndex=i+1; el.style.clipPath='none';
+  if(i>0&&l<TAG+.02){const k=io(seg(l,0,TAG)); const x=mix(W*1.02,-SL*H-W*.06,k); el.style.clipPath=`polygon(${x}px 0,${W+10}px 0,${W+10}px ${H}px,${x+SL*H}px ${H}px)`; const z=$('t1'); z.style.visibility='visible'; z.style.zIndex=i+1; const w=W*.028*Math.sin(Math.PI*seg(l,0,TAG))+2; z.style.clipPath=`polygon(${x-w}px 0,${x+1}px 0,${x+SL*H+1}px ${H}px,${x+SL*H-w}px ${H}px)`}
+  const im=el.querySelector(':scope>img'); if(im){const q=KB[id], k=seg(l,0,b-a+TAG); const e=k; im.style.transform=`translate(${mix(q.a[1],q.b[1],e)}%,${mix(q.a[2],q.b[2],e)}%) scale(${mix(q.a[0],q.b[0],e)})`}
+  if(id!=='s6') testo(el,l);
+ });
+ // 1 struttura
+ carte($('s1'),t-T.s1,[.55,.98,1.42]); {const k=t-T.s1>2.02; $('stato').textContent=k?'Confermata':'Da confermare'; $('stato').className='pill '+(k?'ver':'oro'); const z=seg(t-T.s1,2.02,2.3); $('stato').style.transform=`scale(${1+.1*Math.sin(Math.PI*z)})`}
+ // 2 modello
+ if(t>=T.s2&&t<=T.s3+TAG){const i=clamp(Math.floor((t-T.s2)*30),0,107); $('tre').getContext('2d').drawImage(foto3d[i],0,0,W,H); const l=t-T.s2; const N=[[0,'Camera 1'],[1,'Camera 2'],[2,'Camera 3'],[3,'Cucina e soggiorno']]; $('nomi').innerHTML=N.map(([j,n],q)=>{const p=punti3d[i][j], a=out(seg(l,1.95+q*.08,2.2+q*.08)); return p&&a>0?`<div class=et style="left:${p[0]*W}px;top:${p[1]*H}px;opacity:${a};transform:translate(-50%,-50%) scale(${mix(.7,1,back(seg(l,1.95+q*.08,2.3+q*.08)))})">${n}</div>`:''}).join('')}
+ // 3 menù
+ carte($('s3'),t-T.s3,[.5,1.32]); {const k=t-T.s3>1.12; $('esaurito').textContent=k?'Disponibile':'Esaurito'; $('esaurito').className='pill '+(k?'ver':'oro'); $('esaurito').style.transform=`scale(${1+.12*Math.sin(Math.PI*seg(t-T.s3,1.12,1.4))})`}
+ // 4 cantina
+ carte($('s4'),t-T.s4,[.5,1.3]); {const k=t-T.s4>1.1; $('deg').textContent=k?'Confermata':'Nuova'; $('deg').className='pill '+(k?'ver':'oro'); $('deg').style.transform=`scale(${1+.12*Math.sin(Math.PI*seg(t-T.s4,1.1,1.38))})`}
+ // 5 olio
+ carte($('s5'),t-T.s5,[.5,1.28]); $('compra').style.transform=`scale(${1-.05*Math.sin(Math.PI*seg(t-T.s5,1.0,1.25))})`;
+ // 6 servizi in rete
+ if(t>=T.s6){const l=t-T.s6, via=inn(seg(t,T.fine-.42,T.fine+.02)); const ce=$('centro'), kc=back(seg(l,.16,.6)); ce.style.left=CEN[0]+'px'; ce.style.top=CEN[1]+'px'; ce.style.opacity=seg(l,.16,.3)*(1-seg(t,T.fine-.1,T.fine+.14)); ce.style.transform=`translate(-50%,-50%) scale(${Math.max(.01,kc)*(1+.1*Math.sin(Math.PI*seg(t,T.fine-.1,T.fine+.2)))})`; nod.forEach((n,i)=>{const [x,y]=[POS[i][0]*W,POS[i][1]*H]; const k=out5(seg(l,.32+i*.1,.95+i*.1)); const X=mix(mix(CEN[0],x,k),CEN[0],via), Y=mix(mix(CEN[1],y,k),CEN[1],via); n.style.left=X+'px'; n.style.top=Y+'px'; n.style.opacity=seg(l,.32+i*.1,.55+i*.1)*(1-seg(t,T.fine-.2,T.fine)); n.style.transformOrigin=n.classList.contains('su')?'50% calc(100% - 64px)':'50% 64px'; n.style.transform=`translate(-50%,${n.classList.contains('su')?'calc(-100% + 64px)':'-64px'}) scale(${mix(.4,1,k)*(1-.7*via)})`;
+   const c=ret[i*2], d=ret[i*2+1]; const mx=(CEN[0]+x)/2; const dd=`M${CEN[0]} ${CEN[1]} Q ${mx} ${CEN[1]+(y-CEN[1])*.15} ${x} ${y}`; c.setAttribute('d',dd); const L=c.getTotalLength(); const g=out(seg(l,.55+i*.1,1.15+i*.1)); c.setAttribute('stroke-dasharray',`${L*g} ${L}`); c.setAttribute('opacity',.7*(1-seg(t,T.fine-.42,T.fine-.2))*(g>0?1:0)); const u=((l*.75+i*.21)%1); const pt=c.getPointAtLength(L*(1-u)); d.setAttribute('cx',pt.x); d.setAttribute('cy',pt.y); d.setAttribute('opacity',(g>=1?1:0)*Math.sin(Math.PI*u)*(1-seg(t,T.fine-.42,T.fine-.25)))});
+ }
+ // marchio
+ const clu=$('clu'), nome=$('nome'), slo=$('slo'), c2=$('buco'); c2.style.visibility='hidden'; $('marchio').style.visibility='hidden'; clu.style.visibility='hidden'; slo.style.visibility='hidden'; $('marchio').style.zIndex=20; clu.style.zIndex=20; slo.style.zIndex=20; $('schegge').style.zIndex=21; c2.style.zIndex=19;
+ const FS=P?92:112, LAT=P?150:176, GAP=P?26:32; nome.style.fontSize=FS+'px'; const NW=nome.offsetWidth, TOTW=LAT+GAP+NW;
+ const blocco=(cx,cy,e)=>{ // e: 0 solo segno al centro, 1 segno e nome
+   const mx=mix(cx,cx-TOTW/2+LAT/2,e); clu.style.visibility='visible'; clu.style.left=(cx-TOTW/2+LAT+GAP-6)+'px'; clu.style.top=(cy-FS*.62)+'px'; clu.style.width=(NW+14)+'px'; clu.style.height=FS*1.3+'px'; nome.style.left='6px'; nome.style.top=FS*.16+'px'; nome.style.transform=`translateX(${-(1-e)*(NW+40)}px)`; const L0=cx-TOTW/2+LAT+GAP-6, bordo=mx+LAT*.62; clu.style.clipPath=`inset(0 0 0 ${Math.max(0,bordo-L0)}px)`; return mx};
+ if(t<T.esplode+.02){$('marchio').style.visibility='visible'; const cx=W/2, cy=H/2; const a=out5(seg(t,.08,.72)), b=back(seg(t,.3,.86)); const e=out5(seg(t,.72,1.24)); const e2=1-io(seg(t,1.34,1.58)); const mx=blocco(cx,cy,Math.min(e,e2)); const car=io(seg(t,1.36,T.esplode)); marchio(mx,cy,mix(LAT*1.25,LAT,e)*mix(1,.82,car),{gx:-(1-a)*150*SL*2,gy:-(1-a)*300,go:seg(t,.08,.3),fs:Math.max(.001,b),fr:(1-b)*-70,fo:seg(t,.3,.42)})}
+ else if(t<T.esplode+.95){ // esplosione: la foto si vede dentro il marchio che si apre
+   const k=seg(t,T.esplode,T.esplode+.62), e=inn(k)*.75+k*.25; const s0=LAT*.82/520, s=s0*Math.pow(60,Math.pow(k,1.55)); const g=gb(); g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,W,H);
+   if(k<1){c2.style.visibility='visible'; const gr=g.createLinearGradient(0,0,W,H); gr.addColorStop(0,'#0b1a14'); gr.addColorStop(1,'#0e2119'); sfondo(g); 
+    // filari ridisegnati, per non far saltare il fondo
+    g.globalCompositeOperation='destination-out'; const ax=430, ay=330; // punto pieno della gamba
+    const ox=mix(326,ax,Math.min(1,k*1.6)), oy=mix(362,ay,Math.min(1,k*1.6)); g.setTransform(s,0,0,s,W/2-ox*s,H/2-oy*s); g.fill(pG); const f=k*90; g.translate(-f,f*.5); g.rotate(-k*.25); g.fill(pF); g.setTransform(1,0,0,1,0,0); g.globalCompositeOperation='source-over';
+    // il verde del marchio svanisce mentre si apre
+    const v=1-seg(k,.0,.42); if(v>0){g.globalAlpha=v; g.fillStyle='#7AE098'; g.setTransform(s,0,0,s,W/2-ox*s,H/2-oy*s); g.fill(pG); g.translate(-f,f*.5); g.rotate(-k*.25); g.fill(pF); g.setTransform(1,0,0,1,0,0); g.globalAlpha=1}}
+   $('s1').style.visibility='visible'; $('s1').style.zIndex=1;
+ }
+ sch.forEach((d,i)=>{const q=SCH[i], l=t-T.esplode-q.o*.4; if(l<0||l>.95){d.style.visibility='hidden';return} d.style.visibility='visible'; const k=out(l/.95); const R=(P?900:1250)*q.v; const z=q.d; d.style.width=d.style.height=z+'px'; d.style.background=q.r; d.style.opacity=(1-seg(l,.45,.95)); d.style.transform=`translate(${W/2-z/2+Math.cos(q.a)*R*k}px,${H/2-z/2+Math.sin(q.a)*R*k}px) scale(${mix(.3,1.15,k)})`});
+ if(t>=T.s6&&t<T.fine){const l=t-T.s6; $('marchio').style.visibility=l>.2?'visible':'hidden'; const x0=l<TAG?mix(W*1.02,-SL*H-W*.06,io(seg(l,0,TAG))):-9999; marchio(CEN[0],CEN[1],Math.max(.01,back(seg(l,.24,.68)))*128,{fr:(1-out(seg(l,.24,.8)))*-60})}
+ if(t>=T.fine){ // chiusura
+   const cx=W/2, cy=P?H*.47:H*.47; const l=t-T.fine; const e=out5(seg(l,.3,.86)); $('marchio').style.visibility='visible'; const yy=mix(CEN[1],cy,io(seg(l,0,.5))); const mx=blocco(cx,cy,e); if(e<=0) clu.style.visibility='hidden'; marchio(mx,yy,mix(mix(128,LAT*1.3,out(seg(l,0,.34))),LAT,e)); $('s6').style.zIndex=6;
+   slo.style.visibility='visible'; slo.style.top=(cy+LAT*(P?.86:.78))+'px'; slo.style.fontSize=(P?46:50)+'px'; $('slt').style.transform=`translateY(${(1-out5(seg(l,.66,1.34)))*130}%)`;
+ }
+};
+window.TOT=T.tot; carica().then(()=>{render(0);window.pronto=true});
+</script>

@@ -1,13 +1,13 @@
 const post = {
     slug: 'software-per-agriturismi',
     title: 'Gestionale per agriturismo: quale serve davvero e quando non serve',
-    seoTitle: 'Gestionale agriturismo: quando serve davvero',
+    seoTitle: 'Gestionale agriturismo: quale scegliere e quando',
     description:
-      'Come scegliere un gestionale per agriturismo, cosa deve fare davvero e perché spesso il problema non è il software ma i sistemi che non si parlano.',
+      'Gestionale, booking engine e channel manager: cosa fa ognuno, cosa deve avere un gestionale per agriturismo e quando basta collegare quello che avete.',
     excerpt:
       'Per chi gestisce un agriturismo e cerca un gestionale: cosa deve fare, quando conviene cambiarlo e quando basta collegare gli strumenti che usate già.',
     date: '2026-08-05',
-    updated: '2026-09-28',
+    updated: '2026-12-27',
     readingMinutes: 7,
     category: 'Agribusiness AI',
     featuredImage: '/images/blog/software-per-agriturismi.jpg',
@@ -22,13 +22,14 @@ const post = {
     ],
     relatedSlugs: ['agriturismo-booking-online-prenotazioni', 'siti-web-per-agriturismi'],
     relatedLinks: [
-      { label: 'Servizio: Chatbot e integrazioni AI', href: '/servizi/chatbot-e-integrazioni-ai' },
+      { label: 'Servizio: Gestionali e software', href: '/servizi/gestionali-e-software' },
+      { label: 'Integrazioni: cosa si collega e cosa no', href: '/integrazioni' },
       { label: 'Settore Strutture ricettive', href: '/settori/strutture-ricettive' },
     ],
     midLink: {
-      text: 'Collegare booking engine, channel manager, email e fatturazione perché un dato si inserisca una volta sola: è il lavoro di integrazione.',
-      label: 'Come colleghiamo gli strumenti che usate già',
-      href: '/servizi/chatbot-e-integrazioni-ai',
+      text: 'Prima di cambiare gestionale conviene sapere cosa si può collegare a quello che avete, cosa serve per farlo e dove ci si ferma.',
+      label: 'Le integrazioni, strumento per strumento',
+      href: '/integrazioni',
     },
     cta: {
       title: 'Non sapete se vi serve un gestionale nuovo?',
@@ -38,6 +39,7 @@ const post = {
       {
         h2: 'Chi cerca un gestionale per agriturismo ha quasi sempre lo stesso problema',
         paragraphs: [
+          '**In breve.** Il gestionale organizza camere, ospiti e conti. Il booking engine fa prenotare dal vostro sito. Il channel manager tiene allineati i portali. Un agriturismo con più canali di vendita ha bisogno di tutte e tre le funzioni, ma non per forza di tre programmi nuovi.',
           'Le prenotazioni arrivano da tre o quattro parti: i portali di prenotazione, il modulo del sito, le email, il telefono. Ognuna finisce in un posto diverso. Qualcuno le riporta a mano su un calendario o su un foglio di calcolo.',
           'Da qui nascono i problemi che fanno cercare un gestionale. Una camera venduta due volte perché un portale non si è aggiornato in tempo. Il nome dell’ospite scritto tre volte: nella conferma, nel registro, nella fattura. La cena del sabato o la degustazione gestite su un quaderno a parte, senza sapere chi dorme in struttura e chi no. La caparra ricevuta ma non registrata.',
           'La reazione naturale è cercare un software nuovo che risolva tutto. A volte è la scelta giusta. Spesso no: **il problema non è il software che manca, sono i sistemi che non si parlano.** Prima di cambiare strumento conviene capire quale dei due casi è il vostro.',
@@ -86,7 +88,8 @@ const post = {
           'Integrare significa far passare i dati da un sistema all’altro senza che nessuno li riscriva. In pratica: **un dato inserito una volta.**',
           'Gli strumenti che si collegano di solito sono questi. Il booking engine del sito, che scrive le prenotazioni dirette. Il channel manager, che riceve quelle dei portali e aggiorna la disponibilità ovunque. Il calendario condiviso del personale. La casella email, dove arrivano richieste e conferme. Il CRM o l’anagrafica ospiti. Il software di fatturazione.',
           'Collegati, fanno questo. Una prenotazione arriva da un portale: la disponibilità si chiude anche sul sito, l’ospite entra in anagrafica, la cucina vede i coperti della cena, la fattura parte con i dati già compilati. Nessuno copia niente. Se un passaggio si blocca, qualcuno riceve un avviso invece di scoprirlo all’arrivo dell’ospite.',
-          'Non è un progetto enorme. Si parte dal collegamento che fa perdere più tempo e si aggiunge il resto dopo. È il lavoro che facciamo con il servizio [chatbot e integrazioni AI](/servizi/chatbot-e-integrazioni-ai): partire da quello che c’è e farlo lavorare insieme.',
+          'Non tutto dipende da chi costruisce il sito. Il passaggio tra portali, channel manager e gestionale lo offre il fornitore di quei programmi, ed è bene chiederlo a lui. Noi lavoriamo sul resto: il percorso dal sito al calendario, le richieste via email, l’anagrafica, le esperienze da vendere insieme al soggiorno. Nella pagina sulle [integrazioni](/integrazioni) trovate cosa si collega, cosa serve e dove ci si ferma.',
+          'Non è un progetto enorme. Si parte dal collegamento che fa perdere più tempo e si aggiunge il resto dopo. Se manca proprio lo strumento, per esempio per le esperienze o per i turni, lo si può costruire con un [gestionale dedicato](/servizi/gestionali-e-software).',
         ],
       },
       {

@@ -154,7 +154,7 @@ export default function HeroScene({ scenes, caption, label }) {
               tabIndex={on ? 0 : -1}
               onClick={() => choose(i)}
               className={cx(
-                'v2-focus-dark relative flex min-h-[44px] flex-1 items-center justify-center gap-2 overflow-hidden rounded-v2-btn border px-2 text-[0.875rem] font-medium leading-tight transition-colors sm:px-4 sm:text-[0.9375rem]',
+                'v2-focus-dark relative flex min-h-[44px] flex-1 items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-v2-btn border px-1.5 text-[0.8125rem] font-medium leading-tight transition-colors sm:px-4 sm:text-[0.9375rem]',
                 on ? 'border-white/40 bg-white/15 text-agria-white' : 'border-white/20 text-agria-white/75 hover:border-white/40 hover:text-agria-white'
               )}
             >

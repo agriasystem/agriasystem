@@ -21,7 +21,7 @@ export const meta = {
     'Agria System sviluppa siti, e-commerce, gestionali e AI per agriturismi, hotel, B&B, relais, masserie, strutture con spa, ristoranti, cantine e frantoi.',
   path: '/',
 };
-export const updated = '2026-12-26';
+export const updated = '2026-12-27';
 
 export const hero = {
   h1: 'Siti, software e AI per hotel, ristoranti, cantine e frantoi',
