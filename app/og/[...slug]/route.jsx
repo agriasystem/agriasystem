@@ -19,7 +19,8 @@ const pattern = `data:image/svg+xml;base64,${Buffer.from(
   `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 600 420"><g fill="none" stroke="#ffffff" stroke-width="0.8">${lines}</g></svg>`
 ).toString('base64')}`;
 
-export function GET(request, { params }) {
+export async function GET(request, props) {
+  const params = await props.params;
   const page = ogPages.find(({ slug }) => slug.join('/') === params.slug.join('/'));
   if (!page) return new Response(null, { status: 404 });
   const size = page.title.length > 74 ? 58 : page.title.length > 52 ? 66 : 76;

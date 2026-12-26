@@ -17,13 +17,15 @@ import { breadcrumbNode, faqNode, graph, serviceNode, webPageNode } from '@/lib/
 export const dynamicParams = false;
 export const generateStaticParams = () => solutions.map((solution) => ({ slug: solution.slug }));
 
-export function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const solution = getSolution(params.slug);
   if (!solution) return {};
   return pageMetadata({ ...solution.meta, path: solutionPath(solution.slug) });
 }
 
-export default function SolutionPage({ params }) {
+export default async function SolutionPage(props) {
+  const params = await props.params;
   const solution = getSolution(params.slug);
   if (!solution) notFound();
   const path = solutionPath(solution.slug);

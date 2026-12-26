@@ -17,13 +17,15 @@ import { breadcrumbNode, graph, projectNode, webPageNode } from '@/lib/schema';
 export const dynamicParams = false;
 export const generateStaticParams = () => projects.map((project) => ({ slug: project.slug }));
 
-export function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const project = getProject(params.slug);
   if (!project) return {};
   return pageMetadata({ ...project.meta, path: projectPath(project.slug) });
 }
 
-export default function ProjectPage({ params }) {
+export default async function ProjectPage(props) {
+  const params = await props.params;
   const project = getProject(params.slug);
   if (!project) notFound();
   const path = projectPath(project.slug);

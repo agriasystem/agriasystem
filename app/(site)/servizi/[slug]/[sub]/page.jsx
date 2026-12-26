@@ -20,13 +20,15 @@ export const generateStaticParams = () => subServices.map((item) => ({ slug: ite
 
 const AUDIENCE = 'Strutture ricettive, ristoranti, cantine e frantoi';
 
-export function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const item = getSubService(params.slug, params.sub);
   if (!item) return {};
   return pageMetadata({ ...item.meta, path: subServicePath(item) });
 }
 
-export default function SubServicePage({ params }) {
+export default async function SubServicePage(props) {
+  const params = await props.params;
   const item = getSubService(params.slug, params.sub);
   if (!item) notFound();
   const parent = getService(item.parent);

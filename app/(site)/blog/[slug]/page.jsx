@@ -60,7 +60,8 @@ export function generateStaticParams() {
   return KEPT_POSTS.map((slug) => ({ slug }));
 }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const p = getPost(params.slug);
   if (!p) return {};
   return pageMetadata({
@@ -100,7 +101,8 @@ function Paragraph({ text }) {
   return <p className="text-[1.0625rem] leading-[1.75] text-agria-graphite/90">{renderRichText(text, RICH_TEXT_AGRIA)}</p>;
 }
 
-export default function Post({ params }) {
+export default async function Post(props) {
+  const params = await props.params;
   const p = getPost(params.slug);
   if (!p || !KEPT_POSTS.includes(p.slug)) notFound();
 

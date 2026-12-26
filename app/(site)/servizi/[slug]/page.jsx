@@ -22,7 +22,8 @@ export const generateStaticParams = () => allServices.map((service) => ({ slug: 
 
 const AUDIENCE = 'Strutture ricettive, cantine, frantoi e ristoranti';
 
-export function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const service = getService(params.slug);
   if (!service) return {};
   return pageMetadata({ ...service.meta, path: servicePath(service.slug) });
@@ -103,7 +104,8 @@ function CarePage({ service, path, crumbs }) {
   );
 }
 
-export default function ServicePage({ params }) {
+export default async function ServicePage(props) {
+  const params = await props.params;
   const service = getService(params.slug);
   if (!service) notFound();
   const path = servicePath(service.slug);

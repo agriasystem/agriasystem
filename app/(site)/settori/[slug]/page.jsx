@@ -22,7 +22,8 @@ import { breadcrumbNode, faqNode, graph, serviceNode, webPageNode } from '@/lib/
 export const dynamicParams = false;
 export const generateStaticParams = () => sectors.map((sector) => ({ slug: sector.slug }));
 
-export function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const sector = getSector(params.slug);
   if (!sector) return {};
   return pageMetadata({ ...sector.meta, path: sectorPath(sector.slug) });
@@ -46,7 +47,8 @@ function Photo({ photo, name }) {
   );
 }
 
-export default function SectorPage({ params }) {
+export default async function SectorPage(props) {
+  const params = await props.params;
   const sector = getSector(params.slug);
   if (!sector) notFound();
   const path = sectorPath(sector.slug);
