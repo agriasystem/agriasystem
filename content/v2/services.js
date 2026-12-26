@@ -57,6 +57,8 @@ export const common = {
     ],
   },
   facts: { title: 'Che cosa vale in ogni progetto', items: COMMON_FACTS },
+  audienceLabel: 'Che cosa cambia, settore per settore',
+  casesLabel: 'Esempi di utilizzo',
   careLink: 'Scoprite Agria Care',
   projectTitle: 'Un progetto già online',
   faqTitle: 'Domande frequenti',

@@ -64,7 +64,7 @@ export default function AssistantPlayground({ demo }) {
 
   return (
     <div className="min-w-0">
-      <div role="tablist" aria-label={demo.tabsLabel} onKeyDown={onKey} className="v2-noscroll -mx-1 mb-3 flex gap-2 overflow-x-auto px-1 py-1">
+      <div role="tablist" aria-label={demo.tabsLabel} onKeyDown={onKey} className="v2-swipe v2-noscroll -mx-5 mb-3 flex gap-2 overflow-x-auto px-5 py-1 sm:-mx-1 sm:px-1">
         {demo.scenarios.map((item, i) => (
           <button
             key={item.key}
@@ -152,7 +152,7 @@ export default function AssistantPlayground({ demo }) {
           <Icon name={card ? card.icon : 'check'} size={22} />
         </span>
         <div className="min-w-0">
-          <p className="font-agria-mono text-[11px] uppercase tracking-[0.06em] text-agria-white/65">{demo.forYou}</p>
+          <p className="font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-white/65">{demo.forYou}</p>
           <p className="mt-0.5 text-base font-medium leading-snug text-agria-white">{card ? card.title : demo.nothing.title}</p>
           <p className="text-sm leading-snug text-agria-white/75">{card ? card.text : demo.nothing.text}</p>
         </div>

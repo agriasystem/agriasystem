@@ -73,7 +73,7 @@ export const mission = {
 
 export const vision = {
   title: 'Un\'azienda in cui tutti gli strumenti lavorano come uno solo',
-  text: 'Sito, prenotazioni, pagamenti, gestionale e assistenti AI si passano le informazioni da soli. Le persone tornano a occuparsi di chi hanno davanti, e le decisioni si prendono su dati che appartengono a chi li ha generati. È il settore che vogliamo contribuire a costruire, un\'azienda alla volta.',
+  text: 'Sito, prenotazioni, pagamenti, gestionale e assistenti AI si passano le informazioni da soli. Le persone tornano a occuparsi di chi hanno davanti, e le decisioni si prendono su dati che appartengono a chi li ha generati. È il settore che vogliamo contribuire a costruire, un\'azienda alla\u00a0volta.',
 };
 
 const P = (file, width, height, alt) => ({ src: `/images/team/${file}.webp`, width, height, alt });

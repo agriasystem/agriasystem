@@ -3,7 +3,8 @@
 //  in punti diversi: in apertura, accanto al problema e a metà pagina.
 //
 //  Chiave: slug del servizio (services.js) o del sotto-servizio
-//  (subservices.js). Per i sotto-servizi l'apertura è il loro campo `scene`.
+//  (subservices.js) o della soluzione (solutions.js). Per i sotto-servizi
+//  l'apertura è il loro campo `scene`; le soluzioni non hanno il riquadro.
 //  - hero     scena in apertura (solo servizi)
 //  - problem  scena accanto al problema economico
 //  - feature  { title: [prima, seconda], text, scene }  riquadro a metà pagina
@@ -358,6 +359,75 @@ export const illustrations = {
         type: 'doc', tone: 'olio', eyebrow: 'Analisi', title: 'L\'AI nella vostra azienda',
         rows: ['Come lavorate oggi', 'Dove l\'AI fa risparmiare tempo', 'Che cosa si può collegare', 'Che cosa resta alle persone', 'Il primo passo consigliato'],
       },
+    },
+  },
+
+  // -------------------------------------------------------------- SOLUZIONI
+  'prenotazioni-dirette': {
+    hero: {
+      type: 'calendar', tone: 'bosco', month: 'Settembre 2027', offset: 2, days: 30,
+      picked: [9, 10, 11], full: [4, 5, 17, 18, 19], legend: ['Le date scelte', 'Date libere'],
+      note: { icon: 'bed', title: 'Prenotazione diretta', text: 'Tre notti, confermate dal vostro booking engine' },
+    },
+    problem: {
+      type: 'compare', tone: 'terra',
+      before: { title: 'L\'ospite torna dal portale', items: ['Commissione anche stavolta', 'Contatto del portale', 'Domande al telefono'] },
+      after: { title: 'L\'ospite torna dal vostro sito', items: ['Nessuna commissione', 'Contatto della struttura', 'Risposte già nel sito'] },
+    },
+  },
+  'vendita-online-e-horeca': {
+    hero: {
+      type: 'table', tone: 'vino', title: 'Un negozio, due listini', columns: ['Cliente', 'Listino', 'Ordine'],
+      rows: [['Privato', 'Pubblico', '6 bottiglie'], ['Ristorante', 'Riservato', '48 bottiglie'], ['Enoteca', 'Riservato', '24 bottiglie']],
+      note: { icon: 'cart', title: 'Un solo pannello', text: 'con gli ordini di tutti' },
+    },
+    problem: {
+      type: 'log', tone: 'terra', title: 'Un ordine preso al telefono',
+      rows: [['09:10', 'Il ristorante detta l\'ordine'], ['09:25', 'Cercate il suo listino'], ['10:40', 'Ricopiate tutto a mano'], ['15:00', 'Richiama per una correzione']],
+      note: { icon: 'phone', title: 'Quattro passaggi', text: 'per un ordine che si ripete ogni mese' },
+    },
+  },
+  'assistente-ai': {
+    hero: {
+      type: 'chat', tone: 'olio', channel: 'WhatsApp Business',
+      messages: [
+        { me: true, text: 'Buonasera, domani il frantoio è aperto?' },
+        { text: 'Sì, dalle 8 alle 18. Vuole prenotare la molitura?' },
+        { me: true, text: 'Sì, porto circa 500 chili.' },
+      ],
+      card: { icon: 'calendar', title: 'Molitura da confermare', text: 'Domani, circa 500 kg di olive' },
+    },
+    problem: {
+      type: 'checklist', tone: 'notte', title: 'Messaggi di un sabato sera',
+      rows: [['Siete aperti domani?', '21:15', 'fix'], ['Accettate cani?', '21:40', 'fix'], ['C\'è posto per quattro?', '22:05', 'fix']],
+      note: { icon: 'chat', title: 'Tre domande semplici', text: 'che trovate la mattina dopo' },
+    },
+  },
+  'collegare-gestionale-e-sito': {
+    hero: {
+      type: 'flow', tone: 'notte',
+      steps: [
+        { icon: 'cart', title: 'Arriva un ordine', text: 'Dal negozio online' },
+        { icon: 'layers', title: 'I dati passano da soli', text: 'Con un registro di ogni operazione' },
+        { icon: 'database', title: 'Il gestionale è aggiornato', text: 'Nessuno ha ricopiato niente', human: true },
+      ],
+    },
+    problem: {
+      type: 'compare', tone: 'terra',
+      before: { title: 'Scritto tre volte', items: ['Nel negozio online', 'Nel gestionale', 'Nell\'email al magazzino'] },
+      after: { title: 'Scritto una volta', items: ['Registrato nel negozio', 'Passato al gestionale', 'Inviato al magazzino'] },
+    },
+  },
+  'da-excel-a-gestionale': {
+    hero: {
+      type: 'table', tone: 'olio', title: 'Conferimenti di oggi', columns: ['Cliente', 'Olive', 'Stato'],
+      rows: [['Az. Agr. Rossi', '820 kg', 'In lavorazione'], ['Podere Belvedere', '640 kg', 'In attesa'], ['Fratelli Conti', '410 kg', 'Completato']],
+      note: { icon: 'doc', title: 'Ricevuta in PDF', text: 'pronta da stampare' },
+    },
+    problem: {
+      type: 'checklist', tone: 'terra', title: 'Cartella condivisa',
+      rows: [['Olive 2026.xlsx', 'Lunedì', 'todo'], ['Olive 2026 (2).xlsx', 'Martedì', 'todo'], ['Olive finale.xlsx', 'Mercoledì', 'fix'], ['Olive finale vero.xlsx', 'Giovedì', 'fix']],
+      note: { icon: 'search', title: 'Qual è quello giusto?', text: 'Dipende a chi lo chiedete' },
     },
   },
 };

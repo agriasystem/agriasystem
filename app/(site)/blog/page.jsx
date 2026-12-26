@@ -35,9 +35,9 @@ export default function Blog() {
       <PageHero crumbs={crumbs} label={HERO.label} h1={HERO.title} />
       <Section className="!pt-0" aria-label="Articoli">
         <Wrap>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {posts.map((post, i) => (
-              <PostCard key={post.slug} post={post} i={i % 3} heading="h2" />
+              <PostCard key={post.slug} post={post} i={i % 3} heading="h2" compact={i > 0} />
             ))}
           </div>
         </Wrap>

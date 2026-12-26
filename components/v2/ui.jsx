@@ -1,6 +1,9 @@
 import Link from 'next/link';
 import Icon from './Icon';
 import { labels, whatsappHref } from '@/content/v2/site';
+import { whole } from '@/lib/typography';
+
+export { whole };
 
 // Mattoni del design v2 (Prompt 38, punto 4.2). Componenti server: clic sui
 // bottoni e comparsa allo scorrimento li gestisce components/v2/SiteScripts.jsx
@@ -46,11 +49,20 @@ export function Tags({ items, className = '' }) {
   );
 }
 
-// «e-commerce» non va a capo sul trattino
-const whole = (text) =>
-  typeof text === 'string' && /e-commerce/i.test(text)
-    ? text.split(/(e-commerce)/i).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part))
-    : text;
+// Cifra che sale da sotto la riga quando compare (globals.css, .v2-rise). Va
+// dentro un elemento [data-reveal].
+export const Rise = ({ children }) => (
+  <span className="v2-rise">
+    <span>{children}</span>
+  </span>
+);
+
+// Numero di un passo: sul telefono un cerchio sul filo, da sm in su solo la cifra
+export const StepNumber = ({ i }) => (
+  <span className="v2-num absolute left-0 top-0 inline-flex h-9 w-9 items-center justify-center rounded-full border border-agria-border bg-agria-white font-agria-mono text-xs text-agria-graphite sm:static sm:h-auto sm:w-auto sm:self-start sm:border-0 sm:bg-transparent sm:text-agria-green-dark">
+    {String(i + 1).padStart(2, '0')}
+  </span>
+);
 
 // Titolo in due toni: la seconda frase in grigio. title: stringa oppure
 // [prima, seconda].
@@ -164,7 +176,7 @@ export function ArrowChip({ label }) {
 
 export function IconBox({ name, className = '' }) {
   return (
-    <span className={cx('inline-flex h-10 w-10 items-center justify-center rounded-v2-tile bg-agria-white text-agria-green-dark', className)}>
+    <span className={cx('v2-lamp inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-v2-tile bg-agria-white text-agria-green-dark', className)}>
       <Icon name={name} size={22} />
     </span>
   );
@@ -176,7 +188,7 @@ export function IconBox({ name, className = '' }) {
 export function Breadcrumbs({ items, className = '', align = 'center' }) {
   return (
     <nav aria-label="Percorso" className={className}>
-      <ol className={cx('flex items-center gap-x-2 overflow-hidden whitespace-nowrap font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-grey', align === 'center' && 'justify-center')}>
+      <ol className={cx('-my-3 flex items-center gap-x-2 overflow-hidden whitespace-nowrap py-3 font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-grey', align === 'center' && 'justify-center')}>
         {items.map((item, i) => {
           const last = i === items.length - 1;
           return (
@@ -187,7 +199,7 @@ export function Breadcrumbs({ items, className = '', align = 'center' }) {
                   {item.name}
                 </span>
               ) : (
-                <Link href={item.path} className="v2-focus rounded-sm hover:text-agria-graphite">
+                <Link href={item.path} className="v2-focus v2-hit rounded-sm hover:text-agria-graphite">
                   {item.name}
                 </Link>
               )}

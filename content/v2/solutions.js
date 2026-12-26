@@ -48,7 +48,7 @@ export const solutions = [
     crumb: 'Prenotazioni dirette',
     line: 'Un sito che fa prenotare da voi chi vi ha già trovato.',
     icon: 'calendar',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     form: { sector: 'Hospitality', goal: 'Sviluppo siti web' },
     serviceType: 'Soluzione per le prenotazioni dirette di strutture ricettive',
     meta: {
@@ -119,7 +119,7 @@ export const solutions = [
     crumb: 'Vendere vino e olio online',
     line: 'Un negozio per i privati e un listino riservato per i professionisti.',
     icon: 'cart',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     form: { goal: 'Sviluppo e-commerce' },
     serviceType: 'Soluzione per la vendita online di vino e olio a privati e ristoranti',
     meta: {
@@ -261,7 +261,7 @@ export const solutions = [
     crumb: 'Collegare sito e gestionale',
     line: 'Meno dati da ricopiare tra sito, ordini ed email.',
     icon: 'layers',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     form: { goal: 'Gestionali e software' },
     serviceType: 'Integrazione tra sito e strumenti di lavoro dell\'azienda',
     meta: {
@@ -331,7 +331,7 @@ export const solutions = [
     crumb: 'Da Excel a un gestionale',
     line: 'Un solo strumento al posto di fogli e quaderni.',
     icon: 'software',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     form: { goal: 'Gestionali e software' },
     serviceType: 'Passaggio da fogli Excel a un gestionale',
     meta: {

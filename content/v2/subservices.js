@@ -78,7 +78,7 @@ export const subServices = [
       title: 'Vecchi indirizzi, pagine nuove',
       rows: [
         ['/camere.html', '/camere'],
-        ['/index.php?p=ristorante', '/ristorante'],
+        ['/menu.php?id=7', '/menu'],
         ['/offerte_2019', '/offerte'],
         ['/contatti-old', '/contatti'],
       ],

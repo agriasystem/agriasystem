@@ -20,7 +20,7 @@ export default function Logo({ className = '', dark = false, ...rest }) {
     <Link
       href="/"
       aria-label={a11y.home}
-      className={`${dark ? 'v2-focus-dark text-agria-white' : 'v2-focus text-agria-ink'} inline-flex shrink-0 items-center gap-2.5 rounded-md text-[19px] tracking-[-0.02em] ${className}`}
+      className={`${dark ? 'v2-focus-dark text-agria-white' : 'v2-focus text-agria-ink'} inline-flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-md text-[19px] tracking-[-0.02em] ${className}`}
       {...rest}
     >
       <span aria-hidden="true" className="block h-[26px] w-[26px] bg-current" style={MARK_STYLE} />

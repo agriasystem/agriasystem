@@ -443,7 +443,7 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
             <ul aria-label={copy.answers} className="mb-6 flex flex-wrap gap-1.5">
               {STEPS.slice(0, LAST).map((item, i) => (
                 <li key={item.key}>
-                  <button type="button" onClick={() => goTo(i)} className="v2-focus inline-flex min-h-[36px] items-center gap-2 rounded-full bg-agria-offwhite px-3.5 text-sm font-medium text-agria-graphite hover:bg-agria-border">
+                  <button type="button" onClick={() => goTo(i)} className="v2-focus inline-flex min-h-[44px] items-center gap-2 rounded-full bg-agria-offwhite sm:min-h-[36px] px-3.5 text-sm font-medium text-agria-graphite hover:bg-agria-border">
                     <span className="text-agria-green-dark">
                       <Icon name="check" size={14} strokeWidth={2.2} />
                     </span>

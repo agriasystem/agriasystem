@@ -2,7 +2,8 @@ import { notFound } from 'next/navigation';
 import JsonLd from '@/components/agria/seo/JsonLd';
 import { Feature, Problem, SplitHero } from '@/components/v2/Illustrated';
 import LinkGrid from '@/components/v2/SubServices';
-import { Label, Section, TextLink, Wrap, stagger } from '@/components/v2/ui';
+import Swipe from '@/components/v2/Swipe';
+import { Label, Section, TextLink, Wrap, stagger, whole } from '@/components/v2/ui';
 import { BenefitsPanel, CheckList, CtaFinal, DirectAnswer, Faq, FormDefaults, SectionHead, StepsRow } from '@/components/v2/sections';
 import { common, getSubService, menuExtras, subServicePath, subServices, subServicesOf } from '@/content/v2/subservices';
 import { common as serviceCommon, getService, servicePath } from '@/content/v2/services';
@@ -68,16 +69,16 @@ export default function SubServicePage({ params }) {
       <Section aria-labelledby="nel-vostro-settore">
         <Wrap>
           <SectionHead title={common.usesTitle} id="nel-vostro-settore" />
-          <ul className={`grid gap-3 sm:grid-cols-2 ${item.uses.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
+          <Swipe label={serviceCommon.audienceLabel} item="w-[78%]" grid={`sm:grid-cols-2 ${item.uses.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'}`}>
             {item.uses.map((use, i) => (
-              <li key={use.sector} data-reveal style={stagger(i)} className="v2-tile !p-5">
+              <div key={use.sector} data-reveal style={stagger(i)} className="v2-tile !p-5">
                 <Label as="h3" className="!text-agria-green-dark">
                   {use.sector}
                 </Label>
-                <p className="mt-4 text-base leading-relaxed text-agria-graphite">{use.text}</p>
-              </li>
+                <p className="mt-3 text-base leading-relaxed text-agria-graphite sm:mt-4">{whole(use.text)}</p>
+              </div>
             ))}
-          </ul>
+          </Swipe>
         </Wrap>
       </Section>
 
@@ -87,11 +88,11 @@ export default function SubServicePage({ params }) {
         <Wrap>
           <SectionHead title={common.stepsTitle} id="come-lavoriamo" />
           <StepsRow items={item.steps} />
-          <div className={`mt-4 grid gap-4 ${item.proof ? 'lg:grid-cols-2' : ''}`}>
-            <div data-reveal className="v2-panel p-6 sm:p-10">
+          <div className={`mt-8 grid gap-4 sm:mt-4 ${item.proof ? 'lg:grid-cols-2' : ''}`}>
+            <div data-reveal className="v2-panel p-5 sm:p-10">
               <Label>{common.adviceLabel}</Label>
               <h2 className="mt-4 text-v2-h3 text-agria-graphite">{item.advice.title}</h2>
-              <p className="mt-3 max-w-[46rem] text-[1.0625rem] leading-relaxed text-agria-grey">{item.advice.text}</p>
+              <p className="mt-3 max-w-[46rem] text-[1.0625rem] leading-relaxed text-agria-grey">{whole(item.advice.text)}</p>
               {item.advice.link && (
                 <TextLink href={item.advice.link.href} className="mt-5">
                   {item.advice.link.label}
@@ -99,7 +100,7 @@ export default function SubServicePage({ params }) {
               )}
             </div>
             {item.proof && (
-              <div data-reveal className="rounded-v2-panel border border-agria-border p-6 sm:p-10">
+              <div data-reveal className="rounded-v2-panel border border-agria-border p-5 sm:p-10">
                 <Label className="!text-agria-green-dark">{common.proofLabel}</Label>
                 <p className="mt-4 text-pretty text-[1.1875rem] leading-relaxed text-agria-graphite">{item.proof.text}</p>
                 {item.proof.link && (
@@ -110,7 +111,7 @@ export default function SubServicePage({ params }) {
               </div>
             )}
           </div>
-          <div data-reveal className="mt-4 grid gap-6 rounded-v2-panel border border-agria-border p-6 sm:p-8 lg:grid-cols-[1fr_2fr]">
+          <div data-reveal className="mt-4 grid gap-6 rounded-v2-panel border border-agria-border p-5 sm:p-8 lg:grid-cols-[1fr_2fr]">
             <h2 className="text-v2-h3 text-agria-graphite">{serviceCommon.facts.title}</h2>
             <div>
               <CheckList items={serviceCommon.facts.items} className="sm:columns-2 sm:gap-8 [&>li]:break-inside-avoid" />

@@ -10,6 +10,10 @@ const FormDialog = dynamic(() => import('./form/FormDialog'), { ssr: false });
 // Un solo componente client per tutto il sito (Prompt 38):
 // - comparsa mentre si scorre: gli elementi [data-reveal] ricevono data-in una
 //   volta sola (IntersectionObserver); anche [data-view] (demo, schemi, tessere);
+// - scene in movimento: [data-view] ha data-play solo finché è sullo schermo,
+//   così fuori vista non si anima niente (globals.css);
+// - dal telefono, senza mouse, le schede [data-lit] ricevono data-now quando
+//   passano a metà schermo: è lo stato che al computer dà il puntatore;
 // - i collegamenti [data-form] aprono la finestra con il modulo; il codice del
 //   modulo si scarica al primo clic. Senza JavaScript portano a /contatti;
 // - eventi di Vercel Web Analytics, senza dati personali e con al massimo le
@@ -42,6 +46,22 @@ export default function SiteScripts() {
     );
     nodes.forEach((node) => observer.observe(node));
     return () => observer.disconnect();
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const toggle = (name) => (entries) => entries.forEach((entry) => entry.target.toggleAttribute(name, entry.isIntersecting));
+    const scenes = new IntersectionObserver(toggle('data-play'), { threshold: 0.3 });
+    document.querySelectorAll('[data-view]').forEach((node) => scenes.observe(node));
+    let cards = null;
+    if (window.matchMedia('(hover: none)').matches) {
+      cards = new IntersectionObserver(toggle('data-now'), { rootMargin: '-38% 0px -42% 0px' });
+      document.querySelectorAll('[data-lit]').forEach((node) => cards.observe(node));
+    }
+    return () => {
+      scenes.disconnect();
+      cards?.disconnect();
+    };
   }, [pathname]);
 
   useEffect(() => {

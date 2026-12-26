@@ -229,7 +229,7 @@ export default function ProjectTour({ project, labels }) {
               type="button"
               aria-pressed={device === d}
               onClick={() => setDevice(d)}
-              className={`rounded-full px-4 py-1.5 font-agria-sans text-agria-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-dark motion-reduce:transition-none ${
+              className={`min-h-[44px] rounded-full px-4 py-1.5 font-agria-sans text-agria-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-dark motion-reduce:transition-none ${
                 device === d ? 'bg-agria-graphite text-agria-white' : 'text-agria-grey hover:text-agria-graphite'
               }`}
             >
@@ -299,7 +299,7 @@ export default function ProjectTour({ project, labels }) {
 
       {/* punti sotto lg: fila che scorre e testo del punto */}
       <div className="min-w-0 lg:hidden">
-        <ol aria-label={labels.pointsLabel} className="-mx-1 flex snap-x gap-2 overflow-x-auto px-1 pb-2">
+        <ol aria-label={labels.pointsLabel} className="v2-swipe v2-noscroll -mx-4 flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 pb-1 sm:-mx-1 sm:scroll-px-1 sm:px-1">
           {points.map((point, i) => {
             const on = i === active;
             return (
@@ -311,7 +311,7 @@ export default function ProjectTour({ project, labels }) {
                   type="button"
                   aria-pressed={on}
                   onClick={() => go(i)}
-                  className={`flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3.5 font-agria-sans text-agria-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-dark ${
+                  className={`v2-press flex min-h-[44px] items-center gap-2 rounded-full border py-1.5 pl-2 pr-4 font-agria-sans text-agria-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-dark ${
                     on ? 'border-agria-green-dark bg-agria-green-dark text-agria-white' : 'border-agria-border bg-agria-white text-agria-graphite'
                   }`}
                 >

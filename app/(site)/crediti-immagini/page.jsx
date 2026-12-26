@@ -55,7 +55,7 @@ const credits = [...legacy, ...pipeline]
   .filter((c, i, all) => all.findIndex((o) => o.photoUrl === c.photoUrl) === i)
   .sort((a, b) => a.photographer.localeCompare(b.photographer, 'it'));
 
-const LINK = 'v2-focus rounded-sm font-medium text-agria-green-dark underline-offset-4 hover:underline';
+const LINK = 'v2-hit v2-focus rounded-sm font-medium text-agria-green-dark underline-offset-4 hover:underline';
 
 export default function CreditiImmaginiPage() {
   return (

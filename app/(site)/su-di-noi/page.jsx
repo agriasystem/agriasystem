@@ -2,8 +2,9 @@ import Image from 'next/image';
 import JsonLd from '@/components/agria/seo/JsonLd';
 import Filari from '@/components/v2/Filari';
 import BrandFilm from '@/components/v2/about/BrandFilm';
+import Swipe from '@/components/v2/Swipe';
 import ChapterNav from '@/components/v2/about/ChapterNav';
-import { IconBox, Label, Section, Title, Wrap, stagger } from '@/components/v2/ui';
+import { IconBox, Label, Rise, Section, Title, Wrap, stagger, whole } from '@/components/v2/ui';
 import { CtaFinal, Faq, HeroButtons, PageHero, SectionHead, ServiceTile } from '@/components/v2/sections';
 import { chapters, company, faq, film, founders, hero, meta, method, mission, servicesTitle, updated, vision } from '@/content/v2/about';
 import { allServices } from '@/content/v2/services';
@@ -50,13 +51,13 @@ function Chapter({ id, label, title, children }) {
 // Missione e visione: riquadro grande, il titolo è la frase da ricordare
 function Statement({ id, label, title, text, tone }) {
   return (
-    <section id={id} aria-labelledby={`${id}-titolo`} data-reveal className={`v2-scene ${tone} scroll-mt-28 rounded-v2-panel p-7 text-agria-white sm:p-12 lg:p-16`}>
+    <section id={id} aria-labelledby={`${id}-titolo`} data-reveal className={`v2-scene ${tone} scroll-mt-28 rounded-v2-panel p-6 text-agria-white sm:p-12 lg:p-16`}>
       <Filari />
       <Label className="!text-agria-white/80">{label}</Label>
-      <h2 id={`${id}-titolo`} className="mt-6 max-w-[16em] text-balance text-[2rem] font-medium leading-[1.1] tracking-[-0.018em] sm:text-[2.75rem] lg:text-[3.25rem]">
+      <h2 id={`${id}-titolo`} className="mt-6 max-w-[16em] text-balance text-[clamp(1.75rem,7.4vw,2rem)] font-medium leading-[1.1] tracking-[-0.018em] sm:text-[2.75rem] lg:text-[3.25rem]">
         {title}
       </h2>
-      <p className="mt-7 max-w-[42rem] text-pretty text-[1.0625rem] leading-relaxed text-agria-white/90 sm:text-xl sm:leading-relaxed">{text}</p>
+      <p className="mt-5 max-w-[42rem] sm:mt-7 text-pretty text-[1.0625rem] leading-relaxed text-agria-white/90 sm:text-xl sm:leading-relaxed">{whole(text)}</p>
     </section>
   );
 }
@@ -96,14 +97,16 @@ export default function AboutPage() {
             <Chapter id="azienda" label={chapters.company} title={company.title}>
               <div data-reveal className="mt-6 grid gap-5 text-pretty text-[1.0625rem] leading-relaxed text-agria-grey sm:text-lg md:grid-cols-2 md:gap-10">
                 {company.paragraphs.map((text) => (
-                  <p key={text}>{text}</p>
+                  <p key={text}>{whole(text)}</p>
                 ))}
               </div>
               <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-agria-border pt-8 lg:grid-cols-4">
                 {company.facts.map((fact, i) => (
                   <div key={fact.label} data-reveal style={stagger(i)} className="flex flex-col">
                     <dt className="order-2 mt-2.5 text-[0.9375rem] leading-snug text-agria-grey">{fact.label}</dt>
-                    <dd className="order-1 text-[2.75rem] font-medium leading-none tracking-[-0.03em] text-agria-graphite sm:text-[3.5rem]">{fact.value}</dd>
+                    <dd className="order-1 text-[2.75rem] font-medium leading-none tracking-[-0.03em] text-agria-graphite sm:text-[3.5rem]">
+                      <Rise>{fact.value}</Rise>
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -115,7 +118,7 @@ export default function AboutPage() {
             <Chapter id="principi" label={chapters.principles} title={method.title}>
               <ol className="mt-8 border-t border-agria-border">
                 {method.items.map((item, i) => (
-                  <li key={item.title} data-reveal className="grid gap-x-8 gap-y-3 border-b border-agria-border py-6 sm:grid-cols-[auto_1fr] md:grid-cols-[auto_1fr_1.25fr] md:items-start">
+                  <li key={item.title} data-reveal data-lit className="grid gap-x-8 gap-y-3 border-b border-agria-border py-6 sm:grid-cols-[auto_1fr] md:grid-cols-[auto_1fr_1.25fr] md:items-start">
                     <span className="flex items-center gap-4 sm:pt-0.5">
                       <IconBox name={item.icon} className="!bg-agria-offwhite" />
                       <span className="font-agria-mono text-xs text-agria-green-dark">{String(i + 1).padStart(2, '0')}</span>
@@ -128,11 +131,13 @@ export default function AboutPage() {
             </Chapter>
 
             <Chapter id="team" label={chapters.team} title={founders.title}>
-              <ul className="mt-8 grid gap-x-4 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
+              <Swipe label={founders.title} item="w-[80%]" grid="sm:grid-cols-2 sm:gap-x-4 sm:gap-y-10 xl:grid-cols-3" className="mt-8">
                 {founders.people.map((person, i) => (
-                  <li key={person.id} id={person.id} data-reveal style={stagger(i)} className="scroll-mt-28">
+                  <div key={person.id} id={person.id} data-reveal style={stagger(i)} className="scroll-mt-28">
                     {person.photo ? (
-                      <Image src={person.photo.src} alt={person.name} width={person.photo.width} height={person.photo.height} sizes="(min-width: 1280px) 320px, (min-width: 640px) 46vw, 92vw" loading="lazy" className={`v2-bw aspect-[4/5] w-full rounded-v2-panel object-cover ${person.photo.low ? 'object-bottom' : 'object-top'}`} />
+                      <div className="overflow-hidden rounded-v2-panel">
+                        <Image src={person.photo.src} alt={person.name} width={person.photo.width} height={person.photo.height} sizes="(min-width: 1280px) 320px, (min-width: 640px) 46vw, 80vw" loading="lazy" className={`v2-bw v2-zoom aspect-[4/5] w-full object-cover ${person.photo.low ? 'object-bottom' : 'object-top'}`} />
+                      </div>
                     ) : (
                       <div aria-hidden="true" className="flex aspect-[4/5] w-full items-center justify-center rounded-v2-panel bg-agria-border text-[4rem] font-medium tracking-[-0.02em] text-agria-grey/60">
                         {initials(person.name)}
@@ -147,9 +152,9 @@ export default function AboutPage() {
                         <span className="sr-only"> di {person.name} {labels.newTab}</span>
                       </a>
                     )}
-                  </li>
+                  </div>
                 ))}
-              </ul>
+              </Swipe>
             </Chapter>
           </div>
         </Wrap>

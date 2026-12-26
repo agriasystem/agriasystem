@@ -6,7 +6,8 @@ import Scene from '../Scene';
 import HeroScene from './HeroScene';
 import ServiceExplorer from './ServiceExplorer';
 import AssistantPlayground from './AssistantPlayground';
-import { Arrow, ButtonLink, FormButton, IconBox, Label, Section, TextLink, Title, Wrap, stagger } from '../ui';
+import Swipe from '../Swipe';
+import { Arrow, ButtonLink, FormButton, IconBox, Label, Rise, Section, StepNumber, TextLink, Title, Wrap, cx, stagger, whole } from '../ui';
 import { CheckList, SectionHead } from '../sections';
 import * as home from '@/content/v2/home';
 import { getSector, sectors, sectorPath, stripLabel } from '@/content/v2/sectors';
@@ -23,13 +24,13 @@ export function HomeHero() {
   const { hero } = home;
   return (
     <section className="bg-agria-white p-2 pb-0 md:p-3 md:pb-0">
-      <div className="v2-hero v2-scene v2-tone-notte rounded-v2-panel pb-10 pt-[6.5rem] md:pt-[8rem] lg:flex lg:min-h-[min(880px,calc(100svh-24px))] lg:items-center lg:pb-14">
+      <div className="v2-hero v2-scene v2-tone-notte rounded-v2-panel pb-9 pt-[6.25rem] md:pt-[8rem] lg:flex lg:min-h-[min(880px,calc(100svh-24px))] lg:items-center lg:pb-14">
         <Filari drift />
-        <Wrap className="grid w-full items-center gap-12 lg:grid-cols-[1.12fr_1fr] lg:gap-14">
+        <Wrap className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-[1.12fr_1fr] lg:gap-14">
           <div>
-            <Title as="h1" size="h1" title={hero.h1} dark className="text-balance" />
-            <p className="mt-6 max-w-[36rem] text-pretty text-v2-sub text-agria-white/85">{hero.sub}</p>
-            <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+            <Title as="h1" size="h1" title={hero.h1} dark className="v2-enter text-balance" />
+            <p style={stagger(1, 90)} className="v2-enter mt-5 max-w-[36rem] text-pretty text-v2-sub text-agria-white/85 sm:mt-6">{hero.sub}</p>
+            <div style={stagger(2, 90)} className="v2-enter mt-8 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:items-center">
               <FormButton cta="home-hero" size="lg" className="focus-visible:!ring-agria-green-bright focus-visible:!ring-offset-agria-ink" />
               <a href={hero.secondary.href.replace(/^\//, '')} data-cta="home-hero-assistente" className="v2-btn v2-btn-lg border border-white/35 text-agria-white hover:border-white/70 hover:bg-white/10 focus-visible:!ring-agria-green-bright focus-visible:!ring-offset-agria-ink">
                 {hero.secondary.label}
@@ -48,16 +49,16 @@ export function SectorStrip() {
   return (
     <section className="bg-agria-white pb-v2-sec pt-3" aria-label={stripLabel}>
       <Wrap>
-        <div data-reveal className="flex flex-col gap-4 border-b border-agria-border py-5 lg:flex-row lg:items-center lg:justify-between">
+        <div data-reveal className="flex flex-col gap-4 py-5 md:border-b md:border-agria-border lg:flex-row lg:items-center lg:justify-between">
           <Label className="shrink-0">{stripLabel}</Label>
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-3 lg:flex lg:gap-x-10">
+          <ul className="grid grid-cols-2 gap-2.5 md:gap-x-6 lg:flex lg:gap-x-10">
             {sectors.map((sector) => (
-              <li key={sector.slug}>
-                <Link href={sectorPath(sector.slug)} className="v2-focus v2-hover inline-flex min-h-[44px] items-center gap-2.5 rounded-sm font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-graphite hover:text-agria-green-dark">
-                  <span aria-hidden="true" className="text-agria-green-dark">
+              <li key={sector.slug} data-lit className="flex">
+                <Link href={sectorPath(sector.slug)} className="v2-focus v2-hover v2-press flex min-h-[44px] flex-1 flex-col gap-3 rounded-v2-tile bg-agria-offwhite p-3.5 text-[0.9375rem] font-medium leading-snug text-agria-graphite hover:text-agria-green-dark md:flex-row md:items-center md:gap-2.5 md:rounded-sm md:bg-transparent md:p-0 md:font-agria-mono md:text-xs md:font-normal md:uppercase md:tracking-[0.06em]">
+                  <span aria-hidden="true" className="v2-lamp inline-flex h-9 w-9 items-center justify-center rounded-v2-tile bg-agria-white text-agria-green-dark md:bg-transparent">
                     <Icon name={sector.icon} size={20} />
                   </span>
-                  {sector.strip}
+                  {sector.name}
                 </Link>
               </li>
             ))}
@@ -75,11 +76,11 @@ export function HomeWorlds() {
     <Section tone="white" aria-labelledby="home-settori">
       <Wrap>
         <SectionHead label={worlds.label} title={worlds.title} text={worlds.text} id="home-settori" />
-        <ul className="grid gap-x-4 gap-y-10 md:grid-cols-2 lg:gap-y-12">
+        <Swipe label={worlds.label} item="w-[86%]" grid="sm:grid-cols-2 sm:gap-x-4 sm:gap-y-10 lg:gap-y-12">
           {worlds.items.map((item, i) => {
             const sector = getSector(item.slug);
             return (
-              <li key={item.slug} data-reveal style={stagger(i % 2)} className="v2-hover relative flex flex-col">
+              <div key={item.slug} data-reveal style={stagger(i % 2)} className="v2-hover relative flex flex-col">
                 <Scene scene={item.scene} compact caption={false} className="min-h-[300px] sm:min-h-[340px]" />
                 <Label className="mt-6">{sector.name}</Label>
                 <h3 className="mt-3 text-v2-h3 text-agria-graphite">
@@ -88,13 +89,13 @@ export function HomeWorlds() {
                   </Link>
                 </h3>
                 <p className="mt-2 max-w-[34rem] text-[1.0625rem] leading-relaxed text-agria-grey">{item.text}</p>
-                <p className="mt-4 inline-flex items-center gap-1.5 font-medium text-agria-green-dark">
+                <p className="mt-auto inline-flex items-center gap-1.5 pt-4 font-medium text-agria-green-dark">
                   {worlds.link} <Arrow />
                 </p>
-              </li>
+              </div>
             );
           })}
-        </ul>
+        </Swipe>
       </Wrap>
     </Section>
   );
@@ -114,7 +115,7 @@ export function HomeServices() {
     <Section tone="white" aria-labelledby="home-servizi">
       <Wrap>
         <SectionHead label={copy.label} title={copy.title} text={copy.text} id="home-servizi" />
-        <ServiceExplorer items={items} more={copy.more} scenes={allServices.map((service) => <Scene key={service.slug} scene={copy.scenes[service.slug]} className="min-h-[520px]" />)} />
+        <ServiceExplorer items={items} more={copy.more} scenes={allServices.map((service) => <Scene key={service.slug} scene={copy.scenes[service.slug]} className="min-h-[340px] lg:min-h-[520px]" />)} />
         <ButtonLink href={copy.all.href} variant="secondary" className="mt-8">
           {copy.all.label}
         </ButtonLink>
@@ -129,13 +130,13 @@ export function HomeDemo() {
   return (
     <Section tone="white" id="assistente" className="scroll-mt-20" aria-labelledby="home-demo">
       <Wrap>
-        <div className="grid gap-8 rounded-v2-panel bg-agria-ink p-5 text-agria-white sm:p-8 lg:grid-cols-[1fr_1.35fr] lg:gap-14 lg:p-12">
+        <div className="grid grid-cols-1 gap-8 rounded-v2-panel bg-agria-ink p-5 text-agria-white sm:p-8 lg:grid-cols-[1fr_1.35fr] lg:gap-14 lg:p-12">
           <div data-reveal className="flex min-w-0 flex-col">
             <Label className="mb-3 !text-agria-white/65">{demo.label}</Label>
             <Title title={demo.title} id="home-demo" dark className="text-balance" />
             <p className="mt-4 text-[1.0625rem] leading-relaxed text-agria-white/75">{demo.text}</p>
             <CheckList items={demo.points} dark className="mt-7" />
-            <Link href={demo.service.href} className="v2-hover mt-8 inline-flex items-center gap-1.5 self-start rounded-sm font-medium text-agria-green-bright underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-bright">
+            <Link href={demo.service.href} className="v2-hover v2-hit mt-8 inline-flex items-center gap-1.5 self-start rounded-sm font-medium text-agria-green-bright underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-bright">
               {demo.service.label} <Arrow />
             </Link>
             <p className="mt-8 text-sm leading-relaxed text-agria-white/65 lg:mt-auto lg:pt-8">{demo.notice}</p>
@@ -153,9 +154,15 @@ export function HomeConnect() {
   const { connect } = home;
   const left = connect.nodes.slice(0, 3);
   const right = connect.nodes.slice(3);
+  // sul telefono ogni nodo si aggancia al filo che scende dall'azienda
   const Node = ({ node, i }) => (
-    <li data-reveal style={stagger(i, 80)} className="v2-tile flex gap-3 !bg-agria-white !p-4">
-      <IconBox name={node.icon} className="shrink-0 !bg-agria-offwhite" />
+    <li
+      data-reveal
+      data-lit
+      style={{ ...stagger(i, 80), '--i': i }}
+      className="v2-tile relative flex gap-3 !bg-agria-white !p-4 before:absolute before:-left-[21px] before:top-[35px] before:hidden before:h-[2px] before:w-[21px] before:bg-agria-green-dark/45 max-sm:before:block"
+    >
+      <IconBox name={node.icon} className="v2-beat !bg-agria-offwhite" />
       <span>
         <span className="block text-base font-medium leading-snug text-agria-graphite">{node.title}</span>
         <span className="mt-0.5 block text-sm leading-snug text-agria-grey">{node.text}</span>
@@ -166,22 +173,23 @@ export function HomeConnect() {
     <Section tone="white" aria-labelledby="home-integrazioni">
       <Wrap>
         <div className="v2-panel p-5 sm:p-8 lg:p-12">
-          <SectionHead label={connect.label} title={connect.title} text={connect.text} id="home-integrazioni" center />
-          <div data-view className="relative" role="img" aria-label={connect.alt}>
+          <SectionHead label={connect.label} title={connect.title} text={connect.text} id="home-integrazioni" className="sm:mx-auto sm:text-center" />
+          <div data-view style={{ '--n': 6 }} className="relative" role="img" aria-label={connect.alt}>
             <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block">
               {LINES.flatMap((y, i) => [
-                <path key={`l${y}`} d={`M50 50 C 42 50, 40 ${y}, 33 ${y}`} pathLength="1" className="v2-draw" style={{ '--rd': `${i * 120}ms` }} fill="none" stroke="#4F8F57" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />,
-                <path key={`r${y}`} d={`M50 50 C 58 50, 60 ${y}, 67 ${y}`} pathLength="1" className="v2-draw" style={{ '--rd': `${i * 120 + 360}ms` }} fill="none" stroke="#4F8F57" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />,
+                <path key={`l${y}`} d={`M50 50 C 42 50, 40 ${y}, 33 ${y}`} className="v2-draw" style={{ '--rd': `${i * 120}ms` }} fill="none" stroke="#4F8F57" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />,
+                <path key={`r${y}`} d={`M50 50 C 58 50, 60 ${y}, 67 ${y}`} className="v2-draw" style={{ '--rd': `${i * 120 + 360}ms` }} fill="none" stroke="#4F8F57" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />,
               ])}
             </svg>
-            <div aria-hidden="true" className="relative grid gap-3 lg:grid-cols-[1fr_0.9fr_1fr] lg:items-stretch lg:gap-0">
+            <span aria-hidden="true" className="v2-stem absolute bottom-10 left-[19px] top-16 w-[2px] bg-agria-green-dark/45 sm:hidden" />
+            <div aria-hidden="true" className="relative grid gap-3 max-sm:pl-10 lg:grid-cols-[1fr_0.9fr_1fr] lg:items-stretch lg:gap-0">
               <ul className="order-2 grid gap-3 sm:grid-cols-3 lg:order-1 lg:grid-cols-1">
                 {left.map((node, i) => (
                   <Node key={node.title} node={node} i={i} />
                 ))}
               </ul>
-              <div className="order-1 flex items-center justify-center lg:order-2">
-                <div className="flex flex-col items-center gap-3 rounded-v2-panel bg-agria-ink px-8 py-7 text-center text-agria-white shadow-v2-pop">
+              <div className="order-1 flex items-center max-sm:-ml-10 sm:justify-center lg:order-2">
+                <div className="flex items-center gap-3 rounded-v2-panel bg-agria-ink p-3 pr-6 text-agria-white shadow-v2-pop sm:flex-col sm:px-8 sm:py-7 sm:text-center">
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-v2-tile bg-agria-green-bright text-agria-ink">
                     <Icon name="layers" size={22} />
                   </span>
@@ -195,9 +203,11 @@ export function HomeConnect() {
               </ul>
             </div>
           </div>
-          <div data-reveal className="mt-8 flex flex-col items-center gap-3 text-center">
+          <div data-reveal className="mt-7 flex flex-col gap-3 sm:mt-8 sm:items-center sm:text-center">
             <p className="text-base text-agria-graphite">{connect.note}</p>
-            <TextLink href={connect.link.href}>{connect.link.label}</TextLink>
+            <TextLink href={connect.link.href} className="self-start sm:self-auto">
+              {connect.link.label}
+            </TextLink>
           </div>
         </div>
       </Wrap>
@@ -211,15 +221,18 @@ export function HomeMethod() {
     <Section tone="white" aria-labelledby="home-metodo">
       <Wrap>
         <SectionHead label={method.label} title={method.title} id="home-metodo" />
-        <ol className="grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ol data-view className="v2-rail grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {method.items.map((item, i) => (
-            <li key={item.title} data-reveal style={stagger(i)} className="border-t border-agria-graphite pt-5">
+            <li key={item.title} data-reveal data-lit style={stagger(i)} className="relative z-[1] pl-14 sm:border-t sm:border-agria-border sm:pl-0 sm:pt-5">
+              <span aria-hidden="true" className="v2-thread absolute inset-x-0 -top-px hidden h-[2px] bg-agria-green-dark sm:block" />
               <span className="flex items-center justify-between text-agria-green-dark">
-                <span className="font-agria-mono text-xs">{String(i + 1).padStart(2, '0')}</span>
-                <Icon name={item.icon} size={24} />
+                <StepNumber i={i} />
+                <span aria-hidden="true" className="v2-lamp hidden h-10 w-10 items-center justify-center rounded-v2-tile sm:inline-flex">
+                  <Icon name={item.icon} size={24} />
+                </span>
               </span>
-              <h3 className="mt-10 text-v2-h3 text-agria-graphite">{item.title}</h3>
-              <p className="mt-3 text-base leading-relaxed text-agria-grey">{item.text}</p>
+              <h3 className="pt-1 text-v2-h3 text-agria-graphite sm:mt-8 sm:pt-0">{item.title}</h3>
+              <p className="mt-2 text-base leading-relaxed text-agria-grey sm:mt-3">{whole(item.text)}</p>
             </li>
           ))}
         </ol>
@@ -243,20 +256,22 @@ export function HomeProjects() {
           {copy.items.map((item, i) => {
             const project = getProjectByKey(item.key);
             return (
-              <li key={item.key} data-reveal style={stagger(i)} className="v2-panel v2-hover relative flex flex-col p-6 sm:p-10">
+              <li key={item.key} data-reveal style={stagger(i)} className="v2-panel v2-hover relative flex flex-col p-5 sm:p-10">
                 <Label>{project.label}</Label>
-                <h3 className="mt-5 text-pretty text-[1.5rem] font-medium leading-[1.2] tracking-[-0.012em] text-agria-graphite sm:text-[1.75rem]">
+                <h3 className="mt-5 text-balance text-[1.375rem] font-medium leading-[1.2] tracking-[-0.012em] text-agria-graphite sm:text-[1.75rem]">
                   <Link href={projectPath(project.slug)} className="v2-focus rounded-sm after:absolute after:inset-0 after:rounded-v2-panel">
                     {project.card.title}
                   </Link>
                 </h3>
-                <p className="mt-4 text-base leading-relaxed text-agria-grey">{project.card.text}</p>
-                <dl className="mt-8 grid gap-x-4 gap-y-5 border-t border-agria-border pt-6 sm:grid-cols-3">
+                <p className="mt-4 text-base leading-relaxed text-agria-grey">{whole(project.card.text)}</p>
+                <dl className="mt-6 grid border-t border-agria-border sm:mt-8 sm:grid-cols-3 sm:gap-x-4 sm:pt-6">
                   {project.facts.map((fact) => (
-                    <div key={fact.label} className="flex flex-col">
-                      <dt className="order-2 mt-2 text-sm leading-snug text-agria-graphite">{fact.label}</dt>
-                      <dd className="order-1 text-[2.25rem] font-medium leading-none tracking-[-0.02em] text-agria-graphite">{fact.value}</dd>
-                      {fact.source && <dd className="order-3 mt-1.5 text-xs leading-snug text-agria-grey">{fact.source}</dd>}
+                    <div key={fact.label} className="grid grid-cols-[6.5rem_1fr] items-center gap-x-4 border-b border-agria-border py-3.5 last:border-0 sm:flex sm:flex-col sm:items-start sm:border-0 sm:py-0">
+                      <dt className={cx('col-start-2 text-sm leading-snug text-agria-graphite sm:order-2 sm:mt-2', !fact.source && 'row-span-2')}>{fact.label}</dt>
+                      <dd className="col-start-1 row-span-2 row-start-1 text-[1.875rem] font-medium leading-none tracking-[-0.02em] text-agria-graphite sm:order-1 sm:text-[2.25rem]">
+                        <Rise>{fact.value}</Rise>
+                      </dd>
+                      {fact.source && <dd className="col-start-2 mt-1 text-xs leading-snug text-agria-grey sm:order-3 sm:mt-1.5">{fact.source}</dd>}
                     </div>
                   ))}
                 </dl>
@@ -309,7 +324,9 @@ export function HomeTeam() {
     <Section tone="white" aria-labelledby="home-team">
       <Wrap>
         <div data-reveal className="v2-panel grid gap-7 p-3 sm:p-4 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
-          <Image src={team.photo.src} alt={team.photo.alt} width={team.photo.width} height={team.photo.height} sizes="(min-width: 1024px) 720px, 92vw" loading="lazy" className="aspect-[3/2] w-full rounded-v2-card object-cover" />
+          <div className="overflow-hidden rounded-v2-card">
+            <Image src={team.photo.src} alt={team.photo.alt} width={team.photo.width} height={team.photo.height} sizes="(min-width: 1024px) 720px, 92vw" loading="lazy" className="v2-zoom aspect-[3/2] w-full object-cover" />
+          </div>
           <div className="flex flex-col justify-center px-3 pb-5 sm:px-5 lg:py-8 lg:pl-0 lg:pr-8">
             <Label className="mb-3">{team.label}</Label>
             <Title title={team.title} id="home-team" className="text-balance" />

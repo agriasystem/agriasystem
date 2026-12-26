@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import Filari from './Filari';
 import Icon from './Icon';
 import { whatsappHref } from '@/content/v2/site';
+import { lockScroll, trapTab } from '@/lib/scrollLock';
 
 // Navbar fissa a 24 px dal bordo, megamenu e menu mobile (Prompt 38, punti
 // 4.2.10 e 5.2). I megamenu si aprono al passaggio del mouse dopo 120 ms, al
@@ -181,6 +182,8 @@ export default function Navbar({ data, logo }) {
   useEffect(() => {
     if (!menu && !mobile) return undefined;
     const onKey = (event) => {
+      // nel menu del telefono il focus gira tra barra e voci
+      if (mobile) trapTab(event, rootRef.current);
       if (event.key !== 'Escape') return;
       const key = menu;
       closeAll();
@@ -200,23 +203,35 @@ export default function Navbar({ data, logo }) {
 
   useEffect(() => {
     if (!mobile) return undefined;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    // girando il telefono, o allargando la finestra, il menu lascia il posto alla barra
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const onWide = () => wide.matches && setMobile(false);
+    wide.addEventListener('change', onWide);
+    const unlock = lockScroll();
     return () => {
-      document.body.style.overflow = previous;
+      wide.removeEventListener('change', onWide);
+      unlock();
     };
   }, [mobile]);
+
+  // aprendo un gruppo quello sopra si chiude: la voce toccata resta sotto gli occhi
+  useEffect(() => {
+    if (!mobile || !section) return;
+    document.getElementById(`voce-${section}`)?.scrollIntoView({ block: 'nearest' });
+  }, [mobile, section]);
 
   const active = (href) => pathname === href || pathname.startsWith(`${href}/`);
   const itemClass = (on) =>
     `v2-focus-dark inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-v2-tile px-3 text-[0.9375rem] font-medium transition-colors hover:bg-white/10 ${on ? 'text-agria-white' : 'text-white/75'}`;
 
   return (
-    <header ref={rootRef} className="fixed inset-x-0 top-3 z-50 px-3 sm:px-6 md:top-6" onBlur={(event) => {
+    <header ref={rootRef} className="fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-50 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] md:top-6" onBlur={(event) => {
       if (menu && !event.currentTarget.contains(event.relatedTarget)) setMenu(null);
     }}>
+      {/* velo dietro il menu del telefono: toccandolo si chiude */}
+      <div aria-hidden="true" onClick={closeAll} className={`fixed inset-0 -z-10 bg-agria-ink/55 transition-opacity duration-200 lg:hidden ${mobile ? 'opacity-100' : 'pointer-events-none opacity-0'}`} />
       <div className="relative mx-auto max-w-v2">
-        <div className="flex h-14 items-center justify-between gap-4 rounded-v2-nav border border-white/10 bg-agria-ink/95 text-agria-white pl-4 pr-2 shadow-v2-pop backdrop-blur md:h-16 md:pl-5 md:pr-3">
+        <div className="flex h-14 items-center justify-between gap-4 rounded-v2-nav border border-white/10 bg-agria-ink text-agria-white pl-4 pr-2 shadow-v2-pop md:h-16 md:bg-agria-ink/95 md:pl-5 md:pr-3 md:backdrop-blur">
           {logo}
           <nav aria-label={data.a11y.main} className="hidden lg:block">
             <ul className="flex items-center gap-1">
@@ -284,7 +299,10 @@ export default function Navbar({ data, logo }) {
               aria-expanded={mobile}
               aria-controls="menu-mobile"
               aria-label={mobile ? data.a11y.close : data.a11y.open}
-              onClick={() => setMobile((value) => !value)}
+              onClick={() => {
+                if (!mobile) setSection(null);
+                setMobile(!mobile);
+              }}
               className="v2-focus-dark inline-flex h-11 w-11 items-center justify-center rounded-v2-tile text-agria-white hover:bg-white/10 lg:hidden"
             >
               <Icon name={mobile ? 'close' : 'menu'} size={24} />
@@ -310,7 +328,7 @@ export default function Navbar({ data, logo }) {
 
         {/* menu mobile (sotto lg) */}
         <div id="menu-mobile" data-open={mobile ? '' : undefined} className="v2-pop absolute inset-x-0 top-full pt-2 lg:hidden">
-          <nav aria-label={data.a11y.mobile} className="v2-scroll max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain rounded-v2-panel border border-white/10 bg-agria-ink p-3 text-agria-white shadow-v2-pop">
+          <nav aria-label={data.a11y.mobile} className="v2-scroll max-h-[calc(100dvh-6.25rem-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain rounded-v2-panel border border-white/10 bg-agria-ink p-3 text-agria-white shadow-v2-pop">
             <ul>
               {data.nav.map((item) => {
                 const Panel = item.menu && PANELS[item.menu];
@@ -321,6 +339,8 @@ export default function Navbar({ data, logo }) {
                       <>
                         <button
                           type="button"
+                          id={`voce-${item.key}`}
+                          aria-controls={`voci-${item.key}`}
                           aria-expanded={isOpen}
                           onClick={() => setSection(isOpen ? null : item.key)}
                           className="v2-focus-dark flex min-h-[52px] w-full items-center justify-between rounded-v2-tile px-3 text-left text-lg font-medium text-agria-white"
@@ -328,11 +348,13 @@ export default function Navbar({ data, logo }) {
                           {item.label}
                           <Icon name="chevron" size={18} className={`transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
                         </button>
-                        {isOpen && (
-                          <div className="pb-3">
-                            <Panel data={data} onNavigate={closeAll} />
-                          </div>
-                        )}
+                        <div id={`voci-${item.key}`}>
+                          {isOpen && (
+                            <div className="v2-unfold pb-3">
+                              <Panel data={data} onNavigate={closeAll} />
+                            </div>
+                          )}
+                        </div>
                       </>
                     ) : (
                       <Link href={item.href} onClick={closeAll} className="v2-focus-dark flex min-h-[52px] items-center rounded-v2-tile px-3 text-lg font-medium text-agria-white">

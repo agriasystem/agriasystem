@@ -9,7 +9,6 @@
 //  @property {string} key         identificatore breve (id CTA: settore-<key>-hero)
 //  @property {string} name        nome del settore, per esteso
 //  @property {string} label       etichetta in Plex Mono sopra il titolo
-//  @property {string} strip       nome nella fascia "Per chi lavoriamo"
 //  @property {string} icon
 //  @property {string} menuLine    riga del megamenu (tipi di cliente)
 //  @property {string} cardLine    riga nell'indice /settori
@@ -36,6 +35,7 @@ import { COMMON, ECOMMERCE, SITI } from './terms.js';
 import { ASSISTANT_DEMO } from './services.js';
 
 export const common = {
+  problemsLabel: 'Problemi e soluzioni, uno per scheda',
   dayLabel: 'OGGI',
   changeLabel: 'CON AGRIA SYSTEM',
   projectTitle: 'Un progetto già online in questo settore',
@@ -48,7 +48,6 @@ export const sectors = [
     key: 'strutture-ricettive',
     name: 'Strutture ricettive',
     label: 'PER LE STRUTTURE RICETTIVE',
-    strip: 'STRUTTURE RICETTIVE',
     icon: 'bed',
     menuLine: 'Agriturismi, hotel, B&B, masserie, relais e strutture con spa.',
     cardLine: 'Un sito che accompagna l\'ospite alla prenotazione diretta e riduce le commissioni ai portali.',
@@ -168,7 +167,6 @@ export const sectors = [
     key: 'cantine',
     name: 'Settore vitivinicolo',
     label: 'NEL SETTORE VITIVINICOLO',
-    strip: 'SETTORE VITIVINICOLO',
     icon: 'wine',
     menuLine: 'Cantine e aziende vitivinicole che vendono vino e accolgono visitatori.',
     cardLine: 'Un e-commerce per i privati, le degustazioni prenotabili e un listino riservato per i ristoranti.',
@@ -287,7 +285,6 @@ export const sectors = [
     key: 'frantoi',
     name: 'Frantoi e aziende olivicole',
     label: 'PER I FRANTOI E LE AZIENDE OLIVICOLE',
-    strip: 'FRANTOI E AZIENDE OLIVICOLE',
     icon: 'olive',
     menuLine: 'Frantoi e aziende che vendono olio a privati, negozi e ristoranti.',
     cardLine: 'Un negozio per vendere l\'olio nuovo e uno strumento unico per ordini e conferimenti.',
@@ -406,7 +403,6 @@ export const sectors = [
     key: 'ristorazione',
     name: 'Ristorazione',
     label: 'PER LA RISTORAZIONE',
-    strip: 'RISTORAZIONE',
     icon: 'fork',
     menuLine: 'Ristoranti, trattorie, osterie e pizzerie.',
     cardLine: 'Un sito e un menù digitale che il titolare aggiorna dal telefono, in più lingue.',

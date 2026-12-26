@@ -149,7 +149,9 @@ const traces = [];
 const TRACES = [/googletagmanager\.com/i, /google-analytics\.com/i, /gtag\(/, /analytics_consent/, /hubspot/i, /hs-scripts/i, /hsforms/i, /Preferenze cookie/, /hubspotutk/];
 for (const [path, title, h1, types] of PAGES) {
   const html = await page(path);
-  pages.set(path, html);
+  // le parole composte stanno in uno <span> che non le spezza (lib/typography.js):
+  // per i confronti di testo si tolgono i tag
+  pages.set(path, html.replace(/<span class="whitespace-nowrap">([^<]*)<\/span>/g, '$1'));
   const found = ldTypes(html);
   const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
   const expected = `${CANONICAL_ORIGIN}${path === '/' ? '' : path}`;

@@ -1,18 +1,20 @@
 import Link from 'next/link';
 import Logo from './Logo';
 import { footer } from '@/content/v2/navigation';
+import { whole } from './ui';
 import { contact, labels, whatsappHref } from '@/content/v2/site';
 import { allServices, servicePath } from '@/content/v2/services';
 import { projects, projectPath, labels as projectLabels } from '@/content/v2/projects';
 import { site } from '@/lib/data';
 
-const LINK = 'v2-focus rounded-sm text-[0.9375rem] leading-snug text-agria-graphite hover:text-agria-ink hover:underline underline-offset-4';
+// dal telefono ogni voce occupa 44 px, da sm in su resta una riga di testo
+const LINK = 'v2-focus inline-flex min-h-[44px] min-w-[44px] items-center rounded-sm py-1.5 text-[0.9375rem] leading-snug sm:inline sm:min-h-0 sm:py-0 text-agria-graphite hover:text-agria-ink hover:underline underline-offset-4';
 
-function Column({ title, children }) {
+function Column({ title, className = '', children }) {
   return (
-    <div>
-      <p className="v2-label mb-4">{title}</p>
-      <ul className="space-y-2.5">{children}</ul>
+    <div className={className}>
+      <p className="v2-label mb-1.5 sm:mb-4">{title}</p>
+      <ul className="sm:space-y-2.5">{children}</ul>
     </div>
   );
 }
@@ -37,17 +39,17 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-          <div className="grid gap-9 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3 sm:gap-9">
             <Column title={footer.services}>
               {allServices.map((service) => (
                 <li key={service.slug}>
                   <Link href={servicePath(service.slug)} className={LINK}>
-                    {service.title}
+                    <span>{whole(service.title)}</span>
                   </Link>
                 </li>
               ))}
             </Column>
-            <Column title={footer.projects.label}>
+            <Column title={footer.projects.label} className="order-3 sm:order-none">
               {projects.map((project) => (
                 <li key={project.slug}>
                   <Link href={projectPath(project.slug)} className={LINK}>
@@ -61,7 +63,7 @@ export default function Footer() {
                 </Link>
               </li>
             </Column>
-            <Column title={footer.contact.label}>
+            <Column title={footer.contact.label} className="order-2 row-span-2 sm:order-none sm:row-span-1">
               <li>
                 <a href={whatsappHref('')} target="_blank" rel="noopener noreferrer" data-kind="whatsapp" data-cta="footer" className={LINK}>
                   {footer.contact.whatsapp}
@@ -94,7 +96,7 @@ export default function Footer() {
             <p className="mt-3 max-w-[34rem] text-sm leading-relaxed text-agria-grey">{footer.about}</p>
           </div>
           <p className="font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-grey">
-            {footer.right} · P.IVA {site.vat} · © {new Date().getFullYear()}
+            {footer.right} · <span className="whitespace-nowrap">P.IVA {site.vat}</span> · © {new Date().getFullYear()}
           </p>
         </div>
       </div>

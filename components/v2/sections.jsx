@@ -2,8 +2,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Icon from './Icon';
 import LazyForm from './form/LazyForm';
+import Swipe from './Swipe';
 import AgriaImage from '@/components/agria/media/AgriaImage';
-import { Arrow, Breadcrumbs, ButtonLink, FormButton, IconBox, Label, Section, Tags, TextLink, Title, WhatsAppButton, Wrap, cx, stagger } from './ui';
+import { Arrow, Breadcrumbs, ButtonLink, FormButton, IconBox, Label, Section, StepNumber, Tags, TextLink, Title, WhatsAppButton, Wrap, cx, stagger, whole } from './ui';
 import { labels } from '@/content/v2/site';
 import { finalCta } from '@/content/v2/contact';
 import { labels as projectLabels, projectPath } from '@/content/v2/projects';
@@ -21,6 +22,10 @@ export function FormDefaults({ sector, goal }) {
   return <span hidden data-form-defaults="" data-sector={sector || undefined} data-goal={goal || undefined} />;
 }
 
+// Titoli di apertura molto lunghi: sul telefono un gradino in meno, così restano
+// entro quattro righe
+export const longTitle = (title) => [].concat(title).join(' ').length > 58 && 'max-sm:!text-[clamp(1.6875rem,7.7vw,2.0625rem)]';
+
 // Apertura di pagina: briciole, etichetta, H1 (testo, elemento LCP), sottotitolo
 // e bottoni. Lo spazio in alto tiene conto della navbar fissa.
 // h1Width: larghezza massima del titolo (home: H1 più lungo, righe più larghe)
@@ -30,9 +35,17 @@ export function PageHero({ crumbs, label, h1, sub, children, after, wide = false
       <Wrap narrow={!wide} className="text-center">
         {crumbs && <Breadcrumbs items={crumbs} className="mb-6" />}
         {label && <Label className="mb-4">{label}</Label>}
-        <Title as="h1" size="h1" title={h1} className={cx('mx-auto text-balance', h1Width)} />
-        {sub && <p className="mx-auto mt-6 max-w-[46rem] text-pretty text-v2-sub text-agria-grey">{sub}</p>}
-        {children && <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">{children}</div>}
+        <Title as="h1" size="h1" title={h1} className={cx('v2-enter mx-auto text-balance', h1Width, longTitle(h1))} />
+        {sub && (
+          <p className="v2-enter mx-auto mt-5 max-w-[46rem] text-pretty text-v2-sub text-agria-grey sm:mt-6" style={stagger(1, 90)}>
+            {whole(sub)}
+          </p>
+        )}
+        {children && (
+          <div className="v2-enter mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center" style={stagger(2, 90)}>
+            {children}
+          </div>
+        )}
       </Wrap>
       {after}
     </section>
@@ -62,8 +75,8 @@ export function DirectAnswer({ q, a, tone = 'white', split = false }) {
     <Section tone={tone}>
       <Wrap narrow={!split}>
         <div data-reveal className={cx('v2-panel p-6 sm:p-10', split && 'grid gap-4 lg:grid-cols-[1fr_1.6fr] lg:gap-16')}>
-          <h2 className={cx('text-agria-graphite', split ? 'text-v2-h3 text-balance lg:text-v2-h2' : 'text-v2-h3')}>{q}</h2>
-          <p className={cx('max-w-[62rem] text-pretty text-[1.125rem] leading-relaxed text-agria-graphite sm:text-[1.25rem]', !split && 'mt-4')}>{a}</p>
+          <h2 className={cx('text-agria-graphite', split ? 'text-v2-h3 text-balance lg:text-v2-h2' : 'text-v2-h3')}>{whole(q)}</h2>
+          <p className={cx('max-w-[62rem] text-pretty text-[1.125rem] leading-relaxed text-agria-graphite sm:text-[1.25rem]', !split && 'mt-4')}>{whole(a)}</p>
         </div>
       </Wrap>
     </Section>
@@ -76,7 +89,7 @@ export function SectionHead({ label, title, text, center = false, className = ''
     <div data-reveal className={cx('mb-8 max-w-[52rem] md:mb-12', center && 'mx-auto text-center', className)}>
       {label && <Label className="mb-3">{label}</Label>}
       <Title title={title} id={id} className="text-balance" />
-      {text && <p className="mt-4 text-pretty text-[1.0625rem] leading-relaxed text-agria-grey sm:text-lg">{text}</p>}
+      {text && <p className="mt-4 text-pretty text-[1.0625rem] leading-relaxed text-agria-grey sm:text-lg">{whole(text)}</p>}
       {children}
     </div>
   );
@@ -95,13 +108,13 @@ export function Faq({ title = labels.faq, items, tone = 'white', id = 'faq' }) {
           {items.map((item, i) => (
             <details key={item.q} className="v2-faq group" open={i === 0}>
               <summary className="v2-focus flex min-h-[60px] items-center justify-between gap-6 rounded-sm py-4">
-                <h3 className="text-[1.0625rem] font-medium leading-snug text-agria-graphite sm:text-lg">{item.q}</h3>
+                <h3 className="text-[1.0625rem] font-medium leading-snug text-agria-graphite sm:text-lg">{whole(item.q)}</h3>
                 <span aria-hidden="true" className="v2-faq-plus inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-agria-offwhite text-agria-graphite">
                   <Icon name="plus" size={16} />
                 </span>
               </summary>
               <div className="pb-5 pr-10 text-base leading-relaxed text-agria-grey">
-                <p>{item.a}</p>
+                <p>{whole(item.a)}</p>
                 {item.link && (
                   <TextLink href={item.link.href} className="mt-3">
                     {item.link.label}
@@ -121,7 +134,7 @@ export function CtaFinal({ path, cta = 'cta-finale', sector, goal }) {
   return (
     <Section tone="white" id="parliamone" aria-label={finalCta.form.title}>
       <Wrap className="grid gap-4 lg:grid-cols-[1.55fr_1fr]">
-        <div className="v2-panel p-3 sm:p-4">
+        <div data-reveal className="v2-panel p-2.5 sm:p-4">
           <LazyForm cta={cta} sector={sector} goal={goal}>
             <div className="flex h-full min-h-[inherit] flex-col justify-between p-4 sm:p-6">
               <div>
@@ -134,14 +147,14 @@ export function CtaFinal({ path, cta = 'cta-finale', sector, goal }) {
             </div>
           </LazyForm>
         </div>
-        <div className="flex flex-col justify-between rounded-v2-panel bg-agria-ink p-7 text-agria-white sm:p-10">
+        <div data-reveal data-lit style={stagger(1)} className="v2-hover flex flex-col justify-between rounded-v2-panel bg-agria-ink p-6 text-agria-white sm:p-10">
           <div>
             <span aria-hidden="true" className="inline-flex h-11 w-11 items-center justify-center rounded-v2-tile bg-agria-white/10 text-agria-green-bright">
               <Icon name="message" size={22} />
             </span>
-            <h2 className="mt-6 text-v2-h3 text-agria-white">{finalCta.whatsapp.title}</h2>
+            <h2 className="mt-5 text-v2-h3 text-agria-white sm:mt-6">{finalCta.whatsapp.title}</h2>
             <p className="mt-3 text-base leading-relaxed text-agria-white/70">{finalCta.whatsapp.text}</p>
-            <ol className="mt-8 space-y-4 border-t border-agria-white/15 pt-6">
+            <ol className="mt-6 space-y-4 border-t border-agria-white/15 pt-6 sm:mt-8">
               {finalCta.whatsapp.steps.map((step, i) => (
                 <li key={step} className="flex gap-4 text-base leading-snug text-agria-white/85">
                   <span aria-hidden="true" className="mt-0.5 font-agria-mono text-xs text-agria-green-bright">{String(i + 1).padStart(2, '0')}</span>
@@ -170,7 +183,7 @@ export function ProjectCard({ project, flip = false, priority = false, heading: 
         <Label>{project.label}</Label>
         <Heading className="mt-4 text-v2-h3 text-agria-graphite sm:text-[1.75rem] sm:leading-[1.2]">
           <Link href={href} className="v2-focus rounded-sm after:absolute after:inset-0 after:rounded-v2-panel">
-            {project.card.title}
+            {whole(project.card.title)}
           </Link>
         </Heading>
         <p className="mt-4 text-base leading-relaxed text-agria-grey">{project.card.text}</p>
@@ -187,40 +200,51 @@ export function ProjectCard({ project, flip = false, priority = false, heading: 
           height={project.card.image.height}
           sizes="(min-width: 1024px) 600px, 92vw"
           priority={priority}
-          className="aspect-[16/10] w-full object-cover object-top"
+          className="v2-zoom aspect-[16/10] w-full object-cover object-top"
         />
       </div>
     </article>
   );
 }
 
-// Tessera di un servizio: icona, titolo, riga di risultato
+// Tessera di un servizio: icona, titolo, riga di risultato. Sul telefono è una
+// riga compatta, da sm in su una tessera.
 export function ServiceTile({ service, text, i = 0, heading: Heading = 'h3' }) {
   return (
-    <Link href={servicePath(service.slug)} data-reveal style={stagger(i)} className="v2-tile v2-focus v2-hover group flex min-h-[190px] flex-col !p-5 transition-colors hover:bg-agria-border/70 sm:!p-6">
-      <span className="flex items-start justify-between gap-4">
-        <IconBox name={service.icon} />
-      </span>
-      <Heading className="mt-auto pt-8 text-xl font-medium leading-snug text-agria-graphite">{service.title}</Heading>
-      <span className="mt-2 flex items-end justify-between gap-4">
-        <span className="text-[0.9375rem] leading-snug text-agria-grey">{text || service.result}</span>
-        <span aria-hidden="true" className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-v2-btn bg-agria-green-bright text-agria-ink shadow-v2-btn">
+    <div data-reveal data-lit style={stagger(i)} className="grid">
+      <Link href={servicePath(service.slug)} className="v2-tile v2-focus v2-hover group flex items-center gap-4 !p-4 hover:bg-agria-border/70 sm:min-h-[190px] sm:flex-col sm:items-stretch sm:gap-0 sm:!p-6">
+        <IconBox name={service.icon} className="!h-11 !w-11 sm:!h-10 sm:!w-10" />
+        <span className="min-w-0 flex-1 sm:mt-auto sm:flex-none sm:pt-8">
+          <Heading className="text-lg font-medium leading-snug text-agria-graphite sm:text-xl">{whole(service.title)}</Heading>
+          <span className="mt-1 flex items-end justify-between gap-4 sm:mt-2">
+            <span className="text-[0.9375rem] leading-snug text-agria-grey">{whole(text || service.result)}</span>
+            <span aria-hidden="true" className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-v2-btn bg-agria-green-bright text-agria-ink shadow-v2-btn sm:inline-flex">
+              <Arrow />
+            </span>
+          </span>
+        </span>
+        <span className="shrink-0 text-agria-green-dark sm:hidden">
           <Arrow />
         </span>
-      </span>
-    </Link>
+      </Link>
+    </div>
   );
 }
 
-// Passi numerati: [{ title, text }]
-export function StepsRow({ items, className = '' }) {
+// Passi numerati: [{ title, text }]. Sul telefono un elenco lungo un filo che si
+// riempie mentre si legge; da sm in su tessere affiancate. after(item): riga in
+// fondo al passo (facoltativa). columns: classi della griglia da sm in su.
+export function StepsRow({ items, className = '', after, columns }) {
+  const grid = columns || cx('sm:grid-cols-2', { 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' }[items.length] || 'lg:grid-cols-5');
   return (
-    <ol className={cx('grid gap-3 sm:grid-cols-2', { 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' }[items.length] || 'lg:grid-cols-5', className)}>
+    <ol data-view className={cx('v2-rail grid gap-y-7 sm:gap-3', grid, className)}>
       {items.map((item, i) => (
-        <li key={item.title} data-reveal style={stagger(i)} className="v2-tile !p-5">
-          <span className="font-agria-mono text-xs text-agria-green-dark">{String(i + 1).padStart(2, '0')}</span>
-          <h3 className="mt-6 text-lg font-medium leading-snug text-agria-graphite">{item.title}</h3>
-          <p className="mt-2 text-[0.9375rem] leading-relaxed text-agria-grey">{item.text}</p>
+        <li key={item.title} data-reveal style={stagger(i)} className="relative z-[1] flex min-h-[36px] flex-col overflow-hidden pl-14 sm:rounded-v2-tile sm:bg-agria-offwhite sm:p-5">
+          <span aria-hidden="true" className="v2-thread absolute inset-x-0 top-0 hidden h-[2px] bg-agria-green-dark sm:block" />
+          <StepNumber i={i} />
+          <h3 className="pt-1 text-lg font-medium leading-snug text-agria-graphite sm:mt-6 sm:pt-0">{whole(item.title)}</h3>
+          <p className="mt-1.5 text-base leading-relaxed text-agria-grey sm:mt-2 sm:text-[0.9375rem]">{whole(item.text)}</p>
+          {after?.(item)}
         </li>
       ))}
     </ol>
@@ -228,7 +252,7 @@ export function StepsRow({ items, className = '' }) {
 }
 
 // Vantaggi: pannello scuro con titolo a sinistra ed elenco a destra
-export function BenefitsPanel({ title, items, className = 'mt-3' }) {
+export function BenefitsPanel({ title, items, className = 'mt-9 sm:mt-3' }) {
   return (
     <div data-reveal className={cx('grid gap-6 rounded-v2-panel bg-agria-ink p-6 sm:p-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16', className)}>
       <Title size="h3" title={title} dark className="text-balance" />
@@ -246,7 +270,7 @@ export function CheckList({ items, className = '', dark = false }) {
           <span aria-hidden="true" className={cx('mt-0.5 shrink-0', dark ? 'text-agria-green-bright' : 'text-agria-green-dark')}>
             <Icon name="check" size={18} />
           </span>
-          <span className={dark ? 'text-agria-white/85' : 'text-agria-graphite'}>{item}</span>
+          <span className={dark ? 'text-agria-white/85' : 'text-agria-graphite'}>{whole(item)}</span>
         </li>
       ))}
     </ul>
@@ -256,29 +280,35 @@ export function CheckList({ items, className = '', dark = false }) {
 const DATE = { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' };
 export const formatDate = (value) => new Date(value).toLocaleDateString('it-IT', DATE);
 
-export function PostCard({ post, i = 0, heading: Heading = 'h3' }) {
+// compact: sul telefono una riga con la foto quadrata a sinistra (elenco del blog)
+export function PostCard({ post, i = 0, heading: Heading = 'h3', compact = false }) {
   return (
-    <article data-reveal style={stagger(i)} className="v2-hover relative flex flex-col overflow-hidden rounded-v2-card border border-agria-border bg-agria-white">
+    <article data-reveal style={stagger(i)} className={cx('v2-hover relative overflow-hidden rounded-v2-card border border-agria-border bg-agria-white', compact ? 'grid grid-cols-[112px_1fr] sm:flex sm:flex-col' : 'flex flex-col')}>
       {post.featuredImage && (
-        <AgriaImage
-          src={post.featuredImage}
-          alt=""
-          width={800}
-          height={500}
-          sizes="(min-width: 1024px) 420px, (min-width: 640px) 46vw, 92vw"
-          className="aspect-[16/10] w-full object-cover"
-        />
+        <div className={cx('overflow-hidden bg-agria-offwhite', compact && 'relative sm:static')}>
+          <AgriaImage
+            src={post.featuredImage}
+            alt=""
+            width={800}
+            height={500}
+            sizes={compact ? '(min-width: 1024px) 420px, (min-width: 640px) 46vw, 240px' : '(min-width: 1024px) 420px, (min-width: 640px) 46vw, 84vw'}
+            className={cx('v2-zoom w-full object-cover', compact ? 'absolute inset-0 h-full sm:static sm:aspect-[16/10] sm:h-auto' : 'aspect-[16/10]')}
+          />
+        </div>
       )}
-      <div className="flex flex-1 flex-col p-5">
-        <p className="v2-label !text-[11px]">
-          {post.category} · <time dateTime={post.date}>{formatDate(post.date)}</time>
+      <div className={cx('flex flex-1 flex-col', compact ? 'p-4 sm:p-5' : 'p-5')}>
+        <p className="v2-label flex flex-wrap gap-x-3 !tracking-[0.04em]">
+          <span className="text-agria-green-dark">{post.category}</span>
+          <time dateTime={post.date} className="whitespace-nowrap">
+            {formatDate(post.date)}
+          </time>
         </p>
-        <Heading className="mt-3 text-lg font-medium leading-snug text-agria-graphite">
+        <Heading className={cx('font-medium leading-snug text-agria-graphite', compact ? 'mt-2 text-[1.0625rem] sm:mt-3 sm:text-lg' : 'mt-3 text-lg')}>
           <Link href={`/blog/${post.slug}`} className="v2-focus rounded-sm after:absolute after:inset-0">
-            {post.title}
+            {whole(post.title)}
           </Link>
         </Heading>
-        <p className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-medium text-agria-green-dark">
+        <p className={cx('mt-auto items-center gap-1.5 pt-5 text-sm font-medium text-agria-green-dark', compact ? 'hidden sm:inline-flex' : 'inline-flex')}>
           Leggete l&apos;articolo <Arrow />
         </p>
       </div>
@@ -293,15 +323,15 @@ export function Insights({ slugs, title = labels.insights, tone = 'white' }) {
   return (
     <Section tone={tone} aria-labelledby="approfondimenti">
       <Wrap>
-        <div data-reveal className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div data-reveal className="mb-6 flex flex-wrap items-end justify-between gap-x-4 gap-y-3 sm:mb-8">
           <Title title={title} id="approfondimenti" />
           <TextLink href="/blog">{labels.allPosts}</TextLink>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Swipe label={title} grid="sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {posts.map((post, i) => (
             <PostCard key={post.slug} post={post} i={i} />
           ))}
-        </div>
+        </Swipe>
       </Wrap>
     </Section>
   );
