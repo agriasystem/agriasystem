@@ -1,6 +1,6 @@
 {
   "nota": "Nuova home, megamenu, tredici pagine di servizio, Su di noi, esempi illustrati, controllo SEO e versione per telefono (26/12/2026). Confronto tra main a 0770015, cioè il sito pubblicato, e la build locale del commit indicato, con NEXT_PUBLIC_SITE_URL di produzione.",
-  "commit": "7ffc12c",
+  "commit": "dfcefea",
   "before": "https://agriasystem.com",
   "after": "http://localhost:3107",
   "changed": [
@@ -63,7 +63,7 @@
   "expect": {
     "/": {
       "page": "04157734d3a9bc473c2a7a29ea5eb7059c8919316dfd03453ee66d21ba780c91",
-      "site": "f094d73a82e24057c872fe6d2ee26c7aa9319432ff96ccf16ce3d6041ec2aa4a"
+      "site": "23e85a8acd8e4cecf93ee5183e90cecd92d07e7e327eb6e4366b3ea5a2c0fa25"
     },
     "/settori": {
       "page": "1ea179efc26acd21c68bf7296d3954455ce713d9f5b1bbd82550876714c5cf63"
