@@ -86,6 +86,6 @@ export const labels = {
 
 export const location = 'Perugia, Italia';
 
-// Profili ufficiali per i dati strutturati (sameAs): gli stessi già pubblicati
-// sul sito. [DATO DA INSERIRE: indirizzo della scheda Google Business Profile]
-export const sameAs = ['https://linkedin.com/company/agriasystem', 'https://instagram.com/agriasystem'];
+// Profili ufficiali per i dati strutturati (sameAs): LinkedIn, Instagram e la
+// scheda Google Business Profile (cid: il numero fisso della scheda su Maps).
+export const sameAs = ['https://linkedin.com/company/agriasystem', 'https://instagram.com/agriasystem', 'https://www.google.com/maps?cid=10945014377467991577'];
