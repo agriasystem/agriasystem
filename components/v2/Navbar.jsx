@@ -1,16 +1,17 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import Filari from './Filari';
 import Icon from './Icon';
 import { whatsappHref } from '@/content/v2/site';
 
 // Navbar fissa a 24 px dal bordo, megamenu e menu mobile (Prompt 38, punti
 // 4.2.10 e 5.2). I megamenu si aprono al passaggio del mouse dopo 120 ms, al
 // clic e da tastiera (Invio, Spazio, freccia giù); Esc li chiude e riporta il
-// focus alla voce. Le voci arrivano da components/v2/Header.jsx.
+// focus alla voce. Le voci arrivano da components/v2/Header.jsx. Nel pannello dei
+// servizi ogni voce si apre al clic e mostra sotto le sue pagine.
 // Barra, megamenu e menu mobile sono scuri (agria-ink, come le sezioni scure):
 // testi chiari con contrasto AA, anello di focus verde chiaro (Prompt 39, 3.1).
 
@@ -18,9 +19,9 @@ const HOVER_MS = 120;
 // anello di focus dei bottoni sulla barra scura
 const BTN_FOCUS = 'focus-visible:ring-agria-green-bright focus-visible:ring-offset-agria-ink';
 
-function MenuLink({ item, onNavigate }) {
+function MenuLink({ item, onNavigate, compact = false }) {
   return (
-    <Link href={item.href} onClick={onNavigate} className="v2-focus-dark v2-hover group flex gap-3 rounded-v2-tile p-3 hover:bg-white/[0.07]">
+    <Link href={item.href} onClick={onNavigate} className={`v2-focus-dark v2-hover group flex gap-3 rounded-v2-tile hover:bg-white/[0.07] ${compact ? 'items-center p-2.5 [@media(max-height:760px)]:py-1' : 'p-3'}`}>
       {item.icon && (
         <span aria-hidden="true" className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-v2-tile bg-white/10 text-agria-green-bright">
           <Icon name={item.icon} size={22} />
@@ -35,7 +36,8 @@ function MenuLink({ item, onNavigate }) {
 }
 
 function SectorsPanel({ data, onNavigate }) {
-  const { featured, copy } = data;
+  const { copy } = data;
+  const { featured } = copy.sectors;
   return (
     <div className="grid gap-3 lg:grid-cols-[1.5fr_1fr]">
       <div>
@@ -51,37 +53,81 @@ function SectorsPanel({ data, onNavigate }) {
           {copy.sectors.all.label} <span aria-hidden="true" className="v2-arrow">→</span>
         </Link>
       </div>
-      <Link href={featured.href} onClick={onNavigate} className="v2-focus-dark v2-hover hidden rounded-v2-card bg-white/[0.07] p-3 lg:block">
-        <span className="block overflow-hidden rounded-v2-tile border border-white/10 bg-agria-ink">
-          <Image src={featured.image.src} alt="" width={featured.image.width} height={featured.image.height} sizes="520px" loading="lazy" className="aspect-[16/10] w-full object-cover object-top" />
+      <Link href={featured.href} onClick={onNavigate} className="v2-scene v2-tone-notte v2-focus-dark v2-hover hidden flex-col rounded-v2-card p-5 lg:flex">
+        <Filari />
+        <span className="v2-label !text-white/80 block">{featured.label}</span>
+        <span className="mt-2 block text-lg font-medium leading-snug text-agria-white">{featured.title}</span>
+        <span aria-hidden="true" className="mt-5 block space-y-2 text-sm leading-snug">
+          <span className="ml-auto block w-fit max-w-[88%] rounded-[12px] rounded-br-[3px] bg-agria-ink/80 px-3 py-2 text-agria-white">{featured.question}</span>
+          <span className="block w-fit max-w-[88%] rounded-[12px] rounded-bl-[3px] bg-agria-white px-3 py-2 text-agria-graphite">{featured.answer}</span>
         </span>
-        <span className="v2-label !text-white/60 mt-3 block px-1">{copy.sectors.featured.label}</span>
-        <span className="mt-1 block px-1 text-base font-medium text-agria-white">{featured.name}</span>
-        <span className="block px-1 text-sm leading-snug text-white/65">{featured.line}</span>
-        <span className="mt-2 inline-flex items-center gap-1.5 px-1 pb-1 text-sm font-medium text-agria-green-bright">
-          {copy.sectors.featured.link} <span aria-hidden="true" className="v2-arrow">→</span>
+        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[0.9375rem] font-medium text-agria-white">
+          {featured.link} <span aria-hidden="true" className="v2-arrow">→</span>
         </span>
       </Link>
     </div>
   );
 }
 
-function ServicesPanel({ data, onNavigate }) {
-  const { copy } = data;
+// Voce che si apre: al clic compaiono sotto le sue pagine. Sempre nel documento.
+function ServiceGroup({ item, open, onToggle, onNavigate }) {
+  const id = useId();
   return (
-    <div className="grid gap-3 lg:grid-cols-[1.7fr_1fr]">
-      <div>
-        <p className="v2-label !text-white/60 px-3 pb-2 pt-1">{copy.services.title}</p>
-        <ul className="grid gap-1 sm:grid-cols-2">
-          {data.services.map((item) => (
-            <li key={item.href}>
-              <MenuLink item={item} onNavigate={onNavigate} />
+    <li className={`rounded-v2-tile transition-colors ${open ? 'bg-white/[0.06]' : ''}`}>
+      <button type="button" aria-expanded={open} aria-controls={id} onClick={onToggle} className="v2-focus-dark flex w-full items-center gap-3 rounded-v2-tile p-2.5 text-left hover:bg-white/[0.07] [@media(max-height:760px)]:py-1">
+        <span aria-hidden="true" className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-v2-tile transition-colors ${open ? 'bg-agria-green-bright text-agria-ink' : 'bg-white/10 text-agria-green-bright'}`}>
+          <Icon name={item.icon} size={22} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-base font-medium leading-snug text-agria-white">{item.title}</span>
+          <span className="block text-sm leading-snug text-white/65">{item.line}</span>
+        </span>
+        <Icon name="chevron" size={16} className={`mr-1.5 shrink-0 text-white/65 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+      </button>
+      <div id={id} className="v2-fold" data-open={open ? '' : undefined}>
+        <ul className="grid gap-x-1 sm:grid-cols-2 sm:pl-[52px]">
+          {item.children.map((child) => (
+            <li key={child.href}>
+              <Link href={child.href} onClick={onNavigate} className="v2-focus-dark block rounded-v2-tile px-3 py-2 hover:bg-white/10">
+                <span className="block text-[0.9375rem] font-medium leading-snug text-agria-white">{child.title}</span>
+                <span className="block text-[0.8125rem] leading-snug text-white/65">{child.line}</span>
+              </Link>
             </li>
           ))}
+          <li aria-hidden="true" className="h-2 sm:col-span-2" />
         </ul>
-        <Link href={copy.services.all.href} onClick={onNavigate} className="v2-link !text-agria-green-bright focus-visible:!ring-agria-green-bright mx-3 mt-3 text-sm">
-          {copy.services.all.label} <span aria-hidden="true" className="v2-arrow">→</span>
-        </Link>
+      </div>
+    </li>
+  );
+}
+
+function ServicesPanel({ data, onNavigate }) {
+  const { copy } = data;
+  const pathname = usePathname();
+  // aperta la voce della pagina in cui siamo, altrimenti la prima
+  const current = data.services.find((item) => item.children && pathname.startsWith(item.base))?.key || data.services[0].key;
+  const [open, setOpen] = useState(current);
+  useEffect(() => setOpen(current), [current]);
+  return (
+    <div className="grid gap-3 lg:grid-cols-[1.75fr_1fr]">
+      <div>
+        <div className="flex items-center justify-between px-3 pb-2 pt-1">
+          <p className="v2-label !text-white/60">{copy.services.title}</p>
+          <Link href={copy.services.all.href} onClick={onNavigate} className="v2-link !text-agria-green-bright focus-visible:!ring-agria-green-bright text-sm">
+            {copy.services.all.label} <span aria-hidden="true" className="v2-arrow">→</span>
+          </Link>
+        </div>
+        <ul className="grid gap-0.5">
+          {data.services.map((item) =>
+            item.children ? (
+              <ServiceGroup key={item.key} item={item} open={open === item.key} onToggle={() => setOpen(open === item.key ? null : item.key)} onNavigate={onNavigate} />
+            ) : (
+              <li key={item.href}>
+                <MenuLink item={item} onNavigate={onNavigate} compact />
+              </li>
+            )
+          )}
+        </ul>
       </div>
       <div className="rounded-v2-card bg-white/[0.07] p-3">
         <p className="v2-label !text-white/60 px-3 pb-2 pt-1">{copy.services.solutionsTitle}</p>
@@ -192,7 +238,7 @@ export default function Navbar({ data, logo }) {
                         if (event.key === 'ArrowDown') {
                           event.preventDefault();
                           setMenu(item.menu);
-                          requestAnimationFrame(() => document.querySelector(`#megamenu-${item.menu} a`)?.focus());
+                          requestAnimationFrame(() => document.querySelector(`#megamenu-${item.menu} a, #megamenu-${item.menu} button`)?.focus());
                         }
                       }}
                       className={itemClass(active(item.href) || (item.menu === 'services' && pathname.startsWith('/soluzioni')))}
@@ -256,7 +302,7 @@ export default function Navbar({ data, logo }) {
             onPointerLeave={(e) => e.pointerType === 'mouse' && closeSoon()}
             className="v2-pop absolute inset-x-0 top-full hidden pt-2 lg:block"
           >
-            <div className="rounded-v2-panel border border-white/10 bg-agria-ink p-3 text-agria-white shadow-v2-pop">
+            <div className="v2-scroll max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain rounded-v2-panel border border-white/10 bg-agria-ink p-3 text-agria-white shadow-v2-pop">
               <Panel data={data} onNavigate={closeAll} />
             </div>
           </div>

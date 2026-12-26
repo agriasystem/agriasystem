@@ -33,6 +33,7 @@
 // =====================================================================
 
 import { COMMON, ECOMMERCE, SITI } from './terms.js';
+import { ASSISTANT_DEMO } from './services.js';
 
 export const common = {
   dayLabel: 'OGGI',
@@ -67,7 +68,7 @@ export const sectors = [
       q: 'Come si aumentano le prenotazioni dirette di una struttura ricettiva?',
       a: 'Serve un sito veloce, scritto nelle lingue degli ospiti, che porti in pochi passaggi al calendario della struttura e risponda subito alle domande. Agria System lo costruisce per hotel, agriturismi, B&B, masserie, relais e strutture con spa e lo collega al sistema di prenotazione già in uso con un link o un widget.',
     },
-    heroLink: { label: 'Provate l\'assistente AI di La Mora', href: 'https://www.lamoraassisi.com/' },
+    heroLink: ASSISTANT_DEMO,
     economics: {
       title: ['Ogni soggiorno venduto da un portale', 'lascia al portale una parte dell\'incasso'],
       text: 'Le commissioni dei portali vanno in genere dal 15% al 25% per prenotazione, secondo la guida alle prenotazioni dirette di SiteMinder aggiornata a giugno 2026. Chi conosce già la vostra struttura può prenotare da voi, se il sito glielo rende facile.',

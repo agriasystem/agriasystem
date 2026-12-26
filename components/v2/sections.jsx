@@ -44,7 +44,7 @@ export function HeroButtons({ cta, path, sector, goal, link }) {
     <>
       <FormButton cta={`${cta}-hero`} size="lg" sector={sector} goal={goal} />
       {link ? (
-        <ButtonLink href={link.href} variant="secondary" size="lg" arrow={false} external data-cta={`${cta}-hero-assistente`}>
+        <ButtonLink href={link.href} variant="secondary" size="lg" arrow={false} external={/^https?:/.test(link.href)} data-cta={`${cta}-hero-assistente`}>
           {link.label}
         </ButtonLink>
       ) : (

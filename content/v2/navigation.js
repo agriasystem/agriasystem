@@ -25,12 +25,29 @@ export const megamenu = {
   sectors: {
     title: 'Settori',
     all: { label: 'Tutti i settori', href: '/settori' },
-    featured: { label: 'UN NOSTRO PROGETTO', link: 'Guardate il progetto' },
+    // riquadro a destra: porta alla prova sulla home, mai al sito di un cliente
+    featured: {
+      label: 'PROVATELO',
+      title: 'Che cosa risponde un assistente AI ai vostri clienti?',
+      question: 'Avete posto il 14 giugno?',
+      answer: 'Le raccolgo la richiesta e la struttura le conferma la camera.',
+      link: 'Provate l\'assistente AI',
+      href: '/#assistente',
+    },
   },
   services: {
     title: 'Servizi',
     solutionsTitle: 'Soluzioni',
     all: { label: 'Tutti i servizi', href: '/servizi' },
+    // Servizi che si aprono con un clic: nome della voce, riga e prima
+    // sotto-voce (la pagina del servizio). Le altre sotto-voci arrivano da
+    // content/v2/subservices.js. Gli altri servizi sono collegamenti semplici.
+    groups: {
+      'sviluppo-siti-web': { title: 'Siti web', line: 'Sviluppo, restyling e landing page', first: { title: 'Sviluppo siti web', line: 'Il sito completo della vostra azienda.' } },
+      'sviluppo-ecommerce': { title: 'E-commerce', line: 'Negozi su Shopify, restyling e monopagina', first: { title: 'Sviluppo e-commerce', line: 'Un negozio per vendere in Italia e all\'estero.' } },
+      'chatbot-e-integrazioni-ai': { title: 'Integrazioni AI', line: 'Chatbot, agenti e automazioni', first: { title: 'Chatbot e integrazioni AI', line: 'Che cosa può fare l\'AI nella vostra azienda.' } },
+      'gestionali-e-software': { title: 'Software e gestionali', line: 'Gestionali, CRM, portali e web app', first: { title: 'Gestionali di settore', line: 'Un solo strumento al posto dei fogli Excel.' } },
+    },
   },
 };
 

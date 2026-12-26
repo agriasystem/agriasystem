@@ -38,8 +38,8 @@ $Locale = "http://localhost:$Porta"
 $Ramo = 'rifare-il-sito'
 $Percorsi = 'app', 'components', 'content', 'lib', 'public', 'scripts'
 # pagina e frase presenti solo nella nuova versione
-$PaginaSegnale = '/soluzioni/rifare-il-sito'
-$Segnale = 'Come rifare il sito senza perdere il posizionamento su Google'
+$PaginaSegnale = '/servizi/sviluppo-siti-web/restyling-sito-web'
+$Segnale = 'Vecchi indirizzi, pagine nuove'
 $Server = $null
 
 Set-Location (Split-Path -Parent $PSScriptRoot)
@@ -115,7 +115,7 @@ if (-not $SoloVerifica) {
   git add -A -- $Percorsi
   git diff --cached --quiet
   if ($LASTEXITCODE -ne 0) {
-    git commit -m 'feat(agria): soluzione «Rifare il sito» e voce nel modulo'
+    git commit -m 'feat(agria): nuova home, megamenu con sotto-voci e tredici pagine di servizio'
     if ($LASTEXITCODE -ne 0) { Fermati 6 'il commit non è riuscito.' }
   }
   git push -u origin $Ramo

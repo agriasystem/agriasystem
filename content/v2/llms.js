@@ -7,6 +7,7 @@
 import { LLMS } from './terms.js';
 import { contact } from './site.js';
 import { faq } from './home.js';
+import { subServicePath, subServicesOf } from './subservices.js';
 
 // Distinzione dall'azienda agricola dal nome quasi uguale: serve ai motori di
 // ricerca e agli assistenti AI. Usata anche da lib/schema.js.
@@ -14,6 +15,9 @@ export const DISAMBIGUATION =
   'Agria System (Perugia) è un marchio che si occupa di sviluppo software, siti ed e-commerce. Non ha alcun legame con Agrisystem, azienda di Lamezia Terme che opera nella nutrizione delle colture, e non produce né vende concimi o prodotti per l\'agricoltura.';
 
 const SITE = 'https://agriasystem.com';
+
+// sotto-servizi, rientrati sotto il loro servizio
+const subs = (parent) => subServicesOf(parent).map((item) => `  - [${item.title}](${SITE}${subServicePath(item)}): ${item.answer.a.split('. ')[0].replace(/\.$/, '')}`).join('\n');
 
 export const llmsText = `# Agria System
 
@@ -39,9 +43,13 @@ ${DISAMBIGUATION}
 
 ## Servizi
 - [Sviluppo siti web](${SITE}/servizi/sviluppo-siti-web): landing page, restyling e siti professionali che portano l'ospite al sistema di prenotazione della struttura con un link o un widget
+${subs('sviluppo-siti-web')}
 - [Sviluppo e-commerce](${SITE}/servizi/sviluppo-ecommerce): negozi su Shopify intestati all'azienda, per vendere vino e olio in Italia e all'estero
+${subs('sviluppo-ecommerce')}
 - [Chatbot e integrazioni AI](${SITE}/servizi/chatbot-e-integrazioni-ai): assistenti AI che rispondono sul sito o su WhatsApp e automazioni tra gli strumenti che lo permettono
+${subs('chatbot-e-integrazioni-ai')}
 - [Gestionali e software](${SITE}/servizi/gestionali-e-software): strumenti per conferimenti, degustazioni e listini riservati, mentre il gestionale fiscale resta quello dell'azienda
+${subs('gestionali-e-software')}
 - [SEO, GEO e AEO](${SITE}/servizi/seo-geo-aeo): il lavoro per farsi trovare su Google e nelle risposte degli assistenti AI
 - [Agria Care](${SITE}/servizi/agria-care): assistenza e manutenzione
 
@@ -52,7 +60,6 @@ ${DISAMBIGUATION}
 
 ## Soluzioni
 - [Aumentare le prenotazioni dirette](${SITE}/soluzioni/prenotazioni-dirette): il sito porta al booking engine già in uso con un link o un widget, senza collegarsi al channel manager
-- [Rifare il sito senza perdere il posizionamento](${SITE}/soluzioni/rifare-il-sito): restyling con nuova grafica, testi rivisti e reindirizzamenti dalle vecchie pagine alle nuove
 - [Vendere vino e olio online e ai ristoranti](${SITE}/soluzioni/vendita-online-e-horeca): un solo negozio Shopify per i privati e per i professionisti, con un listino riservato
 - [Rispondere ai clienti a ogni ora](${SITE}/soluzioni/assistente-ai): prima risposta ai clienti sul sito o su WhatsApp, con passaggio a una persona
 - [Collegare il sito al gestionale](${SITE}/soluzioni/collegare-gestionale-e-sito): verifica preliminare e collegamento dei soli sistemi che lo permettono

@@ -1,5 +1,5 @@
 // =====================================================================
-//  SOLUZIONI v2 — le sei pagine soluzione (riscrittura del 25/12/2026,
+//  SOLUZIONI v2 — le cinque pagine soluzione (riscrittura del 25/12/2026,
 //  Lotto 3). Si parte dall'obiettivo: risposta, problema economico, passi,
 //  vantaggi, esempio, FAQ. Limiti e inclusioni dal catalogo v1.1.
 //
@@ -26,7 +26,7 @@
 // =====================================================================
 
 import { AI, SOFTWARE } from './terms.js';
-import { LA_MORA_CONCIERGE } from './services.js';
+import { ASSISTANT_DEMO, LA_MORA_CONCIERGE } from './services.js';
 
 export const common = {
   label: 'SOLUZIONE',
@@ -109,81 +109,6 @@ export const solutions = [
       {
         q: 'Quanto costa un percorso di prenotazione diretta?',
         a: 'Il costo dipende da pagine, lingue, presenza dell\'assistente AI e lavoro sulla visibilità. Potete iniziare dal sito e aggiungere il resto più avanti, sempre con un prezzo scritto nella proposta.',
-      },
-    ],
-  },
-  {
-    slug: 'rifare-il-sito',
-    key: 'restyling',
-    title: 'Rifare il sito senza perdere posizioni',
-    crumb: 'Rifare il sito',
-    line: 'Un sito nuovo che conserva quello che il vecchio ha già conquistato.',
-    icon: 'layers',
-    updated: '2026-12-25',
-    form: { goal: 'Restyling del sito' },
-    serviceType: 'Restyling di siti web con reindirizzamento dei vecchi indirizzi',
-    meta: {
-      title: 'Rifare il sito senza perdere posizioni su Google | Agria System',
-      description:
-        'Restyling di siti per agriturismi, cantine, frantoi e ristoranti: nuova grafica, testi rivisti e reindirizzamenti dalle vecchie pagine alle nuove.',
-    },
-    hero: {
-      h1: 'Come rifare il sito senza perdere il posizionamento su Google',
-      sub: 'Rinnoviamo la grafica, riordiniamo i contenuti e colleghiamo ogni vecchia pagina a quella nuova, così chi vi trovava prima continua a trovarvi.',
-    },
-    answer: {
-      q: 'Come si rifà un sito senza perdere il posizionamento?',
-      a: 'Bisogna sapere quali pagine portano visite prima di cambiarle, conservarne i contenuti utili e reindirizzare ogni vecchio indirizzo a quello nuovo. Agria System segue questo ordine nel restyling: esame del sito attuale, nuova struttura, testi rivisti, reindirizzamenti e controllo dopo la pubblicazione, che avviene solo quando avete approvato il lavoro.',
-    },
-    economics: {
-      title: ['Un sito vecchio allontana i clienti,', 'uno rifatto male li fa sparire da Google'],
-      text: 'Un sito lento o difficile da leggere sul telefono fa perdere richieste ogni giorno. Rifarlo senza badare agli indirizzi delle pagine crea però un danno diverso, perché i risultati di Google portano a pagine che non esistono più, e le visite costruite negli anni si interrompono.',
-    },
-    steps: [
-      { title: 'Esaminiamo il sito attuale', text: 'Raccogliamo gli indirizzi delle pagine, guardiamo quali portano visite e capiamo che cosa va conservato.', service: 'sviluppo-siti-web' },
-      { title: 'Riordiniamo i contenuti', text: 'Partiamo dai testi che avete già, li rivediamo e togliamo quello che non serve più.', service: 'sviluppo-siti-web' },
-      { title: 'Costruiamo il nuovo sito', text: 'La nuova grafica nasce prima per il telefono, con la SEO e la GEO di base già comprese.', service: 'sviluppo-siti-web' },
-      { title: 'Colleghiamo il vecchio al nuovo', text: 'Ogni vecchio indirizzo porta alla pagina corrispondente, e dopo la pubblicazione controlliamo che funzioni.', service: 'seo-geo-aeo' },
-    ],
-    benefits: [
-      'I vecchi link portano ancora alle pagine giuste.',
-      'Il sito si legge bene dal telefono.',
-      'I testi già validi non vanno riscritti da capo.',
-      'Il dominio e i dati restano della vostra azienda.',
-    ],
-    sectors: {
-      text: 'È pensata per chi ha già un sito e lo trova vecchio, lento o difficile da aggiornare: strutture ricettive, cantine, frantoi e ristoranti.',
-      links: ['strutture-ricettive', 'cantine', 'frantoi', 'ristorazione'],
-    },
-    example: {
-      real: true,
-      text: 'Per l\'Agriturismo La Mora di Assisi abbiamo realizzato il nuovo sito e reindirizzato il vecchio dominio, agriturismoinassisi.it, così chi usa ancora quell\'indirizzo arriva a quello nuovo.',
-      link: { label: 'Guardate il progetto', href: '/progetti/agriturismo-la-mora' },
-    },
-    faq: [
-      {
-        q: 'Quando conviene rifare il sito e quando basta migliorarlo?',
-        a: 'Conviene rifarlo quando non si legge bene dal telefono, quando è molto lento o quando la piattaforma non permette di modificare titoli, testi e pagine. Se la base è buona, vi diciamo che basta un intervento più piccolo.',
-      },
-      {
-        q: 'Potete garantire le stesse posizioni su Google?',
-        a: 'No, e nessuno può farlo seriamente. Possiamo ridurre il rischio conservando i contenuti utili e reindirizzando gli indirizzi. Nelle prime settimane qualche oscillazione è possibile, mentre Google legge le nuove pagine.',
-      },
-      {
-        q: 'Che cosa comprende il restyling?',
-        a: 'Comprende una nuova grafica, contenuti riorganizzati e testi rivisti fino a 8 pagine in una lingua, i reindirizzamenti dal vecchio sito e la SEO e la GEO di base. Altre lingue, altre pagine e testi nuovi si aggiungono nella proposta.',
-      },
-      {
-        q: 'Il vecchio sito resta online durante i lavori?',
-        a: 'Sì. Lavoriamo su una versione separata, che vedete e approvate prima della pubblicazione. Il passaggio avviene quando il nuovo sito è pronto.',
-      },
-      {
-        q: 'Rifate anche i negozi online?',
-        a: 'Questo percorso riguarda i siti. Se avete un negozio online lo guardiamo nella prima telefonata, e vi diciamo se conviene sistemarlo o passare a un nuovo negozio su Shopify.',
-      },
-      {
-        q: 'Quanto costa rifare un sito?',
-        a: 'Il costo dipende dal numero di pagine, dalle lingue e da quanto dei testi attuali si può conservare. Dopo l\'esame del sito ricevete una proposta scritta con prezzo, perimetro e tempi.',
       },
     ],
   },
@@ -276,7 +201,7 @@ export const solutions = [
       h1: 'Come rispondere ai clienti a ogni ora con un assistente AI',
       sub: 'L\'assistente usa le informazioni della vostra azienda per rispondere subito alle domande ricorrenti, e vi lascia le conversazioni in cui serve la vostra esperienza.',
     },
-    heroLink: { label: 'Provate l\'assistente AI di La Mora', href: LA_MORA_CONCIERGE },
+    heroLink: ASSISTANT_DEMO,
     answer: {
       q: 'Come si risponde ai clienti quando l\'azienda è chiusa?',
       a: 'Si può affidare la prima risposta a un assistente AI sul sito o su WhatsApp. L\'assistente conosce orari, servizi e regole dell\'azienda, risponde a ogni ora e raccoglie i dati di chi vuole prenotare o ordinare. Quando la domanda esce da ciò che conosce, passa la conversazione a una persona.',
@@ -304,7 +229,7 @@ export const solutions = [
     example: {
       real: true,
       text: 'Sul sito dell\'Agriturismo La Mora di Assisi un concierge AI risponde alle domande degli ospiti su camere, servizi e dintorni.',
-      link: { label: 'Provate l\'assistente AI di La Mora', href: LA_MORA_CONCIERGE, external: true },
+      link: { label: 'Aprite il sito con l\'assistente', href: LA_MORA_CONCIERGE, external: true },
     },
     faq: [
       {

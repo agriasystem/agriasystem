@@ -4,6 +4,8 @@ import { IconBox, Label, Section, Tags, TextLink, Wrap, ready, stagger } from '@
 import { BenefitsPanel, CheckList, CtaFinal, DirectAnswer, Faq, FormDefaults, HeroButtons, PageHero, ProjectCard, SectionHead, StepsRow } from '@/components/v2/sections';
 import { allServices, care, common, getService, index, servicePath } from '@/content/v2/services';
 import { getProjectByKey, labels as projectLabels } from '@/content/v2/projects';
+import LinkGrid from '@/components/v2/SubServices';
+import { menuExtras, subServicePath, subServicesOf } from '@/content/v2/subservices';
 import { labels } from '@/content/v2/site';
 import { pageMetadata } from '@/lib/seo';
 import { breadcrumbNode, faqNode, graph, serviceNode, webPageNode } from '@/lib/schema';
@@ -111,6 +113,10 @@ export default function ServicePage({ params }) {
   const faq = service.faq.filter(ready);
   const project = service.project ? getProjectByKey(service.project) : null;
   const isCare = service.key === care.key;
+  const subs = [
+    ...subServicesOf(service.slug).map((item) => ({ href: subServicePath(item), title: item.title, line: item.line, icon: item.icon })),
+    ...(menuExtras[service.slug] || []),
+  ];
   const levels = service.levels ? service.levels.items.filter(ready) : [];
 
   return (
@@ -132,6 +138,15 @@ export default function ServicePage({ params }) {
             <HeroButtons cta={service.key} path={path} goal={service.goal} link={service.heroLink} />
           </PageHero>
           <DirectAnswer {...service.answer} split />
+
+          {subs.length > 0 && (
+            <Section aria-labelledby="che-cosa-vi-serve">
+              <Wrap>
+                <SectionHead title={common.subsTitle} id="che-cosa-vi-serve" />
+                <LinkGrid items={subs} className={subs.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3'} />
+              </Wrap>
+            </Section>
+          )}
 
           <Section aria-labelledby="problema">
             <Wrap>

@@ -32,8 +32,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = (process.argv[2] || 'https://agriasystem.com').replace(/\/+$/, '');
 const TIMEOUT_MS = 20000;
 const data = (name) => import(pathToFileURL(join(ROOT, 'content', 'v2', `${name}.js`)).href);
-const [services, sectors, solutions, projects, home, about, contact, site, llms] = await Promise.all(
-  ['services', 'sectors', 'solutions', 'projects', 'home', 'about', 'contact', 'site', 'llms'].map(data)
+const [services, sectors, solutions, projects, home, about, contact, site, llms, subs] = await Promise.all(
+  ['services', 'sectors', 'solutions', 'projects', 'home', 'about', 'contact', 'site', 'llms', 'subservices'].map(data)
 );
 
 const decode = (s) =>
@@ -132,6 +132,7 @@ const PAGES = [
   ...sectors.sectors.map((s) => [sectors.sectorPath(s.slug), s.meta.title, s.hero.h1, ['WebPage', 'BreadcrumbList', 'Service', 'FAQPage']]),
   ['/servizi', services.index.meta.title, joined(services.index.hero.title), ['CollectionPage', 'BreadcrumbList', 'FAQPage']],
   ...services.allServices.map((s) => [services.servicePath(s.slug), s.meta.title, s.hero.h1, ['WebPage', 'BreadcrumbList', 'Service', 'FAQPage']]),
+  ...subs.subServices.map((s) => [subs.subServicePath(s), s.meta.title, s.hero.h1, ['WebPage', 'BreadcrumbList', 'Service', 'FAQPage']]),
   ...solutions.solutions.map((s) => [solutions.solutionPath(s.slug), s.meta.title, s.hero.h1, ['WebPage', 'BreadcrumbList', 'Service', 'FAQPage']]),
   ['/progetti', projects.index.meta.title, joined(projects.index.title), ['CollectionPage', 'BreadcrumbList']],
   ...projects.projects.map((p) => [projects.projectPath(p.slug), p.meta.title, p.name, ['WebPage', 'BreadcrumbList', 'CreativeWork']]),
@@ -193,15 +194,26 @@ check('Nessuna traccia di Google Analytics, avviso sui cookie o HubSpot nelle pa
   );
   const homeText = text(main(pages.get('/')));
   const banned = ['passione', 'eccellenza', 'su misura', 'a 360 gradi', 'soluzioni innovative', 'partner ideale', 'giovani e dinamici', 'agenzia', 'la nostra società', 'il nostro staff', 'nessun impegno', 'preventivo gratuito', 'technology company', 'lock-in'];
-  const bannedFound = banned.filter((word) => homeText.toLowerCase().includes(word));
+  // «software su misura» è il nome di un servizio: resta vietato ogni altro «su misura»
+  const homeWords = homeText.toLowerCase().replaceAll('software su misura', 'software');
+  const bannedFound = banned.filter((word) => homeWords.includes(word));
   check('Home: nessuna parola vietata', bannedFound.length === 0, bannedFound.join(', '));
-  check('Home: sottotitolo e titoli delle sezioni dai file dati', [home.hero.sub, joined(home.projects.title), joined(home.services.title), joined(home.demo.title), home.connect.title, joined(home.fit.title), joined(home.team.title)].every((t) => homeText.includes(t)));
+  check('Home: sottotitolo e titoli delle sezioni dai file dati', [home.hero.sub, joined(home.worlds.title), joined(home.services.title), joined(home.demo.title), home.connect.title, joined(home.method.title), joined(home.projects.title), joined(home.team.title)].every((t) => homeText.includes(t)));
+  const homeMain = main(pages.get('/'));
+  check('Home: nessuna schermata dei progetti e nessun collegamento ai siti dei clienti', !/\/progetti\/[a-z-]+\/(?:desktop|mobile)-/.test(homeMain) && !projects.projects.some((project) => homeMain.includes(project.url)));
+  {
+    // megamenu: ogni servizio e ogni sotto-servizio è un collegamento nel documento, su ogni pagina
+    const menu = pages.get('/').match(/<header[\s\S]*?<\/header>/)?.[0] || '';
+    const wanted = [...services.allServices.map((s) => services.servicePath(s.slug)), ...subs.subServices.map(subs.subServicePath)];
+    const missing = wanted.filter((path) => !menu.includes(`href="${path}"`));
+    check(`Megamenu: ${wanted.length} pagine di servizio raggiungibili dal menu`, missing.length === 0, missing.join(' '));
+  }
   check('Home: avviso che la demo è un esempio, accanto alla demo dell\'assistente', homeText.includes(home.demo.notice));
 }
 
 // Risposte dirette, progetti, persone
 {
-  const missing = [...sectors.sectors.map((s) => [sectors.sectorPath(s.slug), s.answer]), ...services.allServices.map((s) => [services.servicePath(s.slug), s.answer]), ...solutions.solutions.map((s) => [solutions.solutionPath(s.slug), s.answer])]
+  const missing = [...sectors.sectors.map((s) => [sectors.sectorPath(s.slug), s.answer]), ...services.allServices.map((s) => [services.servicePath(s.slug), s.answer]), ...subs.subServices.map((s) => [subs.subServicePath(s), s.answer]), ...solutions.solutions.map((s) => [solutions.solutionPath(s.slug), s.answer])]
     .filter(([path, answer]) => !text(pages.get(path)).includes(answer.a) || !new RegExp('<h2[^>]*>' + answer.q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</h2>').test(decode(pages.get(path))))
     .map(([path]) => path);
   check('Risposta diretta (domanda in h2 e risposta) su settori, servizi e soluzioni', missing.length === 0, missing.join(' '));

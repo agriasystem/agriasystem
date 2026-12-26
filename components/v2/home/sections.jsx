@@ -1,80 +1,55 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Icon from '../Icon';
-import DemoLoader from './DemoLoader';
-import { DemoSteps } from './AssistantDemo';
-import { Arrow, ButtonLink, IconBox, Label, Section, TextLink, Title, Wrap, stagger } from '../ui';
-import { ProjectCard, SectionHead, ServiceTile } from '../sections';
+import Filari from '../Filari';
+import Scene from '../Scene';
+import HeroScene from './HeroScene';
+import ServiceExplorer from './ServiceExplorer';
+import AssistantPlayground from './AssistantPlayground';
+import { Arrow, ButtonLink, FormButton, IconBox, Label, Section, TextLink, Title, Wrap, stagger } from '../ui';
+import { CheckList, SectionHead } from '../sections';
 import * as home from '@/content/v2/home';
-import { sectors, sectorPath, stripLabel } from '@/content/v2/sectors';
-import { services, care } from '@/content/v2/services';
-import { projects, labels as projectLabels } from '@/content/v2/projects';
+import { getSector, sectors, sectorPath, stripLabel } from '@/content/v2/sectors';
+import { allServices, servicePath } from '@/content/v2/services';
+import { menuExtras, subServicePath, subServicesOf } from '@/content/v2/subservices';
+import { getProjectByKey, labels as projectLabels, projectPath } from '@/content/v2/projects';
 import { testimonials, section as quotes } from '@/content/v2/testimonials';
 import { group } from '@/content/v2/about';
 
 // Sezioni della home (Prompt 38, punto 7.1), nell'ordine di app/(site)/page.jsx.
 
-// Cornici disegnate: finestra del browser e telefono
-function BrowserFrame({ children, className = '' }) {
+// Apertura: pannello scuro a tutta larghezza, testo a sinistra e scena animata a
+// destra. Nessuna schermata di clienti.
+export function HomeHero() {
+  const { hero } = home;
   return (
-    <div className={`overflow-hidden rounded-v2-card border border-agria-border bg-agria-white shadow-v2-pop ${className}`}>
-      <div aria-hidden="true" className="flex h-7 items-center gap-1.5 border-b border-agria-border px-3">
-        <span className="h-2 w-2 rounded-full bg-agria-border" />
-        <span className="h-2 w-2 rounded-full bg-agria-border" />
-        <span className="h-2 w-2 rounded-full bg-agria-border" />
-      </div>
-      {children}
-    </div>
-  );
-}
-
-// Vetrina sotto l'apertura: schermate vere dei due progetti e quattro tessere
-export function Showcase() {
-  const { showcase } = home;
-  const [mora] = projects;
-  const desktop = mora.card.image;
-  const POS = ['lg:left-[3%] lg:top-[14%]', 'lg:right-[4%] lg:top-[8%]', 'lg:left-[6%] lg:bottom-[12%]', 'lg:right-[20%] lg:bottom-[6%]'];
-  return (
-    <Wrap className="mt-10 md:mt-14">
-      <div data-reveal className="v2-panel relative overflow-hidden px-4 pb-4 pt-6 sm:px-8 sm:pt-10 lg:px-16 lg:pb-0 lg:pt-14">
-        <div className="relative mx-auto max-w-[920px]">
-          <BrowserFrame>
-            <Image src={desktop.src} alt={showcase.alt} width={desktop.width} height={desktop.height} sizes="(min-width: 1024px) 920px, 92vw" priority className="aspect-[16/10] w-full object-cover object-top" />
-          </BrowserFrame>
-          <div className="absolute -bottom-3 right-3 w-[24%] min-w-[84px] overflow-hidden rounded-[14px] border-[3px] border-agria-ink bg-agria-ink shadow-v2-pop sm:right-8 sm:rounded-[22px] sm:border-4 lg:-right-10 lg:bottom-8">
-            <Image src="/progetti/ristorantino/mobile-menu.webp" alt="" width={780} height={1688} sizes="(min-width: 1024px) 220px, 24vw" loading="lazy" className="aspect-[390/780] w-full rounded-[10px] object-cover object-top sm:rounded-[17px]" />
+    <section className="bg-agria-white p-2 pb-0 md:p-3 md:pb-0">
+      <div className="v2-hero v2-scene v2-tone-notte rounded-v2-panel pb-10 pt-[6.5rem] md:pt-[8rem] lg:flex lg:min-h-[min(880px,calc(100svh-24px))] lg:items-center lg:pb-14">
+        <Filari drift />
+        <Wrap className="grid w-full items-center gap-12 lg:grid-cols-[1.12fr_1fr] lg:gap-14">
+          <div>
+            <Title as="h1" size="h1" title={hero.h1} dark className="text-balance" />
+            <p className="mt-6 max-w-[36rem] text-pretty text-v2-sub text-agria-white/85">{hero.sub}</p>
+            <div className="mt-9 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+              <FormButton cta="home-hero" size="lg" className="focus-visible:!ring-agria-green-bright focus-visible:!ring-offset-agria-ink" />
+              <a href={hero.secondary.href.replace(/^\//, '')} data-cta="home-hero-assistente" className="v2-btn v2-btn-lg border border-white/35 text-agria-white hover:border-white/70 hover:bg-white/10 focus-visible:!ring-agria-green-bright focus-visible:!ring-offset-agria-ink">
+                {hero.secondary.label}
+              </a>
+            </div>
           </div>
-        </div>
-        <ul className="mt-8 grid grid-cols-2 gap-2 lg:mt-0">
-          {showcase.tiles.map((tile, i) => (
-            <li
-              key={tile}
-              style={{ '--fd': `${6 + (i % 3)}s`, '--fs': `${-i * 1.3}s` }}
-              className={`v2-float flex items-center gap-2.5 rounded-v2-tile border border-agria-border bg-agria-white p-3 text-sm font-medium leading-snug text-agria-graphite shadow-v2-pop lg:absolute lg:max-w-[230px] lg:py-3.5 ${POS[i]}`}
-            >
-              <span aria-hidden="true" className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-agria-green-bright/40 text-agria-green-dark">
-                <Icon name="check" size={15} />
-              </span>
-              {tile}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-5 flex justify-center lg:absolute lg:bottom-6 lg:left-8 lg:mt-0">
-          <ButtonLink href={showcase.cta.href} variant="dark" data-cta="home-vetrina">
-            {showcase.cta.label}
-          </ButtonLink>
-        </div>
+          <HeroScene scene={hero.scene} />
+        </Wrap>
       </div>
-    </Wrap>
+    </section>
   );
 }
 
 // Striscia dei settori
 export function SectorStrip() {
   return (
-    <section className="bg-agria-white pb-v2-sec" aria-label={stripLabel}>
+    <section className="bg-agria-white pb-v2-sec pt-3" aria-label={stripLabel}>
       <Wrap>
-        <div data-reveal className="flex flex-col gap-4 border-y border-agria-border py-5 lg:flex-row lg:items-center lg:justify-between">
+        <div data-reveal className="flex flex-col gap-4 border-b border-agria-border py-5 lg:flex-row lg:items-center lg:justify-between">
           <Label className="shrink-0">{stripLabel}</Label>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-3 lg:flex lg:gap-x-10">
             {sectors.map((sector) => (
@@ -94,79 +69,79 @@ export function SectorStrip() {
   );
 }
 
-export function HomeProjects() {
+// I quattro settori: scena con il percorso del cliente e titolo sul risultato
+export function HomeWorlds() {
+  const { worlds } = home;
   return (
-    <Section tone="white" className="!pt-0" aria-labelledby="home-progetti">
+    <Section tone="white" aria-labelledby="home-settori">
       <Wrap>
-        <SectionHead label={home.projects.label} title={home.projects.title} text={home.projects.text} id="home-progetti" />
-        <div className="grid gap-4">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.slug} project={project} flip={i % 2 === 1} />
-          ))}
-        </div>
-        <div className="mt-6">
-          <TextLink href="/progetti">{projectLabels.all}</TextLink>
-        </div>
+        <SectionHead label={worlds.label} title={worlds.title} text={worlds.text} id="home-settori" />
+        <ul className="grid gap-x-4 gap-y-10 md:grid-cols-2 lg:gap-y-12">
+          {worlds.items.map((item, i) => {
+            const sector = getSector(item.slug);
+            return (
+              <li key={item.slug} data-reveal style={stagger(i % 2)} className="v2-hover relative flex flex-col">
+                <Scene scene={item.scene} compact caption={false} className="min-h-[300px] sm:min-h-[340px]" />
+                <Label className="mt-6">{sector.name}</Label>
+                <h3 className="mt-3 text-v2-h3 text-agria-graphite">
+                  <Link href={sectorPath(item.slug)} className="v2-focus rounded-sm after:absolute after:inset-0">
+                    {item.title}
+                  </Link>
+                </h3>
+                <p className="mt-2 max-w-[34rem] text-[1.0625rem] leading-relaxed text-agria-grey">{item.text}</p>
+                <p className="mt-4 inline-flex items-center gap-1.5 font-medium text-agria-green-dark">
+                  {worlds.link} <Arrow />
+                </p>
+              </li>
+            );
+          })}
+        </ul>
       </Wrap>
     </Section>
   );
 }
 
-// Servizi: colonna di sinistra fissa mentre si scorre, griglia 2×3 a destra
+// Servizi: elenco che si apre e scena che cambia
 export function HomeServices() {
   const copy = home.services;
+  const items = allServices.map((service) => ({
+    href: servicePath(service.slug),
+    title: service.title,
+    icon: service.icon,
+    text: service.result,
+    links: [...subServicesOf(service.slug).map((item) => ({ href: subServicePath(item), title: item.title })), ...(menuExtras[service.slug] || []).map(({ href, title }) => ({ href, title }))],
+  }));
   return (
     <Section tone="white" aria-labelledby="home-servizi">
-      <Wrap className="grid gap-8 lg:grid-cols-[1fr_1.9fr] lg:gap-12">
-        <div className="lg:sticky lg:top-32 lg:self-start">
-          <SectionHead label={copy.label} title={copy.title} text={copy.text} id="home-servizi" className="!mb-6" />
-          <ButtonLink href={copy.all.href} variant="secondary">
-            {copy.all.label}
-          </ButtonLink>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {services.map((service, i) => (
-            <ServiceTile key={service.slug} service={service} i={i} />
-          ))}
-          <ServiceTile service={care} i={services.length} />
-        </div>
+      <Wrap>
+        <SectionHead label={copy.label} title={copy.title} text={copy.text} id="home-servizi" />
+        <ServiceExplorer items={items} more={copy.more} scenes={allServices.map((service) => <Scene key={service.slug} scene={copy.scenes[service.slug]} className="min-h-[520px]" />)} />
+        <ButtonLink href={copy.all.href} variant="secondary" className="mt-8">
+          {copy.all.label}
+        </ButtonLink>
       </Wrap>
     </Section>
   );
 }
 
-// Demo dell'assistente: pannello scuro, la demo si carica quando entra in vista
+// Prova dell'assistente: pannello scuro, testo indicizzabile accanto alla chat
 export function HomeDemo() {
   const { demo } = home;
   return (
-    <Section tone="white" aria-labelledby="home-demo">
+    <Section tone="white" id="assistente" className="scroll-mt-20" aria-labelledby="home-demo">
       <Wrap>
-        <div className="grid gap-8 rounded-v2-panel bg-agria-ink p-5 text-agria-white sm:p-8 lg:grid-cols-[1fr_1.5fr] lg:gap-12 lg:p-12">
-          <div data-reveal className="min-w-0">
-            <Label className="mb-3 !text-agria-white/55">{demo.label}</Label>
+        <div className="grid gap-8 rounded-v2-panel bg-agria-ink p-5 text-agria-white sm:p-8 lg:grid-cols-[1fr_1.35fr] lg:gap-14 lg:p-12">
+          <div data-reveal className="flex min-w-0 flex-col">
+            <Label className="mb-3 !text-agria-white/65">{demo.label}</Label>
             <Title title={demo.title} id="home-demo" dark className="text-balance" />
-            <p className="mt-4 text-[1.0625rem] leading-relaxed text-agria-white/70">{demo.text}</p>
-            <div className="mt-7 flex flex-col items-start gap-3">
-              <a href={demo.real.href} target="_blank" rel="noopener noreferrer" className="v2-hover inline-flex items-center gap-1.5 rounded-sm font-medium text-agria-green-bright underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-bright">
-                {demo.real.label} <Arrow />
-                <span className="sr-only"> (si apre in una nuova scheda)</span>
-              </a>
-              <Link href={demo.service.href} className="v2-hover inline-flex items-center gap-1.5 rounded-sm text-agria-white/80 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-bright">
-                {demo.service.label} <Arrow />
-              </Link>
-            </div>
+            <p className="mt-4 text-[1.0625rem] leading-relaxed text-agria-white/75">{demo.text}</p>
+            <CheckList items={demo.points} dark className="mt-7" />
+            <Link href={demo.service.href} className="v2-hover mt-8 inline-flex items-center gap-1.5 self-start rounded-sm font-medium text-agria-green-bright underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-bright">
+              {demo.service.label} <Arrow />
+            </Link>
+            <p className="mt-8 text-sm leading-relaxed text-agria-white/65 lg:mt-auto lg:pt-8">{demo.notice}</p>
           </div>
-          <DemoLoader demo={demo}>
-            <div aria-hidden="true" className="mb-4 flex gap-2 overflow-hidden pb-1">
-              {demo.scenarios.map((item, i) => (
-                <span key={item.key} className={`inline-flex min-h-[44px] shrink-0 items-center rounded-v2-btn px-4 text-[0.9375rem] font-medium ${i === 0 ? 'bg-agria-white text-agria-ink' : 'bg-agria-white/10 text-agria-white'}`}>
-                  {item.tab}
-                </span>
-              ))}
-            </div>
-            <DemoSteps steps={demo.scenarios[0].steps} />
-            <p className="mt-4 flex min-h-[44px] items-center text-sm text-agria-white/55">{demo.notice}</p>
-          </DemoLoader>
+          <AssistantPlayground demo={demo} />
         </div>
       </Wrap>
     </Section>
@@ -231,20 +206,72 @@ export function HomeConnect() {
   );
 }
 
-export function HomeFit() {
-  const { fit } = home;
+export function HomeMethod() {
+  const { method } = home;
   return (
-    <Section tone="white" aria-labelledby="home-scelta">
+    <Section tone="white" aria-labelledby="home-metodo">
       <Wrap>
-        <SectionHead title={fit.title} id="home-scelta" />
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {fit.items.map((item, i) => (
-            <li key={item} data-reveal style={stagger(i)} className="v2-tile flex min-h-[132px] flex-col justify-between gap-6 !p-5">
-              <span className="font-agria-mono text-xs text-agria-green-dark">{String(i + 1).padStart(2, '0')}</span>
-              <span className="text-lg font-medium leading-snug text-agria-graphite">{item}</span>
+        <SectionHead label={method.label} title={method.title} id="home-metodo" />
+        <ol className="grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {method.items.map((item, i) => (
+            <li key={item.title} data-reveal style={stagger(i)} className="border-t border-agria-graphite pt-5">
+              <span className="flex items-center justify-between text-agria-green-dark">
+                <span className="font-agria-mono text-xs">{String(i + 1).padStart(2, '0')}</span>
+                <Icon name={item.icon} size={24} />
+              </span>
+              <h3 className="mt-10 text-v2-h3 text-agria-graphite">{item.title}</h3>
+              <p className="mt-3 text-base leading-relaxed text-agria-grey">{item.text}</p>
             </li>
           ))}
+        </ol>
+        <TextLink href={method.link.href} className="mt-8">
+          {method.link.label}
+        </TextLink>
+      </Wrap>
+    </Section>
+  );
+}
+
+// Progetti: schede di solo testo, senza schermate. Il racconto completo, con le
+// immagini e le cifre, sta nella pagina del progetto.
+export function HomeProjects() {
+  const copy = home.projects;
+  return (
+    <Section tone="white" aria-labelledby="home-progetti">
+      <Wrap>
+        <SectionHead label={copy.label} title={copy.title} text={copy.text} id="home-progetti" />
+        <ul className="grid gap-4 lg:grid-cols-2">
+          {copy.items.map((item, i) => {
+            const project = getProjectByKey(item.key);
+            return (
+              <li key={item.key} data-reveal style={stagger(i)} className="v2-panel v2-hover relative flex flex-col p-6 sm:p-10">
+                <Label>{project.label}</Label>
+                <h3 className="mt-5 text-pretty text-[1.5rem] font-medium leading-[1.2] tracking-[-0.012em] text-agria-graphite sm:text-[1.75rem]">
+                  <Link href={projectPath(project.slug)} className="v2-focus rounded-sm after:absolute after:inset-0 after:rounded-v2-panel">
+                    {project.card.title}
+                  </Link>
+                </h3>
+                <p className="mt-4 text-base leading-relaxed text-agria-grey">{project.card.text}</p>
+                <ul className="mt-8 divide-y divide-agria-border border-y border-agria-border">
+                  {item.facts.map((fact) => (
+                    <li key={fact} className="flex items-center gap-3 py-3 text-[1.0625rem] text-agria-graphite">
+                      <span aria-hidden="true" className="text-agria-green-dark">
+                        <Icon name="check" size={18} />
+                      </span>
+                      {fact}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-auto inline-flex items-center gap-1.5 pt-8 font-medium text-agria-green-dark">
+                  {copy.link} <Arrow />
+                </p>
+              </li>
+            );
+          })}
         </ul>
+        <TextLink href="/progetti" className="mt-6">
+          {projectLabels.all}
+        </TextLink>
       </Wrap>
     </Section>
   );

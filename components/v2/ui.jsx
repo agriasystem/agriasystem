@@ -50,7 +50,7 @@ export function Tags({ items, className = '' }) {
 // [prima, seconda].
 export function Title({ as: Tag = 'h2', title, size = 'h2', className = '', dark = false, ...rest }) {
   const [main, muted] = Array.isArray(title) ? title : [title, null];
-  const scale = { h1: 'text-v2-h1', h2: 'text-v2-h2', h3: 'text-v2-h3' }[size];
+  const scale = { h1: 'text-v2-h1', page: 'text-v2-page', h2: 'text-v2-h2', h3: 'text-v2-h3' }[size];
   return (
     <Tag className={cx(scale, dark ? 'text-agria-white' : 'text-agria-graphite', className)} {...rest}>
       {main}
@@ -167,14 +167,15 @@ export function IconBox({ name, className = '' }) {
 // Briciole di pane: items [{ name, path }], l'ultima è la pagina corrente
 // Su una riga sola: l'ultima voce si accorcia con i puntini. Andando a capo, il
 // cambio di carattere (Plex Mono) spostava il titolo sotto: CLS su mobile.
-export function Breadcrumbs({ items, className = '' }) {
+export function Breadcrumbs({ items, className = '', align = 'center' }) {
   return (
     <nav aria-label="Percorso" className={className}>
-      <ol className="flex items-center justify-center gap-x-2 overflow-hidden whitespace-nowrap font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-grey">
+      <ol className={cx('flex items-center gap-x-2 overflow-hidden whitespace-nowrap font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-grey', align === 'center' && 'justify-center')}>
         {items.map((item, i) => {
           const last = i === items.length - 1;
           return (
-            <li key={item.path + item.name} className={cx('flex items-center gap-2', last ? 'min-w-0' : 'shrink-0')}>
+            // da telefono, con quattro livelli, restano la pagina e quella da cui dipende
+            <li key={item.path + item.name} className={cx('items-center gap-2', items.length > 3 && i < items.length - 2 ? 'hidden sm:flex' : 'flex', last ? 'min-w-0' : 'shrink-0')}>
               {last ? (
                 <span aria-current="page" className="truncate text-agria-graphite">
                   {item.name}

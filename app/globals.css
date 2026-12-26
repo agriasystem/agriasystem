@@ -359,3 +359,107 @@ button:hover > .v2-arrow,
 .v2-faq-plus {
   transition: transform 0.2s ease;
 }
+
+/* ---- v2: scene illustrate (components/v2/Scene.jsx, components/v2/home) ----
+   Fondo con la trama a filari e schede in HTML: il testo resta leggibile da
+   motori di ricerca e lettori di schermo. */
+.v2-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--s1);
+  background-image: radial-gradient(120% 90% at 85% 0%, var(--s3) 0%, transparent 60%), radial-gradient(110% 100% at 0% 100%, var(--s1) 0%, transparent 65%), linear-gradient(135deg, var(--s1), var(--s2));
+}
+.v2-scene > svg.v2-filari {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: 100%;
+  width: 100%;
+}
+.v2-tone-bosco { --s1: #143c2e; --s2: #2c6b4d; --s3: #9cc79f; }
+.v2-tone-grano { --s1: #5f4310; --s2: #9a7123; --s3: #ecd08a; }
+.v2-tone-vino { --s1: #3b1428; --s2: #7b3049; --s3: #d9a3a1; }
+.v2-tone-olio { --s1: #35410f; --s2: #687529; --s3: #dcd98f; }
+.v2-tone-terra { --s1: #55251a; --s2: #a45236; --s3: #efc1a0; }
+.v2-tone-notte { --s1: #08110d; --s2: #143a2d; --s3: #3f8464; }
+
+.v2-pause {
+  display: none;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* passi di una scena: compaiono in ordine quando la scena entra in vista */
+  [data-view] .v2-step {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--sd, 0ms);
+  }
+  [data-view][data-in] .v2-step {
+    opacity: 1;
+    transform: none;
+  }
+  /* apertura della home: ciclo di 14 secondi con il bottone di pausa. Il ritardo
+     negativo fa partire la scena già completa: al caricamento niente vuoti. */
+  .v2-loop {
+    animation: 14s linear -7.7s infinite both;
+  }
+  .v2-loop-1 { animation-name: v2-loop-1; }
+  .v2-loop-2 { animation-name: v2-loop-2; }
+  .v2-loop-3 { animation-name: v2-loop-3; }
+  .v2-loop-4 { animation-name: v2-loop-4; }
+  .v2-loop-5 { animation-name: v2-loop-5; }
+  .v2-hero[data-paused] .v2-loop,
+  .v2-hero[data-paused] .v2-drift {
+    animation-play-state: paused;
+  }
+  .v2-pause {
+    display: inline-flex;
+  }
+  .v2-drift {
+    animation: v2-drift 26s ease-in-out infinite alternate;
+  }
+}
+@keyframes v2-loop-1 { 0%, 3% { opacity: 0; transform: translateY(8px); } 6%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+@keyframes v2-loop-2 { 0%, 13% { opacity: 0; transform: translateY(8px); } 17%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+@keyframes v2-loop-3 { 0%, 26% { opacity: 0; transform: translateY(8px); } 30%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+@keyframes v2-loop-4 { 0%, 38% { opacity: 0; transform: translateY(8px); } 42%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+@keyframes v2-loop-5 { 0%, 50% { opacity: 0; transform: translateY(8px); } 54%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+@keyframes v2-drift { from { transform: translate3d(-1.5%, 0, 0) scale(1.06); } to { transform: translate3d(1.5%, -2%, 0) scale(1.06); } }
+
+/* voci che si aprono (megamenu, servizi della home): sempre nel documento */
+.v2-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.28s;
+}
+.v2-fold[data-open] {
+  grid-template-rows: 1fr;
+  /* inherit, non visible: dentro un megamenu chiuso deve restare nascosta */
+  visibility: inherit;
+  transition-delay: 0s;
+}
+.v2-fold > * {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-fold {
+    transition: none;
+  }
+}
+
+/* apertura della home sui portatili bassi: bottoni sempre visibili */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .v2-hero {
+    padding-top: 6.25rem;
+    padding-bottom: 1.25rem;
+  }
+  .v2-hero h1 {
+    font-size: min(4.6vw, 9vh);
+  }
+  .v2-hero h1 + p {
+    font-size: 1.1875rem;
+  }
+}

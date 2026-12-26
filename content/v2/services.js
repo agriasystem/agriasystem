@@ -34,20 +34,17 @@
 //  @property {{title:string, text:string}} [measure]  sezione «Come misuriamo»
 // =====================================================================
 
-import { AI, CARE, COMMON, COMMON_FACTS, ECOMMERCE, FORMAZIONE, SEO, SITI, SOFTWARE } from './terms.js';
-
-const SECTOR = {
-  ricettive: 'Per le strutture ricettive',
-  vino: 'Nel settore vitivinicolo',
-  olio: 'Per i frantoi e le aziende olivicole',
-  ristorazione: 'Per la ristorazione',
-};
+import { AI, CARE, COMMON, COMMON_FACTS, ECOMMERCE, FORMAZIONE, SECTOR, SEO, SITI, SOFTWARE } from './terms.js';
 
 export const LA_MORA_CONCIERGE = 'https://www.lamoraassisi.com/';
+// Secondo pulsante di home, servizio AI, soluzione assistente e strutture
+// ricettive: porta alla prova sulla home, mai al sito di un cliente.
+export const ASSISTANT_DEMO = { label: 'Provate l\'assistente AI', href: '/#assistente' };
 
 // Blocchi comuni a tutte le pagine servizio
 export const common = {
   addonsTitle: 'Che cosa si può aggiungere',
+  subsTitle: ['Partite da quello che vi serve,', 'ogni voce ha la sua pagina'],
   process: {
     title: 'Come lavoriamo dalla prima telefonata alla consegna',
     steps: [
@@ -304,7 +301,7 @@ export const services = [
       h1: 'Assistenti AI che rispondono ai clienti sul sito e su WhatsApp a ogni ora',
       sub: 'L\'assistente conosce la vostra azienda, risponde alle domande di sera e nei giorni di festa e passa la conversazione a voi quando serve una persona.',
     },
-    heroLink: { label: 'Provate l\'assistente AI di La Mora', href: LA_MORA_CONCIERGE },
+    heroLink: ASSISTANT_DEMO,
     answer: {
       q: 'Che cos\'è un assistente AI per un\'azienda?',
       a: 'È un programma che risponde ai clienti sul sito o su WhatsApp usando le informazioni della vostra azienda, a ogni ora. Agria System lo costruisce per strutture ricettive, cantine, frantoi e ristoranti e lo prova su 30 domande vere prima della consegna. Quando non sa rispondere, passa la conversazione a una persona.',
@@ -380,7 +377,7 @@ export const services = [
     project: 'la-mora',
     projectNote: {
       text: 'Sul sito dell\'Agriturismo La Mora un concierge AI risponde alle domande degli ospiti.',
-      link: { label: 'Provate l\'assistente AI di La Mora', href: LA_MORA_CONCIERGE },
+      link: { label: 'Aprite il sito con l\'assistente', href: LA_MORA_CONCIERGE },
     },
     faq: [
       {

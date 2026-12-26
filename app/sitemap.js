@@ -7,6 +7,7 @@ import * as about from '@/content/v2/about';
 import * as contactPage from '@/content/v2/contact';
 import { sectors, sectorPath, index as sectorsIndex } from '@/content/v2/sectors';
 import { allServices, servicePath, index as servicesIndex } from '@/content/v2/services';
+import { subServices, subServicePath } from '@/content/v2/subservices';
 import { solutions, solutionPath } from '@/content/v2/solutions';
 import { projects, projectPath, index as projectsIndex } from '@/content/v2/projects';
 
@@ -27,6 +28,7 @@ const PAGES = [
   ...sectors.map((sector) => [sectorPath(sector.slug), 0.9, sector.updated]),
   ['/servizi', 0.9, servicesIndex.updated],
   ...allServices.map((service) => [servicePath(service.slug), 0.9, service.updated]),
+  ...subServices.map((item) => [subServicePath(item), 0.8, item.updated]),
   ...solutions.map((solution) => [solutionPath(solution.slug), 0.8, solution.updated]),
   ['/progetti', 0.8, projectsIndex.updated],
   ...projects.map((project) => [projectPath(project.slug), 0.8, project.updated]),
