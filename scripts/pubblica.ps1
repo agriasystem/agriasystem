@@ -36,7 +36,7 @@ $Sito = $Sito.TrimEnd('/')
 $Porta = 3100
 $Locale = "http://localhost:$Porta"
 $Ramo = 'rifare-il-sito'
-$Percorsi = 'app', 'components', 'content', 'lib', 'public', 'scripts'
+$Percorsi = 'app', 'assets', 'components', 'content', 'lib', 'public', 'scripts'
 # pagina e frase presenti solo nella nuova versione
 $PaginaSegnale = '/servizi/sviluppo-siti-web/restyling-sito-web'
 $Segnale = 'Vecchi indirizzi, pagine nuove'

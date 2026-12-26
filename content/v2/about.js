@@ -19,7 +19,7 @@ import { COMMON, METODO } from './terms.js';
 export const meta = {
   title: 'Su di noi: missione, visione e team | Agria System',
   description:
-    'Agria System progetta e sviluppa siti, e-commerce, gestionali e assistenti AI per ospitalità, ristorazione, vino e olio. Sede a Perugia, clienti in tutta Italia.',
+    'Agria System progetta e sviluppa siti, e-commerce, gestionali e assistenti AI per ospitalità, ristorazione, vino e olio. Sede a Perugia, clienti in Italia.',
   path: '/su-di-noi',
 };
 export const updated = '2026-12-26';

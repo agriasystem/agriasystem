@@ -319,7 +319,7 @@ export const projects = [
       image: cover('la-mora', 'prenotazione', 'Il calendario di prenotazione del sito dell\'Agriturismo La Mora, con le date libere e gli appartamenti'),
     },
     meta: {
-      title: 'Agriturismo La Mora, Assisi: sito e concierge AI | Agria System',
+      title: 'La Mora, Assisi: sito e concierge AI | Agria System',
       description:
         'Il sito dell\'Agriturismo La Mora di Assisi accompagna gli ospiti alla prenotazione diretta in quattro lingue, con un concierge AI e guide sul territorio.',
     },
@@ -372,7 +372,7 @@ export const projects = [
       image: cover('ristorantino', 'menu', 'La pagina del menù del Ristorantino della Carne, con le sezioni del menù'),
     },
     meta: {
-      title: 'Il Ristorantino della Carne, Milano: sito e menù | Agria System',
+      title: 'Il Ristorantino della Carne: sito e menù | Agria System',
       description:
         'Il Ristorantino della Carne di Milano gestisce sito e menù digitale da un\'unica piattaforma, in cinque lingue e con gli allergeni aggiornati dal telefono.',
     },

@@ -18,7 +18,7 @@ import { ASSISTANT_DEMO } from './services.js';
 export const meta = {
   title: 'Siti e AI per hotel, agriturismi, ristoranti, cantine e frantoi',
   description:
-    'Agria System sviluppa siti, e-commerce, gestionali e assistenti AI per agriturismi, hotel, B&B, relais, masserie, strutture con spa, ristoranti, cantine e frantoi.',
+    'Agria System sviluppa siti, e-commerce, gestionali e AI per agriturismi, hotel, B&B, relais, masserie, strutture con spa, ristoranti, cantine e frantoi.',
   path: '/',
 };
 export const updated = '2026-12-26';

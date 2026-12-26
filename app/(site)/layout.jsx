@@ -42,6 +42,9 @@ export const metadata = {
   description: homeMeta.description,
 };
 
+// colore della barra del browser su telefono
+export const viewport = { themeColor: '#ffffff' };
+
 // Organizzazione e sito (lib/schema.js) su ogni pagina; le pagine aggiungono
 // i propri nodi collegati tramite @id.
 export default function RootLayout({ children }) {

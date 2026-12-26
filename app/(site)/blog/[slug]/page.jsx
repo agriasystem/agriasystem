@@ -133,7 +133,7 @@ export default function Post({ params }) {
       <JsonLd data={jsonLd} />
       <section className="bg-agria-white pb-10 pt-[7.25rem] md:pt-[10rem]">
         <Wrap narrow className="text-center">
-          <Breadcrumbs items={[...crumbs, { name: p.category, path }]} className="mb-6" />
+          <Breadcrumbs items={[...crumbs, { name: p.title, path }]} className="mb-6" />
           <Title as="h1" size="h1" title={p.title} className="mx-auto max-w-[15em] text-balance !text-[clamp(2.125rem,4vw,3.75rem)]" />
           <p className="mx-auto mt-6 max-w-[46rem] text-pretty text-v2-sub text-agria-grey">{p.excerpt}</p>
           <p className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-1 font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-grey">

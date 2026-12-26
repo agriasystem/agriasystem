@@ -211,6 +211,29 @@ check('Nessuna traccia di Google Analytics, avviso sui cookie o HubSpot nelle pa
   check('Home: avviso che la demo è un esempio, accanto alla demo dell\'assistente', homeText.includes(home.demo.notice));
 }
 
+// Condivisione e intestazioni: ogni pagina ha la propria immagine social, che
+// risponde come PNG; intestazioni di sicurezza e colore della barra
+{
+  const images = new Map();
+  for (const [path] of PAGES) images.set(path, pages.get(path).match(/<meta property="og:image" content="([^"]*)"/)?.[1] || '');
+  const wrong = [];
+  for (const [path, url] of images) {
+    if (!url.startsWith(`${CANONICAL_ORIGIN}/og/`)) {
+      wrong.push(`${path}: ${url}`);
+      continue;
+    }
+    const res = await fetch(new URL(new URL(url).pathname, `${BASE}/`), { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (res.status !== 200 || res.headers.get('content-type') !== 'image/png') wrong.push(`${path}: ${url} risponde ${res.status}`);
+    await res.arrayBuffer();
+  }
+  check(`Immagine social propria su tutte le ${PAGES.length} pagine`, wrong.length === 0 && new Set(images.values()).size === PAGES.length, wrong.join('\n    '));
+  const res = await fetch(`${BASE}/`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+  await res.text();
+  const expected = { 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'referrer-policy': 'strict-origin-when-cross-origin' };
+  const missing = Object.entries(expected).filter(([name, value]) => res.headers.get(name) !== value).map(([name]) => name);
+  check('Intestazioni di sicurezza e nessun x-powered-by', missing.length === 0 && !res.headers.get('x-powered-by'), missing.join(' '));
+}
+
 // Risposte dirette, progetti, persone
 {
   const missing = [...sectors.sectors.map((s) => [sectors.sectorPath(s.slug), s.answer]), ...services.allServices.map((s) => [services.servicePath(s.slug), s.answer]), ...subs.subServices.map((s) => [subs.subServicePath(s), s.answer]), ...solutions.solutions.map((s) => [solutions.solutionPath(s.slug), s.answer])]

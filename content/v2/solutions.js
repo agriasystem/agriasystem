@@ -52,7 +52,7 @@ export const solutions = [
     form: { sector: 'Hospitality', goal: 'Sviluppo siti web' },
     serviceType: 'Soluzione per le prenotazioni dirette di strutture ricettive',
     meta: {
-      title: 'Aumentare le prenotazioni dirette di hotel e agriturismi | Agria System',
+      title: 'Più prenotazioni dirette per il vostro hotel | Agria System',
       description:
         'Come far prenotare dal sito chi vi ha già trovato, con pagine in più lingue, un assistente AI e un link o un widget verso il vostro booking engine.',
     },
@@ -189,11 +189,11 @@ export const solutions = [
     crumb: 'Assistente AI',
     line: 'Un assistente che risponde subito alle domande ricorrenti.',
     icon: 'chat',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     form: { goal: 'Chatbot e integrazioni AI' },
     serviceType: 'Assistente AI per rispondere ai clienti sul sito e su WhatsApp',
     meta: {
-      title: 'Assistente AI che risponde ai clienti a ogni ora | Agria System',
+      title: 'Assistente AI che risponde a ogni ora | Agria System',
       description:
         'Un assistente AI sul sito o su WhatsApp risponde alle domande dei clienti anche quando siete chiusi e passa a voi le richieste che richiedono una persona.',
     },
@@ -335,7 +335,7 @@ export const solutions = [
     form: { goal: 'Gestionali e software' },
     serviceType: 'Passaggio da fogli Excel a un gestionale',
     meta: {
-      title: 'Passare da Excel a un gestionale per cantine e frantoi | Agria System',
+      title: 'Da Excel a un gestionale per cantine e frantoi | Agria System',
       description:
         'Come sostituire fogli e quaderni con un gestionale per conferimenti, ordini e degustazioni, un processo alla volta e senza cambiare il programma fiscale.',
     },

@@ -5,12 +5,12 @@ import { KEPT_POSTS } from '@/content/blog/kept';
 import { getPost } from '@/lib/data';
 import { labels } from '@/content/v2/site';
 import { pageMetadata } from '@/lib/seo';
-import { breadcrumbNode, graph, webPageNode } from '@/lib/schema';
+import { breadcrumbNode, graph, itemListNode, webPageNode } from '@/lib/schema';
 
 // Indice degli articoli nel modello v2: gli stessi articoli e gli stessi
 // indirizzi, dal più recente.
 const PAGE = {
-  title: 'Guide su siti web, e-commerce e AI per hotel, cantine e frantoi | Blog Agria System',
+  title: 'Blog: guide su siti, e-commerce e AI | Agria System',
   description:
     'Articoli su siti, e-commerce, prenotazioni dirette e automazioni per strutture ricettive, cantine e frantoi, con indicazioni pratiche su dove partire.',
   path: '/blog',
@@ -31,7 +31,7 @@ const posts = KEPT_POSTS.map((slug) => getPost(slug))
 export default function Blog() {
   return (
     <>
-      <JsonLd data={graph([webPageNode({ ...PAGE, type: 'CollectionPage' }), breadcrumbNode(crumbs)])} />
+      <JsonLd data={graph([webPageNode({ ...PAGE, type: 'CollectionPage' }), breadcrumbNode(crumbs), itemListNode(posts.map((post) => ({ name: post.title, path: `/blog/${post.slug}` })), PAGE.path)])} />
       <PageHero crumbs={crumbs} label={HERO.label} h1={HERO.title} />
       <Section className="!pt-0" aria-label="Articoli">
         <Wrap>

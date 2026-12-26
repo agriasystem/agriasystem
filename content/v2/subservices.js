@@ -64,7 +64,7 @@ export const subServices = [
     goal: 'Restyling del sito',
     serviceType: 'Restyling di siti web con reindirizzamento dei vecchi indirizzi',
     meta: {
-      title: 'Restyling siti web senza perdere posizioni su Google | Agria System',
+      title: 'Restyling sito web senza perdere posizioni | Agria System',
       description:
         'Rifacciamo il sito di hotel, agriturismi, ristoranti, cantine e frantoi: nuova grafica, testi rivisti e vecchi indirizzi reindirizzati alle pagine nuove.',
     },
@@ -120,7 +120,7 @@ export const subServices = [
     },
     proof: {
       text: 'Per un agriturismo di Assisi abbiamo realizzato il nuovo sito e reindirizzato il vecchio dominio, così chi usa ancora l\'indirizzo di prima arriva a quello nuovo.',
-      link: { label: 'Leggete il caso', href: '/progetti/agriturismo-la-mora' },
+      link: { label: 'Il progetto dell\'agriturismo di Assisi', href: '/progetti/agriturismo-la-mora' },
     },
     faq: [
       {
@@ -156,9 +156,9 @@ export const subServices = [
     goal: 'Sviluppo siti web',
     serviceType: 'Sviluppo di landing page',
     meta: {
-      title: 'Sviluppo landing page per eventi, offerte e prodotti | Agria System',
+      title: 'Sviluppo landing page per eventi e offerte | Agria System',
       description:
-        'Una pagina sola, veloce da telefono, con i testi scritti da noi e un modulo di richiesta, per lanciare un vino, un evento, un pacchetto o un\'offerta di stagione.',
+        'Una pagina sola, veloce da telefono, con i testi scritti da noi e un modulo di richiesta, per lanciare un vino, un evento o un\'offerta di stagione.',
     },
     hero: {
       h1: 'Landing page per lanciare un prodotto, un evento o un\'offerta',
@@ -325,9 +325,9 @@ export const subServices = [
     goal: 'Sviluppo e-commerce',
     serviceType: 'Sviluppo di e-commerce monopagina e monoprodotto',
     meta: {
-      title: 'E-commerce monopagina per vendere un solo prodotto | Agria System',
+      title: 'E-commerce monopagina per un solo prodotto | Agria System',
       description:
-        'Una pagina che racconta il prodotto e lo vende, con pagamento e spedizione già configurati su Shopify: per un vino, un olio, una confezione o un\'edizione limitata.',
+        'Una pagina che racconta il prodotto e lo vende, con pagamento e spedizione già configurati su Shopify: per un vino, un olio o un\'edizione limitata.',
     },
     hero: {
       h1: 'E-commerce monopagina per vendere un solo prodotto, bene',
@@ -411,7 +411,7 @@ export const subServices = [
     goal: 'Gestionali e software',
     serviceType: 'Sviluppo di software su misura',
     meta: {
-      title: 'Sviluppo software su misura per ospitalità e vino | Agria System',
+      title: 'Software su misura per hotel, cantine e frantoi | Agria System',
       description:
         'Progettiamo e sviluppiamo software su misura per hotel, ristoranti, cantine e frantoi, partendo dall\'analisi del lavoro e collegandoci ai programmi che usate.',
     },
@@ -466,7 +466,7 @@ export const subServices = [
     },
     proof: {
       text: 'Per un ristorante di Milano abbiamo costruito il pannello con cui il titolare aggiorna piatti e allergeni dal telefono, insieme sul sito e sul menù al tavolo.',
-      link: { label: 'Leggete il caso', href: '/progetti/il-ristorantino-della-carne' },
+      link: { label: 'Il progetto del ristorante di Milano', href: '/progetti/il-ristorantino-della-carne' },
     },
     faq: [
       {
@@ -680,9 +680,9 @@ export const subServices = [
     goal: 'Gestionali e software',
     serviceType: 'Sviluppo di web app',
     meta: {
-      title: 'Sviluppo web app per ristoranti, hotel e cantine | Agria System',
+      title: 'Sviluppo web app per ristoranti e hotel | Agria System',
       description:
-        'Menù digitali, pannelli e strumenti di lavoro che si aprono dal telefono come un\'app, senza store e senza installazioni, per ristoranti, hotel, cantine e frantoi.',
+        'Menù digitali, pannelli e strumenti di lavoro che si aprono dal telefono come un\'app, senza store né installazioni, per ristoranti, hotel, cantine e frantoi.',
     },
     hero: {
       h1: 'Sviluppo web app che si aprono dal telefono, senza store',
@@ -734,7 +734,7 @@ export const subServices = [
     },
     proof: {
       text: 'In un ristorante di Milano i clienti inquadrano il QR e leggono il menù in cinque lingue, con gli allergeni che il titolare aggiorna dal telefono.',
-      link: { label: 'Leggete il caso', href: '/progetti/il-ristorantino-della-carne' },
+      link: { label: 'Il progetto del ristorante di Milano', href: '/progetti/il-ristorantino-della-carne' },
     },
     faq: [
       {
@@ -771,7 +771,7 @@ export const subServices = [
     goal: 'Chatbot e integrazioni AI',
     serviceType: 'Realizzazione di chatbot AI per siti web',
     meta: {
-      title: 'Realizzazione chatbot AI per hotel e ristoranti | Agria System',
+      title: 'Realizzazione chatbot AI per hotel e cantine | Agria System',
       description:
         'Un chatbot AI sul vostro sito risponde ai clienti nella loro lingua con le informazioni che avete approvato, e passa a una persona le richieste importanti.',
     },
@@ -824,7 +824,7 @@ export const subServices = [
     },
     proof: {
       text: 'Sul sito di un agriturismo di Assisi un concierge AI risponde alle domande degli ospiti su camere, servizi e dintorni.',
-      link: { label: 'Leggete il caso', href: '/progetti/agriturismo-la-mora' },
+      link: { label: 'Il progetto dell\'agriturismo di Assisi', href: '/progetti/agriturismo-la-mora' },
     },
     faq: [
       {
@@ -946,7 +946,7 @@ export const subServices = [
     goal: 'Chatbot e integrazioni AI',
     serviceType: 'Sviluppo di agenti AI con conferma umana',
     meta: {
-      title: 'Agenti AI per prenotazioni, ordini e preventivi | Agria System',
+      title: 'Agenti AI per prenotazioni e preventivi | Agria System',
       description:
         'Un agente AI legge la richiesta, controlla il calendario o il listino e prepara prenotazione, ordine o preventivo. Niente parte senza la vostra conferma.',
     },
@@ -1032,7 +1032,7 @@ export const subServices = [
     goal: 'Chatbot e integrazioni AI',
     serviceType: 'Automazione di processi aziendali',
     meta: {
-      title: 'Automazione dei processi aziendali per il turismo | Agria System',
+      title: 'Automazione dei processi per hotel e cantine | Agria System',
       description:
         'Email, conferme, promemoria e schede cliente si aggiornano da soli tra sito, posta e gestionale, per hotel, ristoranti, cantine e frantoi, con regole chiare.',
     },

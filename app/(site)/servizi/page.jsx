@@ -8,7 +8,7 @@ import { menuExtras, subServicePath, subServicesOf } from '@/content/v2/subservi
 import { solutions, solutionPath } from '@/content/v2/solutions';
 import { labels } from '@/content/v2/site';
 import { pageMetadata } from '@/lib/seo';
-import { breadcrumbNode, faqNode, graph, webPageNode } from '@/lib/schema';
+import { breadcrumbNode, faqNode, graph, itemListNode, webPageNode } from '@/lib/schema';
 
 // Indice di servizi e soluzioni (Prompt 38, punto 7.3). /soluzioni rimanda qui
 // (#soluzioni).
@@ -24,7 +24,7 @@ const crumbs = [
 export default function ServicesIndex() {
   return (
     <>
-      <JsonLd data={graph([webPageNode({ ...META, type: 'CollectionPage', extra: { dateModified: index.updated } }), breadcrumbNode(crumbs), faqNode(index.faq, PATH)])} />
+      <JsonLd data={graph([webPageNode({ ...META, type: 'CollectionPage', extra: { dateModified: index.updated } }), breadcrumbNode(crumbs), itemListNode(allServices.map((service) => ({ name: service.title, path: servicePath(service.slug) })), PATH), faqNode(index.faq, PATH)])} />
       <PageHero crumbs={crumbs} h1={index.hero.title} sub={index.hero.sub}>
         <HeroButtons cta="servizi" path={PATH} />
       </PageHero>

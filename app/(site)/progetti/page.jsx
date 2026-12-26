@@ -4,7 +4,7 @@ import { CtaFinal, HeroButtons, PageHero, ProjectCard } from '@/components/v2/se
 import { index, labels as projectLabels, projects, projectPath } from '@/content/v2/projects';
 import { labels } from '@/content/v2/site';
 import { absoluteUrl, pageMetadata } from '@/lib/seo';
-import { breadcrumbNode, graph, webPageNode } from '@/lib/schema';
+import { breadcrumbNode, graph, itemListNode, webPageNode } from '@/lib/schema';
 
 // Portfolio (Prompt 38, punti 4.2.12 e 7.5): le schede grandi dei progetti.
 // Nessun testo conta i progetti.
@@ -34,6 +34,7 @@ export default function ProjectsIndex() {
             },
           }),
           breadcrumbNode(crumbs),
+          itemListNode(projects.map((project) => ({ name: project.name, path: projectPath(project.slug) })), index.meta.path || '/progetti'),
         ])}
       />
       <PageHero crumbs={crumbs} label={projectLabels.eyebrow} h1={index.title} wide h1Width="max-w-[17em]" sub={index.sub}>

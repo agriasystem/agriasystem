@@ -73,9 +73,9 @@ export const services = [
     icon: 'web',
     result: 'Un sito pensato per ricevere richieste e prenotazioni dirette.',
     goal: 'Sviluppo siti web',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     meta: {
-      title: 'Sviluppo siti web per agriturismi, cantine e ristoranti | Agria System',
+      title: 'Siti web per agriturismi, cantine e ristoranti | Agria System',
       description:
         'Landing page, restyling e siti professionali in più lingue, con testi curati da noi e un link o un widget verso il sistema di prenotazione che usate già.',
     },
@@ -173,11 +173,11 @@ export const services = [
     icon: 'cart',
     result: 'Un negozio su Shopify per vendere vino e olio in Italia e all\'estero.',
     goal: 'Sviluppo e-commerce',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     meta: {
-      title: 'Sviluppo e-commerce su Shopify per vino e olio | Agria System',
+      title: 'E-commerce Shopify per vendere vino e olio | Agria System',
       description:
-        'E-commerce su Shopify per cantine, frantoi e aziende agricole, intestati a voi, con schede prodotto scritte da noi, listini per i ristoranti e vendita all\'estero.',
+        'E-commerce su Shopify per cantine, frantoi e aziende agricole, intestati a voi, con schede scritte da noi, listini per i ristoranti e vendita all\'estero.',
     },
     hero: {
       h1: 'Sviluppo di e-commerce su Shopify per vendere vino e olio in Italia e all\'estero',
@@ -292,11 +292,11 @@ export const services = [
     icon: 'chat',
     result: 'Un assistente che risponde ai clienti a ogni ora, sul sito o su WhatsApp.',
     goal: 'Chatbot e integrazioni AI',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     meta: {
-      title: 'Chatbot e assistenti AI per hotel, agriturismi e cantine | Agria System',
+      title: 'Integrazioni AI per hotel, ristoranti e cantine | Agria System',
       description:
-        'Assistenti AI che rispondono ai clienti sul sito o su WhatsApp Business e automazioni che eliminano i passaggi ripetitivi, sempre con il controllo di una persona.',
+        'Assistenti AI che rispondono ai clienti sul sito o su WhatsApp Business e automazioni che tolgono i passaggi ripetitivi, sempre con il controllo di una persona.',
     },
     hero: {
       h1: 'Assistenti AI che rispondono ai clienti sul sito e su WhatsApp a ogni ora',
@@ -412,9 +412,9 @@ export const services = [
     icon: 'software',
     result: 'Uno strumento unico per il lavoro che oggi fate su Excel.',
     goal: 'Gestionali e software',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     meta: {
-      title: 'Gestionali e software per cantine, frantoi e agriturismi | Agria System',
+      title: 'Gestionali per cantine, frantoi e agriturismi | Agria System',
       description:
         'Gestionali per conferimenti, degustazioni, ordini e listini riservati, costruiti sul lavoro che oggi fate su Excel, accanto al programma fiscale che usate già.',
     },
@@ -530,9 +530,9 @@ export const services = [
     icon: 'search',
     result: 'Indicizzazione, SEO, GEO e AEO: il lavoro per farsi trovare da chi cerca quello che offrite.',
     goal: 'SEO, GEO e AEO',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     meta: {
-      title: 'Posizionamento su Google e AI: SEO, GEO e AEO | Agria System',
+      title: 'Posizionamento su Google e AI: SEO, GEO, AEO | Agria System',
       description:
         'Indicizzazione e posizionamento del sito, contenuti che rispondono ai clienti e schede online allineate, per farsi trovare su Google e dagli assistenti AI.',
     },
@@ -739,9 +739,9 @@ export const care = {
   icon: 'care',
   result: 'Il piano che mantiene il sistema attivo, sicuro e aggiornato.',
   goal: 'Agria Care',
-  updated: '2026-12-25',
+  updated: '2026-12-26',
   meta: {
-    title: 'Agria Care: assistenza e manutenzione di siti e software | Agria System',
+    title: 'Agria Care: assistenza e manutenzione siti | Agria System',
     description:
       'Il piano mensile di assistenza per siti, e-commerce, assistenti AI e software, con aggiornamenti di sicurezza, correzione dei difetti e ore per le richieste.',
   },
@@ -799,11 +799,11 @@ export const care = {
 // Indice /servizi
 export const index = {
   meta: {
-    title: 'Servizi: siti, e-commerce, assistenti AI e gestionali | Agria System',
+    title: 'Servizi: siti, e-commerce, software e AI | Agria System',
     description:
-      'Siti web, e-commerce su Shopify, assistenti AI, gestionali, SEO e assistenza per strutture ricettive, ristoranti, cantine e frantoi, con soluzioni per obiettivo.',
+      'Siti web, e-commerce su Shopify, assistenti AI, gestionali, SEO e assistenza per strutture ricettive, ristoranti, cantine e frantoi, divisi per obiettivo.',
   },
-  updated: '2026-12-25',
+  updated: '2026-12-26',
   hero: {
     title: ['Servizi digitali per vendere direttamente', 'e togliere lavoro manuale'],
     sub: 'Ogni servizio risolve un problema preciso e può lavorare insieme agli altri. Potete iniziare da quello che vi serve oggi e aggiungere il resto quando avrà senso.',

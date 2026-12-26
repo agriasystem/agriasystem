@@ -27,7 +27,7 @@ export default function ChapterNav({ items, label }) {
               <a
                 href={`#${id}`}
                 aria-current={on ? 'true' : undefined}
-                className={`v2-focus -ml-px block border-l-2 py-2.5 pl-5 text-lg font-medium transition-colors ${on ? 'border-agria-green-dark text-agria-graphite' : 'border-transparent text-agria-grey/80 hover:text-agria-graphite'}`}
+                className={`v2-focus -ml-px block border-l-2 py-2.5 pl-5 text-lg font-medium transition-colors ${on ? 'border-agria-green-dark text-agria-graphite' : 'border-transparent text-agria-grey hover:text-agria-graphite'}`}
               >
                 {text}
               </a>

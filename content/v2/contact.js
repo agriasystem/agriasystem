@@ -15,7 +15,7 @@ export const meta = {
     'Compilate il modulo o scriveteci su WhatsApp. Vi richiamiamo per capire come lavorate e poi ricevete una proposta scritta con perimetro, tempi e condizioni.',
   path: '/contatti',
 };
-export const updated = '2026-12-25';
+export const updated = '2026-12-26';
 
 export const page = {
   title: ['Raccontateci il progetto', 'e vi richiamiamo noi'],

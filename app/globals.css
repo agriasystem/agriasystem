@@ -24,7 +24,7 @@
   --agria-graphite: 17 17 17;
   --agria-white: 255 255 255;
   --agria-offwhite: 246 247 244;
-  --agria-grey: 107 112 108;
+  --agria-grey: 97 102 98; /* 4,7:1 anche su --agria-border */
   --agria-border: 228 232 227;
 
   /* superfici scure (header, hero, chiusura): green-bright solo su ink */

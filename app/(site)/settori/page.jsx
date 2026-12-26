@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import JsonLd from '@/components/agria/seo/JsonLd';
 import { Arrow, IconBox, Label, Section, Wrap, stagger } from '@/components/v2/ui';
-import { CtaFinal, HeroButtons, PageHero } from '@/components/v2/sections';
+import { CtaFinal, DirectAnswer, HeroButtons, PageHero } from '@/components/v2/sections';
 import { index, sectors, sectorPath } from '@/content/v2/sectors';
 import { labels } from '@/content/v2/site';
 import { pageMetadata } from '@/lib/seo';
-import { breadcrumbNode, graph, webPageNode } from '@/lib/schema';
+import { breadcrumbNode, graph, itemListNode, webPageNode } from '@/lib/schema';
 
 // Indice dei settori (Prompt 38, punto 7.2)
 const PATH = '/settori';
@@ -20,7 +20,7 @@ const crumbs = [
 export default function SectorsIndex() {
   return (
     <>
-      <JsonLd data={graph([webPageNode({ ...META, type: 'CollectionPage', extra: { dateModified: index.updated } }), breadcrumbNode(crumbs)])} />
+      <JsonLd data={graph([webPageNode({ ...META, type: 'CollectionPage', extra: { dateModified: index.updated } }), breadcrumbNode(crumbs), itemListNode(sectors.map((sector) => ({ name: sector.name, path: sectorPath(sector.slug) })), PATH)])} />
       <PageHero crumbs={crumbs} h1={index.hero.title} sub={index.hero.sub}>
         <HeroButtons cta="settori" path={PATH} />
       </PageHero>
@@ -46,6 +46,7 @@ export default function SectorsIndex() {
           </ul>
         </Wrap>
       </Section>
+      <DirectAnswer {...index.answer} split />
       <CtaFinal path={PATH} cta="settori-finale" />
     </>
   );

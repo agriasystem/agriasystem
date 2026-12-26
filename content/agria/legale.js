@@ -270,7 +270,7 @@ export const legalPages = {
   notes: {
     meta: {
       title: 'Note legali | Agria System',
-      description: 'Dati del titolare del sito di Agria System: titolare, partita IVA, sede e contatti.',
+      description: 'I dati di chi gestisce il sito di Agria System: titolare, partita IVA, sede a Perugia e recapiti per comunicazioni e richieste.',
       path: '/note-legali',
     },
     // ultimo cambiamento del testo: 9a3edf2 (numero civico della sede, da content/site.js)

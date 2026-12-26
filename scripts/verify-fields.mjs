@@ -121,8 +121,8 @@ export async function verifyFields() {
       seen[field].set(value, path);
     }
     const bare = (meta?.title || '').replace(/ \| Agria System$/, '');
-    if (bare.length > (path === '/' ? 68 : 56)) warnings.push(`${path}: title di ${bare.length} caratteri prima del marchio (oltre ${path === '/' ? 68 : 56})`);
-    if (meta?.description && (meta.description.length > 165 || meta.description.length < 110)) warnings.push(`${path}: description di ${meta.description.length} caratteri (fuori da 110-165)`);
+    if (bare.length > (path === '/' ? 64 : 48)) warnings.push(`${path}: title di ${bare.length} caratteri prima del marchio (oltre ${path === '/' ? 64 : 48})`);
+    if (meta?.description && (meta.description.length > 160 || meta.description.length < 120)) warnings.push(`${path}: description di ${meta.description.length} caratteri (fuori da 120-160)`);
   }
 
   // risposte dirette: 40-60 parole
