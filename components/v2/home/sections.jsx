@@ -14,7 +14,6 @@ import { allServices, servicePath } from '@/content/v2/services';
 import { menuExtras, subServicePath, subServicesOf } from '@/content/v2/subservices';
 import { getProjectByKey, labels as projectLabels, projectPath } from '@/content/v2/projects';
 import { testimonials, section as quotes } from '@/content/v2/testimonials';
-import { group } from '@/content/v2/about';
 
 // Sezioni della home (Prompt 38, punto 7.1), nell'ordine di app/(site)/page.jsx.
 
@@ -232,8 +231,8 @@ export function HomeMethod() {
   );
 }
 
-// Progetti: schede di solo testo, senza schermate. Il racconto completo, con le
-// immagini e le cifre, sta nella pagina del progetto.
+// Progetti: schede di testo con le cifre vere e la fonte, senza schermate. Il
+// racconto completo, con le immagini, sta nella pagina del progetto.
 export function HomeProjects() {
   const copy = home.projects;
   return (
@@ -252,16 +251,15 @@ export function HomeProjects() {
                   </Link>
                 </h3>
                 <p className="mt-4 text-base leading-relaxed text-agria-grey">{project.card.text}</p>
-                <ul className="mt-8 divide-y divide-agria-border border-y border-agria-border">
-                  {item.facts.map((fact) => (
-                    <li key={fact} className="flex items-center gap-3 py-3 text-[1.0625rem] text-agria-graphite">
-                      <span aria-hidden="true" className="text-agria-green-dark">
-                        <Icon name="check" size={18} />
-                      </span>
-                      {fact}
-                    </li>
+                <dl className="mt-8 grid gap-x-4 gap-y-5 border-t border-agria-border pt-6 sm:grid-cols-3">
+                  {project.facts.map((fact) => (
+                    <div key={fact.label} className="flex flex-col">
+                      <dt className="order-2 mt-2 text-sm leading-snug text-agria-graphite">{fact.label}</dt>
+                      <dd className="order-1 text-[2.25rem] font-medium leading-none tracking-[-0.02em] text-agria-graphite">{fact.value}</dd>
+                      {fact.source && <dd className="order-3 mt-1.5 text-xs leading-snug text-agria-grey">{fact.source}</dd>}
+                    </div>
                   ))}
-                </ul>
+                </dl>
                 <p className="mt-auto inline-flex items-center gap-1.5 pt-8 font-medium text-agria-green-dark">
                   {copy.link} <Arrow />
                 </p>
@@ -304,14 +302,14 @@ export function HomeQuotes() {
   );
 }
 
-// Su di noi: foto di gruppo e testo in un solo pannello, in attesa dei nuovi scatti
+// Su di noi: foto della sede e testo in un solo pannello
 export function HomeTeam() {
   const { team } = home;
   return (
     <Section tone="white" aria-labelledby="home-team">
       <Wrap>
         <div data-reveal className="v2-panel grid gap-7 p-3 sm:p-4 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
-          <Image src={group.src} alt={group.alt} width={group.width} height={group.height} sizes="(min-width: 1024px) 720px, 92vw" loading="lazy" className="v2-bw aspect-[3/2] w-full rounded-v2-card object-cover" />
+          <Image src={team.photo.src} alt={team.photo.alt} width={team.photo.width} height={team.photo.height} sizes="(min-width: 1024px) 720px, 92vw" loading="lazy" className="aspect-[3/2] w-full rounded-v2-card object-cover" />
           <div className="flex flex-col justify-center px-3 pb-5 sm:px-5 lg:py-8 lg:pl-0 lg:pr-8">
             <Label className="mb-3">{team.label}</Label>
             <Title title={team.title} id="home-team" className="text-balance" />

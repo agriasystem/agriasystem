@@ -1,9 +1,9 @@
 // =====================================================================
-//  CONTATTI v2 — pagina /contatti e modulo a due passi (riscrittura del
+//  CONTATTI v2 — pagina /contatti e modulo a domande (riscrittura del
 //  25/12/2026, Lotto 4).
 //  Campi e valori ammessi: lib/contact/fields.js. Il modulo è un solo
 //  componente (components/v2/form/ContactForm.jsx) usato in tre forme:
-//  pagina, pannello laterale, scheda della CTA finale.
+//  pagina, finestra al centro, scheda della CTA finale.
 //  Nessun calendario; l'indirizzo email non compare come contatto.
 // =====================================================================
 
@@ -54,16 +54,18 @@ export const page = {
 };
 
 export const form = {
-  title: 'Richiedete una consulenza',
-  progress: (n) => `Passo ${n} di 2`,
-  step1: {
-    title: 'Di che cosa avete bisogno?',
-    settore: 'In che settore lavorate?',
-    servizio: 'Qual è il vostro obiettivo?',
-    tempistica: 'Quando vorreste partire?',
-    note: 'Potete cambiare tutto anche dopo, al telefono.',
-    next: 'Avanti',
+  title: 'Consulenza gratuita',
+  // sopra la prima domanda
+  intro: 'Poche domande e i vostri recapiti, poi vi telefoniamo per capire che cosa vi serve.',
+  progress: (n, total) => `${n} di ${total}`,
+  // una domanda per schermata: al tocco di una risposta si passa alla successiva
+  questions: {
+    settore: { title: 'In che settore lavorate?', hint: 'Scegliete una risposta' },
+    servizio: { title: 'Di che cosa avete bisogno?', hint: 'Scegliete la risposta più vicina alla vostra' },
+    tempistica: { title: 'Quando vorreste partire?', hint: 'Scegliete una risposta, potete cambiarla al telefono' },
   },
+  answers: 'Le vostre risposte',
+  change: 'Modificate',
   step2: {
     title: 'Come vi ricontattiamo?',
     labels: {
@@ -77,8 +79,8 @@ export const form = {
       messaggio: 'Volete aggiungere qualcosa?',
     },
     optional: 'Facoltativo',
+    addMessage: 'Aggiungete un messaggio',
     placeholders: {
-      azienda: 'Il nome della vostra azienda',
       messaggio: 'Per esempio: abbiamo già un sito, usiamo un gestionale e vorremmo partire dalla prossima stagione',
     },
     privacy: {

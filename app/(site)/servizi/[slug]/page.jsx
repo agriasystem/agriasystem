@@ -1,9 +1,12 @@
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/agria/seo/JsonLd';
+import Icon from '@/components/v2/Icon';
 import { IconBox, Label, Section, Tags, TextLink, Wrap, ready, stagger } from '@/components/v2/ui';
-import { BenefitsPanel, CheckList, CtaFinal, DirectAnswer, Faq, FormDefaults, HeroButtons, PageHero, ProjectCard, SectionHead, StepsRow } from '@/components/v2/sections';
+import { BenefitsPanel, CheckList, CtaFinal, DirectAnswer, Faq, FormDefaults, ProjectCard, SectionHead, StepsRow } from '@/components/v2/sections';
 import { allServices, care, common, getService, index, servicePath } from '@/content/v2/services';
 import { getProjectByKey, labels as projectLabels } from '@/content/v2/projects';
+import { Feature, Problem, SplitHero } from '@/components/v2/Illustrated';
+import { illustrations } from '@/content/v2/illustrations';
 import LinkGrid from '@/components/v2/SubServices';
 import { menuExtras, subServicePath, subServicesOf } from '@/content/v2/subservices';
 import { labels } from '@/content/v2/site';
@@ -43,17 +46,12 @@ function Facts({ project }) {
 
 function CarePage({ service, path, crumbs }) {
   const faq = service.faq.filter(ready);
+  const scenes = illustrations[service.slug];
   return (
     <>
-      <PageHero crumbs={crumbs} label={service.label} h1={service.hero.h1} wide h1Width="max-w-[17em]" sub={service.hero.sub}>
-        <HeroButtons cta="care" path={path} goal={service.goal} />
-      </PageHero>
+      <SplitHero crumbs={crumbs} label={service.label} h1={service.hero.h1} sub={service.hero.sub} scene={scenes.hero} cta="care" path={path} goal={service.goal} />
       <DirectAnswer {...service.answer} split />
-      <Section aria-labelledby="problema">
-        <Wrap>
-          <SectionHead title={service.economics.title} text={service.economics.text} id="problema" className="!mb-0" />
-        </Wrap>
-      </Section>
+      <Problem title={service.economics.title} text={service.economics.text} scene={scenes.problem} />
       <Section aria-labelledby="care-piani">
         <Wrap>
           <SectionHead title={service.plans.title} id="care-piani" />
@@ -96,6 +94,7 @@ function CarePage({ service, path, crumbs }) {
           </div>
         </Wrap>
       </Section>
+      <Feature {...scenes.feature} />
       <Faq title={common.faqTitle} items={faq} />
     </>
   );
@@ -117,6 +116,7 @@ export default function ServicePage({ params }) {
     ...subServicesOf(service.slug).map((item) => ({ href: subServicePath(item), title: item.title, line: item.line, icon: item.icon })),
     ...(menuExtras[service.slug] || []),
   ];
+  const scenes = illustrations[service.slug];
   const levels = service.levels ? service.levels.items.filter(ready) : [];
 
   return (
@@ -134,10 +134,36 @@ export default function ServicePage({ params }) {
         <CarePage service={service} path={path} crumbs={crumbs} />
       ) : (
         <>
-          <PageHero crumbs={crumbs} label={service.label} h1={service.hero.h1} wide h1Width="max-w-[17em]" sub={service.hero.sub}>
-            <HeroButtons cta={service.key} path={path} goal={service.goal} link={service.heroLink} />
-          </PageHero>
+          <SplitHero crumbs={crumbs} label={service.label} h1={service.hero.h1} sub={service.hero.sub} scene={scenes.hero} cta={service.key} path={path} goal={service.goal} link={service.heroLink} />
           <DirectAnswer {...service.answer} split />
+
+          {service.glossary && (
+            <Section aria-labelledby="in-parole-semplici">
+              <Wrap>
+                <SectionHead title={service.glossary.title} text={service.glossary.text} id="in-parole-semplici" />
+                <ul className="grid gap-3 lg:grid-cols-3">
+                  {service.glossary.items.map((item, i) => (
+                    <li key={item.term} data-reveal style={stagger(i)} className="v2-panel flex flex-col p-6 sm:p-8">
+                      <h3 className="text-[2.25rem] font-medium leading-none tracking-[-0.02em] text-agria-graphite">{item.term}</h3>
+                      <p className="mt-2 text-sm text-agria-grey" lang="en">
+                        {item.full}
+                      </p>
+                      <p className="mt-5 text-lg font-medium leading-snug text-agria-graphite">{item.plain}</p>
+                      <p className="mt-2 text-base leading-relaxed text-agria-grey">{item.text}</p>
+                      <p className="mt-auto pt-6">
+                        <span className="flex items-start gap-2.5 rounded-v2-tile bg-agria-white p-3.5 text-[0.9375rem] leading-snug text-agria-graphite">
+                          <span aria-hidden="true" className="mt-0.5 text-agria-green-dark">
+                            <Icon name={item.icon} size={18} />
+                          </span>
+                          {item.example}
+                        </span>
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </Wrap>
+            </Section>
+          )}
 
           {subs.length > 0 && (
             <Section aria-labelledby="che-cosa-vi-serve">
@@ -148,9 +174,7 @@ export default function ServicePage({ params }) {
             </Section>
           )}
 
-          <Section aria-labelledby="problema">
-            <Wrap>
-              <SectionHead title={service.economics.title} text={service.economics.text} id="problema" />
+          <Problem title={service.economics.title} text={service.economics.text} scene={scenes.problem}>
               <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {service.audience.map((item, i) => (
                   <li key={item.sector} data-reveal style={stagger(i)} className="v2-tile !p-5">
@@ -161,8 +185,7 @@ export default function ServicePage({ params }) {
                   </li>
                 ))}
               </ul>
-            </Wrap>
-          </Section>
+          </Problem>
 
           <Section aria-labelledby="come-funziona">
             <Wrap>
@@ -171,6 +194,8 @@ export default function ServicePage({ params }) {
               <BenefitsPanel {...service.benefits} />
             </Wrap>
           </Section>
+
+          <Feature {...scenes.feature} />
 
           {levels.length > 0 && (
             <Section aria-labelledby="livelli">

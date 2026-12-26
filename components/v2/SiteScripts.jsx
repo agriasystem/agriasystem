@@ -5,12 +5,12 @@ import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
 
-const FormDrawer = dynamic(() => import('./form/FormDrawer'), { ssr: false });
+const FormDialog = dynamic(() => import('./form/FormDialog'), { ssr: false });
 
 // Un solo componente client per tutto il sito (Prompt 38):
 // - comparsa mentre si scorre: gli elementi [data-reveal] ricevono data-in una
 //   volta sola (IntersectionObserver); anche [data-view] (demo, schemi, tessere);
-// - i collegamenti [data-form] aprono il pannello con il modulo; il codice del
+// - i collegamenti [data-form] aprono la finestra con il modulo; il codice del
 //   modulo si scarica al primo clic. Senza JavaScript portano a /contatti;
 // - eventi di Vercel Web Analytics, senza dati personali e con al massimo le
 //   proprietà cta e pagina: cta_click, whatsapp_click, telefono_click
@@ -91,5 +91,5 @@ export default function SiteScripts() {
     setOpen(false);
   }, [pathname]);
 
-  return request ? <FormDrawer open={open} request={request} onClose={close} /> : null;
+  return request ? <FormDialog open={open} request={request} onClose={close} /> : null;
 }

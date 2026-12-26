@@ -27,8 +27,8 @@ const REQUIRED = {
 export async function verifyFields() {
   const errors = [];
   const warnings = [];
-  const [services, sectors, solutions, projects, home, about, contact, site, subs] = await Promise.all(
-    ['services', 'sectors', 'solutions', 'projects', 'home', 'about', 'contact', 'site', 'subservices'].map(load)
+  const [services, sectors, solutions, projects, home, about, contact, site, subs, art] = await Promise.all(
+    ['services', 'sectors', 'solutions', 'projects', 'home', 'about', 'contact', 'site', 'subservices', 'illustrations'].map(load)
   );
   const { SECTORS, SERVICES } = await import(pathToFileURL(join(ROOT, 'lib', 'contact', 'fields.js')).href);
 
@@ -74,6 +74,13 @@ export async function verifyFields() {
     if (s.form?.goal && !goalValues.has(s.form.goal)) errors.push(`solution "${s.slug}": form.goal non è un valore del modulo`);
   }
   for (const p of projects.projects) if (!sectorSlugs.has(p.sector)) errors.push(`project "${p.slug}": settore "${p.sector}" inesistente`);
+
+  // ogni pagina servizio ha i suoi esempi illustrati
+  for (const s of [...services.allServices, ...subs.subServices]) {
+    const scenes = art.illustrations[s.slug];
+    const wanted = [scenes?.problem, scenes?.feature?.scene, s.parent ? s.scene : scenes?.hero];
+    if (wanted.some((scene) => !scene?.type || !scene?.tone) || !scenes.feature.title || !scenes.feature.text) errors.push(`illustrations.js: esempi incompleti per "${s.slug}"`);
+  }
 
   // ogni pagina ha il suo messaggio WhatsApp
   const paths = [

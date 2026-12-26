@@ -116,7 +116,7 @@ export const subServices = [
     advice: {
       title: 'Quando basta un intervento più piccolo',
       text: 'Se il sito si legge bene dal telefono e la piattaforma permette di modificarlo, spesso conviene migliorare testi, velocità e struttura invece di rifare tutto. Ve lo diciamo dopo averlo esaminato.',
-      link: { label: 'SEO, GEO e AEO', href: '/servizi/seo-geo-aeo' },
+      link: { label: 'Posizionamento su Google e AI', href: '/servizi/seo-geo-aeo' },
     },
     proof: {
       text: 'Per un agriturismo di Assisi abbiamo realizzato il nuovo sito e reindirizzato il vecchio dominio, così chi usa ancora l\'indirizzo di prima arriva a quello nuovo.',
@@ -289,7 +289,7 @@ export const subServices = [
     advice: {
       title: 'Quando non serve cambiare piattaforma',
       text: 'Se il negozio attuale funziona e il problema sono poche schede o la visibilità su Google, rifarlo da zero non vi conviene. Lo guardiamo prima, e vi diciamo quale dei due casi è il vostro.',
-      link: { label: 'SEO, GEO e AEO', href: '/servizi/seo-geo-aeo' },
+      link: { label: 'Posizionamento su Google e AI', href: '/servizi/seo-geo-aeo' },
     },
     faq: [
       {
@@ -1173,8 +1173,12 @@ export const subServices = [
     },
     faq: [
       {
+        q: 'La consulenza AI è gratuita?',
+        a: 'La prima telefonata è gratuita e serve a capire se l\'analisi vi è utile. L\'analisi scritta è un lavoro a pagamento, con il prezzo indicato prima di iniziare. Se poi proseguite con un progetto, il suo costo si scala.',
+      },
+      {
         q: 'La consulenza ci obbliga a fare il progetto con voi?',
-        a: 'No. Il documento è vostro e potete usarlo con chi preferite. Se proseguite con noi, il costo della verifica si scala dal progetto.',
+        a: 'No. Il documento è vostro e potete usarlo con chi preferite, anche con un altro fornitore.',
       },
       {
         q: 'Dobbiamo conoscere l\'intelligenza artificiale?',

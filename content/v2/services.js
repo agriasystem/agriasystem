@@ -31,6 +31,7 @@
 //  @property {{text:string, link?:{label:string, href:string}}} [projectNote]
 //  @property {{q:string, a:string}[]} faq
 //  @property {string} [training]  formazione, dove è prevista (terms.js, FORMAZIONE)
+//  @property {{title:string[], text:string, items:Object[]}} [glossary]  sigle spiegate in parole semplici
 //  @property {{title:string, text:string}} [measure]  sezione «Come misuriamo»
 // =====================================================================
 
@@ -524,23 +525,55 @@ export const services = [
     slug: 'seo-geo-aeo',
     key: 'seo',
     label: 'SERVIZIO',
-    title: 'SEO, GEO e AEO',
+    title: 'Posizionamento su Google e AI',
+    menuTitle: 'Indicizzazione, SEO, GEO e AEO',
     icon: 'search',
-    result: 'Il lavoro che serve per farsi trovare su Google e nelle risposte delle IA.',
+    result: 'Indicizzazione, SEO, GEO e AEO: il lavoro per farsi trovare da chi cerca quello che offrite.',
     goal: 'SEO, GEO e AEO',
     updated: '2026-12-25',
     meta: {
-      title: 'SEO, GEO e AEO: farsi trovare su Google e ChatGPT | Agria System',
+      title: 'Posizionamento su Google e AI: SEO, GEO e AEO | Agria System',
       description:
-        'SEO tecnica, contenuti che rispondono alle domande dei clienti e schede online allineate, per farsi trovare su Google e nelle risposte degli assistenti AI.',
+        'Indicizzazione e posizionamento del sito, contenuti che rispondono ai clienti e schede online allineate, per farsi trovare su Google e dagli assistenti AI.',
     },
     hero: {
-      h1: 'SEO, GEO e AEO per farsi trovare su Google e nelle risposte di ChatGPT',
-      sub: 'Sistemiamo il sito, i contenuti e le schede online della vostra azienda, così chi cerca dove dormire, mangiare o comprare vino e olio ha più modi di incontrarvi.',
+      h1: 'Posizionamento e indicizzazione su Google e negli assistenti AI',
+      sub: 'Si chiamano SEO, GEO e AEO. In pratica sistemiamo sito, contenuti e schede online, così chi cerca dove dormire, mangiare o comprare vino e olio ha più modi di trovarvi.',
     },
     answer: {
-      q: 'Che cosa sono SEO, GEO e AEO?',
-      a: 'La SEO aiuta il vostro sito a comparire nei risultati di Google. La GEO e la AEO rendono le informazioni chiare per gli assistenti AI, come ChatGPT, Gemini e Perplexity, che possono così capirle e citarle. Agria System interviene su sito, contenuti e schede online, poi misura se e dove compare la vostra azienda.',
+      q: 'Come ci si fa trovare su Google e dagli assistenti AI?',
+      a: 'Serve un sito che Google riesce a leggere e indicizzare, con pagine che rispondono alle domande dei clienti e informazioni uguali ovunque. Agria System interviene su questi tre punti con il lavoro chiamato SEO, GEO e AEO, poi misura se e dove la vostra azienda compare su Google, ChatGPT, Gemini e Perplexity.',
+    },
+    // spiegazione per chi non conosce le sigle
+    glossary: {
+      title: ['Tre sigle che vogliono dire', 'farsi trovare da chi vi sta cercando'],
+      text: 'Le usano gli addetti ai lavori, ma il risultato riguarda voi: comparire quando un cliente cerca qualcosa che offrite.',
+      items: [
+        {
+          term: 'SEO',
+          full: 'Search Engine Optimization',
+          plain: 'Comparire nei risultati di Google',
+          text: 'Google legge il sito, lo inserisce nel suo elenco e decide in quale posizione mostrarlo. Il primo passaggio è l\'indicizzazione, il secondo è il posizionamento.',
+          icon: 'search',
+          example: '«agriturismo con piscina vicino ad Assisi»',
+        },
+        {
+          term: 'GEO',
+          full: 'Generative Engine Optimization',
+          plain: 'Essere nominati da ChatGPT e dagli altri assistenti',
+          text: 'Chi chiede un consiglio a un assistente AI riceve pochi nomi. Lavoriamo perché le informazioni sulla vostra azienda siano chiare, coerenti e facili da citare.',
+          icon: 'sparkle',
+          example: '«Mi consigli una cantina da visitare in Umbria?»',
+        },
+        {
+          term: 'AEO',
+          full: 'Answer Engine Optimization',
+          plain: 'Diventare la risposta a una domanda precisa',
+          text: 'Alcune domande ricevono una sola risposta, letta o mostrata in cima. Scriviamo pagine che rispondono subito, con le parole che usano i clienti.',
+          icon: 'chat',
+          example: '«Quando inizia la raccolta delle olive?»',
+        },
+      ],
     },
     economics: {
       title: ['Chi non compare nella risposta', 'rischia di restare fuori dalla scelta'],

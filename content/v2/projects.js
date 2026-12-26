@@ -4,8 +4,8 @@
 //  scritti qui. La Mora apre il calendario del booking engine con un widget: nel
 //  suo codice non c'è alcuna chiamata API a un gestionale, quindi non si parla di
 //  sincronizzazione. Le recensioni mostrate sono di Google; TripAdvisor è un link. Le cifre della
-//  striscia "In breve" (facts) compaiono solo nella pagina progetto e nel
-//  servizio SEO, mai nelle schede della home, sempre con fonte e data.
+//  striscia "In breve" (facts) compaiono solo nella pagina progetto, nel
+//  servizio SEO e nelle schede di testo della home, sempre con fonte e data.
 //  Voto e numero di recensioni dei clienti non si citano.
 //
 //  Schermate: catturate dai siti pubblicati il 1° dicembre 2026, in

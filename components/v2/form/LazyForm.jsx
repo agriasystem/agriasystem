@@ -29,7 +29,7 @@ export default function LazyForm({ cta, sector, goal, children }) {
   }, []);
   const defaults = typeof document !== 'undefined' ? document.querySelector('[data-form-defaults]')?.dataset : null;
   return (
-    <div ref={ref} className="min-h-[640px] sm:min-h-[560px]">
+    <div ref={ref} className="flex h-full min-h-[600px] flex-col sm:min-h-[520px] [&>*]:flex-1">
       {show ? <ContactForm variant="card" cta={cta} sector={sector || defaults?.sector} goal={goal || defaults?.goal} /> : children}
     </div>
   );

@@ -115,7 +115,7 @@ if (-not $SoloVerifica) {
   git add -A -- $Percorsi
   git diff --cached --quiet
   if ($LASTEXITCODE -ne 0) {
-    git commit -m 'feat(agria): nuova home, megamenu con sotto-voci e tredici pagine di servizio'
+    git commit -m 'feat(agria): nuova home, megamenu, pagine di servizio illustrate, Su di noi e modulo'
     if ($LASTEXITCODE -ne 0) { Fermati 6 'il commit non è riuscito.' }
   }
   git push -u origin $Ramo

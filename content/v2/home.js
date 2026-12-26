@@ -37,8 +37,6 @@ export const hero = {
     confirm: { title: 'Confermate voi', text: 'Con un clic, quando volete' },
     payment: { title: 'Caparra ricevuta', text: 'La conferma è partita' },
     caption: 'Esempio illustrativo',
-    pause: 'Metti in pausa l\'animazione',
-    play: 'Riprendi l\'animazione',
   },
 };
 
@@ -46,7 +44,7 @@ export const hero = {
 // distinzione da Agrisystem sta solo nei dati strutturati (lib/schema.js) e in
 // /llms.txt (content/v2/llms.js), non nella pagina.
 export const definition = {
-  q: 'Che cos\'è Agria System',
+  q: 'Di che cosa si occupa Agria System',
   a: 'Agria System sviluppa siti web, e-commerce, gestionali e assistenti AI per strutture ricettive, ristoranti, cantine e frantoi. Ha sede a Perugia, lavora con aziende di tutta Italia e si occupa esclusivamente di soluzioni tecnologiche per il settore ricettivo ed enogastronomico. Sviluppiamo internamente ogni progetto, garantendo alla vostra azienda la piena proprietà dei dati e del codice sorgente.',
 };
 
@@ -117,15 +115,15 @@ export const worlds = {
   ],
 };
 
-// Progetti: schede di solo testo. Le schermate stanno nelle pagine progetto;
-// le cifre di traffico anche (content/v2/projects.js, facts).
+// Progetti: schede di testo con le cifre vere del progetto e la loro fonte
+// (content/v2/projects.js, facts). Le schermate stanno nelle pagine progetto.
 export const projects = {
   label: 'PROGETTI',
   title: ['Il lavoro si giudica', 'da quello che è online'],
   text: 'Vi raccontiamo il problema di partenza, che cosa abbiamo costruito e che cosa cambia ogni giorno per chi lo usa.',
   items: [
-    { key: 'la-mora', facts: ['Quattro lingue', 'Calendario di prenotazione nella pagina', 'Assistente AI attivo a ogni ora'] },
-    { key: 'ristorantino', facts: ['Menù in cinque lingue', 'Allergeni aggiornati dal telefono', 'Un pannello per sito e tavoli'] },
+    { key: 'la-mora' },
+    { key: 'ristorantino' },
   ],
   link: 'Leggete il caso',
 };
@@ -368,7 +366,8 @@ export const method = {
 
 export const team = {
   label: 'SU DI NOI',
-  title: ['Le persone di Agria System', 'seguono il progetto dall\'inizio alla consegna'],
+  title: ['Il team di Agria System', 'segue il progetto dall\'inizio alla consegna'],
+  photo: { src: '/images/team/agria-system-sede.webp', width: 1536, height: 1024, alt: 'Due persone del team di Agria System attraversano la sala riunioni con il computer in mano' },
   tile: 'Chi sviluppa il vostro progetto resta il vostro referente tecnico, anche dopo la pubblicazione.',
   cta: { label: 'Conoscete Agria System', href: '/su-di-noi' },
 };

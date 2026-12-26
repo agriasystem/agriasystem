@@ -46,6 +46,12 @@ export function Tags({ items, className = '' }) {
   );
 }
 
+// «e-commerce» non va a capo sul trattino
+const whole = (text) =>
+  typeof text === 'string' && /e-commerce/i.test(text)
+    ? text.split(/(e-commerce)/i).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part))
+    : text;
+
 // Titolo in due toni: la seconda frase in grigio. title: stringa oppure
 // [prima, seconda].
 export function Title({ as: Tag = 'h2', title, size = 'h2', className = '', dark = false, ...rest }) {
@@ -53,11 +59,11 @@ export function Title({ as: Tag = 'h2', title, size = 'h2', className = '', dark
   const scale = { h1: 'text-v2-h1', page: 'text-v2-page', h2: 'text-v2-h2', h3: 'text-v2-h3' }[size];
   return (
     <Tag className={cx(scale, dark ? 'text-agria-white' : 'text-agria-graphite', className)} {...rest}>
-      {main}
+      {whole(main)}
       {muted && (
         <>
           {' '}
-          <span className={dark ? 'text-agria-white/60' : 'text-agria-grey'}>{muted}</span>
+          <span className={dark ? 'text-agria-white/60' : 'text-agria-grey'}>{whole(muted)}</span>
         </>
       )}
     </Tag>
@@ -90,7 +96,7 @@ export function ButtonLink({ href, variant = 'primary', size, arrow = true, clas
   );
 }
 
-// "Richiedete una consulenza" (labels.form): apre il pannello con il modulo. Senza
+// "Consulenza gratuita" (labels.form): apre la finestra con il modulo. Senza
 // JavaScript è un collegamento a /contatti. cta: identificatore stabile.
 export function FormButton({ cta, children = labels.form, variant = 'primary', size, className = '', sector, goal }) {
   return (

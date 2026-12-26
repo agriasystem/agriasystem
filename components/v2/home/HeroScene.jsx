@@ -1,10 +1,10 @@
 import Icon from '../Icon';
 import { Bubble, Window } from '../Scene';
-import PauseButton from './PauseButton';
 
 // Scena dell'apertura: conversazione → richiesta nel gestionale → conferma di
 // una persona → pagamento. Solo HTML e CSS, nessun video: i passi compaiono con
-// un ciclo di 14 secondi (globals.css, v2-loop). Dati di esempio: content/v2/home.js.
+// un ciclo di 14 secondi che si ripete tre volte e resta completo (globals.css,
+// v2-loop). Dati di esempio: content/v2/home.js.
 export default function HeroScene({ scene }) {
   const { chat, question, reply, record, confirm, payment } = scene;
   return (
@@ -55,10 +55,7 @@ export default function HeroScene({ scene }) {
           </div>
         </div>
       </div>
-      <figcaption className="mt-5 flex items-center justify-between font-agria-mono text-[11px] uppercase tracking-[0.06em] text-agria-white/80">
-        {scene.caption}
-        <PauseButton pause={scene.pause} play={scene.play} />
-      </figcaption>
+      <figcaption className="mt-5 font-agria-mono text-[11px] uppercase tracking-[0.06em] text-agria-white/80">{scene.caption}</figcaption>
     </figure>
   );
 }

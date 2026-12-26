@@ -170,7 +170,7 @@ for (const [path, title, h1, types] of PAGES) {
   if (/€|\beuro\b|\bEUR\b/i.test(text(main(html)))) prices.push(path);
   if (TRACES.some((re) => re.test(html))) traces.push(`${path}: ${TRACES.filter((re) => re.test(html)).join(' ')}`);
 }
-check(`Bottone "Richiedete una consulenza" (apre il modulo) su tutte le ${PAGES.length} pagine`, noForm.length === 0, noForm.join(' '));
+check(`Bottone "Consulenza gratuita" (apre il modulo) su tutte le ${PAGES.length} pagine`, noForm.length === 0, noForm.join(' '));
 check('WhatsApp con il messaggio della pagina su tutte le pagine', noWhatsapp.length === 0, noWhatsapp.join(' '));
 check('Spazio riservato alla barra in basso sul body, su tutte le pagine', noBar.length === 0, noBar.join(' '));
 check('Nessun prezzo nel contenuto delle pagine', prices.length === 0, prices.join(' '));
@@ -224,7 +224,7 @@ check('Nessuna traccia di Google Analytics, avviso sui cookie o HubSpot nelle pa
   const aboutText = text(pages.get('/su-di-noi'));
   check('/su-di-noi: i fondatori con il ruolo', about.founders.people.every((person) => aboutText.includes(person.name) && aboutText.includes(person.role)));
   const contactHtml = pages.get('/contatti');
-  check('/contatti: modulo in due passi nella pagina, senza calendario e senza indirizzo email', contactHtml.includes('id="modulo"') && text(contactHtml).includes(contact.form.step1.settore) && !/meetings\.|calendario/i.test(text(main(contactHtml))) && !/mailto:/.test(main(contactHtml)));
+  check('/contatti: modulo a domande nella pagina, senza calendario e senza indirizzo email', contactHtml.includes('id="modulo"') && text(contactHtml).includes(contact.form.questions.settore.title) && !/meetings\.|calendario/i.test(text(main(contactHtml))) && !/mailto:/.test(main(contactHtml)));
 }
 
 // Statistiche: Vercel Web Analytics sul sito. Il componente inserisce lo script

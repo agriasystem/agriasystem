@@ -43,7 +43,7 @@ export const contact = {
     '/servizi/gestionali-e-software/sviluppo-crm': 'sviluppo CRM',
     '/servizi/gestionali-e-software/portale-clienti': 'portali e aree riservate',
     '/servizi/gestionali-e-software/web-app': 'sviluppo web app',
-    '/servizi/seo-geo-aeo': 'SEO, GEO e AEO',
+    '/servizi/seo-geo-aeo': 'posizionamento su Google e AI',
     '/servizi/agria-care': 'Agria Care',
     '/soluzioni/prenotazioni-dirette': 'prenotazioni dirette',
     '/soluzioni/vendita-online-e-horeca': 'vendere vino e olio online',
@@ -70,8 +70,10 @@ export const whatsappHref = (path) => `https://wa.me/${contact.whatsappNumber}?t
 
 // Etichette comuni dei bottoni
 export const labels = {
-  form: 'Richiedete una consulenza',
-  formShort: 'Richiedete una consulenza',
+  // gratuita è la prima telefonata: le analisi scritte a pagamento lo dicono nella
+  // loro pagina (consulenza AI, analisi dei processi, analisi di visibilità)
+  form: 'Consulenza gratuita',
+  formShort: 'Consulenza gratuita',
   whatsapp: 'Scriveteci su WhatsApp',
   whatsappShort: 'WhatsApp',
   newTab: '(si apre in una nuova scheda)',

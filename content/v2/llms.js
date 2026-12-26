@@ -50,7 +50,7 @@ ${subs('sviluppo-ecommerce')}
 ${subs('chatbot-e-integrazioni-ai')}
 - [Gestionali e software](${SITE}/servizi/gestionali-e-software): strumenti per conferimenti, degustazioni e listini riservati, mentre il gestionale fiscale resta quello dell'azienda
 ${subs('gestionali-e-software')}
-- [SEO, GEO e AEO](${SITE}/servizi/seo-geo-aeo): il lavoro per farsi trovare su Google e nelle risposte degli assistenti AI
+- [Posizionamento su Google e AI (SEO, GEO e AEO)](${SITE}/servizi/seo-geo-aeo): indicizzazione, posizionamento e contenuti per farsi trovare su Google e nelle risposte degli assistenti AI
 - [Agria Care](${SITE}/servizi/agria-care): assistenza e manutenzione
 
 ## Piattaforme con cui lavoriamo
@@ -77,7 +77,7 @@ ${LLMS.proprieta} ${LLMS.dominio}
 ${faq.items.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
 
 ## Contatti
-- [Contatti](${SITE}/contatti): modulo in due passi, poi una telefonata e una proposta scritta
+- [Contatti](${SITE}/contatti): poche domande e i vostri recapiti, poi una telefonata gratuita e una proposta scritta
 - WhatsApp e telefono: ${contact.phone}
 
 ## Altre pagine

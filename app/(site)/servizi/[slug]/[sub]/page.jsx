@@ -1,17 +1,19 @@
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/agria/seo/JsonLd';
-import Scene from '@/components/v2/Scene';
+import { Feature, Problem, SplitHero } from '@/components/v2/Illustrated';
 import LinkGrid from '@/components/v2/SubServices';
-import { Breadcrumbs, Label, Section, TextLink, Title, Wrap, stagger } from '@/components/v2/ui';
-import { BenefitsPanel, CheckList, CtaFinal, DirectAnswer, Faq, FormDefaults, HeroButtons, SectionHead, StepsRow } from '@/components/v2/sections';
+import { Label, Section, TextLink, Wrap, stagger } from '@/components/v2/ui';
+import { BenefitsPanel, CheckList, CtaFinal, DirectAnswer, Faq, FormDefaults, SectionHead, StepsRow } from '@/components/v2/sections';
 import { common, getSubService, menuExtras, subServicePath, subServices, subServicesOf } from '@/content/v2/subservices';
 import { common as serviceCommon, getService, servicePath } from '@/content/v2/services';
+import { illustrations } from '@/content/v2/illustrations';
 import { labels } from '@/content/v2/site';
 import { pageMetadata } from '@/lib/seo';
 import { breadcrumbNode, faqNode, graph, serviceNode, webPageNode } from '@/lib/schema';
 
 // Pagina di un sotto-servizio: /servizi/<servizio>/<slug>. Un solo modello,
-// testi in content/v2/subservices.js. Apertura a due colonne: testo e scena.
+// testi in content/v2/subservices.js, esempi illustrati in
+// content/v2/illustrations.js (accanto al problema e a metà pagina).
 export const dynamicParams = false;
 export const generateStaticParams = () => subServices.map((item) => ({ slug: item.parent, sub: item.slug }));
 
@@ -28,6 +30,7 @@ export default function SubServicePage({ params }) {
   if (!item) notFound();
   const parent = getService(item.parent);
   const path = subServicePath(item);
+  const scenes = illustrations[item.slug];
   const crumbs = [
     { name: labels.home, path: '/' },
     { name: 'Servizi', path: '/servizi' },
@@ -54,31 +57,13 @@ export default function SubServicePage({ params }) {
       />
       <FormDefaults goal={item.goal} />
 
-      <section className="bg-agria-white pb-v2-sec pt-[6.75rem] md:pt-[8.5rem]">
-        <Wrap>
-          <Breadcrumbs items={crumbs} className="mb-8 lg:mb-10" align="start" />
-          <div className="grid items-center gap-10 lg:grid-cols-[1.08fr_1fr] lg:gap-14">
-            <div>
-              <Label className="mb-4">{common.eyebrow}</Label>
-              <Title as="h1" size="page" title={item.hero.h1} className="text-balance" />
-              <p className="mt-6 max-w-[36rem] text-pretty text-[1.125rem] leading-relaxed text-agria-grey sm:text-[1.25rem]">{item.hero.sub}</p>
-              <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                <HeroButtons cta={item.key} path={path} goal={item.goal} />
-              </div>
-            </div>
-            <Scene scene={item.scene} className="min-h-[380px] lg:min-h-[520px]" />
-          </div>
-        </Wrap>
-      </section>
+      <SplitHero crumbs={crumbs} label={common.eyebrow} h1={item.hero.h1} sub={item.hero.sub} scene={item.scene} cta={item.key} path={path} goal={item.goal} />
 
       <DirectAnswer {...item.answer} split />
 
-      <Section aria-labelledby="problema">
-        <Wrap>
-          <SectionHead title={item.economics.title} text={item.economics.text} id="problema" />
-          <BenefitsPanel {...item.includes} className="" />
-        </Wrap>
-      </Section>
+      <Problem title={item.economics.title} text={item.economics.text} scene={scenes.problem}>
+        <BenefitsPanel {...item.includes} className="" />
+      </Problem>
 
       <Section aria-labelledby="nel-vostro-settore">
         <Wrap>
@@ -95,6 +80,8 @@ export default function SubServicePage({ params }) {
           </ul>
         </Wrap>
       </Section>
+
+      <Feature {...scenes.feature} />
 
       <Section aria-labelledby="come-lavoriamo">
         <Wrap>

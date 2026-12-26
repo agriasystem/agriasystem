@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/seo';
 import { breadcrumbNode, faqNode, graph, webPageNode } from '@/lib/schema';
 
 // Contatti (Prompt 38, punti 4.2.14 e 7.7): a sinistra titolo, passi e
-// recapiti; a destra il modulo in due passi. Da telefono: titolo, modulo, poi
+// recapiti; a destra il modulo a domande. Da telefono: titolo, modulo, poi
 // passi e recapiti (Prompt 39, 3.3). Nessun calendario; l'indirizzo email non
 // compare come contatto.
 export const metadata = pageMetadata(meta);

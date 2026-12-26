@@ -18,16 +18,18 @@ import {
   STEPS,
   TIMINGS,
   validateAll,
-  validateStep,
 } from '@/lib/contact/fields';
 
-// Modulo contatti in due passi (Prompt 38, punto 9). Un solo componente in tre
-// forme: pagina /contatti, pannello laterale, scheda della CTA finale.
-// - Passo 1 a tessere: settore, obiettivo, tempistica (precompilati dalla pagina).
-// - Passo 2: recapiti, messaggio, privacy. Invio a /api/contact con reCAPTCHA v3.
+// Modulo contatti a domande. Un solo componente in tre forme: pagina /contatti,
+// finestra al centro dello schermo, scheda della CTA finale.
+// - Tre domande, una per schermata: settore, obiettivo, tempistica. Quelle a cui
+//   ha già risposto la pagina (settore o servizio) si saltano e restano
+//   modificabili prima dell'invio.
+// - Recapiti, messaggio, privacy. Invio a /api/contact con reCAPTCHA v3.
 // - cta: identificatore della CTA, in un campo nascosto del corpo, mai nell'URL.
 // - Niente si salva finché il modulo non è inviato.
-// - Eventi senza dati personali: modulo_passo1, modulo_inviato (solo con 200).
+// - Eventi senza dati personali: modulo_passo1 (finite le domande), modulo_inviato
+//   (solo con 200).
 
 const ENDPOINT = '/api/contact';
 const RECAPTCHA_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
@@ -72,55 +74,92 @@ const FIELD =
 const LABEL = 'mb-1.5 block text-sm font-medium text-agria-graphite';
 const ERROR = 'mt-1.5 text-sm text-[#b42318]';
 
-// Scelte esclusive con radio nativi: frecce per cambiare, Tab per uscire.
-function Choices({ id, name, legend, options, value, onChange, error, pills = false }) {
+// Scelta tra due opzioni nei recapiti: radio nativi con l'aspetto di pulsanti.
+function Preference({ id, name, legend, options, value, onChange }) {
   return (
-    <fieldset id={id} aria-describedby={error ? `${id}-error` : undefined} className="min-w-0">
-      <legend className="mb-2.5 text-base font-medium text-agria-graphite">{legend}</legend>
-      <div className={pills ? 'flex flex-wrap gap-2' : 'grid grid-cols-2 gap-2 sm:grid-cols-3'}>
-        {options.map((option) => {
-          const item = typeof option === 'string' ? { value: option } : option;
+    <fieldset id={id} className="min-w-0">
+      <legend className={LABEL}>{legend}</legend>
+      <div className="grid gap-2 sm:grid-cols-2">
+        {options.map((item) => {
           const checked = value === item.value;
           return (
             <label
               key={item.value}
-              className={`relative flex cursor-pointer items-center gap-2.5 rounded-v2-tile border text-sm leading-snug transition-colors focus-within:ring-2 focus-within:ring-agria-green-dark focus-within:ring-offset-1 ${
-                pills ? 'min-h-[44px] px-3.5 py-2' : 'min-h-[56px] px-3 py-2.5'
-              } ${
-                checked
-                  ? 'border-agria-green-dark bg-agria-green-bright/25 text-agria-ink'
-                  : 'border-agria-border bg-agria-white text-agria-graphite hover:border-agria-grey/60'
+              className={`relative flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-v2-tile border px-3.5 py-2 text-[0.9375rem] font-medium leading-snug transition-colors focus-within:ring-2 focus-within:ring-agria-green-dark focus-within:ring-offset-1 ${
+                checked ? 'border-agria-green-dark bg-agria-green-bright/15' : 'border-agria-border bg-agria-white hover:border-agria-green-dark'
               }`}
             >
-              <input
-                type="radio"
-                name={name}
-                value={item.value}
-                checked={checked}
-                onChange={() => onChange(item.value)}
-                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-              />
-              {item.icon && !pills && (
-                <span aria-hidden="true" className="shrink-0 text-agria-green-dark">
-                  <Icon name={item.icon} size={20} />
-                </span>
-              )}
-              <span className="min-w-0">
-                <span className="block font-medium">{item.label || item.value}</span>
-                {item.hint && <span className="mt-0.5 hidden text-xs text-agria-grey sm:block">{item.hint}</span>}
-              </span>
+              <input type="radio" name={name} value={item.value} checked={checked} onChange={() => onChange(item.value)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
+              <Dot on={checked} />
+              {item.value}
             </label>
           );
         })}
       </div>
-      {error && (
-        <p id={`${id}-error`} className={ERROR}>
-          {error}
-        </p>
-      )}
     </fieldset>
   );
 }
+
+// Cerchio di selezione: vuoto, si riempie con la spunta
+function Dot({ on }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full border-[1.5px] transition-colors ${
+        on ? 'border-agria-green-dark bg-agria-green-dark text-agria-white' : 'border-agria-grey/45 bg-agria-white text-transparent group-hover:border-agria-green-dark'
+      }`}
+    >
+      <Icon name="check" size={14} strokeWidth={2.4} />
+    </span>
+  );
+}
+
+// Una domanda per schermata. Ogni risposta è un pulsante: il cerchio a destra
+// dice che si può scegliere, il tocco seleziona e porta alla domanda successiva.
+function Question({ options, value, onPick, labelledBy, single }) {
+  return (
+    <div role="group" aria-labelledby={labelledBy} className={`grid gap-2 ${single ? '' : 'sm:grid-cols-2'}`}>
+      {options.map((option) => {
+        const item = typeof option === 'string' ? { value: option } : option;
+        const on = value === item.value;
+        return (
+          <button
+            key={item.value}
+            type="button"
+            aria-pressed={on}
+            onClick={() => onPick(item.value)}
+            className={`v2-focus group flex min-h-[60px] w-full items-center gap-3 rounded-v2-card border p-2.5 pr-3.5 text-left ${single ? '' : 'sm:last:odd:col-span-2'} transition-[border-color,background-color,box-shadow] duration-150 ${
+              on ? 'border-agria-green-dark bg-agria-green-bright/15' : 'border-agria-border bg-agria-white hover:border-agria-green-dark'
+            }`}
+          >
+            {item.icon && (
+              <span aria-hidden="true" className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-v2-tile transition-colors ${on ? 'bg-agria-green-dark text-agria-white' : 'bg-agria-offwhite text-agria-green-dark'}`}>
+                <Icon name={item.icon} size={22} />
+              </span>
+            )}
+            <span className={`min-w-0 flex-1 ${item.icon ? '' : 'pl-1.5'}`}>
+              <span className="block text-[0.9375rem] font-medium leading-snug text-agria-graphite sm:text-base">{item.label || item.value}</span>
+              {item.hint && <span className="block text-[0.8125rem] leading-snug text-agria-grey">{item.hint}</span>}
+            </span>
+            <Dot on={on} />
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+const QUESTIONS = { settore: SECTORS, servizio: SERVICES, tempistica: TIMINGS };
+const LAST = STEPS.length - 1;
+const labelOf = (name, value) => {
+  const item = QUESTIONS[name].find((option) => (option.value || option) === value);
+  return item?.label || item?.value || item;
+};
+// primo passo ancora senza risposta a partire da un passo dato
+const firstOpen = (values, from = 0) => {
+  const index = STEPS.findIndex((s, i) => i >= from && i < LAST && !values[s.key]);
+  return index === -1 ? LAST : index;
+};
 
 function Steps({ items }) {
   return (
@@ -139,21 +178,25 @@ function Steps({ items }) {
 
 /**
  * @param {Object} props
- * @param {'page'|'drawer'|'card'} [props.variant]
+ * @param {'page'|'dialog'|'card'} [props.variant]
  * @param {string} [props.cta]      identificatore della CTA di partenza
  * @param {string} [props.sector]   valore di SECTORS precompilato
  * @param {string} [props.goal]     valore di SERVICES precompilato
- * @param {boolean} [props.autoFocus] porta il focus al titolo all'apertura (pannello)
+ * @param {boolean} [props.autoFocus] porta il focus al titolo all'apertura (finestra)
  */
 export default function ContactForm({ variant = 'page', cta = '', sector = '', goal = '', autoFocus = false }) {
   const baseId = useId();
   const fid = (name) => `${baseId}-${name}`;
-  const [step, setStep] = useState(0);
   const [values, setValues] = useState(() => ({
     ...EMPTY_VALUES,
     settore: SECTORS.some((s) => s.value === sector) ? sector : '',
     servizio: SERVICES.some((s) => s.value === goal) ? goal : '',
   }));
+  const [step, setStep] = useState(() => firstOpen(values));
+  // passi da mostrare: le risposte già date dalla pagina non si contano
+  const [flow] = useState(() => STEPS.map((_, i) => i).filter((i) => i === LAST || !values[STEPS[i].key]));
+  const position = flow.indexOf(step);
+  const [writing, setWriting] = useState(false); // messaggio facoltativo aperto
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // idle | sending | error | done
   const [serverMessage, setServerMessage] = useState(null);
@@ -162,6 +205,10 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
   const titleRef = useRef(null);
   const successRef = useRef(null);
   const movedRef = useRef(autoFocus);
+  const pickTimer = useRef(null);
+  const passedRef = useRef(false);
+
+  useEffect(() => () => clearTimeout(pickTimer.current), []);
 
   // identificativo della richiesta: il server lo usa per scartare i doppi invii
   useEffect(() => {
@@ -209,23 +256,23 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
     setStep(index);
   }
 
-  function next() {
-    const found = validateStep(values, 0);
-    setErrors(found);
-    if (Object.keys(found).length) {
-      focusFirstError(found);
-      return;
-    }
-    track('modulo_passo1', eventProps());
-    goTo(1);
+  // il tocco segna la risposta, poi si passa avanti: un attimo per vedere la spunta
+  function pick(name, value) {
+    set(name, value);
+    clearTimeout(pickTimer.current);
+    pickTimer.current = setTimeout(() => {
+      const index = firstOpen({ ...values, [name]: value }, 0);
+      if (index === LAST && !passedRef.current) {
+        passedRef.current = true;
+        track('modulo_passo1', eventProps());
+      }
+      goTo(index);
+    }, 220);
   }
 
   async function submit(event) {
     event.preventDefault();
-    if (step === 0) {
-      next();
-      return;
-    }
+    if (step !== LAST) return;
     if (sendingRef.current || status === 'done') return;
 
     const found = validateAll(values);
@@ -271,7 +318,7 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
 
   const sending = status === 'sending';
   const hasErrors = Object.keys(errors).length > 0;
-  const shell = variant === 'drawer' ? '' : 'rounded-v2-panel border border-agria-border bg-agria-white p-5 sm:p-8';
+  const shell = variant === 'dialog' ? '' : 'h-full rounded-v2-panel border border-agria-border bg-agria-white p-5 sm:p-8';
   const TitleTag = variant === 'page' ? 'h2' : 'h3';
 
   if (status === 'done') {
@@ -318,8 +365,9 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
     );
   }
 
-  const s1 = copy.step1;
   const s2 = copy.step2;
+  const name = STEPS[step].key;
+  const question = step === LAST ? null : copy.questions[name];
   const input = (name, { type = 'text', autoComplete, inputMode, placeholder, half = true } = {}) => (
     <div className={half ? '' : 'sm:col-span-2'}>
       <label htmlFor={fid(name)} className={LABEL}>
@@ -351,18 +399,22 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
   return (
     <div className={shell}>
       <form noValidate onSubmit={submit} onFocusCapture={loadRecaptcha} onPointerDownCapture={loadRecaptcha} aria-labelledby={fid('title')}>
-        <div className="flex items-baseline justify-between gap-4">
-          <TitleTag id={fid('title')} ref={titleRef} tabIndex={-1} className="scroll-mt-28 text-v2-h3 text-agria-graphite outline-none">
-            {step === 0 ? s1.title : s2.title}
-          </TitleTag>
-          <p className="shrink-0 font-agria-mono text-xs uppercase tracking-[0.08em] text-agria-grey" aria-live="polite">
-            {copy.progress(step + 1)}
+        {variant === 'card' && <p className="mb-4 text-[1.0625rem] font-medium text-agria-green-dark">{copy.title}</p>}
+        <div className="flex items-center gap-4">
+          <div aria-hidden="true" className="flex flex-1 gap-1.5">
+            {flow.map((index) => (
+              <span key={index} className={`h-1 flex-1 rounded-full transition-colors duration-300 ${index <= step ? 'bg-agria-green-dark' : 'bg-agria-border'}`} />
+            ))}
+          </div>
+          <p className="shrink-0 font-agria-mono text-xs text-agria-grey" aria-live="polite">
+            {position === -1 ? copy.change : copy.progress(position + 1, flow.length)}
           </p>
         </div>
-        <div aria-hidden="true" className="mt-4 grid grid-cols-2 gap-1.5">
-          <span className="h-1 rounded-full bg-agria-green-dark" />
-          <span className={`h-1 rounded-full ${step === 1 ? 'bg-agria-green-dark' : 'bg-agria-border'}`} />
-        </div>
+        {variant !== 'page' && position === 0 && step !== LAST && <p className="mt-5 text-[0.9375rem] leading-relaxed text-agria-grey">{copy.intro}</p>}
+        <TitleTag id={fid('title')} ref={titleRef} tabIndex={-1} className="mt-5 scroll-mt-28 text-[1.5rem] font-medium leading-tight tracking-[-0.012em] text-agria-graphite outline-none sm:text-[1.75rem]">
+          {question ? question.title : s2.title}
+        </TitleTag>
+        {question && <p className="mt-1.5 text-[0.9375rem] text-agria-grey">{question.hint}</p>}
 
         <noscript>
           <p className="mt-5 rounded-v2-tile bg-agria-offwhite p-4 text-sm text-agria-graphite">{copy.noScript}</p>
@@ -374,27 +426,37 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
           </p>
         )}
 
-        {step === 0 && (
-          <div className="mt-6 space-y-7">
-            <Choices id={fid('settore')} name="settore" legend={s1.settore} options={SECTORS} value={values.settore} onChange={(v) => set('settore', v)} error={errors.settore} />
-            <Choices id={fid('servizio')} name="servizio" legend={s1.servizio} options={SERVICES} value={values.servizio} onChange={(v) => set('servizio', v)} error={errors.servizio} />
-            <Choices id={fid('tempistica')} name="tempistica" legend={s1.tempistica} options={TIMINGS} value={values.tempistica} onChange={(v) => set('tempistica', v)} error={errors.tempistica} pills />
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              <button type="submit" className="v2-btn v2-btn-primary">
-                {s1.next}
-                <span aria-hidden="true" className="v2-arrow">→</span>
+        {question && (
+          <div key={name} className="v2-question mt-5">
+            <Question options={QUESTIONS[name]} value={values[name]} onPick={(value) => pick(name, value)} labelledBy={fid('title')} single={name === 'tempistica'} />
+            {position > 0 && (
+              <button type="button" onClick={() => goTo(flow[position - 1])} className="v2-focus mt-5 inline-flex min-h-[44px] items-center gap-1.5 rounded-sm text-[0.9375rem] font-medium text-agria-grey hover:text-agria-graphite">
+                <span aria-hidden="true">←</span> {s2.back}
               </button>
-              <p className="text-sm text-agria-grey">{s1.note}</p>
-            </div>
+            )}
           </div>
         )}
 
-        {step === 1 && (
-          <div className="mt-6">
+        {step === LAST && (
+          <div className="v2-question mt-4">
+            {/* riepilogo: ogni risposta riporta alla sua domanda */}
+            <ul aria-label={copy.answers} className="mb-6 flex flex-wrap gap-1.5">
+              {STEPS.slice(0, LAST).map((item, i) => (
+                <li key={item.key}>
+                  <button type="button" onClick={() => goTo(i)} className="v2-focus inline-flex min-h-[36px] items-center gap-2 rounded-full bg-agria-offwhite px-3.5 text-sm font-medium text-agria-graphite hover:bg-agria-border">
+                    <span className="text-agria-green-dark">
+                      <Icon name="check" size={14} strokeWidth={2.2} />
+                    </span>
+                    {labelOf(item.key, values[item.key])}
+                    <span className="sr-only">, {copy.change}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
             <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
               {input('nome', { autoComplete: 'given-name' })}
               {input('cognome', { autoComplete: 'family-name' })}
-              {input('azienda', { autoComplete: 'organization', placeholder: s2.placeholders.azienda, half: false })}
+              {input('azienda', { autoComplete: 'organization', half: false })}
               {input('email', { type: 'email', autoComplete: 'email', inputMode: 'email' })}
               <div>
                 <label htmlFor={fid('telefono')} className={LABEL}>
@@ -437,35 +499,35 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
               </div>
             </div>
 
-            <div className="mt-6">
-              <Choices
-                id={fid('preferenza')}
-                name="preferenza"
-                legend={s2.labels.preferenza}
-                options={PREFERENCES}
-                value={values.preferenza}
-                onChange={(v) => set('preferenza', v)}
-                error={errors.preferenza}
-                pills
-              />
+            <div className="mt-5">
+              <Preference id={fid('preferenza')} name="preferenza" legend={s2.labels.preferenza} options={PREFERENCES} value={values.preferenza} onChange={(v) => set('preferenza', v)} />
             </div>
 
-            <div className="mt-6">
-              <label htmlFor={fid('messaggio')} className={LABEL}>
-                {s2.labels.messaggio} <span className="font-normal text-agria-grey">· {s2.optional}</span>
-              </label>
-              <textarea
-                id={fid('messaggio')}
-                name="messaggio"
-                rows={3}
-                value={values.messaggio}
-                onChange={(event) => set('messaggio', event.target.value)}
-                maxLength={LIMITS.messaggio}
-                placeholder={s2.placeholders.messaggio}
-                aria-invalid={errors.messaggio ? 'true' : undefined}
-                className={FIELD}
-              />
-              {errors.messaggio && <p className={ERROR}>{errors.messaggio}</p>}
+            <div className="mt-5">
+              {writing || values.messaggio || errors.messaggio ? (
+                <>
+                  <label htmlFor={fid('messaggio')} className={LABEL}>
+                    {s2.labels.messaggio} <span className="font-normal text-agria-grey">· {s2.optional}</span>
+                  </label>
+                  <textarea
+                    id={fid('messaggio')}
+                    name="messaggio"
+                    rows={3}
+                    autoFocus={writing}
+                    value={values.messaggio}
+                    onChange={(event) => set('messaggio', event.target.value)}
+                    maxLength={LIMITS.messaggio}
+                    placeholder={s2.placeholders.messaggio}
+                    aria-invalid={errors.messaggio ? 'true' : undefined}
+                    className={FIELD}
+                  />
+                  {errors.messaggio && <p className={ERROR}>{errors.messaggio}</p>}
+                </>
+              ) : (
+                <button type="button" onClick={() => setWriting(true)} className="v2-focus inline-flex min-h-[44px] items-center gap-2 rounded-sm text-[0.9375rem] font-medium text-agria-green-dark hover:underline hover:underline-offset-4">
+                  <Icon name="plus" size={18} /> {s2.addMessage}
+                </button>
+              )}
             </div>
 
             {/* campo trappola per i bot: nascosto a persone e tecnologie assistive */}
@@ -476,7 +538,7 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
               </label>
             </div>
 
-            <div className="mt-6" id={fid('privacy')}>
+            <div className="mt-3" id={fid('privacy')}>
               <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed text-agria-graphite">
                 <input
                   type="checkbox"
@@ -509,12 +571,12 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
               </p>
             )}
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <button type="submit" disabled={sending} className="v2-btn v2-btn-primary disabled:cursor-wait disabled:opacity-70">
                 {sending ? s2.sending : s2.submit}
                 {!sending && <span aria-hidden="true" className="v2-arrow">→</span>}
               </button>
-              <button type="button" onClick={() => goTo(0)} disabled={sending} className="v2-btn v2-btn-secondary">
+              <button type="button" onClick={() => goTo(flow[position - 1] ?? LAST - 1)} disabled={sending} className="v2-btn v2-btn-secondary">
                 {s2.back}
               </button>
             </div>

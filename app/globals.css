@@ -307,7 +307,7 @@ button:hover > .v2-arrow,
   }
 }
 
-/* megamenu e pannello del modulo */
+/* megamenu e finestra del modulo */
 .v2-pop {
   opacity: 0;
   transform: translateY(8px);
@@ -320,15 +320,57 @@ button:hover > .v2-arrow,
   visibility: visible;
   transition-delay: 0s;
 }
-.v2-drawer {
-  transform: translateX(100%);
+.v2-dialog {
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
   visibility: hidden;
-  transition: transform 0.32s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.32s;
+  transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.26s;
 }
-.v2-drawer[data-open] {
+.v2-dialog[data-open] {
+  opacity: 1;
   transform: none;
   visibility: visible;
   transition-delay: 0s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-question {
+    animation: v2-question 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  /* riflesso che attraversa il bottone «Consulenza gratuita» ogni 5 secondi */
+  .v2-btn-primary[data-form]::after {
+    animation: v2-shimmer 5s ease-in-out -2.2s infinite;
+  }
+}
+@keyframes v2-question {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+.v2-btn-primary[data-form] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.v2-btn-primary[data-form]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* dietro la scritta, che resta sempre leggibile */
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.85) 50%, transparent 70%);
+  transform: translateX(-110%);
+}
+@keyframes v2-shimmer {
+  0%,
+  62% {
+    transform: translateX(-110%);
+  }
+  88%,
+  100% {
+    transform: translateX(110%);
+  }
 }
 .v2-scroll {
   scrollbar-width: thin;
@@ -384,9 +426,6 @@ button:hover > .v2-arrow,
 .v2-tone-terra { --s1: #55251a; --s2: #a45236; --s3: #efc1a0; }
 .v2-tone-notte { --s1: #08110d; --s2: #143a2d; --s3: #3f8464; }
 
-.v2-pause {
-  display: none;
-}
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   /* passi di una scena: compaiono in ordine quando la scena entra in vista */
   [data-view] .v2-step {
@@ -399,23 +438,16 @@ button:hover > .v2-arrow,
     opacity: 1;
     transform: none;
   }
-  /* apertura della home: ciclo di 14 secondi con il bottone di pausa. Il ritardo
-     negativo fa partire la scena già completa: al caricamento niente vuoti. */
+  /* apertura della home: ciclo di 14 secondi. Il ritardo negativo fa partire la
+     scena già completa; dopo tre ripetizioni (3,9 cicli) si ferma, completa. */
   .v2-loop {
-    animation: 14s linear -7.7s infinite both;
+    animation: 14s linear -7.7s 3.9 both;
   }
   .v2-loop-1 { animation-name: v2-loop-1; }
   .v2-loop-2 { animation-name: v2-loop-2; }
   .v2-loop-3 { animation-name: v2-loop-3; }
   .v2-loop-4 { animation-name: v2-loop-4; }
   .v2-loop-5 { animation-name: v2-loop-5; }
-  .v2-hero[data-paused] .v2-loop,
-  .v2-hero[data-paused] .v2-drift {
-    animation-play-state: paused;
-  }
-  .v2-pause {
-    display: inline-flex;
-  }
   .v2-drift {
     animation: v2-drift 26s ease-in-out infinite alternate;
   }
@@ -463,3 +495,68 @@ button:hover > .v2-arrow,
     font-size: 1.1875rem;
   }
 }
+
+/* ---- v2: film di apertura di "Su di noi" (components/v2/about/BrandFilm.jsx) ---- */
+.v2-shot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  padding: 1.5rem;
+}
+.v2-shot p {
+  max-width: 24em;
+  text-wrap: balance;
+  font-size: clamp(1.375rem, 2.9vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.v2-shot-end p {
+  font-size: clamp(1.0625rem, 1.7vw, 1.5rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  opacity: 0.85;
+}
+.v2-shot-1,
+.v2-shot-steps {
+  opacity: 0;
+}
+/* quanto sono sparsi i passaggi: meno da telefono, per restare nel riquadro */
+.v2-film {
+  --k: 0.42;
+}
+@media (min-width: 640px) {
+  .v2-film {
+    --k: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-shot,
+  .v2-film-pop,
+  .v2-film-chip,
+  .v2-film-line,
+  .v2-film-a,
+  .v2-film-b {
+    animation: 17s linear 2 both;
+  }
+  .v2-shot-1 { animation-name: v2-shot-1; }
+  .v2-shot-steps { animation-name: v2-shot-steps; }
+  .v2-shot-end { animation-name: v2-shot-end; }
+  .v2-film-pop { animation-name: v2-film-pop; animation-delay: calc(var(--i) * 260ms); }
+  .v2-film-chip { animation-name: v2-film-chip; animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  .v2-film-line { animation-name: v2-film-line; transform-origin: left; }
+  .v2-film-a { animation-name: v2-film-a; }
+  .v2-film-b { animation-name: v2-film-b; }
+}
+@keyframes v2-shot-1 { 0% { opacity: 0; } 3%, 21% { opacity: 1; transform: none; } 24%, 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes v2-shot-steps { 0%, 24% { opacity: 0; } 27%, 73% { opacity: 1; transform: none; } 76%, 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes v2-shot-end { 0%, 76% { opacity: 0; transform: scale(0.97); } 80%, 100% { opacity: 1; transform: none; } }
+@keyframes v2-film-pop { 0%, 1% { opacity: 0; transform: translateY(18px); } 4%, 100% { opacity: 1; transform: none; } }
+@keyframes v2-film-chip { 0%, 47% { transform: translate(calc(var(--x) * var(--k)), calc(var(--y) * var(--k))) rotate(var(--r)); } 55%, 100% { transform: none; } }
+@keyframes v2-film-line { 0%, 54% { transform: scaleX(0); } 62%, 100% { transform: none; } }
+@keyframes v2-film-a { 0%, 46% { opacity: 1; } 49%, 100% { opacity: 0; } }
+@keyframes v2-film-b { 0%, 50% { opacity: 0; } 54%, 100% { opacity: 1; } }
