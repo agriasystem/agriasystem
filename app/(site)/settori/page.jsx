@@ -19,8 +19,8 @@ const crumbs = [
   { name: 'Settori', path: PATH },
 ];
 
-// fondo di ogni settore, lo stesso delle scene della home
-const TONES = Object.fromEntries(worlds.items.map((item) => [item.slug, item.scene.tone]));
+// fondo di ogni settore (content/v2/home.js, worlds)
+const TONES = Object.fromEntries(worlds.items.map((item) => [item.slug, item.tone]));
 
 export default function SectorsIndex() {
   return (

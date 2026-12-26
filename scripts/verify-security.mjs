@@ -6,6 +6,7 @@
 //   --limite prova anche il limite di richieste: per 10 minuti quel computer non
 //   può più usare i moduli del sito
 import { createHash } from 'node:crypto';
+import { readSitemap } from './sitemap-lettura.mjs';
 
 const base = (process.argv.find((arg) => /^https?:/.test(arg)) || 'http://localhost:3000').replace(/\/$/, '');
 const limit = process.argv.includes('--limite');
@@ -35,8 +36,7 @@ if (!local) {
 }
 
 // 2. ogni pagina: gli script in linea sono solo quelli con l'impronta dichiarata
-const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
-const paths = [...sitemap.matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map(([, path]) => path || '/');
+const paths = (await readSitemap(base)).map((url) => url.pathname);
 const pages = [...new Set([...paths, '/crediti-immagini'])];
 const wrong = [];
 const chunks = new Set();

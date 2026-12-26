@@ -1,5 +1,5 @@
 // =====================================================================
-//  PROGETTI v2 — i due progetti veri (Prompt 38, punti 7.5 e 7.8). Fatti
+//  PROGETTI v2 — i progetti veri (Prompt 38, punti 7.5 e 7.8). Fatti
 //  verificati (riscrittura del 25/12/2026, Lotto 4): nessun dato oltre a quelli
 //  scritti qui. La Mora apre il calendario del booking engine con un widget: nel
 //  suo codice non c'è alcuna chiamata API a un gestionale, quindi non si parla di
@@ -8,7 +8,8 @@
 //  servizio SEO e nelle schede di testo della home, sempre con fonte e data.
 //  Voto e numero di recensioni dei clienti non si citano.
 //
-//  Schermate: catturate dai siti pubblicati il 1° dicembre 2026, in
+//  Schermate: catturate dai siti pubblicati il 1° dicembre 2026 (apertura di La
+//  Mora e Villa Relax: 26 dicembre 2026), in
 //  public/progetti/<chiave>/. I punti del tour (tours, più sotto) sono usati
 //  da components/agria/progetti/ProjectTour.jsx.
 //
@@ -31,6 +32,8 @@
 //  @property {string} manifesto   frase in H2 ("Cosa abbiamo fatto")
 //  @property {{title:string, text:string}[]} done
 //  @property {{value:string, label:string, source?:string}[]} facts   striscia "In breve"
+//  @property {{title:string, text:string}[]} caso   contesto, ostacolo, scelta, risultato (pagina progetto)
+//  @property {boolean} [model]   mostra il modello 3D al posto della copertina
 //  @property {string} updated
 //  @typedef {{src:string, width:number, height:number, alt:string}} Shot
 // =====================================================================
@@ -44,6 +47,39 @@ const shot = (project, device, key, dot, alt) => ({
 });
 
 const tours = [
+  {
+    key: 'villa-relax',
+    points: [
+      {
+        key: 'modello-3d',
+        title: 'La casa in 3D',
+        text: 'Scorrendo la pagina il tetto si solleva e i piani si aprono: l\'ospite vede dove stanno le camere e quante persone dormono in ognuna.',
+        desktop: shot('villa-relax', 'desktop', 'modello-3d', { x: 43.8, y: 61 }, 'Il piano terra di Villa Relax nel modello 3D del sito, con i nomi delle tre camere'),
+        mobile: shot('villa-relax', 'mobile', 'modello-3d', { x: 35, y: 43.8 }, 'Il piano terra di Villa Relax nel modello 3D, sul telefono'),
+      },
+      {
+        key: 'camera',
+        title: 'Una pagina per ogni camera',
+        text: 'Dal modello si entra nella pagina della stanza, con le sue fotografie, i letti e il bagno.',
+        desktop: shot('villa-relax', 'desktop', 'camera', { x: 37, y: 47 }, 'La pagina della camera quadrupla di Villa Relax, con il letto matrimoniale e il letto a castello'),
+        mobile: shot('villa-relax', 'mobile', 'camera', { x: 48, y: 31 }, 'La pagina di una camera di Villa Relax sul telefono, con le fotografie e i posti letto'),
+      },
+      {
+        key: 'soluzioni',
+        title: 'La villa intera o un piano',
+        text: 'La pagina delle soluzioni spiega che cosa si può affittare in ogni periodo dell\'anno, e per quante persone.',
+        desktop: shot('villa-relax', 'desktop', 'soluzioni', { x: 61, y: 27 }, 'La pagina delle soluzioni di Villa Relax, con la villa intera e la piscina'),
+        mobile: shot('villa-relax', 'mobile', 'soluzioni', { x: 28, y: 41.5 }, 'La soluzione «Villa intera» di Villa Relax sul telefono'),
+      },
+      {
+        key: 'apertura',
+        title: 'Due modi di chiedere',
+        text: 'Chi ha già deciso controlla le date nel calendario della struttura. Chi vuole prima parlare manda una richiesta senza impegno.',
+        desktop: shot('villa-relax', 'desktop', 'apertura', { x: 24, y: 96 }, 'L\'apertura del sito di Villa Relax, con la villa in pietra e la ricerca delle date'),
+        mobile: shot('villa-relax', 'mobile', 'apertura', { x: 50, y: 97 }, 'L\'apertura del sito di Villa Relax sul telefono'),
+      },
+    ],
+  },
   {
     key: 'la-mora',
     points: [
@@ -286,6 +322,8 @@ export const labels = {
   crumb: 'Progetti',
   // elenco di dati accanto al titolo della scheda progetto
   heroFacts: { sector: 'Settore', place: 'Luogo', done: 'Servizi', site: 'Sito' },
+  // la vicenda del progetto, in quattro passi
+  caso: 'Dal problema al risultato',
   other: 'L\'altro progetto',
   explore: 'Altri progetti',
   all: 'Tutti i progetti',
@@ -302,6 +340,55 @@ export const labels = {
 /** @type {Project[]} */
 export const projects = [
   {
+    key: 'villa-relax',
+    slug: 'villa-relax',
+    name: 'Villa Relax',
+    place: 'Assisi',
+    sector: 'strutture-ricettive',
+    label: 'STRUTTURE RICETTIVE · ASSISI',
+    url: 'https://www.villaassisi.it',
+    domain: 'villaassisi.it',
+    business: { type: 'LodgingBusiness', name: 'Villa Relax' },
+    tags: ['SITO WEB', 'MODELLO 3D', 'PRENOTAZIONI', 'IDENTITÀ VISIVA'],
+    menuLine: 'La villa che si visita in 3D, un piano alla volta, prima di prenotare.',
+    card: {
+      title: 'Una villa per sedici persone che si visita in 3D prima di prenotare',
+      text: 'Il modello si apre dentro la pagina: il tetto si solleva, i piani si separano e ogni camera porta alle sue fotografie. Chi organizza il gruppo capisce subito chi dorme dove.',
+      image: cover('villa-relax', 'modello-3d', 'Il piano terra di Villa Relax nel modello 3D del sito, con i nomi delle camere'),
+    },
+    meta: {
+      title: 'Villa Relax, Assisi: sito con modello 3D | Agria System',
+      description:
+        'Per Villa Relax, vicino ad Assisi, abbiamo ricostruito la casa in 3D dentro il sito: gli ospiti aprono i piani, toccano le camere e poi chiedono le date.',
+    },
+    intro:
+      'Per questa villa in pietra tra Assisi e Spello abbiamo realizzato il sito, l\'identità visiva e un modello 3D della casa, che gli ospiti esplorano prima di chiedere le date.',
+    cover: cover('villa-relax', 'apertura', 'L\'apertura del sito di Villa Relax, con la villa in pietra e la ricerca delle date'),
+    model: true,
+    manifesto: 'Chi prenota per sedici persone deve spiegare a tutti dove dormiranno. Il modello 3D lo mostra al posto suo.',
+    caso: [
+      { title: 'Il contesto', text: 'Villa Relax si affitta intera a gruppi fino a sedici persone. Fuori stagione si può prendere anche un piano solo, con ingresso separato.' },
+      { title: 'L\'ostacolo', text: 'Chi organizza un gruppo vuole sapere chi dorme dove prima ancora di guardare le date, e con le sole fotografie la distribuzione delle camere non si capisce.' },
+      { title: 'La scelta', text: 'Abbiamo ricostruito la casa in 3D partendo dalla planimetria. Il modello è scritto in codice e si apre nella pagina, anche dal telefono, senza app né programmi da installare.' },
+      { title: 'Il risultato', text: 'L\'ospite arriva alla richiesta sapendo già come sistemare il gruppo. Il sito è online da dicembre 2026: i dati di Google li aggiungeremo qui quando ci saranno abbastanza settimane da misurare.' },
+    ],
+    done: [
+      { title: 'Il modello 3D', text: 'Due piani, sei camere e gli spazi esterni, con i nomi delle stanze e una visita guidata che segue lo scorrimento della pagina.' },
+      { title: 'Una pagina per ogni spazio', text: 'Undici pagine per camere, cucine, portico, gazebo e piscina, ognuna con le proprie fotografie.' },
+      { title: 'Percorso verso la prenotazione', text: 'Il pulsante apre il calendario del sistema di prenotazione scelto dalla struttura, oppure si manda una richiesta senza impegno.' },
+      { title: 'Offerta secondo la stagione', text: 'Il sito spiega quando si affitta la villa intera, quando un piano solo e quando il soggiorno è settimanale.' },
+      { title: 'Identità visiva', text: 'Logo, colori e caratteri sono stati disegnati per la villa, distinti da quelli dell\'agriturismo della stessa proprietà.' },
+      { title: 'Condizioni in chiaro', text: 'Orari, cancellazione e che cosa è compreso si leggono prima di chiedere, così le telefonate partono già informate.' },
+    ],
+    facts: [
+      { value: '2', label: 'piani che si aprono nel modello 3D' },
+      { value: '6', label: 'camere da esplorare, per sedici posti letto' },
+      { value: '11', label: 'pagine dedicate a camere e spazi' },
+    ],
+    updated: '2026-12-27',
+    tour: tour('villa-relax'),
+  },
+  {
     key: 'la-mora',
     slug: 'agriturismo-la-mora',
     name: 'Agriturismo La Mora',
@@ -316,7 +403,7 @@ export const projects = [
     card: {
       title: 'Un sito in quattro lingue che accompagna l\'ospite fino alla prenotazione diretta',
       text: 'Dal sito un widget apre il calendario del sistema di prenotazione, dove l\'ospite trova prezzi e disponibilità, mentre un concierge AI risponde alle sue domande a ogni ora.',
-      image: cover('la-mora', 'prenotazione', 'Il calendario di prenotazione del sito dell\'Agriturismo La Mora, con le date libere e gli appartamenti'),
+      image: cover('la-mora', 'apertura', 'L\'apertura del sito dell\'Agriturismo La Mora di Assisi, con l\'ulivo e il vecchio aratro davanti alla casa'),
     },
     meta: {
       title: 'La Mora, Assisi: sito e concierge AI | Agria System',
@@ -325,8 +412,14 @@ export const projects = [
     },
     intro:
       'Per questo agriturismo a pochi chilometri da Assisi abbiamo realizzato un nuovo sito in quattro lingue, che risponde agli ospiti e li porta fino al calendario delle prenotazioni.',
-    cover: cover('la-mora', 'lingue', 'L\'apertura del sito dell\'Agriturismo La Mora, con la piscina e il menu delle lingue'),
+    cover: cover('la-mora', 'apertura', 'L\'apertura del sito dell\'Agriturismo La Mora di Assisi, con l\'ulivo e il vecchio aratro davanti alla casa'),
     manifesto: 'Un ospite che ha già scelto la struttura può prenotare direttamente, senza dover tornare su un portale.',
+    caso: [
+      { title: 'Il contesto', text: 'L\'Agriturismo La Mora accoglie ospiti italiani e stranieri a pochi chilometri da Assisi.' },
+      { title: 'L\'ostacolo', text: 'Un ospite straniero deve capire alloggi e servizi nella propria lingua e trovare subito le date libere, altrimenti torna sul portale dove le ha già viste.' },
+      { title: 'La scelta', text: 'Prezzi e disponibilità sono rimasti nel sistema di prenotazione scelto dalla struttura. Intorno abbiamo costruito un sito in quattro lingue che apre quel calendario con un widget, un concierge AI e le guide sul territorio.' },
+      { title: 'Il risultato', text: 'Dal lancio di fine settembre il sito ha ricevuto 2.819 clic da Google, con 176 pagine indicizzate (Google Search Console, dicembre 2026).' },
+    ],
     done: [
       { title: 'Quattro lingue', text: 'Ogni ospite legge camere, servizi e indicazioni in italiano, inglese, francese o tedesco.' },
       {
@@ -351,7 +444,7 @@ export const projects = [
       { value: '176', label: 'pagine indicizzate', source: 'Google Search Console, dicembre 2026' },
       { value: '2.819', label: 'clic da Google dal lancio di fine settembre', source: 'Google Search Console, dati al 17/12/2026' },
     ],
-    updated: '2026-12-25',
+    updated: '2026-12-27',
     tour: tour('la-mora'),
   },
   {
@@ -379,6 +472,12 @@ export const projects = [
     intro: 'Per questo ristorante di Milano abbiamo costruito un\'unica piattaforma che riunisce il sito, il menù digitale dal QR e il pannello con cui il titolare li aggiorna.',
     cover: cover('ristorantino', 'google', 'L\'apertura del sito del Ristorantino della Carne, con il titolo e il piatto della casa'),
     manifesto: 'Il titolare modifica un piatto una sola volta, e il cliente legge la stessa informazione sul sito e al tavolo.',
+    caso: [
+      { title: 'Il contesto', text: 'Un ristorante di Milano con un menù che cambia spesso, tra piatti esauriti, novità e indicazioni sul senza glutine.' },
+      { title: 'L\'ostacolo', text: 'Sito e menù al tavolo vivevano in due posti diversi, quindi ogni modifica andava ripetuta e un\'informazione poteva restare vecchia.' },
+      { title: 'La scelta', text: 'Una sola base dati per il sito, il menù dal QR e il pannello del titolare. Il ristorante non vende online, quindi abbiamo lasciato Shopify per una piattaforma costruita sul suo lavoro.' },
+      { title: 'Il risultato', text: 'Una modifica dal telefono aggiorna insieme il sito e i tavoli, in cinque lingue. Al lancio le pagine hanno ottenuto tra 97 e 99 su PageSpeed da telefono (misura nostra, novembre 2026).' },
+    ],
     done: [
       { title: 'Una sola piattaforma', text: 'Sito, menù digitale dal QR e pannello del titolare usano gli stessi dati, quindi non serve aggiornarli due volte.' },
       { title: 'Menù in cinque lingue', text: 'Il cliente sceglie la propria lingua e trova anche gli allergeni e le indicazioni sul senza glutine.' },
@@ -401,19 +500,19 @@ export const projects = [
       },
       { value: '1', label: 'piattaforma per sito, menù e pannello' },
     ],
-    updated: '2026-12-25',
+    updated: '2026-12-27',
     tour: tour('ristorantino'),
   },
 ];
 
 export const index = {
   meta: {
-    title: 'Progetti: siti per agriturismi e ristoranti | Agria System',
+    title: 'Progetti: siti, modelli 3D e piattaforme | Agria System',
     description:
-      'Il sito in quattro lingue di un agriturismo di Assisi e la piattaforma di un ristorante di Milano con menù dal QR, online e da provare di persona.',
+      'Una villa da visitare in 3D, il sito in quattro lingue di un agriturismo di Assisi e la piattaforma di un ristorante di Milano, online e da provare di persona.',
   },
-  updated: '2026-12-25',
-  title: ['I siti e le piattaforme che abbiamo realizzato', 'per agriturismi e ristoranti'],
+  updated: '2026-12-27',
+  title: ['I siti e le piattaforme che abbiamo realizzato', 'per chi ospita e per chi cucina'],
   sub: 'Ogni progetto è online e lo potete aprire, così valutate il nostro lavoro da quello che usano davvero gli ospiti e i clienti.',
 };
 

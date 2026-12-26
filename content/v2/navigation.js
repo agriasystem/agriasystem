@@ -38,6 +38,7 @@ export const megamenu = {
   services: {
     title: 'Servizi',
     solutionsTitle: 'Soluzioni',
+    guidesTitle: 'Prima di decidere',
     all: { label: 'Tutti i servizi', href: '/servizi' },
     // Servizi che si aprono con un clic: nome della voce, riga e prima
     // sotto-voce (la pagina del servizio). Le altre sotto-voci arrivano da
@@ -70,6 +71,7 @@ export const footer = {
     { label: 'Su di noi', href: '/su-di-noi' },
   ],
   services: 'SERVIZI',
+  guides: 'PRIMA DI DECIDERE',
   projects: { label: 'PROGETTI', all: 'Tutti i progetti' },
   contact: {
     label: 'CONTATTI E LEGALE',

@@ -18,7 +18,7 @@ export const meta = {
 export const updated = '2026-12-26';
 
 export const page = {
-  title: ['Raccontateci il progetto', 'e vi richiamiamo noi'],
+  title: ['Raccontateci il progetto', 'e vi richiamiamo'],
   sub: 'Bastano poche risposte e i vostri recapiti per arrivare alla prima telefonata con un\'idea chiara di quello che vi serve.',
   steps: [
     { title: 'Ci scrivete', text: 'Usate il modulo oppure WhatsApp, come vi è più comodo.' },

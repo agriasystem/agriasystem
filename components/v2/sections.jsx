@@ -96,6 +96,12 @@ export function SectionHead({ label, title, text, center = false, className = ''
 }
 
 // Domande frequenti: <details>, la prima aperta. items: [{ q, a, link? }]
+// Ogni domanda sul costo rimanda alla pagina che spiega da che cosa dipende,
+// senza riscrivere il collegamento in ogni file dati. Fanno eccezione Agria
+// Care e i messaggi di WhatsApp, che quella pagina non tratta.
+const COST = { label: 'Da che cosa dipendono costo e tempi', href: '/costi-e-tempi' };
+const linkOf = (item) => item.link || (/^Quanto costa (?!Agria Care)/.test(item.q) ? COST : null);
+
 export function Faq({ title = labels.faq, items, tone = 'white', id = 'faq' }) {
   if (!items?.length) return null;
   return (
@@ -115,9 +121,9 @@ export function Faq({ title = labels.faq, items, tone = 'white', id = 'faq' }) {
               </summary>
               <div className="pb-5 pr-10 text-base leading-relaxed text-agria-grey">
                 <p>{whole(item.a)}</p>
-                {item.link && (
-                  <TextLink href={item.link.href} className="mt-3">
-                    {item.link.label}
+                {linkOf(item) && (
+                  <TextLink href={linkOf(item).href} className="mt-3">
+                    {linkOf(item).label}
                   </TextLink>
                 )}
               </div>

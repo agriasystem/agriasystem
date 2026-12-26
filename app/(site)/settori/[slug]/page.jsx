@@ -19,6 +19,12 @@ import { breadcrumbNode, faqNode, graph, serviceNode, webPageNode } from '@/lib/
 
 // Pagina di un settore (Prompt 38, punto 7.2): un solo modello, testi in
 // content/v2/sectors.js.
+// percorso del cliente, lo stesso del palco dei settori in home
+const sceneOf = (slug) => {
+  const { tone, steps } = worlds.items.find((item) => item.slug === slug);
+  return { type: 'flow', tone, steps: steps.map((step, i) => ({ ...step, human: i === steps.length - 1 })) };
+};
+
 export const dynamicParams = false;
 export const generateStaticParams = () => sectors.map((sector) => ({ slug: sector.slug }));
 
@@ -70,7 +76,7 @@ export default async function SectorPage(props) {
       </PageHero>
       <DirectAnswer {...sector.answer} />
 
-      <Problem title={sector.economics.title} text={sector.economics.text} scene={worlds.items.find((item) => item.slug === sector.slug).scene}>
+      <Problem title={sector.economics.title} text={sector.economics.text} scene={sceneOf(sector.slug)}>
         <Swipe label={common.problemsLabel} grid="sm:grid-cols-1">
           {sector.problems.map((problem, i) => (
             <div key={problem.title} data-reveal className="v2-panel grid content-start gap-4 p-4 sm:gap-5 sm:p-7 lg:grid-cols-[0.8fr_1fr_1fr] lg:gap-8">

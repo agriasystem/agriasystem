@@ -27,8 +27,8 @@ const REQUIRED = {
 export async function verifyFields() {
   const errors = [];
   const warnings = [];
-  const [services, sectors, solutions, projects, home, about, contact, site, subs, art] = await Promise.all(
-    ['services', 'sectors', 'solutions', 'projects', 'home', 'about', 'contact', 'site', 'subservices', 'illustrations'].map(load)
+  const [services, sectors, solutions, projects, home, about, contact, site, subs, art, guides] = await Promise.all(
+    ['services', 'sectors', 'solutions', 'projects', 'home', 'about', 'contact', 'site', 'subservices', 'illustrations', 'guides'].map(load)
   );
   const { SECTORS, SERVICES } = await import(pathToFileURL(join(ROOT, 'lib', 'contact', 'fields.js')).href);
 
@@ -75,6 +75,12 @@ export async function verifyFields() {
   }
   for (const p of projects.projects) if (!sectorSlugs.has(p.sector)) errors.push(`project "${p.slug}": settore "${p.sector}" inesistente`);
 
+  // guide: ogni riga del confronto ha una cella per colonna
+  for (const g of guides.guides) {
+    for (const row of g.table.rows) if (row.cells.length !== g.table.columns.length || row.cells.some(empty)) errors.push(`guides.js: «${row.name}» non ha tutte le celle`);
+    if (g.steps.steps.length !== 4) errors.push(`guides.js: «${g.slug}» deve avere quattro passi`);
+  }
+
   // ogni pagina servizio ha i suoi esempi illustrati
   for (const s of [...services.allServices, ...subs.subServices]) {
     const scenes = art.illustrations[s.slug];
@@ -90,14 +96,15 @@ export async function verifyFields() {
     ...sectors.sectors.map((s) => sectors.sectorPath(s.slug)),
     ...solutions.solutions.map((s) => solutions.solutionPath(s.slug)),
     ...projects.projects.map((p) => projects.projectPath(p.slug)),
+    ...guides.guides.map((g) => guides.guidePath(g.slug)),
   ];
   for (const path of paths) if (!site.contact.whatsappPages[path]) errors.push(`site.js: manca il messaggio WhatsApp per ${path}`);
   for (const path of Object.keys(site.contact.whatsappPages)) if (!paths.includes(path)) errors.push(`site.js: messaggio WhatsApp per una pagina che non esiste (${path})`);
 
   // collegamenti interni dei sotto-servizi e delle voci del menu
   const known = new Set(paths);
-  const inner = [...subs.subServices.flatMap((s) => [s.advice.link?.href, s.proof?.link?.href]), ...Object.values(subs.menuExtras).flat().map((e) => e.href)].filter(Boolean);
-  for (const href of inner) if (!known.has(href)) errors.push(`subservices.js: collegamento a una pagina che non esiste (${href})`);
+  const inner = [home.connect.link?.href, home.villa.link?.href, ...guides.guides.flatMap((g) => g.table.rows.map((row) => row.href?.href)), ...subs.subServices.flatMap((s) => [s.advice.link?.href, s.proof?.link?.href]), ...Object.values(subs.menuExtras).flat().map((e) => e.href)].filter(Boolean);
+  for (const href of inner) if (!known.has(href)) errors.push(`collegamento a una pagina che non esiste (${href})`);
 
   // title e description: presenti, non doppi, lunghezza
   const metas = [
@@ -108,6 +115,7 @@ export async function verifyFields() {
     ...sectors.sectors.map((s) => [sectors.sectorPath(s.slug), s.meta]),
     ...solutions.solutions.map((s) => [solutions.solutionPath(s.slug), s.meta]),
     ...projects.projects.map((p) => [projects.projectPath(p.slug), p.meta]),
+    ...guides.guides.map((g) => [guides.guidePath(g.slug), g.meta]),
   ];
   const seen = { title: new Map(), description: new Map() };
   for (const [path, meta] of metas) {
@@ -126,7 +134,7 @@ export async function verifyFields() {
   }
 
   // risposte dirette: 40-60 parole
-  const answers = [...services.allServices, ...subs.subServices, ...sectors.sectors, ...solutions.solutions].map((item) => [item.slug, item.answer?.a || '']);
+  const answers = [...services.allServices, ...subs.subServices, ...sectors.sectors, ...solutions.solutions, ...guides.guides].map((item) => [item.slug, item.answer?.a || '']);
   for (const [slug, text] of answers) {
     const words = text.split(/\s+/).filter(Boolean).length;
     if (words < 40 || words > 60) warnings.push(`${slug}: risposta diretta di ${words} parole (fuori da 40-60)`);

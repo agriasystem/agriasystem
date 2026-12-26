@@ -9,6 +9,7 @@ import { concierge as copy } from '@/content/v2/concierge';
 import { contact, whatsappHref } from '@/content/v2/site';
 import { find, prepare } from '@/lib/concierge/match';
 import { newId, recaptchaToken } from '@/lib/contact/recaptcha-client';
+import { visitOrigin } from '@/lib/origin';
 import { lockScroll, trapTab } from '@/lib/scrollLock';
 
 const ANSWERS = '/concierge/risposte.json';
@@ -179,6 +180,7 @@ export default function Panel({ open, pathname, onClose }) {
         ...(tipo === 'persona' ? { conversazione: conversation(question) } : {}),
         submissionId: id,
         pageUri: window.location.pathname,
+        origine: visitOrigin(),
         recaptchaToken: await recaptchaToken('concierge'),
       }),
     });

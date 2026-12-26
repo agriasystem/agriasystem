@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
-import Filari from './Filari';
 import Icon from './Icon';
 import { whatsappHref } from '@/content/v2/site';
 import { lockScroll, trapTab } from '@/lib/scrollLock';
@@ -56,15 +55,15 @@ function SectorsPanel({ data, onNavigate }) {
           {copy.sectors.all.label} <span aria-hidden="true" className="v2-arrow">→</span>
         </Link>
       </div>
-      <Link href={featured.href} onClick={onNavigate} className="v2-scene v2-tone-notte v2-focus-dark v2-hover hidden flex-col rounded-v2-card p-5 lg:flex">
-        <Filari />
-        <span className="v2-label !text-white/80 block">{featured.label}</span>
-        <span className="mt-2 block text-lg font-medium leading-snug text-agria-white">{featured.title}</span>
+      {/* scheda bianca: la trama a filari è già nell'apertura della home, dietro il menu */}
+      <Link href={featured.href} onClick={onNavigate} className="v2-focus-dark v2-hover hidden flex-col rounded-v2-card bg-agria-white p-5 text-agria-graphite lg:flex">
+        <span className="v2-label block !text-agria-green-dark">{featured.label}</span>
+        <span className="mt-2 block text-lg font-medium leading-snug">{featured.title}</span>
         <span aria-hidden="true" className="mt-5 block space-y-2 text-sm leading-snug">
-          <span className="ml-auto block w-fit max-w-[88%] rounded-[12px] rounded-br-[3px] bg-agria-ink/80 px-3 py-2 text-agria-white">{featured.question}</span>
-          <span className="block w-fit max-w-[88%] rounded-[12px] rounded-bl-[3px] bg-agria-white px-3 py-2 text-agria-graphite">{featured.answer}</span>
+          <span className="ml-auto block w-fit max-w-[88%] rounded-[12px] rounded-br-[3px] bg-agria-green-dark px-3 py-2 text-agria-white">{featured.question}</span>
+          <span className="block w-fit max-w-[88%] rounded-[12px] rounded-bl-[3px] bg-agria-offwhite px-3 py-2">{featured.answer}</span>
         </span>
-        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[0.9375rem] font-medium text-agria-white">
+        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[0.9375rem] font-medium text-agria-green-dark">
           {featured.link} <span aria-hidden="true" className="v2-arrow">→</span>
         </span>
       </Link>
@@ -133,17 +132,24 @@ function ServicesPanel({ data, onNavigate }) {
         </ul>
       </div>
       <div className="rounded-v2-card bg-white/[0.07] p-3">
-        <p className="v2-label !text-white/60 px-3 pb-2 pt-1">{copy.services.solutionsTitle}</p>
-        <ul>
-          {data.solutions.map((item) => (
-            <li key={item.href}>
-              <Link href={item.href} onClick={onNavigate} className="v2-focus-dark v2-hover flex items-center justify-between gap-3 rounded-v2-tile px-3 py-2.5 text-[0.9375rem] font-medium leading-snug text-agria-white hover:bg-white/10">
-                {item.title}
-                <span aria-hidden="true" className="v2-arrow text-agria-green-bright">→</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        {[
+          [copy.services.solutionsTitle, data.solutions],
+          [copy.services.guidesTitle, data.guides],
+        ].map(([title, items], i) => (
+          <div key={title} className={i ? 'mt-2 border-t border-white/10 pt-3' : ''}>
+            <p className="v2-label !text-white/60 px-3 pb-2 pt-1">{title}</p>
+            <ul>
+              {items.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} onClick={onNavigate} className="v2-focus-dark v2-hover flex min-h-[44px] items-center justify-between gap-3 rounded-v2-tile px-3 py-2 text-[0.9375rem] font-medium leading-snug text-agria-white hover:bg-white/10">
+                    {item.title}
+                    <span aria-hidden="true" className="v2-arrow text-agria-green-bright">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   );

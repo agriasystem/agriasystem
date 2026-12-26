@@ -69,7 +69,12 @@ ${subs('gestionali-e-software')}
 ${LLMS.proposta}
 ${LLMS.proprieta} ${LLMS.dominio}
 
+## Prima di decidere
+- [Integrazioni](${SITE}/integrazioni): per ogni strumento, come si collega, che cosa serve all'azienda e dove si ferma il collegamento
+- [Costi e tempi](${SITE}/costi-e-tempi): da che cosa dipendono prezzo e durata, che cosa è compreso e quali spese restano a parte
+
 ## Progetti
+- [Villa Relax, Assisi](${SITE}/progetti/villa-relax): sito di una villa in affitto con un modello 3D della casa, sviluppato internamente, che l'ospite apre piano per piano e stanza per stanza. Sito: https://www.villaassisi.it
 - [Agriturismo La Mora, Assisi](${SITE}/progetti/agriturismo-la-mora): sito in quattro lingue con un widget che apre il calendario del sistema di prenotazione, un concierge AI attivo, le recensioni di Google e un link a TripAdvisor. Sito: https://www.lamoraassisi.com
 - [Il Ristorantino della Carne, Milano](${SITE}/progetti/il-ristorantino-della-carne): un'unica piattaforma per sito, menù digitale dal QR in cinque lingue e pannello del titolare. Sito: https://www.ilristorantinodellacarne.it
 
@@ -86,4 +91,5 @@ ${faq.items.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
 - [Tutti i progetti](${SITE}/progetti)
 - [Su di noi](${SITE}/su-di-noi): fondatori, metodo di lavoro e domande sull'azienda
 - [Blog](${SITE}/blog): guide per strutture ricettive, cantine e frantoi
+- [Versione estesa di questo file](${SITE}/llms-full.txt): le risposte di tutte le pagine in un solo documento
 `;
