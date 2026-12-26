@@ -80,7 +80,10 @@ if (-not $SoloVerifica) {
   Passo 2 'controllo dei testi e build (un paio di minuti)'
   node scripts/verify-copy.mjs
   if ($LASTEXITCODE -ne 0) { Fermati 2 'il controllo dei testi ha trovato errori (qui sopra).' }
-  node node_modules/next/dist/bin/next build
+  npm ci --no-audit --no-fund
+  if ($LASTEXITCODE -ne 0) { Fermati 2 'i pacchetti non si sono installati (errore qui sopra).' }
+  # npm run build, non next build: dopo la build scrive le impronte della policy (scripts/csp.mjs)
+  npm run build
   if ($LASTEXITCODE -ne 0) { Fermati 2 'la build non è riuscita (errore qui sopra).' }
 
   # 3. Nuova versione in locale
@@ -93,6 +96,10 @@ if (-not $SoloVerifica) {
   if (-not $Pronto) { Fermati 3 'la nuova versione non si avvia in locale.' }
   node scripts/verifica-produzione.mjs $Locale
   if ($LASTEXITCODE -ne 0) { Fermati 3 'un controllo non è passato (cercare le righe NO qui sopra).' }
+  node scripts/verify-security.mjs $Locale
+  if ($LASTEXITCODE -ne 0) { Fermati 3 'un controllo di sicurezza non è passato (cercare le righe NO qui sopra).' }
+  node scripts/verify-concierge.mjs $Locale
+  if ($LASTEXITCODE -ne 0) { Fermati 3 'il concierge dà una risposta sbagliata (cercare le righe NO qui sopra).' }
 
   # 4. Pagine cambiate
   Passo 4 'confronto con il sito online'
@@ -140,6 +147,8 @@ $Dopo = 'La pubblicazione è partita, ma le pagine NON sono state segnalate a In
 if (-not $Online) { Fermati 7 'dopo 10 minuti il sito mostra ancora la versione vecchia. Controllare il deploy: https://vercel.com/dashboard' $Dopo }
 node scripts/verifica-produzione.mjs $Sito
 if ($LASTEXITCODE -ne 0) { Fermati 7 'un controllo in produzione non è passato (cercare le righe NO qui sopra).' $Dopo }
+node scripts/verify-security.mjs $Sito
+if ($LASTEXITCODE -ne 0) { Fermati 7 'un controllo di sicurezza in produzione non è passato (cercare le righe NO qui sopra).' $Dopo }
 
 # 8. IndexNow
 Passo 8 'segnalazione a IndexNow'
