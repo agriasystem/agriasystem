@@ -90,7 +90,7 @@ export default function Footer() {
             </Column>
           </div>
         </div>
-        <div className="mt-10 flex flex-col gap-4 border-t border-agria-grey/25 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <div data-concierge-off="" className="mt-10 flex flex-col gap-4 border-t border-agria-grey/25 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <Logo />
             <p className="mt-3 max-w-[34rem] text-sm leading-relaxed text-agria-grey">{footer.about}</p>

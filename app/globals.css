@@ -826,6 +826,46 @@ tr.v2-row > *::before {
   }
 }
 
+/* concierge in basso a destra (components/v2/concierge). Sul telefono sale sopra la
+   barra dei contatti quando lei compare; si ritira dove coprirebbe il modulo o i
+   dati in fondo al footer. Solo transform e opacity. */
+.v2-concierge {
+  right: calc(0.875rem + env(safe-area-inset-right));
+  bottom: calc(0.875rem + env(safe-area-inset-bottom));
+  --lift: 0rem;
+  transform: translateY(calc(var(--lift) * -1));
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.2s ease, visibility 0s;
+}
+.v2-bar[data-show] ~ .v2-concierge {
+  --lift: 3.625rem;
+}
+.v2-concierge:not([data-ready]),
+.v2-concierge[data-off] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(0.75rem - var(--lift)));
+  transition-delay: 0s, 0s, 0.2s;
+}
+@media (min-width: 768px) {
+  .v2-concierge {
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+  .v2-bar[data-show] ~ .v2-concierge {
+    --lift: 0rem;
+  }
+}
+@media (hover: hover) {
+  .v2-concierge:hover {
+    background-color: rgb(var(--agria-green-dark));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-concierge {
+    transition: none;
+  }
+}
+
 /* voci che si aprono (megamenu, servizi della home): sempre nel documento. Lo
    spazio si apre subito, il contenuto entra con opacity e transform. */
 .v2-fold {

@@ -5,6 +5,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import Header from '@/components/v2/Header';
 import Footer from '@/components/v2/Footer';
 import MobileBar from '@/components/v2/MobileBar';
+import Concierge from '@/components/v2/concierge/Concierge';
 import SiteScripts from '@/components/v2/SiteScripts';
 import JsonLd from '@/components/agria/seo/JsonLd';
 import { meta as homeMeta } from '@/content/v2/home';
@@ -79,6 +80,8 @@ export default function RootLayout({ children }) {
         <main id="contenuto">{children}</main>
         <Footer />
         <MobileBar />
+        {/* dopo la barra: globals.css li coordina (.v2-bar ~ .v2-concierge) */}
+        <Concierge />
         <script dangerouslySetInnerHTML={{ __html: REVEAL }} />
         <SiteScripts />
         {/* Statistiche aggregate di Vercel, senza cookie e senza profilazione

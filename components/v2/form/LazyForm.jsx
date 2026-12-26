@@ -38,7 +38,7 @@ export default function LazyForm({ cta, sector, goal, children }) {
   const Form = form;
   const room = ROOM[!sector ? 'settore' : goal ? 'tempi' : 'obiettivo'];
   return (
-    <div ref={ref} className={`flex h-full flex-col [&>*]:flex-1 ${Form ? 'min-h-[600px] sm:min-h-[520px]' : room}`}>
+    <div ref={ref} data-concierge-off="" className={`flex h-full flex-col [&>*]:flex-1 ${Form ? 'min-h-[600px] sm:min-h-[520px]' : room}`}>
       {Form ? <Form variant="card" cta={cta} sector={sector} goal={goal} /> : children}
     </div>
   );

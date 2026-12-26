@@ -18,7 +18,7 @@ const FormDialog = dynamic(() => import('./form/FormDialog'), { ssr: false });
 //   modulo si scarica al primo clic. Senza JavaScript portano a /contatti;
 // - eventi di Vercel Web Analytics, senza dati personali e con al massimo le
 //   proprietà cta e pagina: cta_click, whatsapp_click, telefono_click
-//   (modulo_passo1 e modulo_inviato partono dal modulo).
+//   (modulo_passo1 e modulo_inviato partono dal modulo, concierge_* dal concierge).
 export default function SiteScripts() {
   const pathname = usePathname();
   const [request, setRequest] = useState(null);

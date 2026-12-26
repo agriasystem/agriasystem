@@ -30,7 +30,7 @@ export default function ContactPage() {
             <Title as="h1" size="h1" title={page.title} className="v2-enter text-balance" />
             <p style={stagger(1, 90)} className="v2-enter mt-5 text-v2-sub text-agria-grey sm:mt-6">{whole(page.sub)}</p>
           </div>
-          <div id="modulo" className="scroll-mt-28 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div id="modulo" data-concierge-off="" className="scroll-mt-28 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <ContactForm variant="page" cta="contatti-pagina" />
           </div>
           <div data-reveal>
