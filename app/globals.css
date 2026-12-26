@@ -24,7 +24,7 @@
   --agria-graphite: 17 17 17;
   --agria-white: 255 255 255;
   --agria-offwhite: 246 247 244;
-  --agria-grey: 107 112 108;
+  --agria-grey: 97 102 98; /* 4,7:1 anche su --agria-border */
   --agria-border: 228 232 227;
 
   /* superfici scure (header, hero, chiusura): green-bright solo su ink */
@@ -203,6 +203,25 @@ p {
 .v2 {
   font-family: var(--font-agria-sans), system-ui, sans-serif;
   color: rgb(var(--agria-graphite));
+  /* si eredita: vale anche per elenchi, tabelle, etichette e bottoni, così
+     l'ultima riga non resta con una parola sola */
+  text-wrap: pretty;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Safari fino alla 18 non conosce "pretty": righe bilanciate */
+@supports not (text-wrap: pretty) {
+  .v2,
+  .v2 p {
+    text-wrap: balance;
+  }
+}
+:root {
+  --gutter: 1.25rem;
+}
+@media (min-width: 640px) {
+  :root {
+    --gutter: 1.5rem;
+  }
 }
 .v2 ::selection {
   background: rgb(var(--agria-green-bright));
@@ -212,6 +231,9 @@ p {
 @layer components {
   .v2-wrap {
     @apply mx-auto w-full max-w-v2 px-5 sm:px-6;
+    /* telefono in orizzontale: il testo resta fuori dalla tacca */
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
   }
   .v2-sec {
     @apply py-v2-sec;
@@ -233,6 +255,7 @@ p {
   }
   .v2-btn {
     @apply inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-v2-btn px-[22px] py-[9px] text-base font-medium leading-tight transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-dark focus-visible:ring-offset-2;
+    touch-action: manipulation;
   }
   .v2-btn-lg {
     @apply px-[30px] py-3 text-[1.0625rem];
@@ -248,6 +271,19 @@ p {
   }
   .v2-link {
     @apply inline-flex items-center gap-1.5 rounded-sm font-medium text-agria-green-dark underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-dark;
+  }
+  /* l'area da toccare arriva a 44 px senza spostare niente */
+  .v2-hit {
+    position: relative;
+  }
+  .v2-link {
+    position: relative;
+  }
+  .v2-link::after,
+  .v2-hit::after {
+    content: '';
+    position: absolute;
+    inset: -14px -6px;
   }
   .v2-focus {
     @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-dark focus-visible:ring-offset-2;
@@ -269,6 +305,26 @@ button:hover > .v2-arrow,
   transform: translateX(3px);
 }
 
+/* al tocco (e al clic) la superficie si abbassa appena */
+@media (prefers-reduced-motion: no-preference) {
+  .v2-btn,
+  a.v2-tile:not([data-reveal]),
+  a.v2-panel:not([data-reveal]),
+  a.v2-press:not([data-reveal]),
+  button.v2-press {
+    transition-property: color, background-color, border-color, transform;
+    transition-duration: 0.2s;
+  }
+  .v2-btn:active,
+  a.v2-tile:active,
+  a.v2-panel:active,
+  a.v2-press:active,
+  button.v2-press:active {
+    transform: scale(0.975);
+    transition-duration: 0.08s;
+  }
+}
+
 /* comparsa mentre si scorre (components/v2/SiteScripts.jsx): una volta sola */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   [data-reveal] {
@@ -286,16 +342,71 @@ button:hover > .v2-arrow,
   [data-in].v2-float {
     animation: v2-float var(--fd, 7s) ease-in-out var(--fs, 0s) infinite alternate;
   }
-  /* linee degli schemi: si disegnano quando entrano in vista */
+  /* linee degli schemi: crescono dal centro quando entrano in vista */
   .v2-draw {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    transition: stroke-dashoffset 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transform: scale(0);
+    transform-origin: 50% 50%;
+    transform-box: view-box;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
     transition-delay: var(--rd, 0ms);
   }
-  [data-in] .v2-draw,
-  [data-on] .v2-draw {
-    stroke-dashoffset: 0;
+  [data-in] .v2-draw {
+    transform: none;
+  }
+  /* foto e schermate: si assestano nella cornice */
+  [data-reveal] .v2-zoom {
+    transform: scale(1.07);
+    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--rd, 0ms);
+  }
+  [data-reveal][data-in] .v2-zoom {
+    transform: none;
+  }
+  /* cifre: salgono da sotto la loro riga */
+  .v2-rise {
+    display: block;
+    overflow: hidden;
+    overflow: clip;
+    overflow-clip-margin: 0.12em;
+  }
+  .v2-rise > span {
+    display: block;
+    transform: translateY(105%);
+    transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--rd, 0ms) + 120ms);
+  }
+  [data-in] .v2-rise > span {
+    transform: none;
+  }
+  /* filo dello schema delle integrazioni, sul telefono */
+  .v2-stem {
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 1.2s cubic-bezier(0.3, 0.6, 0.3, 1) 0.15s;
+  }
+  [data-in] > .v2-stem {
+    transform: none;
+  }
+  /* filo verde in cima ai passi, da tablet in su */
+  .v2-thread {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--rd, 0ms) * 2 + 150ms);
+  }
+  [data-in] .v2-thread {
+    transform: none;
+  }
+  /* aperture di pagina: il titolo è l'elemento LCP, quindi si muove ma non
+     parte mai trasparente */
+  .v2-enter {
+    animation: v2-enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--rd, 0ms);
+  }
+}
+@keyframes v2-enter {
+  from {
+    transform: translate3d(0, 12px, 0);
   }
 }
 @keyframes v2-float {
@@ -307,7 +418,7 @@ button:hover > .v2-arrow,
   }
 }
 
-/* megamenu e pannello del modulo */
+/* megamenu e finestra del modulo */
 .v2-pop {
   opacity: 0;
   transform: translateY(8px);
@@ -320,15 +431,57 @@ button:hover > .v2-arrow,
   visibility: visible;
   transition-delay: 0s;
 }
-.v2-drawer {
-  transform: translateX(100%);
+.v2-dialog {
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
   visibility: hidden;
-  transition: transform 0.32s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.32s;
+  transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.26s;
 }
-.v2-drawer[data-open] {
+.v2-dialog[data-open] {
+  opacity: 1;
   transform: none;
   visibility: visible;
   transition-delay: 0s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-question {
+    animation: v2-question 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  /* riflesso che attraversa il bottone «Consulenza gratuita» ogni 5 secondi */
+  .v2-btn-primary[data-form]::after {
+    animation: v2-shimmer 5s ease-in-out -2.2s infinite;
+  }
+}
+@keyframes v2-question {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+.v2-btn-primary[data-form] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.v2-btn-primary[data-form]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* dietro la scritta, che resta sempre leggibile */
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.85) 50%, transparent 70%);
+  transform: translateX(-110%);
+}
+@keyframes v2-shimmer {
+  0%,
+  62% {
+    transform: translateX(-110%);
+  }
+  88%,
+  100% {
+    transform: translateX(110%);
+  }
 }
 .v2-scroll {
   scrollbar-width: thin;
@@ -359,3 +512,465 @@ button:hover > .v2-arrow,
 .v2-faq-plus {
   transition: transform 0.2s ease;
 }
+
+/* ---- v2: scene illustrate (components/v2/Scene.jsx, components/v2/home) ----
+   Fondo con la trama a filari e schede in HTML: il testo resta leggibile da
+   motori di ricerca e lettori di schermo. */
+.v2-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  /* clip e non hidden: la trama può seguire lo scorrimento della pagina */
+  overflow: clip;
+  background-color: var(--s1);
+  background-image: radial-gradient(120% 90% at 85% 0%, var(--s3) 0%, transparent 60%), radial-gradient(110% 100% at 0% 100%, var(--s1) 0%, transparent 65%), linear-gradient(135deg, var(--s1), var(--s2));
+}
+/* testi brevi: righe della stessa lunghezza */
+.v2-scene,
+.v2-scene p {
+  text-wrap: balance;
+}
+.v2-scene > svg.v2-filari {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  height: 100%;
+  width: 100%;
+}
+.v2-tone-bosco { --s1: #143c2e; --s2: #2c6b4d; --s3: #9cc79f; }
+.v2-tone-grano { --s1: #5f4310; --s2: #9a7123; --s3: #ecd08a; }
+.v2-tone-vino { --s1: #3b1428; --s2: #7b3049; --s3: #d9a3a1; }
+.v2-tone-olio { --s1: #35410f; --s2: #687529; --s3: #dcd98f; }
+.v2-tone-terra { --s1: #55251a; --s2: #a45236; --s3: #efc1a0; }
+.v2-tone-notte { --s1: #08110d; --s2: #143a2d; --s3: #3f8464; }
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* passi di una scena: compaiono in ordine quando la scena entra in vista */
+  [data-view] .v2-step {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--sd, 0ms);
+  }
+  [data-view][data-in] .v2-step {
+    opacity: 1;
+    transform: none;
+  }
+  /* apertura della home: i passaggi entrano in ordine al caricamento e restano.
+     Poi, come nelle altre scene, si accendono a turno (sotto). */
+  .v2-arrive {
+    animation: v2-arrive 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--sd, 0ms);
+  }
+  /* trama dell'apertura: lenta e continua solo da tablet in su */
+  @media (min-width: 768px) {
+    .v2-drift {
+      animation: v2-drift 26s ease-in-out infinite alternate;
+    }
+  }
+
+  /* --- scena in vista ([data-play], SiteScripts) -------------------------
+     Le righe si accendono una dopo l'altra, come se qualcuno ci lavorasse.
+     --n righe, --i posizione. Quattro giri, poi la scena riposa; riparte
+     quando torna in vista. Fuori schermo non si muove niente. */
+  [data-play] .v2-row::before,
+  [data-play] tr.v2-row > *::before,
+  [data-play] .v2-nudge,
+  [data-play] .v2-beat {
+    animation-duration: calc(var(--n, 4) * 1.4s);
+    animation-timing-function: ease-in-out;
+    animation-delay: calc(1.5s + var(--i, 0) * 1.4s);
+    animation-iteration-count: 4;
+  }
+  [data-play] .v2-row::before,
+  [data-play] tr.v2-row > *::before { animation-name: v2-glow; }
+  [data-play] .v2-nudge { animation-name: v2-nudge; }
+  [data-play] .v2-beat { animation-name: v2-beat; }
+  /* pallino acceso delle finestre */
+  [data-play] .v2-dot::after {
+    animation: v2-ping 2.4s ease-out 0.8s 10;
+  }
+  /* bottone disegnato: si preme da solo, ogni tanto */
+  [data-play] .v2-tap {
+    animation: v2-tap 5.6s ease-in-out 2.4s 4;
+  }
+  /* spunte, giorni scelti e interruttori: arrivano quando la scena compare */
+  [data-view] .v2-pop-in {
+    transform: scale(0.3);
+    transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+    transition-delay: calc(var(--sd, 0ms) + 220ms);
+  }
+  [data-view][data-in] .v2-pop-in {
+    transform: none;
+  }
+  [data-view] .v2-knob {
+    transform: translateX(-16px);
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--sd, 0ms) + 320ms);
+  }
+  [data-view][data-in] .v2-knob {
+    transform: none;
+  }
+}
+/* righe che si accendono: velo verde dietro il testo */
+.v2-row {
+  position: relative;
+  isolation: isolate;
+}
+/* nelle tabelle il velo sta nelle celle: su una riga diventerebbe una colonna */
+tr.v2-row::before {
+  display: none;
+}
+tr.v2-row > * {
+  position: relative;
+  isolation: isolate;
+}
+.v2-row::before,
+tr.v2-row > *::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgb(var(--agria-green-bright) / 0.28);
+  opacity: 0;
+  pointer-events: none;
+}
+.v2-dot {
+  position: relative;
+}
+.v2-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: inherit;
+  opacity: 0;
+}
+@keyframes v2-arrive { from { opacity: 0; transform: translateY(10px); } }
+@keyframes v2-glow { 0%, 28%, 100% { opacity: 0; } 6%, 20% { opacity: 1; } }
+@keyframes v2-nudge { 0%, 24%, 100% { transform: none; } 10% { transform: translateY(-4px); } }
+@keyframes v2-beat { 0%, 22%, 100% { transform: none; } 9% { transform: scale(1.14); } }
+@keyframes v2-ping { 0% { opacity: 0.7; transform: none; } 70%, 100% { opacity: 0; transform: scale(3); } }
+@keyframes v2-tap { 0%, 12%, 100% { transform: none; } 6% { transform: scale(0.94); } }
+@keyframes v2-drift { from { transform: translate3d(-1.5%, 0, 0) scale(1.06); } to { transform: translate3d(1.5%, -2%, 0) scale(1.06); } }
+
+/* trama dei filari: segue lo scorrimento della pagina, senza script. Dove il
+   browser non lo permette resta ferma. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .v2-scene > svg.v2-filari {
+      top: -9%;
+      height: 118%;
+      animation: v2-parallax linear both;
+      animation-timeline: view();
+    }
+    /* sul telefono l'apertura della home è più alta dello schermo: resta ferma */
+    @media (max-width: 767px) {
+      .v2-hero.v2-scene > svg.v2-filari {
+        top: 0;
+        height: 100%;
+        animation: none;
+      }
+    }
+  }
+}
+@keyframes v2-parallax { from { transform: translate3d(0, -7%, 0); } to { transform: translate3d(0, 7%, 0); } }
+
+/* icona nel riquadro: si accende al passaggio del mouse; dal telefono quando la
+   scheda è a metà schermo ([data-now], SiteScripts) */
+.v2-lamp {
+  position: relative;
+  isolation: isolate;
+}
+.v2-lamp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: rgb(var(--agria-green-bright));
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-now] .v2-lamp::before {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  .v2-hover:hover .v2-lamp::before,
+  [data-lit]:hover .v2-lamp::before {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* passi in verticale (telefono): numeri su un filo che si riempie scorrendo */
+.v2-rail {
+  position: relative;
+}
+@media (max-width: 639px) {
+  .v2-rail::before,
+  .v2-rail::after {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 18px;
+    bottom: 26px;
+    width: 2px;
+    border-radius: 2px;
+    background: rgb(var(--agria-border));
+  }
+  .v2-rail::after {
+    background: rgb(var(--agria-green-dark));
+    transform-origin: top;
+  }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .v2-rail::after {
+      transform: scaleY(0);
+      transition: transform 1.6s cubic-bezier(0.3, 0.6, 0.3, 1) 0.2s;
+    }
+    .v2-rail[data-in]::after {
+      transform: none;
+    }
+    /* dove si può, il filo segue la lettura: la riga guida è al 65% dello
+       schermo, dall'alto */
+    @supports (animation-timeline: view()) {
+      .v2-rail::after,
+      .v2-rail[data-in]::after {
+        transition: none;
+        animation: v2-grow linear both;
+        animation-timeline: view(block 65% 35%);
+      }
+    }
+  }
+}
+/* numero del passo: si accende quando il filo lo raggiunge */
+.v2-num {
+  isolation: isolate;
+}
+@media (max-width: 639px) {
+  .v2-num::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgb(var(--agria-green-bright));
+    transition: opacity 0.4s ease 0.2s;
+  }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .v2-num::before {
+      opacity: 0;
+    }
+    [data-in] .v2-num::before {
+      opacity: 1;
+    }
+    @supports (animation-timeline: view()) {
+      .v2-num::before,
+      [data-in] .v2-num::before {
+        transition: none;
+        animation: v2-lit linear both;
+        animation-timeline: view(block 65% 35%);
+      }
+    }
+  }
+}
+@keyframes v2-lit { from { opacity: 0; } to { opacity: 1; } }
+@keyframes v2-grow { from { transform: scaleY(0); } to { transform: none; } }
+
+/* file che scorrono con il dito (components/v2/Swipe.jsx) */
+.v2-swipe {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* avanzamento della lettura negli articoli */
+.v2-reading {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .v2-reading {
+    display: block;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: v2-read linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes v2-read { to { transform: none; } }
+
+/* barra in alto: si ritira scendendo, torna risalendo (lib/useAway.js). Solo
+   transform: la pagina non si sposta. Senza JavaScript resta dov'è. */
+.v2-head[data-away] {
+  transform: translateY(calc(-100% - max(1.5rem, env(safe-area-inset-top)) - 2.5rem));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-head {
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* barra in basso: entra quando il bottone dell'apertura è uscito dallo schermo */
+@media (scripting: enabled) {
+  .v2-bar {
+    transform: translate3d(0, 110%, 0);
+    visibility: hidden;
+    transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.28s;
+  }
+  .v2-bar[data-show] {
+    transform: none;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+}
+
+/* concierge in basso a destra (components/v2/concierge). Sul telefono sale sopra la
+   barra dei contatti quando lei compare; si ritira dove coprirebbe il modulo o i
+   dati in fondo al footer. Solo transform e opacity. */
+.v2-concierge {
+  right: calc(0.875rem + env(safe-area-inset-right));
+  bottom: calc(0.875rem + env(safe-area-inset-bottom));
+  --lift: 0rem;
+  transform: translateY(calc(var(--lift) * -1));
+  transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.2s ease, visibility 0s;
+}
+.v2-bar[data-show] ~ .v2-concierge {
+  --lift: 3.625rem;
+}
+.v2-concierge:not([data-ready]),
+.v2-concierge[data-off] {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(0.75rem - var(--lift)));
+  transition-delay: 0s, 0s, 0.2s;
+}
+@media (min-width: 768px) {
+  .v2-concierge {
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+  .v2-bar[data-show] ~ .v2-concierge {
+    --lift: 0rem;
+  }
+}
+@media (hover: hover) {
+  .v2-concierge:hover {
+    background-color: rgb(var(--agria-green-dark));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v2-concierge {
+    transition: none;
+  }
+}
+
+/* voci che si aprono (megamenu, servizi della home): sempre nel documento. Lo
+   spazio si apre subito, il contenuto entra con opacity e transform. */
+.v2-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+.v2-fold[data-open] {
+  grid-template-rows: 1fr;
+  /* inherit, non visible: dentro un megamenu chiuso deve restare nascosta */
+  visibility: inherit;
+}
+.v2-fold > * {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-fold[data-open] > *,
+  .v2-unfold,
+  .v2-faq[open] > :not(summary) {
+    animation: v2-unfold 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+@keyframes v2-unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* apertura della home sui portatili bassi: bottoni sempre visibili */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .v2-hero {
+    padding-top: 6.25rem;
+    padding-bottom: 1.25rem;
+  }
+  .v2-hero h1 {
+    font-size: min(4.6vw, 9vh);
+  }
+  .v2-hero h1 + p {
+    font-size: 1.1875rem;
+  }
+}
+
+/* ---- v2: film di apertura di "Su di noi" (components/v2/about/BrandFilm.jsx) ---- */
+.v2-shot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  padding: 1.5rem;
+}
+.v2-shot p {
+  max-width: 24em;
+  text-wrap: balance;
+  font-size: clamp(1.375rem, 2.9vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.v2-shot-end p {
+  font-size: clamp(1.0625rem, 1.7vw, 1.5rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  opacity: 0.85;
+}
+.v2-shot-1,
+.v2-shot-steps {
+  opacity: 0;
+}
+/* quanto sono sparsi i passaggi: meno da telefono, per restare nel riquadro */
+.v2-film {
+  --k: 0.42;
+}
+@media (min-width: 640px) {
+  .v2-film {
+    --k: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-shot,
+  .v2-film-pop,
+  .v2-film-chip,
+  .v2-film-line,
+  .v2-film-a,
+  .v2-film-b {
+    animation: 17s linear 2 both;
+  }
+  .v2-shot-1 { animation-name: v2-shot-1; }
+  .v2-shot-steps { animation-name: v2-shot-steps; }
+  .v2-shot-end { animation-name: v2-shot-end; }
+  .v2-film-pop { animation-name: v2-film-pop; animation-delay: calc(var(--i) * 260ms); }
+  .v2-film-chip { animation-name: v2-film-chip; animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); }
+  .v2-film-line { animation-name: v2-film-line; transform-origin: left; }
+  .v2-film-a { animation-name: v2-film-a; }
+  .v2-film-b { animation-name: v2-film-b; }
+}
+@keyframes v2-shot-1 { 0% { opacity: 0; } 3%, 21% { opacity: 1; transform: none; } 24%, 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes v2-shot-steps { 0%, 24% { opacity: 0; } 27%, 73% { opacity: 1; transform: none; } 76%, 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes v2-shot-end { 0%, 76% { opacity: 0; transform: scale(0.97); } 80%, 100% { opacity: 1; transform: none; } }
+@keyframes v2-film-pop { 0%, 1% { opacity: 0; transform: translateY(18px); } 4%, 100% { opacity: 1; transform: none; } }
+@keyframes v2-film-chip { 0%, 47% { transform: translate(calc(var(--x) * var(--k)), calc(var(--y) * var(--k))) rotate(var(--r)); } 55%, 100% { transform: none; } }
+@keyframes v2-film-line { 0%, 54% { transform: scaleX(0); } 62%, 100% { transform: none; } }
+@keyframes v2-film-a { 0%, 46% { opacity: 1; } 49%, 100% { opacity: 0; } }
+@keyframes v2-film-b { 0%, 50% { opacity: 0; } 54%, 100% { opacity: 1; } }

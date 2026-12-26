@@ -1,7 +1,7 @@
 import JsonLd from '@/components/agria/seo/JsonLd';
 import ContactForm from '@/components/v2/form/ContactForm';
 import Icon from '@/components/v2/Icon';
-import { Breadcrumbs, Title, Wrap } from '@/components/v2/ui';
+import { Breadcrumbs, Title, Wrap, stagger, whole } from '@/components/v2/ui';
 import { Faq } from '@/components/v2/sections';
 import { meta, page, updated } from '@/content/v2/contact';
 import { contact, labels, whatsappHref } from '@/content/v2/site';
@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/seo';
 import { breadcrumbNode, faqNode, graph, webPageNode } from '@/lib/schema';
 
 // Contatti (Prompt 38, punti 4.2.14 e 7.7): a sinistra titolo, passi e
-// recapiti; a destra il modulo in due passi. Da telefono: titolo, modulo, poi
+// recapiti; a destra il modulo a domande. Da telefono: titolo, modulo, poi
 // passi e recapiti (Prompt 39, 3.3). Nessun calendario; l'indirizzo email non
 // compare come contatto.
 export const metadata = pageMetadata(meta);
@@ -27,13 +27,13 @@ export default function ContactPage() {
         <Wrap className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-10">
           <div className="min-w-0">
             <Breadcrumbs items={crumbs} className="mb-6 [&>ol]:justify-start" />
-            <Title as="h1" size="h1" title={page.title} className="text-balance" />
-            <p className="mt-6 text-v2-sub text-agria-grey">{page.sub}</p>
+            <Title as="h1" size="h1" title={page.title} className="v2-enter text-balance" />
+            <p style={stagger(1, 90)} className="v2-enter mt-5 text-v2-sub text-agria-grey sm:mt-6">{whole(page.sub)}</p>
           </div>
-          <div id="modulo" className="scroll-mt-28 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div id="modulo" data-concierge-off="" className="scroll-mt-28 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <ContactForm variant="page" cta="contatti-pagina" />
           </div>
-          <div>
+          <div data-reveal>
             <ol className="space-y-5 border-t border-agria-border pt-8">
               {page.steps.map((step, i) => (
                 <li key={step.title} className="flex gap-4">

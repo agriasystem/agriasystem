@@ -3,9 +3,12 @@ import { notFound } from 'next/navigation';
 import JsonLd from '@/components/agria/seo/JsonLd';
 import AgriaImage from '@/components/agria/media/AgriaImage';
 import PhotoCredit from '@/components/agria/media/PhotoCredit';
-import { Arrow, Label, Section, Wrap, ready } from '@/components/v2/ui';
+import { Problem } from '@/components/v2/Illustrated';
+import Swipe from '@/components/v2/Swipe';
+import { Arrow, Label, Section, Wrap, ready, whole } from '@/components/v2/ui';
 import { BenefitsPanel, CtaFinal, DirectAnswer, Faq, FormDefaults, HeroButtons, Insights, PageHero, ProjectCard, SectionHead, ServiceTile, StepsRow } from '@/components/v2/sections';
 import { common, getSector, sectors, sectorPath } from '@/content/v2/sectors';
+import { worlds } from '@/content/v2/home';
 import { getService } from '@/content/v2/services';
 import { getSolution, solutionPath } from '@/content/v2/solutions';
 import { getProjectByKey, labels as projectLabels } from '@/content/v2/projects';
@@ -19,7 +22,8 @@ import { breadcrumbNode, faqNode, graph, serviceNode, webPageNode } from '@/lib/
 export const dynamicParams = false;
 export const generateStaticParams = () => sectors.map((sector) => ({ slug: sector.slug }));
 
-export function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const sector = getSector(params.slug);
   if (!sector) return {};
   return pageMetadata({ ...sector.meta, path: sectorPath(sector.slug) });
@@ -31,7 +35,7 @@ function Photo({ photo, name }) {
     <Wrap className="mt-10 md:mt-14">
       <figure data-reveal>
         <div className="relative aspect-[4/3] overflow-hidden rounded-v2-panel bg-agria-offwhite sm:aspect-[21/9]">
-          <AgriaImage src={image.src} alt={image.alt || name} fill priority sizes="(min-width: 1320px) 1272px, 94vw" quality={image.quality} className="object-cover" />
+          <AgriaImage src={image.src} alt={image.alt || name} fill priority sizes="(min-width: 1320px) 1272px, 94vw" quality={image.quality} className="v2-zoom object-cover" />
         </div>
         {image.credit && (
           <figcaption className="mt-2 text-right">
@@ -43,7 +47,8 @@ function Photo({ photo, name }) {
   );
 }
 
-export default function SectorPage({ params }) {
+export default async function SectorPage(props) {
+  const params = await props.params;
   const sector = getSector(params.slug);
   if (!sector) notFound();
   const path = sectorPath(sector.slug);
@@ -65,29 +70,26 @@ export default function SectorPage({ params }) {
       </PageHero>
       <DirectAnswer {...sector.answer} />
 
-      <Section aria-labelledby="problema">
-        <Wrap>
-          <SectionHead title={sector.economics.title} text={sector.economics.text} id="problema" />
-          <ol className="grid gap-3">
-            {sector.problems.map((problem, i) => (
-              <li key={problem.title} data-reveal className="v2-panel grid gap-5 p-5 sm:p-7 lg:grid-cols-[0.8fr_1fr_1fr] lg:gap-8">
-                <div className="flex gap-4">
-                  <span className="mt-1.5 font-agria-mono text-xs text-agria-green-dark">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="text-xl font-medium leading-snug text-agria-graphite sm:text-[1.375rem]">{problem.title}</h3>
-                </div>
-                <div>
-                  <Label>{common.dayLabel}</Label>
-                  <p className="mt-2 text-base leading-relaxed text-agria-grey">{problem.day}</p>
-                </div>
-                <div className="rounded-v2-tile bg-agria-white p-4">
-                  <Label className="!text-agria-green-dark">{common.changeLabel}</Label>
-                  <p className="mt-2 text-base leading-relaxed text-agria-graphite">{problem.change}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </Wrap>
-      </Section>
+      <Problem title={sector.economics.title} text={sector.economics.text} scene={worlds.items.find((item) => item.slug === sector.slug).scene}>
+        <Swipe label={common.problemsLabel} grid="sm:grid-cols-1">
+          {sector.problems.map((problem, i) => (
+            <div key={problem.title} data-reveal className="v2-panel grid content-start gap-4 p-4 sm:gap-5 sm:p-7 lg:grid-cols-[0.8fr_1fr_1fr] lg:gap-8">
+              <div className="flex gap-3 sm:gap-4">
+                <span className="mt-1 font-agria-mono text-xs text-agria-green-dark sm:mt-1.5">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="text-xl font-medium leading-snug text-agria-graphite sm:text-[1.375rem]">{whole(problem.title)}</h3>
+              </div>
+              <div>
+                <Label>{common.dayLabel}</Label>
+                <p className="mt-2 text-base leading-relaxed text-agria-grey">{whole(problem.day)}</p>
+              </div>
+              <div className="rounded-v2-tile bg-agria-white p-4">
+                <Label className="!text-agria-green-dark">{common.changeLabel}</Label>
+                <p className="mt-2 text-base leading-relaxed text-agria-graphite">{whole(problem.change)}</p>
+              </div>
+            </div>
+          ))}
+        </Swipe>
+      </Problem>
 
       <Section aria-labelledby="come-funziona">
         <Wrap>
@@ -110,7 +112,7 @@ export default function SectorPage({ params }) {
             <ul data-reveal className="mt-4 grid gap-3 md:grid-cols-2">
               {solutionLinks.map((solution) => (
                 <li key={solution.slug}>
-                  <Link href={solutionPath(solution.slug)} className="v2-focus v2-hover flex h-full items-center justify-between gap-4 rounded-v2-card border border-agria-border bg-agria-white p-5 hover:border-agria-grey/50">
+                  <Link href={solutionPath(solution.slug)} className="v2-focus v2-hover v2-press flex h-full items-center justify-between gap-4 rounded-v2-card border border-agria-border bg-agria-white p-5 hover:border-agria-grey/50">
                     <span>
                       <Label as="span">Soluzione</Label>
                       <span className="mt-2 block text-lg font-medium leading-snug text-agria-graphite">{solution.title}</span>

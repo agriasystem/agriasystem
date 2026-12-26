@@ -9,7 +9,6 @@
 //  @property {string} key         identificatore breve (id CTA: settore-<key>-hero)
 //  @property {string} name        nome del settore, per esteso
 //  @property {string} label       etichetta in Plex Mono sopra il titolo
-//  @property {string} strip       nome nella fascia "Per chi lavoriamo"
 //  @property {string} icon
 //  @property {string} menuLine    riga del megamenu (tipi di cliente)
 //  @property {string} cardLine    riga nell'indice /settori
@@ -33,8 +32,10 @@
 // =====================================================================
 
 import { COMMON, ECOMMERCE, SITI } from './terms.js';
+import { ASSISTANT_DEMO } from './services.js';
 
 export const common = {
+  problemsLabel: 'Problemi e soluzioni, uno per scheda',
   dayLabel: 'OGGI',
   changeLabel: 'CON AGRIA SYSTEM',
   projectTitle: 'Un progetto già online in questo settore',
@@ -47,15 +48,14 @@ export const sectors = [
     key: 'strutture-ricettive',
     name: 'Strutture ricettive',
     label: 'PER LE STRUTTURE RICETTIVE',
-    strip: 'STRUTTURE RICETTIVE',
     icon: 'bed',
     menuLine: 'Agriturismi, hotel, B&B, masserie, relais e strutture con spa.',
     cardLine: 'Un sito che accompagna l\'ospite alla prenotazione diretta e riduce le commissioni ai portali.',
     clients: 'Agriturismi, hotel, B&B, masserie, relais, strutture con spa',
     formSector: 'Hospitality',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     meta: {
-      title: 'Siti e assistenti AI per hotel, agriturismi e B&B | Agria System',
+      title: 'Siti e AI per hotel, agriturismi e B&B | Agria System',
       description:
         'Siti con prenotazione diretta e assistenti AI per hotel, agriturismi, B&B, masserie, relais e strutture con spa che vogliono pagare meno commissioni ai portali.',
     },
@@ -67,7 +67,7 @@ export const sectors = [
       q: 'Come si aumentano le prenotazioni dirette di una struttura ricettiva?',
       a: 'Serve un sito veloce, scritto nelle lingue degli ospiti, che porti in pochi passaggi al calendario della struttura e risponda subito alle domande. Agria System lo costruisce per hotel, agriturismi, B&B, masserie, relais e strutture con spa e lo collega al sistema di prenotazione già in uso con un link o un widget.',
     },
-    heroLink: { label: 'Provate l\'assistente AI di La Mora', href: 'https://www.lamoraassisi.com/' },
+    heroLink: ASSISTANT_DEMO,
     economics: {
       title: ['Ogni soggiorno venduto da un portale', 'lascia al portale una parte dell\'incasso'],
       text: 'Le commissioni dei portali vanno in genere dal 15% al 25% per prenotazione, secondo la guida alle prenotazioni dirette di SiteMinder aggiornata a giugno 2026. Chi conosce già la vostra struttura può prenotare da voi, se il sito glielo rende facile.',
@@ -167,15 +167,14 @@ export const sectors = [
     key: 'cantine',
     name: 'Settore vitivinicolo',
     label: 'NEL SETTORE VITIVINICOLO',
-    strip: 'SETTORE VITIVINICOLO',
     icon: 'wine',
     menuLine: 'Cantine e aziende vitivinicole che vendono vino e accolgono visitatori.',
     cardLine: 'Un e-commerce per i privati, le degustazioni prenotabili e un listino riservato per i ristoranti.',
     clients: 'Cantine e aziende vitivinicole',
     formSector: 'Cantina / Vitivinicolo',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     meta: {
-      title: 'Siti ed e-commerce per cantine e aziende vinicole | Agria System',
+      title: 'Siti ed e-commerce per cantine e vino | Agria System',
       description:
         'E-commerce per vendere vino in Italia e all\'estero, degustazioni prenotabili online e listini riservati a ristoranti ed enoteche per cantine e aziende vinicole.',
     },
@@ -286,13 +285,12 @@ export const sectors = [
     key: 'frantoi',
     name: 'Frantoi e aziende olivicole',
     label: 'PER I FRANTOI E LE AZIENDE OLIVICOLE',
-    strip: 'FRANTOI E AZIENDE OLIVICOLE',
     icon: 'olive',
     menuLine: 'Frantoi e aziende che vendono olio a privati, negozi e ristoranti.',
     cardLine: 'Un negozio per vendere l\'olio nuovo e uno strumento unico per ordini e conferimenti.',
     clients: 'Frantoi e aziende olivicole',
     formSector: 'Frantoio / Olivicolo',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     meta: {
       title: 'E-commerce e gestionali per frantoi | Agria System',
       description:
@@ -405,13 +403,12 @@ export const sectors = [
     key: 'ristorazione',
     name: 'Ristorazione',
     label: 'PER LA RISTORAZIONE',
-    strip: 'RISTORAZIONE',
     icon: 'fork',
     menuLine: 'Ristoranti, trattorie, osterie e pizzerie.',
     cardLine: 'Un sito e un menù digitale che il titolare aggiorna dal telefono, in più lingue.',
     clients: 'Ristoranti, trattorie, osterie, pizzerie',
     formSector: 'Ristorazione',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     meta: {
       title: 'Siti e menù digitali per ristoranti | Agria System',
       description:
@@ -523,16 +520,20 @@ export const sectors = [
 
 export const index = {
   meta: {
-    title: 'Per chi lavoriamo: ospitalità, vino, olio e ristorazione | Agria System',
+    title: 'Settori: ospitalità, ristorazione, vino e olio | Agria System',
     description:
       'Siti, e-commerce, gestionali e assistenti AI per hotel, agriturismi, cantine, frantoi e ristoranti, con i problemi che risolvono in ogni settore.',
   },
-  updated: '2026-12-25',
+  updated: '2026-12-26',
   hero: {
     title: ['Strumenti digitali pensati', 'per ospitalità, ristorazione, vino e olio'],
     sub: 'Ogni settore ha le sue stagioni, i suoi canali di vendita e i suoi programmi. Scegliete il vostro per vedere quali problemi affrontiamo e come lavorano i nostri strumenti accanto a quelli che usate già.',
   },
   cardLink: 'Scoprite come lavoriamo',
+  answer: {
+    q: 'Per quali aziende lavora Agria System?',
+    a: 'Agria System lavora con strutture ricettive, ristoranti, cantine e frantoi in tutta Italia. Per ognuno sviluppa siti, e-commerce, gestionali e assistenti AI adatti al modo in cui quel settore vende: prenotazioni dirette per chi ospita, menù e tavoli per chi cucina, visite, ordini e vendita online per chi produce vino e olio.',
+  },
 };
 
 export const stripLabel = 'Per chi lavoriamo';

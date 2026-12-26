@@ -1,5 +1,6 @@
 // =====================================================================
-//  SU DI NOI v2 (riscrittura del 25/12/2026, Lotto 4). Niente età, niente numero di
+//  SU DI NOI v2 (nuova struttura del 26/12/2026: azienda, missione, visione,
+//  principi, team). Niente età, niente numero di
 //  persone. Perugia: sì, qui. Foto: public/images/team (bianco e nero).
 //
 //  @typedef {Object} Founder
@@ -16,46 +17,89 @@
 import { COMMON, METODO } from './terms.js';
 
 export const meta = {
-  title: 'Chi è Agria System e come lavora | Agria System',
+  title: 'Su di noi: missione, visione e team | Agria System',
   description:
-    'Agria System sviluppa siti, e-commerce, gestionali e assistenti AI per ospitalità, ristorazione, vino e olio, con sede a Perugia e clienti in tutta Italia.',
+    'Agria System progetta e sviluppa siti, e-commerce, gestionali e assistenti AI per ospitalità, ristorazione, vino e olio. Sede a Perugia, clienti in Italia.',
   path: '/su-di-noi',
 };
-export const updated = '2026-12-25';
+export const updated = '2026-12-26';
 
 export const hero = {
-  h1: 'Chi è Agria System e come lavora',
-  paragraphs: [
-    'Agria System sviluppa siti, e-commerce, gestionali e assistenti AI per strutture ricettive, ristoranti, cantine e frantoi, e segue ogni progetto dal primo confronto alla manutenzione.',
-    'Abbiamo scelto quattro settori perché condividono lo stesso problema, cioè vendere direttamente senza aggiungere lavoro a chi è già impegnato con ospiti, clienti e produzione.',
-    'La nostra sede è a Perugia e lavoriamo con aziende di tutta Italia, al telefono, in videochiamata e con proposte sempre scritte.',
+  label: 'L\'AZIENDA',
+  h1: 'Tecnologia per chi ospita, cucina e produce',
+  sub: 'Agria System progetta e sviluppa gli strumenti digitali con cui strutture ricettive, ristoranti, cantine e frantoi vendono direttamente e lavorano con meno passaggi.',
+};
+
+// Apertura animata (components/v2/about/BrandFilm.jsx), in HTML e CSS. Quando
+// c'è il video vero basta riempire `video`: { src: '/video/agria.mp4', poster:
+// '/video/agria.webp' }. Il file va in public/video.
+export const film = {
+  video: null,
+  alt: 'Animazione: i passaggi separati dietro una vendita, come telefono, email, Excel e portali, si allineano e diventano un solo percorso.',
+  shots: ['Una camera, un tavolo, una bottiglia, una latta d\'olio.', 'Dietro ogni vendita ci sono troppi passaggi.', 'Noi li facciamo diventare uno solo.'],
+  chips: [
+    { icon: 'phone', label: 'Telefono' },
+    { icon: 'mail', label: 'Email' },
+    { icon: 'software', label: 'Excel' },
+    { icon: 'globe', label: 'Portali' },
+    { icon: 'message', label: 'WhatsApp' },
+    { icon: 'card', label: 'Pagamenti' },
   ],
+  claim: 'Tecnologia per ospitalità, ristorazione, vino e olio',
+};
+
+// Capitoli della pagina, nell'ordine dell'indice a sinistra
+export const chapters = { company: 'L\'azienda', mission: 'Missione', vision: 'Visione', principles: 'Principi', team: 'Team' };
+
+export const company = {
+  title: 'Quattro settori, per scelta',
+  paragraphs: [
+    'Ospitalità, ristorazione, vino e olio hanno stagioni, margini e abitudini che un fornitore generico scopre a progetto iniziato. Abbiamo scelto di lavorare solo qui, così ogni strumento nasce già sapendo che cos\'è una prenotazione di agosto, una vendemmia o una campagna olearia.',
+    'La sede è a Perugia, i clienti sono in tutta Italia. Siti, e-commerce, gestionali e assistenti AI vengono progettati e sviluppati internamente: chi scrive il codice è la stessa persona che risponde quando serve una modifica.',
+  ],
+  // solo fatti verificabili
+  facts: [
+    { value: '4', label: 'settori in cui lavoriamo' },
+    { value: '0', label: 'progetti affidati a terzi' },
+    { value: '1', label: 'referente tecnico per ogni progetto' },
+    { value: '100%', label: 'dei dati resta della vostra azienda' },
+  ],
+};
+
+export const mission = {
+  title: 'Restituire a chi ospita, cucina e produce il controllo delle proprie vendite',
+  text: 'Costruiamo gli strumenti con cui un\'azienda incontra i clienti senza intermediari, conserva i propri dati e smette di ricopiare le stesse informazioni da un programma all\'altro. Ogni progetto parte da un problema economico preciso, e si giudica da quanto lo riduce.',
+};
+
+export const vision = {
+  title: 'Un\'azienda in cui tutti gli strumenti lavorano come uno solo',
+  text: 'Sito, prenotazioni, pagamenti, gestionale e assistenti AI si passano le informazioni da soli. Le persone tornano a occuparsi di chi hanno davanti, e le decisioni si prendono su dati che appartengono a chi li ha generati. È il settore che vogliamo contribuire a costruire, un\'azienda alla\u00a0volta.',
 };
 
 const P = (file, width, height, alt) => ({ src: `/images/team/${file}.webp`, width, height, alt });
 
-// Foto di gruppo (IMG_8532)
+// Foto di gruppo (IMG_8532): non più in pagina dal 26/12/2026
 export const group = P('gruppo', 1600, 1067, 'I fondatori di Agria System davanti a una vetrata');
 
 export const method = {
-  title: ['Cinque regole che seguiamo', 'in ogni progetto'],
+  title: 'Cinque regole che valgono in ogni progetto',
   items: [
     {
       icon: 'code',
       title: 'Sviluppiamo tutto internamente',
-      text: 'Non affidiamo il lavoro a terzi, quindi chi costruisce il vostro strumento lo conosce e vi risponde quando serve una modifica.',
+      text: 'Chi costruisce il vostro strumento lo conosce, e vi risponde quando serve una modifica.',
     },
     {
       icon: 'target',
-      title: 'Lavoriamo solo in quattro settori',
-      text: 'Ospitalità, ristorazione, vino e olio hanno stagioni, canali di vendita e programmi propri, e concentrarci su questi ci permette di proporvi soluzioni pertinenti.',
+      title: 'Restiamo nei nostri quattro settori',
+      text: 'Concentrarci su stagioni, canali di vendita e programmi che conosciamo ci permette di proporvi soluzioni pertinenti.',
     },
-    { icon: 'doc', title: METODO.title, text: METODO.text },
+    { icon: 'doc', title: METODO.title, text: `Ricevete un documento con ${COMMON.proposta}, scritto prima di iniziare qualsiasi lavoro.` },
     { icon: 'key', title: 'Dati e codice restano alla vostra azienda', text: `${COMMON.proprieta} ${COMMON.dominio}` },
     {
       icon: 'check',
       title: 'Vi diciamo anche quando un progetto non conviene',
-      text: 'Se un intervento non cambia il modo in cui lavorate o vendete, ve lo diciamo prima di iniziare e vi indichiamo dove ha più senso investire.',
+      text: 'Se un intervento non cambia il modo in cui lavorate o vendete, ve lo diciamo prima e vi indichiamo dove ha più senso investire.',
     },
   ],
 };
@@ -84,7 +128,7 @@ export const faq = {
 };
 
 export const founders = {
-  title: 'Le persone con cui parlerete',
+  title: 'Il team che guida Agria System',
   linkedin: 'LinkedIn',
   /** @type {Founder[]} */
   people: [

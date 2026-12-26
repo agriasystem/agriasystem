@@ -4,8 +4,8 @@
 //  scritti qui. La Mora apre il calendario del booking engine con un widget: nel
 //  suo codice non c'è alcuna chiamata API a un gestionale, quindi non si parla di
 //  sincronizzazione. Le recensioni mostrate sono di Google; TripAdvisor è un link. Le cifre della
-//  striscia "In breve" (facts) compaiono solo nella pagina progetto e nel
-//  servizio SEO, mai nelle schede della home, sempre con fonte e data.
+//  striscia "In breve" (facts) compaiono solo nella pagina progetto, nel
+//  servizio SEO e nelle schede di testo della home, sempre con fonte e data.
 //  Voto e numero di recensioni dei clienti non si citano.
 //
 //  Schermate: catturate dai siti pubblicati il 1° dicembre 2026, in
@@ -319,7 +319,7 @@ export const projects = [
       image: cover('la-mora', 'prenotazione', 'Il calendario di prenotazione del sito dell\'Agriturismo La Mora, con le date libere e gli appartamenti'),
     },
     meta: {
-      title: 'Agriturismo La Mora, Assisi: sito e concierge AI | Agria System',
+      title: 'La Mora, Assisi: sito e concierge AI | Agria System',
       description:
         'Il sito dell\'Agriturismo La Mora di Assisi accompagna gli ospiti alla prenotazione diretta in quattro lingue, con un concierge AI e guide sul territorio.',
     },
@@ -372,7 +372,7 @@ export const projects = [
       image: cover('ristorantino', 'menu', 'La pagina del menù del Ristorantino della Carne, con le sezioni del menù'),
     },
     meta: {
-      title: 'Il Ristorantino della Carne, Milano: sito e menù | Agria System',
+      title: 'Il Ristorantino della Carne: sito e menù | Agria System',
       description:
         'Il Ristorantino della Carne di Milano gestisce sito e menù digitale da un\'unica piattaforma, in cinque lingue e con gli allergeni aggiornati dal telefono.',
     },

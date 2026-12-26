@@ -32,8 +32,8 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = (process.argv[2] || 'https://agriasystem.com').replace(/\/+$/, '');
 const TIMEOUT_MS = 20000;
 const data = (name) => import(pathToFileURL(join(ROOT, 'content', 'v2', `${name}.js`)).href);
-const [services, sectors, solutions, projects, home, about, contact, site, llms] = await Promise.all(
-  ['services', 'sectors', 'solutions', 'projects', 'home', 'about', 'contact', 'site', 'llms'].map(data)
+const [services, sectors, solutions, projects, home, about, contact, site, llms, subs] = await Promise.all(
+  ['services', 'sectors', 'solutions', 'projects', 'home', 'about', 'contact', 'site', 'llms', 'subservices'].map(data)
 );
 
 const decode = (s) =>
@@ -132,6 +132,7 @@ const PAGES = [
   ...sectors.sectors.map((s) => [sectors.sectorPath(s.slug), s.meta.title, s.hero.h1, ['WebPage', 'BreadcrumbList', 'Service', 'FAQPage']]),
   ['/servizi', services.index.meta.title, joined(services.index.hero.title), ['CollectionPage', 'BreadcrumbList', 'FAQPage']],
   ...services.allServices.map((s) => [services.servicePath(s.slug), s.meta.title, s.hero.h1, ['WebPage', 'BreadcrumbList', 'Service', 'FAQPage']]),
+  ...subs.subServices.map((s) => [subs.subServicePath(s), s.meta.title, s.hero.h1, ['WebPage', 'BreadcrumbList', 'Service', 'FAQPage']]),
   ...solutions.solutions.map((s) => [solutions.solutionPath(s.slug), s.meta.title, s.hero.h1, ['WebPage', 'BreadcrumbList', 'Service', 'FAQPage']]),
   ['/progetti', projects.index.meta.title, joined(projects.index.title), ['CollectionPage', 'BreadcrumbList']],
   ...projects.projects.map((p) => [projects.projectPath(p.slug), p.meta.title, p.name, ['WebPage', 'BreadcrumbList', 'CreativeWork']]),
@@ -148,7 +149,9 @@ const traces = [];
 const TRACES = [/googletagmanager\.com/i, /google-analytics\.com/i, /gtag\(/, /analytics_consent/, /hubspot/i, /hs-scripts/i, /hsforms/i, /Preferenze cookie/, /hubspotutk/];
 for (const [path, title, h1, types] of PAGES) {
   const html = await page(path);
-  pages.set(path, html);
+  // le parole composte stanno in uno <span> che non le spezza (lib/typography.js):
+  // per i confronti di testo si tolgono i tag
+  pages.set(path, html.replace(/<span class="whitespace-nowrap">([^<]*)<\/span>/g, '$1'));
   const found = ldTypes(html);
   const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
   const expected = `${CANONICAL_ORIGIN}${path === '/' ? '' : path}`;
@@ -169,7 +172,7 @@ for (const [path, title, h1, types] of PAGES) {
   if (/€|\beuro\b|\bEUR\b/i.test(text(main(html)))) prices.push(path);
   if (TRACES.some((re) => re.test(html))) traces.push(`${path}: ${TRACES.filter((re) => re.test(html)).join(' ')}`);
 }
-check(`Bottone "Richiedete una consulenza" (apre il modulo) su tutte le ${PAGES.length} pagine`, noForm.length === 0, noForm.join(' '));
+check(`Bottone "Consulenza gratuita" (apre il modulo) su tutte le ${PAGES.length} pagine`, noForm.length === 0, noForm.join(' '));
 check('WhatsApp con il messaggio della pagina su tutte le pagine', noWhatsapp.length === 0, noWhatsapp.join(' '));
 check('Spazio riservato alla barra in basso sul body, su tutte le pagine', noBar.length === 0, noBar.join(' '));
 check('Nessun prezzo nel contenuto delle pagine', prices.length === 0, prices.join(' '));
@@ -193,15 +196,49 @@ check('Nessuna traccia di Google Analytics, avviso sui cookie o HubSpot nelle pa
   );
   const homeText = text(main(pages.get('/')));
   const banned = ['passione', 'eccellenza', 'su misura', 'a 360 gradi', 'soluzioni innovative', 'partner ideale', 'giovani e dinamici', 'agenzia', 'la nostra società', 'il nostro staff', 'nessun impegno', 'preventivo gratuito', 'technology company', 'lock-in'];
-  const bannedFound = banned.filter((word) => homeText.toLowerCase().includes(word));
+  // «software su misura» è il nome di un servizio: resta vietato ogni altro «su misura»
+  const homeWords = homeText.toLowerCase().replaceAll('software su misura', 'software');
+  const bannedFound = banned.filter((word) => homeWords.includes(word));
   check('Home: nessuna parola vietata', bannedFound.length === 0, bannedFound.join(', '));
-  check('Home: sottotitolo e titoli delle sezioni dai file dati', [home.hero.sub, joined(home.projects.title), joined(home.services.title), joined(home.demo.title), home.connect.title, joined(home.fit.title), joined(home.team.title)].every((t) => homeText.includes(t)));
+  check('Home: sottotitolo e titoli delle sezioni dai file dati', [home.hero.sub, joined(home.worlds.title), joined(home.services.title), joined(home.demo.title), home.connect.title, joined(home.method.title), joined(home.projects.title), joined(home.team.title)].every((t) => homeText.includes(t)));
+  const homeMain = main(pages.get('/'));
+  check('Home: nessuna schermata dei progetti e nessun collegamento ai siti dei clienti', !/\/progetti\/[a-z-]+\/(?:desktop|mobile)-/.test(homeMain) && !projects.projects.some((project) => homeMain.includes(project.url)));
+  {
+    // megamenu: ogni servizio e ogni sotto-servizio è un collegamento nel documento, su ogni pagina
+    const menu = pages.get('/').match(/<header[\s\S]*?<\/header>/)?.[0] || '';
+    const wanted = [...services.allServices.map((s) => services.servicePath(s.slug)), ...subs.subServices.map(subs.subServicePath)];
+    const missing = wanted.filter((path) => !menu.includes(`href="${path}"`));
+    check(`Megamenu: ${wanted.length} pagine di servizio raggiungibili dal menu`, missing.length === 0, missing.join(' '));
+  }
   check('Home: avviso che la demo è un esempio, accanto alla demo dell\'assistente', homeText.includes(home.demo.notice));
+}
+
+// Condivisione e intestazioni: ogni pagina ha la propria immagine social, che
+// risponde come PNG; intestazioni di sicurezza e colore della barra
+{
+  const images = new Map();
+  for (const [path] of PAGES) images.set(path, pages.get(path).match(/<meta property="og:image" content="([^"]*)"/)?.[1] || '');
+  const wrong = [];
+  for (const [path, url] of images) {
+    if (!url.startsWith(`${CANONICAL_ORIGIN}/og/`)) {
+      wrong.push(`${path}: ${url}`);
+      continue;
+    }
+    const res = await fetch(new URL(new URL(url).pathname, `${BASE}/`), { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    if (res.status !== 200 || res.headers.get('content-type') !== 'image/png') wrong.push(`${path}: ${url} risponde ${res.status}`);
+    await res.arrayBuffer();
+  }
+  check(`Immagine social propria su tutte le ${PAGES.length} pagine`, wrong.length === 0 && new Set(images.values()).size === PAGES.length, wrong.join('\n    '));
+  const res = await fetch(`${BASE}/`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+  await res.text();
+  const expected = { 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'referrer-policy': 'strict-origin-when-cross-origin' };
+  const missing = Object.entries(expected).filter(([name, value]) => res.headers.get(name) !== value).map(([name]) => name);
+  check('Intestazioni di sicurezza e nessun x-powered-by', missing.length === 0 && !res.headers.get('x-powered-by'), missing.join(' '));
 }
 
 // Risposte dirette, progetti, persone
 {
-  const missing = [...sectors.sectors.map((s) => [sectors.sectorPath(s.slug), s.answer]), ...services.allServices.map((s) => [services.servicePath(s.slug), s.answer]), ...solutions.solutions.map((s) => [solutions.solutionPath(s.slug), s.answer])]
+  const missing = [...sectors.sectors.map((s) => [sectors.sectorPath(s.slug), s.answer]), ...services.allServices.map((s) => [services.servicePath(s.slug), s.answer]), ...subs.subServices.map((s) => [subs.subServicePath(s), s.answer]), ...solutions.solutions.map((s) => [solutions.solutionPath(s.slug), s.answer])]
     .filter(([path, answer]) => !text(pages.get(path)).includes(answer.a) || !new RegExp('<h2[^>]*>' + answer.q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</h2>').test(decode(pages.get(path))))
     .map(([path]) => path);
   check('Risposta diretta (domanda in h2 e risposta) su settori, servizi e soluzioni', missing.length === 0, missing.join(' '));
@@ -212,7 +249,7 @@ check('Nessuna traccia di Google Analytics, avviso sui cookie o HubSpot nelle pa
   const aboutText = text(pages.get('/su-di-noi'));
   check('/su-di-noi: i fondatori con il ruolo', about.founders.people.every((person) => aboutText.includes(person.name) && aboutText.includes(person.role)));
   const contactHtml = pages.get('/contatti');
-  check('/contatti: modulo in due passi nella pagina, senza calendario e senza indirizzo email', contactHtml.includes('id="modulo"') && text(contactHtml).includes(contact.form.step1.settore) && !/meetings\.|calendario/i.test(text(main(contactHtml))) && !/mailto:/.test(main(contactHtml)));
+  check('/contatti: modulo a domande nella pagina, senza calendario e senza indirizzo email', contactHtml.includes('id="modulo"') && text(contactHtml).includes(contact.form.questions.settore.title) && !/meetings\.|calendario/i.test(text(main(contactHtml))) && !/mailto:/.test(main(contactHtml)));
 }
 
 // Statistiche: Vercel Web Analytics sul sito. Il componente inserisce lo script

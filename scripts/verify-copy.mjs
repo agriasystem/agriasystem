@@ -28,7 +28,8 @@ const EXCEPTIONS_FILE = join(ROOT, 'scripts', 'verify-copy.exceptions.json');
 const ERRORS = [
   { term: 'passione', pattern: /\bpassion[ei]\b/gi },
   { term: 'eccellenza', pattern: /\beccellenz[ae]\b/gi },
-  { term: 'su misura', pattern: /\bsu\s+misura\b/gi },
+  // ammesso solo «software su misura», il servizio come lo cercano i clienti
+  { term: 'su misura', pattern: /(?<!\bsoftware\s)\bsu\s+misura\b/gi },
   { term: 'a 360 gradi', pattern: /\ba\s+360\s*(?:gradi|[°º])/gi },
   { term: 'soluzioni innovative', pattern: /\bsoluzion[ei](?:\s+\p{L}+)?\s+innovativ[ae]\b/giu },
   { term: 'partner ideale', pattern: /\bpartner(?:\s+\p{L}+)?\s+ideal[ei]\b/giu },

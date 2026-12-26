@@ -5,6 +5,7 @@ import { serverMessages as MESSAGES } from '@/content/v2/contact';
 import { clientIp, forget, once, rateLimited } from '@/lib/contact/guards';
 import { log } from '@/lib/contact/http';
 import { verifyRecaptcha } from '@/lib/contact/recaptcha';
+import { SUBMISSION_ID, clean, pageUrl, readJson } from '@/lib/contact/request';
 import { alertTeam, notifyNewLead } from '@/lib/contact/notify';
 
 export const runtime = 'nodejs';
@@ -12,26 +13,15 @@ export const dynamic = 'force-dynamic';
 // caso peggiore con Agria Commercial che non risponde: 10 s + 2 s + 10 s
 export const maxDuration = 30;
 
-const MAX_BODY = 20_000; // byte
-const SUBMISSION_ID = /^[a-z0-9-]{8,64}$/i;
-
 // Al frontend solo l'esito, mai dettagli tecnici.
 const reply = (body, status = 200) => NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 
-// Percorso: validazione → antispam (trappola, limite per IP, reCAPTCHA v3) →
+// Percorso: provenienza e forma della richiesta → validazione → antispam (trappola, limite per IP, reCAPTCHA v3) →
 // Agria Commercial (invio firmato), unica destinazione del modulo.
 export async function POST(request) {
   const started = Date.now();
-  const raw = await request.text().catch(() => '');
-  if (!raw || raw.length > MAX_BODY) return reply({ ok: false, message: MESSAGES.generic }, 400);
-
-  let input;
-  try {
-    input = JSON.parse(raw);
-  } catch {
-    return reply({ ok: false, message: MESSAGES.generic }, 400);
-  }
-  if (!input || typeof input !== 'object') return reply({ ok: false, message: MESSAGES.generic }, 400);
+  const { input, status } = await readJson(request);
+  if (!input) return reply({ ok: false, message: MESSAGES.generic }, status);
 
   const submissionId = SUBMISSION_ID.test(String(input.submissionId || '')) ? input.submissionId : null;
   const ip = clientIp(request.headers);
@@ -49,19 +39,18 @@ export async function POST(request) {
   }
 
   // 3. validazione di tutti i campi e dei valori ammessi (stesse regole del browser)
-  const str = (value) => (typeof value === 'string' ? value : '');
   const values = {
-    settore: str(input.settore),
-    azienda: str(input.azienda).replace(/\s+/g, ' ').trim(),
-    servizio: str(input.servizio),
-    tempistica: str(input.tempistica),
-    messaggio: str(input.messaggio).trim(),
-    nome: str(input.nome).trim(),
-    cognome: str(input.cognome).trim(),
-    email: str(input.email).trim().toLowerCase(),
-    prefisso: str(input.prefisso),
-    telefono: str(input.telefono).trim(),
-    preferenza: str(input.preferenza),
+    settore: clean(input.settore),
+    azienda: clean(input.azienda),
+    servizio: clean(input.servizio),
+    tempistica: clean(input.tempistica),
+    messaggio: clean(input.messaggio, { multiline: true }),
+    nome: clean(input.nome),
+    cognome: clean(input.cognome),
+    email: clean(input.email).toLowerCase(),
+    prefisso: clean(input.prefisso),
+    telefono: clean(input.telefono),
+    preferenza: clean(input.preferenza),
     privacy: input.privacy === true,
   };
   const errors = validateAll(values);
@@ -72,20 +61,19 @@ export async function POST(request) {
     return reply({ ok: false, errors: fieldErrors, message: MESSAGES.generic }, 400);
   }
 
-  const pageUri = str(input.pageUri).slice(0, 500);
-  const cta = str(input.cta);
+  const cta = clean(input.cta);
   const lead = {
     ...values,
     phone: fullPhone(values),
     ip,
-    pageUri: /^https?:\/\//.test(pageUri) ? pageUri : undefined,
+    pageUri: pageUrl(input.pageUri),
     // identificatore della CTA da cui è partito il modulo (campo nascosto)
     cta: CTA_ID.test(cta) ? cta : undefined,
   };
   lead.provenienza = provenance(lead);
 
   // 4. doppio invio: stessa richiesta, stessa risposta, nessuna nuova chiamata
-  const { duplicate, promise } = once(submissionId, () => handleLead(lead, str(input.recaptchaToken), submissionId));
+  const { duplicate, promise } = once(submissionId, () => handleLead(lead, input.recaptchaToken, submissionId));
   if (duplicate) log('info', 'duplicate', { submissionId });
   try {
     const result = await promise;

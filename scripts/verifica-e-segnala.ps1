@@ -10,7 +10,8 @@
   Passi, in ordine. Al primo che non riesce lo script si ferma e dice dove.
     1. git e node disponibili; git pull (solo fast-forward) sul ramo main;
        controllo che il commit indicato nel piano sia arrivato;
-    2. verifiche in produzione, in sola lettura (scripts/verifica-produzione.mjs);
+    2. verifiche in produzione, in sola lettura (scripts/verifica-produzione.mjs
+       e scripts/verify-security.mjs);
     3. controllo che il piano non sia già stato inviato, e copia in
        .indexnow/plan.json, dove lo legge scripts/indexnow.mjs;
     4. submit --dry-run: la chiave risponde e ogni pagina pubblicata
@@ -80,6 +81,8 @@ Write-Host "main contiene il commit del piano ($($Dati.commit.Substring(0, 7))).
 Passo 2 "verifiche su $Base"
 node scripts/verifica-produzione.mjs $Base
 if ($LASTEXITCODE -ne 0) { Fermati 2 'il sito non è nello stato atteso (vedere i NO qui sopra).' }
+node scripts/verify-security.mjs $Base
+if ($LASTEXITCODE -ne 0) { Fermati 2 'un controllo di sicurezza non è passato (vedere i NO qui sopra).' }
 
 # 3. Piano da inviare
 Passo 3 'piano IndexNow'

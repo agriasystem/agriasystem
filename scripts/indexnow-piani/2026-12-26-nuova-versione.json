@@ -1,0 +1,230 @@
+{
+  "nota": "Nuova home, megamenu, tredici pagine di servizio, Su di noi, esempi illustrati, controllo SEO, versione per telefono, concierge e pagine legali (26/12/2026). Confronto tra main a 0770015, cioè il sito pubblicato, e la build locale del commit indicato, con NEXT_PUBLIC_SITE_URL di produzione. Tutte le 41 pagine esistenti sono cambiate davvero: le ultime due sono cookie policy e termini.",
+  "commit": "9ba127f",
+  "before": "https://agriasystem.com",
+  "after": "http://localhost:3107",
+  "changed": [
+    "/",
+    "/settori",
+    "/settori/strutture-ricettive",
+    "/settori/cantine",
+    "/settori/frantoi",
+    "/settori/ristorazione",
+    "/servizi",
+    "/servizi/sviluppo-siti-web",
+    "/servizi/sviluppo-ecommerce",
+    "/servizi/chatbot-e-integrazioni-ai",
+    "/servizi/gestionali-e-software",
+    "/servizi/seo-geo-aeo",
+    "/servizi/agria-care",
+    "/soluzioni/prenotazioni-dirette",
+    "/soluzioni/vendita-online-e-horeca",
+    "/soluzioni/assistente-ai",
+    "/soluzioni/collegare-gestionale-e-sito",
+    "/soluzioni/da-excel-a-gestionale",
+    "/progetti",
+    "/progetti/agriturismo-la-mora",
+    "/progetti/il-ristorantino-della-carne",
+    "/su-di-noi",
+    "/contatti",
+    "/blog",
+    "/blog/ecommerce-per-frantoi",
+    "/blog/software-per-agriturismi",
+    "/blog/software-per-cantine",
+    "/blog/siti-web-per-agriturismi",
+    "/blog/gestione-fiscale-ecommerce-vino-iva-fatturazione",
+    "/blog/siti-web-per-cantine",
+    "/blog/vendita-internazionale-vino-dtc-export-estero",
+    "/blog/agriturismo-booking-online-prenotazioni",
+    "/blog/degustazioni-cantina-trasformare-visite-vendite",
+    "/blog/ecommerce-vino-margini-vendita-diretta",
+    "/blog/storytelling-vino-marketing-vendite",
+    "/blog/chatbot-cantina-ai-customer-service",
+    "/blog/seo-locale-agroalimentare-google-maps",
+    "/privacy-policy",
+    "/cookie-policy",
+    "/termini-e-condizioni",
+    "/note-legali"
+  ],
+  "added": [
+    "/servizi/sviluppo-siti-web/restyling-sito-web",
+    "/servizi/sviluppo-siti-web/landing-page",
+    "/servizi/sviluppo-ecommerce/restyling-ecommerce",
+    "/servizi/sviluppo-ecommerce/ecommerce-monopagina",
+    "/servizi/gestionali-e-software/software-su-misura",
+    "/servizi/gestionali-e-software/sviluppo-crm",
+    "/servizi/gestionali-e-software/portale-clienti",
+    "/servizi/gestionali-e-software/web-app",
+    "/servizi/chatbot-e-integrazioni-ai/chatbot-ai",
+    "/servizi/chatbot-e-integrazioni-ai/chatbot-whatsapp",
+    "/servizi/chatbot-e-integrazioni-ai/agenti-ai",
+    "/servizi/chatbot-e-integrazioni-ai/automazione-processi",
+    "/servizi/chatbot-e-integrazioni-ai/consulenza-ai"
+  ],
+  "removed": [],
+  "expect": {
+    "/": {
+      "page": "04157734d3a9bc473c2a7a29ea5eb7059c8919316dfd03453ee66d21ba780c91",
+      "site": "23e85a8acd8e4cecf93ee5183e90cecd92d07e7e327eb6e4366b3ea5a2c0fa25"
+    },
+    "/settori": {
+      "page": "1ea179efc26acd21c68bf7296d3954455ce713d9f5b1bbd82550876714c5cf63"
+    },
+    "/settori/strutture-ricettive": {
+      "page": "e6878f776a86ca1320483e71c890ce662c23df0c2eba34d81b773ed58688c425"
+    },
+    "/settori/cantine": {
+      "page": "60d08d01ef43db84915c499715f0b0cad48ecb31b8f7d856f3cadb211246b133"
+    },
+    "/settori/frantoi": {
+      "page": "2429a8b24d9f63ba358d56bfb66745a27ccb0362c4767380a7da38bbae090fd3"
+    },
+    "/settori/ristorazione": {
+      "page": "c954597417049f161eade808ba3ba276fb422938a6dc7a7a2d3ce6875628387a"
+    },
+    "/servizi": {
+      "page": "6f779e296394489c3a57e836082dd24e00f44de5843a3e9b7e12f7e3c23c95ec"
+    },
+    "/servizi/sviluppo-siti-web": {
+      "page": "9d73ad31290fda452a35effc6f9709ca155cc03021bf9299a0224da921345a00"
+    },
+    "/servizi/sviluppo-ecommerce": {
+      "page": "939641f09f7c1694d3bf75ef4addd71cd27e214a0f8bc2587e3646083a89e548"
+    },
+    "/servizi/chatbot-e-integrazioni-ai": {
+      "page": "f06f626055e1f73f532e4f036b88b962b7451d1d10b5f049bc33895948da4f43"
+    },
+    "/servizi/gestionali-e-software": {
+      "page": "7bc66c8071ef7446536fc833f7642a31eade203608651f2adfe4e72ae3ebd4f2"
+    },
+    "/servizi/seo-geo-aeo": {
+      "page": "431dff643f39c573a4e9b64dfdd8797fea1b289fc4c33121eadbefe6ee540a21"
+    },
+    "/servizi/agria-care": {
+      "page": "1f62e7a34334fb6714b1980725fce4041f5e0caa4be2a064699dc405dcdc7be7"
+    },
+    "/soluzioni/prenotazioni-dirette": {
+      "page": "b36bbc689b917318cdbce38a8faa7358c8f27e289e5f27ac0c42b0065cb396be"
+    },
+    "/soluzioni/vendita-online-e-horeca": {
+      "page": "688a7d8905013cefd87c8713e218b0957c9b726259a0e0adec5688c607d0370c"
+    },
+    "/soluzioni/assistente-ai": {
+      "page": "67dcd76c320cabe68ccd2d25fc5f701a4fba2f99f25e74f6c3925f9067de7be5"
+    },
+    "/soluzioni/collegare-gestionale-e-sito": {
+      "page": "4ef3b48505d9faf74934218b57e27b92c2474bf35672afb2a92b45cd97b80c20"
+    },
+    "/soluzioni/da-excel-a-gestionale": {
+      "page": "386693d8f19c3212ac2535b0ee4a1a9a76a7f733aba87084a4e92737e7f40b83"
+    },
+    "/progetti": {
+      "page": "6f1e01bbd98d4e65b89f0f42ab3eaa085d56d3ae6ea9266ea9f7b71dfe7c2b6b"
+    },
+    "/progetti/agriturismo-la-mora": {
+      "page": "2848be06500ce019c2bc72d59f29dcd7b2f2e4829e8f6d4b65b78ee4984cf345"
+    },
+    "/progetti/il-ristorantino-della-carne": {
+      "page": "bc9117816a00301f729425403cf07a60ae4c27cc279f82d0cdb84404c9a5deef"
+    },
+    "/su-di-noi": {
+      "page": "95b2363516f757f40f623a0bb394c2beca0931e8dd2920c15b1052648a5545f9"
+    },
+    "/contatti": {
+      "page": "16eee00b5bb6410f9720f82665535e58e71fc517b8df614b9a2408fb29d6baea"
+    },
+    "/blog": {
+      "page": "881237fac231c8b851783485788e625eaa03326430644ddf317ba1f5451df320"
+    },
+    "/blog/ecommerce-per-frantoi": {
+      "page": "aabac0a49ce7f7a140af81d80092ee00a40811fb66c260149d2a085bfe37122e"
+    },
+    "/blog/software-per-agriturismi": {
+      "page": "4d2fc490e7104d02011ee1d0cb3b8f4440394f464ccf7040e6f095c94e3a51a4"
+    },
+    "/blog/software-per-cantine": {
+      "page": "41010806604a1c2783a04e58cf4090c282e84ce324d89d9f867c5bbb35e784ff"
+    },
+    "/blog/siti-web-per-agriturismi": {
+      "page": "3c4f2affc4941b1ae52b98aa985c92d18d8f3493a52c277108572f6ecb7517dc"
+    },
+    "/blog/gestione-fiscale-ecommerce-vino-iva-fatturazione": {
+      "page": "e133af897b11a4a6acd14c5e20fce1069adc6e882f805daa503049d5d022ebad"
+    },
+    "/blog/siti-web-per-cantine": {
+      "page": "7e23ce89f7eb3ba4ee5f17dcc9497e3cf3671fe98d7ac987299044eeef1cfea3"
+    },
+    "/blog/vendita-internazionale-vino-dtc-export-estero": {
+      "page": "6c4b308b67d576491d0b169c69b7f40a43d11d3ef8231a149b66229bdee2d19e"
+    },
+    "/blog/agriturismo-booking-online-prenotazioni": {
+      "page": "e90d3db580e7603573477d299313026e4de70ccdda1a40695cb3d8f07d091362"
+    },
+    "/blog/degustazioni-cantina-trasformare-visite-vendite": {
+      "page": "36ea3f0f735cc73d8676486232803b86a697947922b86a9eddea840a74ff26d6"
+    },
+    "/blog/ecommerce-vino-margini-vendita-diretta": {
+      "page": "2639437a16a3b4999aa68dd58e198c9dfbd2ed9e94d84ccf1f30584b216c12d4"
+    },
+    "/blog/storytelling-vino-marketing-vendite": {
+      "page": "4a51165fba5ee928abb6f668c8119a36e69be5fe1ddfc743b6df4a1c5a5f6f1b"
+    },
+    "/blog/chatbot-cantina-ai-customer-service": {
+      "page": "d227f4ca7a06efaaa81355b0bf40d1f79049ada93a3cc12daddbe248d1f5c22e"
+    },
+    "/blog/seo-locale-agroalimentare-google-maps": {
+      "page": "0adab11d712591902c0512e57469e19f10ee9a929a1c02a313c8af11308bbf69"
+    },
+    "/privacy-policy": {
+      "page": "f7d1141596bc093e31baf658640f58af2d953df327de5edd1bc4f67e4ac5b923"
+    },
+    "/cookie-policy": {
+      "page": "7d717d651fb8f4965545e2a8344ecdde6b36b17260c48aea20ace6170cc07723"
+    },
+    "/termini-e-condizioni": {
+      "page": "0e09f4a85edce6eea76b3feac3949a6dd3516d492921d19e50acca2a5b00c09c"
+    },
+    "/note-legali": {
+      "page": "24b189b71f76ed5d962d4b3c34c494dd4a982d79dd36eb8954121ae0858026f3"
+    },
+    "/servizi/sviluppo-siti-web/restyling-sito-web": {
+      "page": "a94e165a2651e625801549769cf0caf632abca6b1d4b0dce4ecfdc419398e2f9"
+    },
+    "/servizi/sviluppo-siti-web/landing-page": {
+      "page": "b4531c6f7766076ca0901606df39c5bbe1f0c7b4bd17112b1da8c7c82660f7af"
+    },
+    "/servizi/sviluppo-ecommerce/restyling-ecommerce": {
+      "page": "9b4aeb3591978103589a4f5752602e7e1d96466feecb88f01188b74b45e67ed1"
+    },
+    "/servizi/sviluppo-ecommerce/ecommerce-monopagina": {
+      "page": "ed9bd69938801dea852901de0b6624ba50e3fc816509525e67034413469f8d61"
+    },
+    "/servizi/gestionali-e-software/software-su-misura": {
+      "page": "1f627b70a60b5987841cf80ef786ea16ad9cb20104e9f267587fcec52b31fbb1"
+    },
+    "/servizi/gestionali-e-software/sviluppo-crm": {
+      "page": "dfa1342488ec18e5aad7837d1efd914ee8346b57358b119833a3a9b3ed60ef2d"
+    },
+    "/servizi/gestionali-e-software/portale-clienti": {
+      "page": "81d8bdf704b7e16b6ad01cdcd600e88e4435e65e1ea766c1ef4481e2138cf1b2"
+    },
+    "/servizi/gestionali-e-software/web-app": {
+      "page": "4b5fdb2db02097acb8b46c1e57da28e728e5a773cbd33bdf4e4d05aeef0de4bf"
+    },
+    "/servizi/chatbot-e-integrazioni-ai/chatbot-ai": {
+      "page": "63d90b94914e80c34851472237e9c3bb5ecaf9234f70283ee58f9dbe6fff2ca4"
+    },
+    "/servizi/chatbot-e-integrazioni-ai/chatbot-whatsapp": {
+      "page": "77af293b817141f1fbd69627be7cbb96d7088c755987b28ea3d5e7d74d543851"
+    },
+    "/servizi/chatbot-e-integrazioni-ai/agenti-ai": {
+      "page": "38fc526d5488d780aa1b1b551e69af24991ec6b08c0dbb11399c40ab44e2d2a6"
+    },
+    "/servizi/chatbot-e-integrazioni-ai/automazione-processi": {
+      "page": "9e7379ce0d1051a5665e6450003889d4418ae7e22241f8d60a74dea29e59964a"
+    },
+    "/servizi/chatbot-e-integrazioni-ai/consulenza-ai": {
+      "page": "da5f4c9ce43bd57cd794fed761f258945669e4e020669af1e956e6bdb4cbcdf7"
+    }
+  }
+}

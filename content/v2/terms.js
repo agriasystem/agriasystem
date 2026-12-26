@@ -10,6 +10,14 @@
 //  chiavi valgono per un servizio (stessa chiave di content/v2/services.js).
 // =====================================================================
 
+// Etichette dei settori nelle pagine servizio
+export const SECTOR = {
+  ricettive: 'Per le strutture ricettive',
+  vino: 'Nel settore vitivinicolo',
+  olio: 'Per i frantoi e le aziende olivicole',
+  ristorazione: 'Per la ristorazione',
+};
+
 // Fatti comuni a tutti i servizi
 export const COMMON = {
   revisioni: 'Ogni progetto comprende tre giri di revisione.',

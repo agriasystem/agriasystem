@@ -27,10 +27,23 @@ export const contact = {
     '/settori/ristorazione': 'ristorazione',
     '/servizi': 'servizi',
     '/servizi/sviluppo-siti-web': 'sviluppo siti web',
+    '/servizi/sviluppo-siti-web/restyling-sito-web': 'restyling del sito',
+    '/servizi/sviluppo-siti-web/landing-page': 'landing page',
     '/servizi/sviluppo-ecommerce': 'sviluppo e-commerce',
+    '/servizi/sviluppo-ecommerce/restyling-ecommerce': 'restyling e-commerce',
+    '/servizi/sviluppo-ecommerce/ecommerce-monopagina': 'e-commerce monopagina',
     '/servizi/chatbot-e-integrazioni-ai': 'chatbot e integrazioni AI',
+    '/servizi/chatbot-e-integrazioni-ai/chatbot-ai': 'chatbot AI',
+    '/servizi/chatbot-e-integrazioni-ai/chatbot-whatsapp': 'chatbot per WhatsApp',
+    '/servizi/chatbot-e-integrazioni-ai/agenti-ai': 'agenti AI',
+    '/servizi/chatbot-e-integrazioni-ai/automazione-processi': 'automazione dei processi',
+    '/servizi/chatbot-e-integrazioni-ai/consulenza-ai': 'consulenza AI',
     '/servizi/gestionali-e-software': 'gestionali e software',
-    '/servizi/seo-geo-aeo': 'SEO, GEO e AEO',
+    '/servizi/gestionali-e-software/software-su-misura': 'software su misura',
+    '/servizi/gestionali-e-software/sviluppo-crm': 'sviluppo CRM',
+    '/servizi/gestionali-e-software/portale-clienti': 'portali e aree riservate',
+    '/servizi/gestionali-e-software/web-app': 'sviluppo web app',
+    '/servizi/seo-geo-aeo': 'posizionamento su Google e AI',
     '/servizi/agria-care': 'Agria Care',
     '/soluzioni/prenotazioni-dirette': 'prenotazioni dirette',
     '/soluzioni/vendita-online-e-horeca': 'vendere vino e olio online',
@@ -57,8 +70,10 @@ export const whatsappHref = (path) => `https://wa.me/${contact.whatsappNumber}?t
 
 // Etichette comuni dei bottoni
 export const labels = {
-  form: 'Richiedete una consulenza',
-  formShort: 'Richiedete una consulenza',
+  // gratuita è la prima telefonata: le analisi scritte a pagamento lo dicono nella
+  // loro pagina (consulenza AI, analisi dei processi, analisi di visibilità)
+  form: 'Consulenza gratuita',
+  formShort: 'Consulenza gratuita',
   whatsapp: 'Scriveteci su WhatsApp',
   whatsappShort: 'WhatsApp',
   newTab: '(si apre in una nuova scheda)',
@@ -71,6 +86,6 @@ export const labels = {
 
 export const location = 'Perugia, Italia';
 
-// Profili ufficiali per i dati strutturati (sameAs): gli stessi già pubblicati
-// sul sito. [DATO DA INSERIRE: indirizzo della scheda Google Business Profile]
-export const sameAs = ['https://linkedin.com/company/agriasystem', 'https://instagram.com/agriasystem'];
+// Profili ufficiali per i dati strutturati (sameAs): LinkedIn, Instagram e la
+// scheda Google Business Profile (cid: il numero fisso della scheda su Maps).
+export const sameAs = ['https://linkedin.com/company/agriasystem', 'https://instagram.com/agriasystem', 'https://www.google.com/maps?cid=10945014377467991577'];

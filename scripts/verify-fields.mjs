@@ -18,16 +18,17 @@ const load = (name) => import(pathToFileURL(join(ROOT, 'content', 'v2', `${name}
 const REQUIRED = {
   service: ['slug', 'key', 'label', 'title', 'icon', 'result', 'goal', 'updated', 'meta.title', 'meta.description', 'hero.h1', 'hero.sub', 'answer.q', 'answer.a', 'economics.title', 'economics.text', 'audience', 'flow.title', 'flow.steps', 'benefits.title', 'benefits.items', 'care.label', 'care.text', 'faq'],
   care: ['slug', 'key', 'label', 'title', 'icon', 'result', 'goal', 'updated', 'meta.title', 'meta.description', 'hero.h1', 'hero.sub', 'answer.q', 'answer.a', 'economics.title', 'economics.text', 'plans.title', 'plans.items', 'all.items', 'how.steps', 'faq'],
-  sector: ['slug', 'key', 'name', 'label', 'strip', 'icon', 'menuLine', 'cardLine', 'clients', 'formSector', 'updated', 'meta.title', 'meta.description', 'hero.h1', 'hero.sub', 'answer.q', 'answer.a', 'economics.title', 'economics.text', 'problems', 'flow.title', 'flow.steps', 'benefits.title', 'benefits.items', 'schema.serviceType', 'schema.audience', 'services.title', 'services.items', 'faq.title', 'faq.items', 'photo'],
+  sector: ['slug', 'key', 'name', 'label', 'icon', 'menuLine', 'cardLine', 'clients', 'formSector', 'updated', 'meta.title', 'meta.description', 'hero.h1', 'hero.sub', 'answer.q', 'answer.a', 'economics.title', 'economics.text', 'problems', 'flow.title', 'flow.steps', 'benefits.title', 'benefits.items', 'schema.serviceType', 'schema.audience', 'services.title', 'services.items', 'faq.title', 'faq.items', 'photo'],
   solution: ['slug', 'key', 'title', 'crumb', 'line', 'icon', 'updated', 'meta.title', 'meta.description', 'hero.h1', 'hero.sub', 'answer.q', 'answer.a', 'economics.title', 'economics.text', 'steps', 'benefits', 'serviceType', 'sectors.text', 'sectors.links', 'example.text', 'faq'],
+  subService: ['slug', 'parent', 'key', 'title', 'line', 'icon', 'updated', 'goal', 'serviceType', 'meta.title', 'meta.description', 'hero.h1', 'hero.sub', 'scene.type', 'scene.tone', 'answer.q', 'answer.a', 'economics.title', 'economics.text', 'includes.title', 'includes.items', 'steps', 'uses', 'advice.title', 'advice.text', 'faq'],
   project: ['slug', 'key', 'name', 'place', 'sector', 'label', 'url', 'domain', 'business.type', 'business.name', 'tags', 'menuLine', 'card.title', 'card.text', 'card.image.src', 'card.image.alt', 'meta.title', 'meta.description', 'intro', 'cover.src', 'cover.alt', 'manifesto', 'done', 'facts', 'updated', 'tour.points'],
 };
 
 export async function verifyFields() {
   const errors = [];
   const warnings = [];
-  const [services, sectors, solutions, projects, home, about, contact, site] = await Promise.all(
-    ['services', 'sectors', 'solutions', 'projects', 'home', 'about', 'contact', 'site'].map(load)
+  const [services, sectors, solutions, projects, home, about, contact, site, subs, art] = await Promise.all(
+    ['services', 'sectors', 'solutions', 'projects', 'home', 'about', 'contact', 'site', 'subservices', 'illustrations'].map(load)
   );
   const { SECTORS, SERVICES } = await import(pathToFileURL(join(ROOT, 'lib', 'contact', 'fields.js')).href);
 
@@ -42,6 +43,7 @@ export async function verifyFields() {
   sectors.sectors.forEach((item) => need('sector', item));
   solutions.solutions.forEach((item) => need('solution', item));
   projects.projects.forEach((item) => need('project', item));
+  subs.subServices.forEach((item) => need('subService', item));
 
   // riferimenti tra i file
   const serviceSlugs = new Set(services.allServices.map((s) => s.slug));
@@ -53,6 +55,11 @@ export async function verifyFields() {
   for (const s of services.allServices) {
     if (!goalValues.has(s.goal)) errors.push(`service "${s.slug}": goal "${s.goal}" non è un valore del modulo`);
     if (s.project && !projectKeys.has(s.project)) errors.push(`service "${s.slug}": progetto "${s.project}" inesistente`);
+  }
+  for (const s of subs.subServices) {
+    if (!serviceSlugs.has(s.parent)) errors.push(`subService "${s.slug}": servizio "${s.parent}" inesistente`);
+    if (!goalValues.has(s.goal)) errors.push(`subService "${s.slug}": goal "${s.goal}" non è un valore del modulo`);
+    if (s.steps.length !== 4) errors.push(`subService "${s.slug}": servono quattro passi`);
   }
   for (const s of sectors.sectors) {
     if (!sectorValues.has(s.formSector)) errors.push(`sector "${s.slug}": formSector "${s.formSector}" non è un valore del modulo`);
@@ -68,10 +75,18 @@ export async function verifyFields() {
   }
   for (const p of projects.projects) if (!sectorSlugs.has(p.sector)) errors.push(`project "${p.slug}": settore "${p.sector}" inesistente`);
 
+  // ogni pagina servizio ha i suoi esempi illustrati
+  for (const s of [...services.allServices, ...subs.subServices]) {
+    const scenes = art.illustrations[s.slug];
+    const wanted = [scenes?.problem, scenes?.feature?.scene, s.parent ? s.scene : scenes?.hero];
+    if (wanted.some((scene) => !scene?.type || !scene?.tone) || !scenes.feature.title || !scenes.feature.text) errors.push(`illustrations.js: esempi incompleti per "${s.slug}"`);
+  }
+
   // ogni pagina ha il suo messaggio WhatsApp
   const paths = [
     '/', '/settori', '/servizi', '/progetti', '/su-di-noi', '/contatti', '/blog',
     ...services.allServices.map((s) => services.servicePath(s.slug)),
+    ...subs.subServices.map(subs.subServicePath),
     ...sectors.sectors.map((s) => sectors.sectorPath(s.slug)),
     ...solutions.solutions.map((s) => solutions.solutionPath(s.slug)),
     ...projects.projects.map((p) => projects.projectPath(p.slug)),
@@ -79,11 +94,17 @@ export async function verifyFields() {
   for (const path of paths) if (!site.contact.whatsappPages[path]) errors.push(`site.js: manca il messaggio WhatsApp per ${path}`);
   for (const path of Object.keys(site.contact.whatsappPages)) if (!paths.includes(path)) errors.push(`site.js: messaggio WhatsApp per una pagina che non esiste (${path})`);
 
+  // collegamenti interni dei sotto-servizi e delle voci del menu
+  const known = new Set(paths);
+  const inner = [...subs.subServices.flatMap((s) => [s.advice.link?.href, s.proof?.link?.href]), ...Object.values(subs.menuExtras).flat().map((e) => e.href)].filter(Boolean);
+  for (const href of inner) if (!known.has(href)) errors.push(`subservices.js: collegamento a una pagina che non esiste (${href})`);
+
   // title e description: presenti, non doppi, lunghezza
   const metas = [
     ['/', home.meta], ['/su-di-noi', about.meta], ['/contatti', contact.meta],
     ['/settori', sectors.index.meta], ['/servizi', services.index.meta], ['/progetti', projects.index.meta],
     ...services.allServices.map((s) => [services.servicePath(s.slug), s.meta]),
+    ...subs.subServices.map((s) => [subs.subServicePath(s), s.meta]),
     ...sectors.sectors.map((s) => [sectors.sectorPath(s.slug), s.meta]),
     ...solutions.solutions.map((s) => [solutions.solutionPath(s.slug), s.meta]),
     ...projects.projects.map((p) => [projects.projectPath(p.slug), p.meta]),
@@ -100,12 +121,12 @@ export async function verifyFields() {
       seen[field].set(value, path);
     }
     const bare = (meta?.title || '').replace(/ \| Agria System$/, '');
-    if (bare.length > (path === '/' ? 68 : 56)) warnings.push(`${path}: title di ${bare.length} caratteri prima del marchio (oltre ${path === '/' ? 68 : 56})`);
-    if (meta?.description && (meta.description.length > 165 || meta.description.length < 110)) warnings.push(`${path}: description di ${meta.description.length} caratteri (fuori da 110-165)`);
+    if (bare.length > (path === '/' ? 64 : 48)) warnings.push(`${path}: title di ${bare.length} caratteri prima del marchio (oltre ${path === '/' ? 64 : 48})`);
+    if (meta?.description && (meta.description.length > 160 || meta.description.length < 120)) warnings.push(`${path}: description di ${meta.description.length} caratteri (fuori da 120-160)`);
   }
 
   // risposte dirette: 40-60 parole
-  const answers = [...services.allServices, ...sectors.sectors, ...solutions.solutions].map((item) => [item.slug, item.answer?.a || '']);
+  const answers = [...services.allServices, ...subs.subServices, ...sectors.sectors, ...solutions.solutions].map((item) => [item.slug, item.answer?.a || '']);
   for (const [slug, text] of answers) {
     const words = text.split(/\s+/).filter(Boolean).length;
     if (words < 40 || words > 60) warnings.push(`${slug}: risposta diretta di ${words} parole (fuori da 40-60)`);

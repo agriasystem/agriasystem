@@ -77,8 +77,12 @@ module.exports = {
         'agria-sm': ['0.875rem', { lineHeight: '1.5' }],
         'agria-label': ['0.75rem', { lineHeight: '1.4', letterSpacing: '0.12em' }],
         // ---- v2 (rifacimento 2027, Prompt 38): misure della reference ----
-        'v2-h1': ['clamp(2.5rem, 5.2vw, 5rem)', { lineHeight: '1.05', letterSpacing: '-0.012em', fontWeight: '500' }],
-        'v2-h2': ['clamp(2rem, 3.1vw, 3rem)', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '500' }],
+        // sotto i 440 px il minimo segue la larghezza (min(rem, vw)): i titoli
+        // lunghi restano entro quattro o cinque righe; da 440 px in su non cambia
+        'v2-h1': ['clamp(min(2.5rem, 9vw), 5.2vw, 5rem)', { lineHeight: '1.05', letterSpacing: '-0.012em', fontWeight: '500' }],
+        // titolo delle pagine a due colonne (sotto-servizi, apertura della home)
+        'v2-page': ['clamp(min(2.25rem, 8.5vw), 4.1vw, 3.875rem)', { lineHeight: '1.07', letterSpacing: '-0.018em', fontWeight: '500' }],
+        'v2-h2': ['clamp(min(2rem, 7.5vw), 3.1vw, 3rem)', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '500' }],
         'v2-h3': ['clamp(1.25rem, 1.7vw, 1.625rem)', { lineHeight: '1.25', letterSpacing: '-0.012em', fontWeight: '500' }],
         'v2-sub': ['clamp(1.125rem, 1.6vw, 1.5rem)', { lineHeight: '1.5' }],
         'v2-label': ['0.78rem', { lineHeight: '1.4', letterSpacing: '0.08em' }],

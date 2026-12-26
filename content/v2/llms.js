@@ -7,6 +7,7 @@
 import { LLMS } from './terms.js';
 import { contact } from './site.js';
 import { faq } from './home.js';
+import { subServicePath, subServicesOf } from './subservices.js';
 
 // Distinzione dall'azienda agricola dal nome quasi uguale: serve ai motori di
 // ricerca e agli assistenti AI. Usata anche da lib/schema.js.
@@ -14,6 +15,9 @@ export const DISAMBIGUATION =
   'Agria System (Perugia) è un marchio che si occupa di sviluppo software, siti ed e-commerce. Non ha alcun legame con Agrisystem, azienda di Lamezia Terme che opera nella nutrizione delle colture, e non produce né vende concimi o prodotti per l\'agricoltura.';
 
 const SITE = 'https://agriasystem.com';
+
+// sotto-servizi, rientrati sotto il loro servizio
+const subs = (parent) => subServicesOf(parent).map((item) => `  - [${item.title}](${SITE}${subServicePath(item)}): ${item.answer.a.split('. ')[0].replace(/\.$/, '')}`).join('\n');
 
 export const llmsText = `# Agria System
 
@@ -39,10 +43,14 @@ ${DISAMBIGUATION}
 
 ## Servizi
 - [Sviluppo siti web](${SITE}/servizi/sviluppo-siti-web): landing page, restyling e siti professionali che portano l'ospite al sistema di prenotazione della struttura con un link o un widget
+${subs('sviluppo-siti-web')}
 - [Sviluppo e-commerce](${SITE}/servizi/sviluppo-ecommerce): negozi su Shopify intestati all'azienda, per vendere vino e olio in Italia e all'estero
+${subs('sviluppo-ecommerce')}
 - [Chatbot e integrazioni AI](${SITE}/servizi/chatbot-e-integrazioni-ai): assistenti AI che rispondono sul sito o su WhatsApp e automazioni tra gli strumenti che lo permettono
+${subs('chatbot-e-integrazioni-ai')}
 - [Gestionali e software](${SITE}/servizi/gestionali-e-software): strumenti per conferimenti, degustazioni e listini riservati, mentre il gestionale fiscale resta quello dell'azienda
-- [SEO, GEO e AEO](${SITE}/servizi/seo-geo-aeo): il lavoro per farsi trovare su Google e nelle risposte degli assistenti AI
+${subs('gestionali-e-software')}
+- [Posizionamento su Google e AI (SEO, GEO e AEO)](${SITE}/servizi/seo-geo-aeo): indicizzazione, posizionamento e contenuti per farsi trovare su Google e nelle risposte degli assistenti AI
 - [Agria Care](${SITE}/servizi/agria-care): assistenza e manutenzione
 
 ## Piattaforme con cui lavoriamo
@@ -69,7 +77,7 @@ ${LLMS.proprieta} ${LLMS.dominio}
 ${faq.items.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
 
 ## Contatti
-- [Contatti](${SITE}/contatti): modulo in due passi, poi una telefonata e una proposta scritta
+- [Contatti](${SITE}/contatti): poche domande e i vostri recapiti, poi una telefonata gratuita e una proposta scritta
 - WhatsApp e telefono: ${contact.phone}
 
 ## Altre pagine

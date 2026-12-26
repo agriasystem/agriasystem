@@ -2,7 +2,7 @@
 // Unsplash, entrambi con link e parametri utm. as: 'p' (default) o
 // 'figcaption' dentro una figure.
 const LINK =
-  'underline decoration-agria-border underline-offset-2 transition-colors hover:text-agria-graphite focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-dark';
+  'v2-hit underline decoration-agria-border underline-offset-2 transition-colors hover:text-agria-graphite focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-agria-green-dark';
 
 export default function PhotoCredit({ credit, as: Tag = 'p', className = '' }) {
   if (!credit) return null;

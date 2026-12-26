@@ -5,6 +5,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import Header from '@/components/v2/Header';
 import Footer from '@/components/v2/Footer';
 import MobileBar from '@/components/v2/MobileBar';
+import Concierge from '@/components/v2/concierge/Concierge';
 import SiteScripts from '@/components/v2/SiteScripts';
 import JsonLd from '@/components/agria/seo/JsonLd';
 import { meta as homeMeta } from '@/content/v2/home';
@@ -42,6 +43,17 @@ export const metadata = {
   description: homeMeta.description,
 };
 
+// colore della barra del browser su telefono
+// viewportFit: su iPhone rende disponibili i margini della tacca e della barra in
+// basso (env(safe-area-inset-*)). interactiveWidget: su Android la tastiera
+// accorcia la pagina, quindi la finestra del modulo resta tutta visibile.
+export const viewport = { themeColor: '#ffffff', viewportFit: 'cover', interactiveWidget: 'resizes-content' };
+
+// Comparsa allo scorrimento, subito alla lettura della pagina: su un telefono
+// lento i contenuti non aspettano che sia pronto il resto del codice. Ai cambi
+// di pagina successivi ci pensa components/v2/SiteScripts.jsx.
+const REVEAL = `(function(){var a=document.querySelectorAll('[data-reveal],[data-view]');if(!('IntersectionObserver' in window)){a.forEach(function(n){n.setAttribute('data-in','')});return}var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.setAttribute('data-in','');o.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});a.forEach(function(n){o.observe(n)})})()`;
+
 // Organizzazione e sito (lib/schema.js) su ogni pagina; le pagine aggiungono
 // i propri nodi collegati tramite @id.
 export default function RootLayout({ children }) {
@@ -68,6 +80,9 @@ export default function RootLayout({ children }) {
         <main id="contenuto">{children}</main>
         <Footer />
         <MobileBar />
+        {/* dopo la barra: globals.css li coordina (.v2-bar ~ .v2-concierge) */}
+        <Concierge />
+        <script dangerouslySetInnerHTML={{ __html: REVEAL }} />
         <SiteScripts />
         {/* Statistiche aggregate di Vercel, senza cookie e senza profilazione
             (Prompt 38, punto 10). Non sono nel layout di /promo. */}

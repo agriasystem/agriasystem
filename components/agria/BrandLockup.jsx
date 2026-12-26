@@ -4,8 +4,8 @@ import Link from 'next/link';
 // maschera CSS, così prende il colore del testo (bianco su scuro, grafite su chiaro).
 // Dimensione e posizione compensano il margine interno del file sorgente.
 const MARK_STYLE = {
-  WebkitMaskImage: 'url(/images/brand/agria-logo-black-centered.svg)',
-  maskImage: 'url(/images/brand/agria-logo-black-centered.svg)',
+  WebkitMaskImage: 'url(/images/brand/agria-segno.webp)',
+  maskImage: 'url(/images/brand/agria-segno.webp)',
   WebkitMaskRepeat: 'no-repeat',
   maskRepeat: 'no-repeat',
   WebkitMaskSize: '120%',

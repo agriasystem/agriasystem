@@ -26,7 +26,7 @@
 // =====================================================================
 
 import { AI, SOFTWARE } from './terms.js';
-import { LA_MORA_CONCIERGE } from './services.js';
+import { ASSISTANT_DEMO, LA_MORA_CONCIERGE } from './services.js';
 
 export const common = {
   label: 'SOLUZIONE',
@@ -48,11 +48,11 @@ export const solutions = [
     crumb: 'Prenotazioni dirette',
     line: 'Un sito che fa prenotare da voi chi vi ha già trovato.',
     icon: 'calendar',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     form: { sector: 'Hospitality', goal: 'Sviluppo siti web' },
     serviceType: 'Soluzione per le prenotazioni dirette di strutture ricettive',
     meta: {
-      title: 'Aumentare le prenotazioni dirette di hotel e agriturismi | Agria System',
+      title: 'Più prenotazioni dirette per il vostro hotel | Agria System',
       description:
         'Come far prenotare dal sito chi vi ha già trovato, con pagine in più lingue, un assistente AI e un link o un widget verso il vostro booking engine.',
     },
@@ -119,7 +119,7 @@ export const solutions = [
     crumb: 'Vendere vino e olio online',
     line: 'Un negozio per i privati e un listino riservato per i professionisti.',
     icon: 'cart',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     form: { goal: 'Sviluppo e-commerce' },
     serviceType: 'Soluzione per la vendita online di vino e olio a privati e ristoranti',
     meta: {
@@ -189,11 +189,11 @@ export const solutions = [
     crumb: 'Assistente AI',
     line: 'Un assistente che risponde subito alle domande ricorrenti.',
     icon: 'chat',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     form: { goal: 'Chatbot e integrazioni AI' },
     serviceType: 'Assistente AI per rispondere ai clienti sul sito e su WhatsApp',
     meta: {
-      title: 'Assistente AI che risponde ai clienti a ogni ora | Agria System',
+      title: 'Assistente AI che risponde a ogni ora | Agria System',
       description:
         'Un assistente AI sul sito o su WhatsApp risponde alle domande dei clienti anche quando siete chiusi e passa a voi le richieste che richiedono una persona.',
     },
@@ -201,7 +201,7 @@ export const solutions = [
       h1: 'Come rispondere ai clienti a ogni ora con un assistente AI',
       sub: 'L\'assistente usa le informazioni della vostra azienda per rispondere subito alle domande ricorrenti, e vi lascia le conversazioni in cui serve la vostra esperienza.',
     },
-    heroLink: { label: 'Provate l\'assistente AI di La Mora', href: LA_MORA_CONCIERGE },
+    heroLink: ASSISTANT_DEMO,
     answer: {
       q: 'Come si risponde ai clienti quando l\'azienda è chiusa?',
       a: 'Si può affidare la prima risposta a un assistente AI sul sito o su WhatsApp. L\'assistente conosce orari, servizi e regole dell\'azienda, risponde a ogni ora e raccoglie i dati di chi vuole prenotare o ordinare. Quando la domanda esce da ciò che conosce, passa la conversazione a una persona.',
@@ -229,7 +229,7 @@ export const solutions = [
     example: {
       real: true,
       text: 'Sul sito dell\'Agriturismo La Mora di Assisi un concierge AI risponde alle domande degli ospiti su camere, servizi e dintorni.',
-      link: { label: 'Provate l\'assistente AI di La Mora', href: LA_MORA_CONCIERGE, external: true },
+      link: { label: 'Aprite il sito con l\'assistente', href: LA_MORA_CONCIERGE, external: true },
     },
     faq: [
       {
@@ -261,7 +261,7 @@ export const solutions = [
     crumb: 'Collegare sito e gestionale',
     line: 'Meno dati da ricopiare tra sito, ordini ed email.',
     icon: 'layers',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     form: { goal: 'Gestionali e software' },
     serviceType: 'Integrazione tra sito e strumenti di lavoro dell\'azienda',
     meta: {
@@ -331,11 +331,11 @@ export const solutions = [
     crumb: 'Da Excel a un gestionale',
     line: 'Un solo strumento al posto di fogli e quaderni.',
     icon: 'software',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     form: { goal: 'Gestionali e software' },
     serviceType: 'Passaggio da fogli Excel a un gestionale',
     meta: {
-      title: 'Passare da Excel a un gestionale per cantine e frantoi | Agria System',
+      title: 'Da Excel a un gestionale per cantine e frantoi | Agria System',
       description:
         'Come sostituire fogli e quaderni con un gestionale per conferimenti, ordini e degustazioni, un processo alla volta e senza cambiare il programma fiscale.',
     },

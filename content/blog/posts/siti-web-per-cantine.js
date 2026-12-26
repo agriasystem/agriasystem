@@ -81,7 +81,7 @@ const post = {
         h2: 'Da dove iniziare',
         paragraphs: [
           'Non serve rifare tutto insieme. **Il punto di partenza più utile è capire dove il sito attuale sta facendo perdere vendite**: nessun e-commerce, prenotazioni gestite solo per telefono, o semplicemente un sito troppo lento per chi lo visita da mobile.',
-          'Progettiamo siti ed e-commerce per cantine, frantoi e aziende vitivinicole pensati per vendere, non solo per essere belli. [Scoprite il servizio →](/servizi/sviluppo-siti-web)',
+          'Progettiamo siti ed e-commerce per cantine, frantoi e aziende vitivinicole pensati per vendere, non solo per essere belli. [Sviluppo siti web per cantine →](/servizi/sviluppo-siti-web)',
         ],
       },
     ],

@@ -31,23 +31,21 @@
 //  @property {{text:string, link?:{label:string, href:string}}} [projectNote]
 //  @property {{q:string, a:string}[]} faq
 //  @property {string} [training]  formazione, dove è prevista (terms.js, FORMAZIONE)
+//  @property {{title:string[], text:string, items:Object[]}} [glossary]  sigle spiegate in parole semplici
 //  @property {{title:string, text:string}} [measure]  sezione «Come misuriamo»
 // =====================================================================
 
-import { AI, CARE, COMMON, COMMON_FACTS, ECOMMERCE, FORMAZIONE, SEO, SITI, SOFTWARE } from './terms.js';
-
-const SECTOR = {
-  ricettive: 'Per le strutture ricettive',
-  vino: 'Nel settore vitivinicolo',
-  olio: 'Per i frantoi e le aziende olivicole',
-  ristorazione: 'Per la ristorazione',
-};
+import { AI, CARE, COMMON, COMMON_FACTS, ECOMMERCE, FORMAZIONE, SECTOR, SEO, SITI, SOFTWARE } from './terms.js';
 
 export const LA_MORA_CONCIERGE = 'https://www.lamoraassisi.com/';
+// Secondo pulsante di home, servizio AI, soluzione assistente e strutture
+// ricettive: porta alla prova sulla home, mai al sito di un cliente.
+export const ASSISTANT_DEMO = { label: 'Provate l\'assistente AI', href: '/#assistente' };
 
 // Blocchi comuni a tutte le pagine servizio
 export const common = {
   addonsTitle: 'Che cosa si può aggiungere',
+  subsTitle: ['Partite da quello che vi serve,', 'ogni voce ha la sua pagina'],
   process: {
     title: 'Come lavoriamo dalla prima telefonata alla consegna',
     steps: [
@@ -59,6 +57,8 @@ export const common = {
     ],
   },
   facts: { title: 'Che cosa vale in ogni progetto', items: COMMON_FACTS },
+  audienceLabel: 'Che cosa cambia, settore per settore',
+  casesLabel: 'Esempi di utilizzo',
   careLink: 'Scoprite Agria Care',
   projectTitle: 'Un progetto già online',
   faqTitle: 'Domande frequenti',
@@ -75,9 +75,9 @@ export const services = [
     icon: 'web',
     result: 'Un sito pensato per ricevere richieste e prenotazioni dirette.',
     goal: 'Sviluppo siti web',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     meta: {
-      title: 'Sviluppo siti web per agriturismi, cantine e ristoranti | Agria System',
+      title: 'Siti web per agriturismi, cantine e ristoranti | Agria System',
       description:
         'Landing page, restyling e siti professionali in più lingue, con testi curati da noi e un link o un widget verso il sistema di prenotazione che usate già.',
     },
@@ -175,11 +175,11 @@ export const services = [
     icon: 'cart',
     result: 'Un negozio su Shopify per vendere vino e olio in Italia e all\'estero.',
     goal: 'Sviluppo e-commerce',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     meta: {
-      title: 'Sviluppo e-commerce su Shopify per vino e olio | Agria System',
+      title: 'E-commerce Shopify per vendere vino e olio | Agria System',
       description:
-        'E-commerce su Shopify per cantine, frantoi e aziende agricole, intestati a voi, con schede prodotto scritte da noi, listini per i ristoranti e vendita all\'estero.',
+        'E-commerce su Shopify per cantine, frantoi e aziende agricole, intestati a voi, con schede scritte da noi, listini per i ristoranti e vendita all\'estero.',
     },
     hero: {
       h1: 'Sviluppo di e-commerce su Shopify per vendere vino e olio in Italia e all\'estero',
@@ -294,17 +294,17 @@ export const services = [
     icon: 'chat',
     result: 'Un assistente che risponde ai clienti a ogni ora, sul sito o su WhatsApp.',
     goal: 'Chatbot e integrazioni AI',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     meta: {
-      title: 'Chatbot e assistenti AI per hotel, agriturismi e cantine | Agria System',
+      title: 'Integrazioni AI per hotel, ristoranti e cantine | Agria System',
       description:
-        'Assistenti AI che rispondono ai clienti sul sito o su WhatsApp Business e automazioni che eliminano i passaggi ripetitivi, sempre con il controllo di una persona.',
+        'Assistenti AI che rispondono ai clienti sul sito o su WhatsApp Business e automazioni che tolgono i passaggi ripetitivi, sempre con il controllo di una persona.',
     },
     hero: {
       h1: 'Assistenti AI che rispondono ai clienti sul sito e su WhatsApp a ogni ora',
       sub: 'L\'assistente conosce la vostra azienda, risponde alle domande di sera e nei giorni di festa e passa la conversazione a voi quando serve una persona.',
     },
-    heroLink: { label: 'Provate l\'assistente AI di La Mora', href: LA_MORA_CONCIERGE },
+    heroLink: ASSISTANT_DEMO,
     answer: {
       q: 'Che cos\'è un assistente AI per un\'azienda?',
       a: 'È un programma che risponde ai clienti sul sito o su WhatsApp usando le informazioni della vostra azienda, a ogni ora. Agria System lo costruisce per strutture ricettive, cantine, frantoi e ristoranti e lo prova su 30 domande vere prima della consegna. Quando non sa rispondere, passa la conversazione a una persona.',
@@ -380,7 +380,7 @@ export const services = [
     project: 'la-mora',
     projectNote: {
       text: 'Sul sito dell\'Agriturismo La Mora un concierge AI risponde alle domande degli ospiti.',
-      link: { label: 'Provate l\'assistente AI di La Mora', href: LA_MORA_CONCIERGE },
+      link: { label: 'Aprite il sito con l\'assistente', href: LA_MORA_CONCIERGE },
     },
     faq: [
       {
@@ -414,9 +414,9 @@ export const services = [
     icon: 'software',
     result: 'Uno strumento unico per il lavoro che oggi fate su Excel.',
     goal: 'Gestionali e software',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     meta: {
-      title: 'Gestionali e software per cantine, frantoi e agriturismi | Agria System',
+      title: 'Gestionali per cantine, frantoi e agriturismi | Agria System',
       description:
         'Gestionali per conferimenti, degustazioni, ordini e listini riservati, costruiti sul lavoro che oggi fate su Excel, accanto al programma fiscale che usate già.',
     },
@@ -527,23 +527,55 @@ export const services = [
     slug: 'seo-geo-aeo',
     key: 'seo',
     label: 'SERVIZIO',
-    title: 'SEO, GEO e AEO',
+    title: 'Posizionamento su Google e AI',
+    menuTitle: 'Indicizzazione, SEO, GEO e AEO',
     icon: 'search',
-    result: 'Il lavoro che serve per farsi trovare su Google e nelle risposte delle IA.',
+    result: 'Indicizzazione, SEO, GEO e AEO: il lavoro per farsi trovare da chi cerca quello che offrite.',
     goal: 'SEO, GEO e AEO',
-    updated: '2026-12-25',
+    updated: '2026-12-26',
     meta: {
-      title: 'SEO, GEO e AEO: farsi trovare su Google e ChatGPT | Agria System',
+      title: 'Posizionamento su Google e AI: SEO, GEO, AEO | Agria System',
       description:
-        'SEO tecnica, contenuti che rispondono alle domande dei clienti e schede online allineate, per farsi trovare su Google e nelle risposte degli assistenti AI.',
+        'Indicizzazione e posizionamento del sito, contenuti che rispondono ai clienti e schede online allineate, per farsi trovare su Google e dagli assistenti AI.',
     },
     hero: {
-      h1: 'SEO, GEO e AEO per farsi trovare su Google e nelle risposte di ChatGPT',
-      sub: 'Sistemiamo il sito, i contenuti e le schede online della vostra azienda, così chi cerca dove dormire, mangiare o comprare vino e olio ha più modi di incontrarvi.',
+      h1: 'Posizionamento e indicizzazione su Google e negli assistenti AI',
+      sub: 'Si chiamano SEO, GEO e AEO. In pratica sistemiamo sito, contenuti e schede online, così chi cerca dove dormire, mangiare o comprare vino e olio ha più modi di trovarvi.',
     },
     answer: {
-      q: 'Che cosa sono SEO, GEO e AEO?',
-      a: 'La SEO aiuta il vostro sito a comparire nei risultati di Google. La GEO e la AEO rendono le informazioni chiare per gli assistenti AI, come ChatGPT, Gemini e Perplexity, che possono così capirle e citarle. Agria System interviene su sito, contenuti e schede online, poi misura se e dove compare la vostra azienda.',
+      q: 'Come ci si fa trovare su Google e dagli assistenti AI?',
+      a: 'Serve un sito che Google riesce a leggere e indicizzare, con pagine che rispondono alle domande dei clienti e informazioni uguali ovunque. Agria System interviene su questi tre punti con il lavoro chiamato SEO, GEO e AEO, poi misura se e dove la vostra azienda compare su Google, ChatGPT, Gemini e Perplexity.',
+    },
+    // spiegazione per chi non conosce le sigle
+    glossary: {
+      title: ['Tre sigle che vogliono dire', 'farsi trovare da chi vi sta cercando'],
+      text: 'Le usano gli addetti ai lavori, ma il risultato riguarda voi: comparire quando un cliente cerca qualcosa che offrite.',
+      items: [
+        {
+          term: 'SEO',
+          full: 'Search Engine Optimization',
+          plain: 'Comparire nei risultati di Google',
+          text: 'Google legge il sito, lo inserisce nel suo elenco e decide in quale posizione mostrarlo. Il primo passaggio è l\'indicizzazione, il secondo è il posizionamento.',
+          icon: 'search',
+          example: '«agriturismo con piscina vicino ad Assisi»',
+        },
+        {
+          term: 'GEO',
+          full: 'Generative Engine Optimization',
+          plain: 'Essere nominati da ChatGPT e dagli altri assistenti',
+          text: 'Chi chiede un consiglio a un assistente AI riceve pochi nomi. Lavoriamo perché le informazioni sulla vostra azienda siano chiare, coerenti e facili da citare.',
+          icon: 'sparkle',
+          example: '«Mi consigli una cantina da visitare in Umbria?»',
+        },
+        {
+          term: 'AEO',
+          full: 'Answer Engine Optimization',
+          plain: 'Diventare la risposta a una domanda precisa',
+          text: 'Alcune domande ricevono una sola risposta, letta o mostrata in cima. Scriviamo pagine che rispondono subito, con le parole che usano i clienti.',
+          icon: 'chat',
+          example: '«Quando inizia la raccolta delle olive?»',
+        },
+      ],
     },
     economics: {
       title: ['Chi non compare nella risposta', 'rischia di restare fuori dalla scelta'],
@@ -709,9 +741,9 @@ export const care = {
   icon: 'care',
   result: 'Il piano che mantiene il sistema attivo, sicuro e aggiornato.',
   goal: 'Agria Care',
-  updated: '2026-12-25',
+  updated: '2026-12-26',
   meta: {
-    title: 'Agria Care: assistenza e manutenzione di siti e software | Agria System',
+    title: 'Agria Care: assistenza e manutenzione siti | Agria System',
     description:
       'Il piano mensile di assistenza per siti, e-commerce, assistenti AI e software, con aggiornamenti di sicurezza, correzione dei difetti e ore per le richieste.',
   },
@@ -769,11 +801,11 @@ export const care = {
 // Indice /servizi
 export const index = {
   meta: {
-    title: 'Servizi: siti, e-commerce, assistenti AI e gestionali | Agria System',
+    title: 'Servizi: siti, e-commerce, software e AI | Agria System',
     description:
-      'Siti web, e-commerce su Shopify, assistenti AI, gestionali, SEO e assistenza per strutture ricettive, ristoranti, cantine e frantoi, con soluzioni per obiettivo.',
+      'Siti web, e-commerce su Shopify, assistenti AI, gestionali, SEO e assistenza per strutture ricettive, ristoranti, cantine e frantoi, divisi per obiettivo.',
   },
-  updated: '2026-12-25',
+  updated: '2026-12-26',
   hero: {
     title: ['Servizi digitali per vendere direttamente', 'e togliere lavoro manuale'],
     sub: 'Ogni servizio risolve un problema preciso e può lavorare insieme agli altri. Potete iniziare da quello che vi serve oggi e aggiungere il resto quando avrà senso.',
