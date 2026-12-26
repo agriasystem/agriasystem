@@ -10,9 +10,10 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const { pagePolicy } = createRequire(import.meta.url)('../lib/csp.js');
-const next = new URL('../.next/', import.meta.url).pathname;
+const next = fileURLToPath(new URL('../.next/', import.meta.url)); // anche su Windows
 const ROOTS = [join(next, 'server/app'), join(next, 'output/functions'), join(next, 'output/static')].filter(existsSync);
 const PACKED = '.prerender-fallback.html';
 const CHARSET = '<meta charSet="utf-8"/>';

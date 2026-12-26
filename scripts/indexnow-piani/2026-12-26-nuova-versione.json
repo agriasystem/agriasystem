@@ -1,6 +1,6 @@
 {
-  "nota": "Nuova home, megamenu, tredici pagine di servizio, Su di noi, esempi illustrati, controllo SEO e versione per telefono (26/12/2026). Confronto tra main a 0770015, cioè il sito pubblicato, e la build locale del commit indicato, con NEXT_PUBLIC_SITE_URL di produzione.",
-  "commit": "dfcefea",
+  "nota": "Nuova home, megamenu, tredici pagine di servizio, Su di noi, esempi illustrati, controllo SEO, versione per telefono, concierge e pagine legali (26/12/2026). Confronto tra main a 0770015, cioè il sito pubblicato, e la build locale del commit indicato, con NEXT_PUBLIC_SITE_URL di produzione. Tutte le 41 pagine esistenti sono cambiate davvero: le ultime due sono cookie policy e termini.",
+  "commit": "9ba127f",
   "before": "https://agriasystem.com",
   "after": "http://localhost:3107",
   "changed": [
@@ -42,6 +42,8 @@
     "/blog/chatbot-cantina-ai-customer-service",
     "/blog/seo-locale-agroalimentare-google-maps",
     "/privacy-policy",
+    "/cookie-policy",
+    "/termini-e-condizioni",
     "/note-legali"
   ],
   "added": [
@@ -174,7 +176,13 @@
       "page": "0adab11d712591902c0512e57469e19f10ee9a929a1c02a313c8af11308bbf69"
     },
     "/privacy-policy": {
-      "page": "b43322756dc507e31afa6b237dea0fa7c7a81d7418dd7c0cd9f606fe8c239f4e"
+      "page": "f7d1141596bc093e31baf658640f58af2d953df327de5edd1bc4f67e4ac5b923"
+    },
+    "/cookie-policy": {
+      "page": "7d717d651fb8f4965545e2a8344ecdde6b36b17260c48aea20ace6170cc07723"
+    },
+    "/termini-e-condizioni": {
+      "page": "0e09f4a85edce6eea76b3feac3949a6dd3516d492921d19e50acca2a5b00c09c"
     },
     "/note-legali": {
       "page": "24b189b71f76ed5d962d4b3c34c494dd4a982d79dd36eb8954121ae0858026f3"
