@@ -7,12 +7,14 @@ import Filari from './Filari';
 import Icon from './Icon';
 import { whatsappHref } from '@/content/v2/site';
 import { lockScroll, trapTab } from '@/lib/scrollLock';
+import { useAway } from '@/lib/useAway';
 
-// Navbar fissa a 24 px dal bordo, megamenu e menu mobile (Prompt 38, punti
+// Navbar a 24 px dal bordo, megamenu e menu mobile (Prompt 38, punti
 // 4.2.10 e 5.2). I megamenu si aprono al passaggio del mouse dopo 120 ms, al
 // clic e da tastiera (Invio, Spazio, freccia giù); Esc li chiude e riporta il
 // focus alla voce. Le voci arrivano da components/v2/Header.jsx. Nel pannello dei
 // servizi ogni voce si apre al clic e mostra sotto le sue pagine.
+// Scendendo oltre 140 px la barra si ritira, risalendo torna (lib/useAway.js).
 // Barra, megamenu e menu mobile sono scuri (agria-ink, come le sezioni scure):
 // testi chiari con contrasto AA, anello di focus verde chiaro (Prompt 39, 3.1).
 
@@ -158,6 +160,9 @@ export default function Navbar({ data, logo }) {
   const rootRef = useRef(null);
   const triggers = useRef({});
 
+  // con un menu aperto la barra resta: chi sta leggendo le voci non la perde
+  useAway(rootRef, Boolean(menu || mobile), pathname);
+
   const clear = () => clearTimeout(timer.current);
   const openSoon = (key) => {
     clear();
@@ -225,7 +230,7 @@ export default function Navbar({ data, logo }) {
     `v2-focus-dark inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-v2-tile px-3 text-[0.9375rem] font-medium transition-colors hover:bg-white/10 ${on ? 'text-agria-white' : 'text-white/75'}`;
 
   return (
-    <header ref={rootRef} className="fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-50 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] md:top-6" onBlur={(event) => {
+    <header ref={rootRef} className="v2-head fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-50 pl-[max(0.75rem,env(safe-area-inset-left))] pr-[max(0.75rem,env(safe-area-inset-right))] sm:pl-[max(1.5rem,env(safe-area-inset-left))] sm:pr-[max(1.5rem,env(safe-area-inset-right))] md:top-6" onBlur={(event) => {
       if (menu && !event.currentTarget.contains(event.relatedTarget)) setMenu(null);
     }}>
       {/* velo dietro il menu del telefono: toccandolo si chiude */}

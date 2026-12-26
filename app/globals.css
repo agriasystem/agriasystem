@@ -801,6 +801,17 @@ tr.v2-row > *::before {
 }
 @keyframes v2-read { to { transform: none; } }
 
+/* barra in alto: si ritira scendendo, torna risalendo (lib/useAway.js). Solo
+   transform: la pagina non si sposta. Senza JavaScript resta dov'è. */
+.v2-head[data-away] {
+  transform: translateY(calc(-100% - max(1.5rem, env(safe-area-inset-top)) - 2.5rem));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v2-head {
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
 /* barra in basso: entra quando il bottone dell'apertura è uscito dallo schermo */
 @media (scripting: enabled) {
   .v2-bar {
