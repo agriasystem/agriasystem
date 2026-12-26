@@ -1,3 +1,5 @@
+const { headerPolicy } = require('./lib/csp');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -30,9 +32,11 @@ const nextConfig = {
   },
   // /promo e la sua brochure (email di Agria Commercial): fuori dai motori di ricerca, e il codice
   // personale nell'indirizzo (?t=) non esce verso altri siti.
-  // Prima regola: intestazioni di sicurezza su tutto il sito. Il sito non si
-  // incornicia altrove, i file non cambiano tipo e agli altri siti arriva solo il
-  // dominio di provenienza. HTTPS obbligatorio (HSTS) lo aggiunge Vercel.
+  // Prima regola: intestazioni di sicurezza su tutto il sito. Il browser carica
+  // solo dai domini elencati (lib/csp.js), il sito non si incornicia altrove, i
+  // file non cambiano tipo, agli altri siti arriva solo il dominio di provenienza
+  // e per due anni si passa solo da HTTPS. HSTS vale per agriasystem.com senza
+  // includeSubDomains: i sottodomini vanno prima controllati uno per uno.
   // Seconda: immagini e icone restano in cache un giorno e si aggiornano in
   // sottofondo; quelle di next/image e i file di /_next hanno già la loro.
   async headers() {
@@ -42,9 +46,11 @@ const nextConfig = {
         headers: [
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-          { key: 'Content-Security-Policy', value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'" },
+          { key: 'Content-Security-Policy', value: headerPolicy() },
+          { key: 'Strict-Transport-Security', value: 'max-age=63072000' },
+          { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()' },
         ],
       },
       {

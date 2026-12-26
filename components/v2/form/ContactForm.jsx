@@ -19,6 +19,7 @@ import {
   TIMINGS,
   validateAll,
 } from '@/lib/contact/fields';
+import { loadRecaptcha, newId, recaptchaToken } from '@/lib/contact/recaptcha-client';
 
 // Modulo contatti a domande. Un solo componente in tre forme: pagina /contatti,
 // finestra al centro dello schermo, scheda della CTA finale.
@@ -32,40 +33,7 @@ import {
 //   (solo con 200).
 
 const ENDPOINT = '/api/contact';
-const RECAPTCHA_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 const RECAPTCHA_ACTION = 'contact_form';
-
-// Carica reCAPTCHA v3 una sola volta, alla prima interazione con il modulo.
-let recaptchaLoading = null;
-function loadRecaptcha() {
-  if (!RECAPTCHA_KEY || typeof window === 'undefined') return Promise.resolve(null);
-  if (window.grecaptcha?.execute) return Promise.resolve(window.grecaptcha);
-  if (!recaptchaLoading) {
-    recaptchaLoading = new Promise((resolve) => {
-      const script = document.createElement('script');
-      script.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(RECAPTCHA_KEY)}`;
-      script.async = true;
-      script.onload = () => window.grecaptcha.ready(() => resolve(window.grecaptcha));
-      script.onerror = () => {
-        recaptchaLoading = null;
-        resolve(null);
-      };
-      document.head.appendChild(script);
-    });
-  }
-  return recaptchaLoading;
-}
-
-// Token appena generato (due minuti, un solo uso). Senza token il server rifiuta.
-async function recaptchaToken() {
-  const timeout = new Promise((resolve) => setTimeout(() => resolve(''), 8000));
-  const token = (async () => {
-    const grecaptcha = await loadRecaptcha();
-    if (!grecaptcha) return '';
-    return grecaptcha.execute(RECAPTCHA_KEY, { action: RECAPTCHA_ACTION });
-  })().catch(() => '');
-  return Promise.race([token, timeout]);
-}
 
 const pagePath = () => (typeof window === 'undefined' ? '' : window.location.pathname);
 
@@ -212,10 +180,7 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
 
   // identificativo della richiesta: il server lo usa per scartare i doppi invii
   useEffect(() => {
-    submissionIdRef.current =
-      typeof crypto !== 'undefined' && crypto.randomUUID
-        ? crypto.randomUUID()
-        : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+    submissionIdRef.current = newId();
   }, []);
 
   useEffect(() => {
@@ -287,7 +252,7 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
     sendingRef.current = true;
     setStatus('sending');
     try {
-      const token = await recaptchaToken();
+      const token = await recaptchaToken(RECAPTCHA_ACTION);
       const response = await fetch(ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -316,6 +281,9 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
     }
   }
 
+  // reCAPTCHA si carica solo sui recapiti, dove c'è il suo avviso: chi risponde
+  // alle domande e basta non manda nulla a Google
+  const arm = step === LAST ? (event) => event.target.closest?.('input, select, textarea') && loadRecaptcha() : undefined;
   const sending = status === 'sending';
   const hasErrors = Object.keys(errors).length > 0;
   const shell = variant === 'dialog' ? '' : 'h-full rounded-v2-panel border border-agria-border bg-agria-white p-5 sm:p-8';
@@ -398,7 +366,7 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
 
   return (
     <div className={shell}>
-      <form noValidate onSubmit={submit} onFocusCapture={loadRecaptcha} onPointerDownCapture={loadRecaptcha} aria-labelledby={fid('title')}>
+      <form noValidate onSubmit={submit} onFocusCapture={arm} onPointerDownCapture={arm} aria-labelledby={fid('title')}>
         {variant === 'card' && <p className="mb-4 text-[1.0625rem] font-medium text-agria-green-dark">{copy.title}</p>}
         <div className="flex items-center gap-4">
           <div aria-hidden="true" className="flex flex-1 gap-1.5">
@@ -581,15 +549,11 @@ export default function ContactForm({ variant = 'page', cta = '', sector = '', g
               </button>
             </div>
             <p className="mt-5 text-xs leading-relaxed text-agria-grey">
-              {copy.recaptcha.before}
-              <a href={copy.recaptcha.privacyHref} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-                {copy.recaptcha.privacy}
-              </a>
-              {copy.recaptcha.middle}
-              <a href={copy.recaptcha.termsHref} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-                {copy.recaptcha.terms}
-              </a>
-              {copy.recaptcha.after}
+              {copy.recaptcha.text}{' '}
+              <Link href={copy.recaptcha.href} target="_blank" className="underline underline-offset-2">
+                {copy.recaptcha.link}
+              </Link>
+              .
             </p>
           </div>
         )}

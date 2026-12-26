@@ -13,7 +13,7 @@ export async function GET() {
   try {
     const { promo } = await getPromo();
     if (!promo?.pdf) throw new Error('nessun PDF per la promo attiva');
-    const res = await fetch(promo.pdf, { cache: 'no-store', signal: AbortSignal.timeout(15_000) });
+    const res = await fetch(promo.pdf, { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(15_000) });
     if (!res.ok || !res.headers.get('content-type')?.startsWith('application/pdf')) throw new Error(`risposta ${res.status}`);
     // in streaming: oltre 4,5 MB Vercel rifiuta le risposte intere
     return new Response(res.body, {

@@ -83,25 +83,21 @@ export const form = {
     placeholders: {
       messaggio: 'Per esempio: abbiamo già un sito, usiamo un gestionale e vorremmo partire dalla prossima stagione',
     },
+    // presa visione e richiesta, non consenso: la base giuridica sono le misure
+    // precontrattuali chieste da chi scrive (privacy policy, punto 3)
     privacy: {
       before: 'Ho letto l\'',
       link: 'Informativa privacy',
       href: '/privacy-policy',
-      after: ' e acconsento al trattamento dei miei dati per essere ricontattato in merito alla richiesta inviata.',
+      after: ' e chiedo di essere ricontattato per questa richiesta.',
     },
     back: 'Indietro',
     submit: 'Inviate la richiesta',
     sending: 'Invio in corso…',
   },
-  recaptcha: {
-    before: 'Questo sito è protetto da reCAPTCHA: si applicano le ',
-    privacy: 'Norme sulla privacy',
-    privacyHref: 'https://policies.google.com/privacy',
-    middle: ' e i ',
-    terms: 'Termini di servizio',
-    termsHref: 'https://policies.google.com/terms',
-    after: ' di Google.',
-  },
+  // dal 2 aprile 2026 Google tratta i dati di reCAPTCHA come responsabile e chiede
+  // di togliere i rimandi alle proprie norme: l'informativa è la nostra
+  recaptcha: { text: 'Modulo protetto da reCAPTCHA, un servizio di Google contro gli invii automatici. Dettagli nella', link: 'cookie policy', href: '/cookie-policy' },
   errorSummary: 'Controllate i campi evidenziati.',
   sendError: 'Non siamo riusciti a inviare la richiesta. Riprovate tra qualche istante, oppure scriveteci su WhatsApp.',
   noScript: 'Per inviare il modulo serve JavaScript attivo nel browser. Potete scriverci su WhatsApp al +39 366 344 5417.',
