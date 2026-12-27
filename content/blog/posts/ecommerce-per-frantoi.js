@@ -1,3 +1,9 @@
+import { agriaImage } from '@/lib/agria-images';
+
+// foto Unsplash con autore e collegamento: content/agria/image-credits.json
+const tavola = agriaImage('blog/ecommerce-per-frantoi-tavola');
+const raccolta = agriaImage('blog/ecommerce-per-frantoi-raccolta');
+
 const post = {
     slug: 'ecommerce-per-frantoi',
     title: 'Vendere olio online: dove farlo, come e che cosa serve',
@@ -104,6 +110,7 @@ const post = {
         h2: 'Vendere olio extravergine di oliva ai privati: provenienza e scheda prodotto',
         paragraphs: [
           'La scheda prodotto sostituisce la conversazione che avverrebbe in frantoio. Deve dire da quali varietà nasce l’olio, dove sono gli oliveti, quando è stata fatta la raccolta, come e quanto tempo dopo sono state molite le olive. Se ci sono certificazioni, DOP, IGP o biologico, vanno indicate con chiarezza.',
+          { type: 'photo', ...tavola },
           'Le analisi di laboratorio sono un argomento concreto. Chi le fa può pubblicarle per lotto, così come sono, senza trasformarle in slogan. Un cliente attento le legge; gli altri vedono che ci sono. Lo stesso vale per la tracciabilità: un codice sull’etichetta che porta alla pagina del lotto, con data di raccolta e di molitura, rende verificabile quello che il sito racconta.',
           'Serve anche un suggerimento d’uso concreto: con quali piatti si abbina, a crudo o in cottura, cosa distingue un olio dall’altro dello stesso frantoio. Chi compra un olio di fascia alta spesso non sa ancora come valorizzarlo. Due righe pratiche giustificano il prezzo più di un elenco di aggettivi.',
           'Il racconto della provenienza funziona quando è preciso. Il nome della contrada, la varietà, il giorno in cui avete iniziato a raccogliere, la foto della gramola in funzione. Niente formule generiche: ogni frantoio dice di fare olio buono, pochi mostrano come.',
@@ -122,6 +129,7 @@ const post = {
         h2: 'Campagna olearia, olio nuovo e preordini',
         paragraphs: [
           'L’olio si produce in una stagione e si vende tutto l’anno, finché dura. Il negozio online deve seguire questo ritmo. Prima della raccolta si possono aprire i preordini dell’olio nuovo: il cliente prenota, sa quando riceverà l’olio, e voi sapete in anticipo quanto avete già venduto.',
+          { type: 'photo', ...raccolta },
           'Il preordine richiede alcune decisioni. Se incassare subito o alla spedizione. Quante bottiglie mettere in prenotazione, tenendo conto che la resa della campagna non è nota in anticipo. Cosa comunicare se la raccolta slitta. Tutto va scritto nella pagina, in modo chiaro, prima che qualcuno paghi.',
           'Poi c’è la disponibilità limitata. Un olio monovarietale o una selezione di pochi lotti finisce. Il sito deve mostrare le giacenze reali, togliere dalla vendita ciò che è esaurito e permettere di lasciare un contatto per essere avvisati alla prossima campagna. Un prodotto esaurito, gestito bene, raccoglie clienti per l’anno dopo.',
           'Gestire i lotti significa anche sapere quale olio è partito con quale ordine. Se l’annata cambia, cambiano analisi, descrizione e a volte prezzo. **Ogni lotto dovrebbe avere la sua scheda**, non una pagina unica aggiornata a mano quando qualcuno se ne ricorda.',

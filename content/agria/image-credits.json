@@ -22,6 +22,78 @@
       "unsplashDescription": "a view of a city with a clock tower",
       "date": "2026-09-26"
     },
+    "blog/commissioni-booking": {
+      "key": "blog/commissioni-booking",
+      "destination": "blog",
+      "id": "wOkEwfChQqM",
+      "src": "https://images.unsplash.com/photo-1724230758718-406bab979e67?ixlib=rb-4.1.0",
+      "width": 6000,
+      "height": 4000,
+      "alt": "Banco di accoglienza di un hotel con pavimento in cotto, lampade accese e un addetto alla reception",
+      "quality": 80,
+      "photographer": {
+        "name": "Zoshua Colah",
+        "username": "zoshuacolah",
+        "profileUrl": "https://unsplash.com/@zoshuacolah?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/una-donna-e-in-piedi-alla-reception-di-un-ristorante-wOkEwfChQqM?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "hotel reception",
+      "date": "2026-12-27"
+    },
+    "blog/commissioni-booking-colazione": {
+      "key": "blog/commissioni-booking-colazione",
+      "destination": "blog",
+      "id": "EUUNKGernp4",
+      "src": "https://images.unsplash.com/photo-1744731057799-be86ef10be54?ixlib=rb-4.1.0",
+      "width": 6240,
+      "height": 4160,
+      "alt": "Tavolo apparecchiato per la colazione su una terrazza affacciata su un lago, con le montagne sullo sfondo",
+      "quality": 80,
+      "photographer": {
+        "name": "Francesco Ungaro",
+        "username": "francesco_ungaro",
+        "profileUrl": "https://unsplash.com/@francesco_ungaro?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/la-colazione-viene-servita-su-una-terrazza-panoramica-EUUNKGernp4?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "hotel breakfast terrace",
+      "date": "2026-12-27"
+    },
+    "blog/ecommerce-per-frantoi-raccolta": {
+      "key": "blog/ecommerce-per-frantoi-raccolta",
+      "destination": "blog",
+      "id": "o8r7pMvtiFg",
+      "src": "https://images.unsplash.com/photo-1635097087993-1dbe24dbc2f9?ixlib=rb-4.1.0",
+      "alt": "Mani che scelgono le olive appena raccolte e tolgono le foglie",
+      "quality": 80,
+      "photographer": {
+        "name": "Tom Tvr",
+        "username": "ttvr",
+        "profileUrl": "https://unsplash.com/@ttvr?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/un-gruppo-di-persone-che-raccolgono-olive-da-un-albero-o8r7pMvtiFg?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "olive harvest",
+      "date": "2026-12-27"
+    },
+    "blog/ecommerce-per-frantoi-tavola": {
+      "key": "blog/ecommerce-per-frantoi-tavola",
+      "destination": "blog",
+      "id": "sE6ihVGSd1Q",
+      "src": "https://images.unsplash.com/photo-1527756898251-203e9ce0d9c4?ixlib=rb-4.1.0",
+      "alt": "Bottiglia di olio d’oliva su una tavola apparecchiata, davanti a una finestra",
+      "quality": 80,
+      "photographer": {
+        "name": "Juan Gomez",
+        "username": "nosoylasonia",
+        "profileUrl": "https://unsplash.com/@nosoylasonia?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/due-bicchieri-vuoti-di-clear-rocks-sE6ihVGSd1Q?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "olive oil bottle",
+      "date": "2026-12-27"
+    },
     "blog/software-per-cantine": {
       "key": "blog/software-per-cantine",
       "destination": "blog",

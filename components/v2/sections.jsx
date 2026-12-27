@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Icon from './Icon';
-import PostCover from './blog/PostCover';
 import LazyForm from './form/LazyForm';
 import Swipe from './Swipe';
 import AgriaImage from '@/components/agria/media/AgriaImage';
@@ -299,7 +298,6 @@ export const formatDate = (value) => new Date(value).toLocaleDateString('it-IT',
 export function PostCard({ post, i = 0, heading: Heading = 'h3', compact = false }) {
   return (
     <article data-reveal style={stagger(i)} className={cx('v2-hover relative overflow-hidden rounded-v2-card border border-agria-border bg-agria-white', compact ? 'grid grid-cols-[112px_1fr] sm:flex sm:flex-col' : 'flex flex-col')}>
-      {!post.featuredImage && post.cover && <PostCover cover={post.cover} small={compact} className={compact ? 'h-full sm:aspect-[16/10] sm:h-auto' : 'aspect-[16/10]'} />}
       {post.featuredImage && (
         <div className={cx('overflow-hidden bg-agria-offwhite', compact && 'relative sm:static')}>
           <AgriaImage

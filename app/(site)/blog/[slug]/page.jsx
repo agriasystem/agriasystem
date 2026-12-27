@@ -32,7 +32,6 @@ import { RICH_TEXT_AGRIA, isBlockquote, renderRichText, stripBlockquoteMarker } 
 // - faq: [{ q, a }] tre domande, in fondo al testo;
 // - closing: { title, text } la richiesta concreta sopra il modulo finale;
 // - sources: { checked: 'AAAA-MM-GG', items: [[nome, indirizzo], …] };
-// - cover: copertina disegnata al posto della foto (components/v2/blog/PostCover);
 // - sectors: slug dei settori, per il filtro dell'indice.
 // Nel corpo, `paragraphs` può contenere anche blocchi: components/v2/blog/Blocks.
 // date 'AAAA-MM-GG' lette in UTC: stesso giorno su qualunque macchina di build

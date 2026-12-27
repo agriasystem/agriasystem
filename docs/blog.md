@@ -18,13 +18,20 @@ Un solo articolo alla volta ha `featured` (etichetta breve): è quello in eviden
 | --- | --- |
 | `answer` | 40–60 parole con una cifra o una regola, più il primo invito (`#ancora` nella pagina) |
 | `sectors` | slug dei settori, per il filtro dell'indice |
-| `cover` | copertina disegnata: `tone`, `icon`, `figure`, `caption`. Senza `featuredImage` l'immagine social si crea da sola |
+| `featuredImage`, `imageAlt`, `imageCredit` | foto vera da `agriaImage(chiave)`; la voce sta in `content/agria/image-credits.json` e in `scripts/images.config.json` |
 | `form` | `sector` e `goal`, valori di `lib/contact/fields.js`: saltano le domande a cui la pagina ha già risposto |
 | `faq` | tre domande |
 | `closing` | la richiesta concreta sopra il modulo finale |
 | `sources` | fonti aperte davvero, con la data del controllo |
 
-Nel corpo, accanto alle stringhe, si usano i blocchi di `components/v2/blog/Blocks.jsx`: `steps`, `table`, `scene`, `tool`, `case`, `cta`.
+Nel corpo, accanto alle stringhe, si usano i blocchi di `components/v2/blog/Blocks.jsx`: `steps`, `table`, `photo`, `scene`, `tool`, `case`, `cta`.
+
+## Immagini
+
+- In copertina e in elenco va sempre una **foto vera** da Unsplash, con licenza gratuita (non Unsplash+), mai un disegno.
+- Nel testo almeno un'altra foto vera (`photo`), legata a quello che si sta dicendo. Le scene illustrate (`scene`) restano, con i colori di Agria, ma non sostituiscono le foto.
+- Niente foto già usate altrove sul sito, niente marchi leggibili, niente luoghi che non c'entrano con l'Italia o con il settore.
+- Aprite la pagina della foto su unsplash.com per prendere indirizzo, autore e collegamento, poi aggiungete la voce ai due file indicati sopra.
 
 ## Regole di testo
 

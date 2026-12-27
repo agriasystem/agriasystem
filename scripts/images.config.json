@@ -110,6 +110,42 @@
         "winery"
       ],
       "id": "27G8PF-fjrs"
+    },
+    {
+      "key": "blog/commissioni-booking",
+      "query": "hotel reception",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Banco di accoglienza di un hotel con pavimento in cotto, lampade accese e un addetto alla reception",
+      "exclude": [],
+      "id": "wOkEwfChQqM"
+    },
+    {
+      "key": "blog/commissioni-booking-colazione",
+      "query": "hotel breakfast terrace",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Tavolo apparecchiato per la colazione su una terrazza affacciata su un lago, con le montagne sullo sfondo",
+      "exclude": [],
+      "id": "EUUNKGernp4"
+    },
+    {
+      "key": "blog/ecommerce-per-frantoi-tavola",
+      "query": "olive oil bottle",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Bottiglia di olio d’oliva su una tavola apparecchiata, davanti a una finestra",
+      "exclude": [],
+      "id": "sE6ihVGSd1Q"
+    },
+    {
+      "key": "blog/ecommerce-per-frantoi-raccolta",
+      "query": "olive harvest",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Mani che scelgono le olive appena raccolte e tolgono le foglie",
+      "exclude": [],
+      "id": "o8r7pMvtiFg"
     }
   ]
 }

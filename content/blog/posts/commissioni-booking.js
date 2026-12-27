@@ -1,6 +1,12 @@
 // Articolo 1 del piano editoriale (27/12/2026). Fonti aperte e lette quel giorno.
 // Prima di ogni revisione ricontrollare: percentuali (A558 è di marzo 2024) e
 // scheda della Commissione europea.
+import { agriaImage } from '@/lib/agria-images';
+
+// foto Unsplash con autore e collegamento: content/agria/image-credits.json
+const reception = agriaImage('blog/commissioni-booking');
+const colazione = agriaImage('blog/commissioni-booking-colazione');
+
 const post = {
   slug: 'commissioni-booking',
   title: 'Commissioni Booking: quanto vi costano in un anno e come ridurle',
@@ -10,11 +16,13 @@ const post = {
   excerpt: 'Quanto pagate davvero a Booking in un anno, che cosa dice la legge sui prezzi del vostro sito e come portare lì una parte delle prenotazioni.',
   date: '2026-12-27',
   updated: '2026-12-27',
-  readingMinutes: 4,
+  readingMinutes: 5,
   featured: 'Strumento gratuito', // in evidenza nell'indice, con questa etichetta
   category: 'Hotel e B&B',
   sectors: ['strutture-ricettive'],
-  cover: { tone: 'bosco', icon: 'calendar', figure: '15 – 23%', caption: 'La commissione su ogni prenotazione, con il calcolatore per i vostri numeri' },
+  featuredImage: reception.src,
+  imageAlt: reception.alt,
+  imageCredit: reception.credit,
   tags: ['Hotel', 'B&B', 'Prenotazioni dirette'],
   keywords: ['commissioni booking', 'quanto prende booking di commissione', 'calcolatore commissioni booking', 'prenotazioni dirette hotel'],
   relatedSlugs: ['siti-web-per-agriturismi', 'software-per-agriturismi'],
@@ -55,6 +63,7 @@ const post = {
       paragraphs: [
         'Sì. In Italia le clausole che lo vietavano sono nulle dal 2017, con la legge 124, articolo 1, comma 166. In Europa il Digital Markets Act vieta a Booking di imporle dal novembre 2024. La [Commissione europea](https://digital-markets-act.ec.europa.eu/factsheet-how-dma-ensures-businesses-using-bookingcom-are-free-set-their-prices-and-bookingcom-2026-09-28_en) precisa che i prezzi che fate altrove non pesano sulla posizione nei risultati, né sull’accesso a Genius e ai programmi Preferiti.',
         'Non serve per forza uno sconto. Spesso basta un vantaggio che sul portale non c’è: la colazione inclusa, l’uscita più tardi, una cancellazione più comoda.',
+        { type: 'photo', ...colazione, caption: 'La colazione inclusa per chi prenota dal vostro sito è un vantaggio che si capisce al volo.' },
       ],
     },
     {
@@ -79,12 +88,30 @@ const post = {
         },
         {
           type: 'case',
+          image: { src: '/progetti/la-mora/desktop-apertura.webp', width: 1440, height: 900, alt: 'La pagina iniziale del sito dell’Agriturismo La Mora, con l’ulivo, il vecchio aratro e il pulsante per prenotare' },
           title: 'Agriturismo La Mora, Assisi',
           text: 'Il sito è in quattro lingue e apre il calendario della struttura, con prezzi e disponibilità. Un assistente risponde alle domande degli ospiti a ogni ora. Dal lancio di fine settembre al 17 dicembre 2026 ha ricevuto 2.819 clic da Google (dati Google Search Console).',
           label: 'Guardate il progetto',
           href: '/progetti/agriturismo-la-mora',
         },
         { type: 'cta', label: 'Vedete come funziona la prenotazione diretta', href: '/soluzioni/prenotazioni-dirette', cta: 'articolo-commissioni-booking-soluzione' },
+      ],
+    },
+    {
+      h2: 'Le commissioni si possono dedurre dalle tasse?',
+      paragraphs: [
+        'Dipende da come siete inquadrati. Queste sono le regole in vigore a dicembre 2026.',
+        {
+          type: 'table',
+          caption: 'I B&B familiari senza partita IVA seguono un’altra strada: secondo ANBBA dichiarano sia gli incassi sia le spese sostenute. Prima di decidere sentite il vostro commercialista.',
+          columns: ['Come lavorate', 'Si deducono?', 'Che cosa sapere'],
+          rows: [
+            ['Partita IVA, regime ordinario o semplificato', 'Sì', 'Sono un costo dell’attività. L’IVA sulla commissione di norma si compensa.'],
+            ['Partita IVA, regime forfettario', 'No', 'I costi sono già calcolati a forfait: si tassa il 40% dei ricavi. L’IVA al 22% sulla commissione resta a vostro carico.'],
+            ['Affitto breve da privati, cedolare secca', 'No', 'Se l’ospite paga 1.000 € e Booking ne trattiene 180, le tasse si calcolano su 1.000 €.'],
+            ['Affitto breve da privati, IRPEF ordinaria', 'No', 'C’è solo una riduzione fissa del 5%, che sostituisce tutte le spese.'],
+          ],
+        },
       ],
     },
     {
@@ -96,7 +123,7 @@ const post = {
   ],
   faq: [
     { q: 'Booking può penalizzarci se facciamo un prezzo più basso sul sito?', a: 'Secondo la Commissione europea no. In tutto lo Spazio economico europeo i prezzi esterni non entrano nella posizione, né nei programmi di visibilità.' },
-    { q: 'Le commissioni di Booking si possono dedurre?', a: 'Dipende dal regime fiscale. Nel forfettario i costi non si deducono uno per uno. C’è poi l’IVA sulla commissione, che per chi non la detrae è un costo in più. Chiedete al vostro commercialista.' },
+    { q: 'Quanto prende Booking su una prenotazione da 1.000 €?', a: 'Con il 15% sono 150 €, con il 18% sono 180 €, con il 23% sono 230 €. La percentuale si applica anche agli extra che addebitate, non alla tassa di soggiorno.' },
     { q: 'Conviene lasciare del tutto Booking?', a: 'Di solito no. Il portale vi fa scoprire, il sito fa prenotare chi vi ha già trovato.' },
   ],
   closing: {
@@ -109,6 +136,8 @@ const post = {
       ['Antitrust, provvedimento di avvio A558 su Booking, marzo 2024', 'https://www.agcm.it/dotcmsdoc/allegati-news/A558%20avvio.pdf'],
       ['Booking.com, come funziona la commissione', 'https://partner.booking.com/it/aiuto/commissioni-fatture-e-tasse/fatture/come-funziona-la-commissione'],
       ['Commissione europea, prezzi liberi dentro e fuori Booking.com, settembre 2026', 'https://digital-markets-act.ec.europa.eu/factsheet-how-dma-ensures-businesses-using-bookingcom-are-free-set-their-prices-and-bookingcom-2026-09-28_en'],
+      ['ANBBA, vademecum fiscale 2026 per i B&B', 'https://www.anbba.it/vademecum-anbba-2026-bb-adempimenti-fiscali/'],
+      ['Il Commercialista Online, guida agli affitti brevi, novembre 2026', 'https://www.ilcommercialistaonline.it/guida-affitti-brevi/'],
     ],
   },
 };

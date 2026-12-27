@@ -1,4 +1,7 @@
+import Image from 'next/image';
 import Link from 'next/link';
+import AgriaImage from '@/components/agria/media/AgriaImage';
+import PhotoCredit from '@/components/agria/media/PhotoCredit';
 import Scene from '../Scene';
 import CommissionCalculator from './CommissionCalculator';
 import { ButtonLink, cx, whole } from '../ui';
@@ -13,7 +16,8 @@ import { RICH_TEXT_AGRIA, renderRichText } from '@/lib/richtext';
 //  - { type: 'scene', scene }                              esempio illustrato
 //                                                          (tipi in Scene.jsx)
 //  - { type: 'tool', name, id, cta, sector, goal }         strumento interattivo
-//  - { type: 'case', title, text, label, href }            un progetto vero
+//  - { type: 'photo', ...agriaImage(chiave), caption? }   foto vera, con l'autore
+//  - { type: 'case', title, text, label, href, image? }   un progetto vero
 //  - { type: 'cta', label, href, cta }                     invito a una pagina
 //  Regola: tre inviti per articolo (risposta, metà, fine), mai di più.
 // =====================================================================
@@ -74,6 +78,17 @@ const BLOCKS = {
     );
   },
   scene: ({ scene }) => <Scene scene={scene} compact />,
+  photo: ({ src, alt, credit, caption }) => (
+    <figure className="m-0">
+      <div className="relative aspect-[3/2] overflow-hidden rounded-v2-panel bg-agria-offwhite">
+        <AgriaImage src={src} alt={alt} fill sizes="(min-width: 1024px) 676px, 94vw" className="object-cover" />
+      </div>
+      <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5">
+        {caption && <span className="text-sm leading-relaxed text-agria-grey">{caption}</span>}
+        <PhotoCredit as="span" credit={credit} />
+      </figcaption>
+    </figure>
+  ),
   tool: ({ name, id, ...rest }) => {
     const Tool = TOOLS[name];
     return (
@@ -82,14 +97,17 @@ const BLOCKS = {
       </div>
     );
   },
-  case: ({ title, text: body, label, href }) => (
-    <aside className="rounded-v2-card border border-agria-border p-5 sm:p-7">
-      <p className="font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-green-dark">Un caso vero</p>
-      <h3 className="mt-3 text-lg font-medium leading-snug text-agria-graphite">{whole(title)}</h3>
-      <p className={cx(text, 'mt-2')}>{renderRichText(body, RICH_TEXT_AGRIA)}</p>
-      <Link href={href} className="v2-link mt-4">
-        {label} <span aria-hidden="true" className="v2-arrow">→</span>
-      </Link>
+  case: ({ title, text: body, label, href, image }) => (
+    <aside className="overflow-hidden rounded-v2-card border border-agria-border">
+      {image && <Image src={image.src} alt={image.alt} width={image.width} height={image.height} sizes="(min-width: 1024px) 676px, 94vw" className="h-auto w-full border-b border-agria-border" />}
+      <div className="p-5 sm:p-7">
+        <p className="font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-green-dark">Un caso vero</p>
+        <h3 className="mt-3 text-lg font-medium leading-snug text-agria-graphite">{whole(title)}</h3>
+        <p className={cx(text, 'mt-2')}>{renderRichText(body, RICH_TEXT_AGRIA)}</p>
+        <Link href={href} className="v2-link mt-4">
+          {label} <span aria-hidden="true" className="v2-arrow">→</span>
+        </Link>
+      </div>
     </aside>
   ),
   cta: ({ label, href, cta }) => (

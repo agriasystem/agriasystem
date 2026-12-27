@@ -2,7 +2,6 @@ import Link from 'next/link';
 import JsonLd from '@/components/agria/seo/JsonLd';
 import AgriaImage from '@/components/agria/media/AgriaImage';
 import BlogFilter from '@/components/v2/blog/BlogFilter';
-import PostCover from '@/components/v2/blog/PostCover';
 import { Arrow, Section, Title, Wrap, whole } from '@/components/v2/ui';
 import { CtaFinal, PageHero, PostCard, formatDate } from '@/components/v2/sections';
 import { KEPT_POSTS } from '@/content/blog/kept';
@@ -47,13 +46,9 @@ const options = Object.entries(NAMES)
 function Featured({ post }) {
   return (
     <article data-reveal className="v2-hover relative grid overflow-hidden rounded-v2-panel border border-agria-border bg-agria-white lg:grid-cols-[1.1fr_1fr]">
-      {post.featuredImage ? (
-        <div className="overflow-hidden bg-agria-offwhite">
-          <AgriaImage src={post.featuredImage} alt="" width={1200} height={750} priority sizes="(min-width: 1024px) 660px, 94vw" className="v2-zoom h-full w-full object-cover" />
-        </div>
-      ) : (
-        <PostCover cover={post.cover} large className="min-h-[250px] sm:min-h-[340px]" />
-      )}
+      <div className="overflow-hidden bg-agria-offwhite">
+        <AgriaImage src={post.featuredImage} alt="" width={1200} height={750} priority sizes="(min-width: 1024px) 660px, 94vw" className="v2-zoom h-full w-full object-cover" />
+      </div>
       <div className="flex flex-col justify-between p-5 sm:p-9">
         <div>
           <p className="v2-label flex flex-wrap gap-x-3 !tracking-[0.04em]">
