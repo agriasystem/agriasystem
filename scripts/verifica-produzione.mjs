@@ -6,7 +6,7 @@
 //  Controlla:
 //  - ogni pagina dei file dati: 200, <title>, h1, canonical, dati strutturati;
 //  - sitemap, robots.txt e /llms.txt;
-//  - modulo, WhatsApp e barra in basso su ogni pagina; nessun prezzo;
+//  - modulo, WhatsApp e barra in basso su ogni pagina; solo i prezzi di content/v2/prices.js;
 //  - statistiche: Vercel Web Analytics sul sito e non su /promo, nessuna
 //    traccia di Google Analytics, dell'avviso sui cookie e di HubSpot;
 //  - privacy e cookie policy aggiornate (Prompt 38, punto 10);
@@ -73,6 +73,9 @@ async function follow(url) {
   }
   return { hops: 6, url, status: 0, error: 'troppi redirect' };
 }
+
+const { prices: startingPrices } = await data('prices');
+const published = new Set([...Object.values(startingPrices).map((price) => price.replace(/\s+/g, ' ')), '2 €']);
 
 const results = [];
 const check = (label, ok, detail = '') => {
@@ -171,13 +174,16 @@ for (const [path, title, h1, types] of PAGES) {
   if (!/<a[^>]*data-form=""[^>]*data-cta="/.test(html) && !/<a[^>]*data-cta="[^"]*"[^>]*data-form/.test(html)) noForm.push(path);
   if (!html.includes(`href="${site.whatsappHref(path).replace(/&/g, '&')}"`) && !decode(html).includes(site.whatsappHref(path))) noWhatsapp.push(path);
   if (!/pb-\[var\(--contact-bar\)\]/.test(html)) noBar.push(path);
-  if (/€|\beuro\b|\bEUR\b/i.test(text(main(html)))) prices.push(path);
+  // ammesse solo le cifre di content/v2/prices.js e la marca da bollo
+  const amounts = text(main(html)).match(/[\d.,]+\s*€|\beuro\b|\bEUR\b/gi) || [];
+  const unknown = amounts.filter((amount) => !published.has(amount.replace(/\s+/g, ' ')));
+  if (unknown.length) prices.push(`${path}: ${unknown.join(', ')}`);
   if (TRACES.some((re) => re.test(html))) traces.push(`${path}: ${TRACES.filter((re) => re.test(html)).join(' ')}`);
 }
 check(`Bottone "Consulenza gratuita" (apre il modulo) su tutte le ${PAGES.length} pagine`, noForm.length === 0, noForm.join(' '));
 check('WhatsApp con il messaggio della pagina su tutte le pagine', noWhatsapp.length === 0, noWhatsapp.join(' '));
 check('Spazio riservato alla barra in basso sul body, su tutte le pagine', noBar.length === 0, noBar.join(' '));
-check('Nessun prezzo nel contenuto delle pagine', prices.length === 0, prices.join(' '));
+check('Nelle pagine solo i prezzi di content/v2/prices.js', prices.length === 0, prices.join(' '));
 check('Nessuna traccia di Google Analytics, avviso sui cookie o HubSpot nelle pagine', traces.length === 0, traces.join('\n    '));
 
 // Home: WebSite con il nome, Organization con knowsAbout e i tre fondatori;

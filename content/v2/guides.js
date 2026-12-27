@@ -23,6 +23,7 @@
 //  @property {{q:string, a:string}[]} faq
 // =====================================================================
 
+import { prices } from './prices.js';
 import { AI, COMMON } from './terms.js';
 
 /** @type {Guide[]} */
@@ -160,26 +161,28 @@ export const guides = [
     meta: {
       title: 'Quanto costa un sito o un gestionale | Agria System',
       description:
-        'Da che cosa dipendono il costo e i tempi di un sito, un e-commerce, un gestionale o un assistente AI, che cosa è compreso e quali spese restano a parte.',
+        `Siti da ${prices.landing}, e-commerce da ${prices.shop}, automazioni da ${prices.automazione}, software da ${prices.software}: che cosa è compreso, che cosa fa salire il prezzo e in quanto tempo.`,
     },
     hero: {
       label: 'PRIMA DI DECIDERE',
       h1: 'Quanto costa un sito, un e-commerce o un gestionale, e quanto tempo serve',
-      sub: 'Il prezzo giusto per voi lo scriviamo nella proposta. Qui trovate da che cosa dipende, così potete confrontare i preventivi e capire che cosa state pagando.',
+      sub: 'Qui trovate la cifra da cui parte ogni servizio e che cosa la fa salire, così potete confrontare i preventivi e capire che cosa state pagando.',
     },
     answer: {
-      q: 'Da che cosa dipendono il costo e i tempi di un progetto digitale?',
-      a: 'Il costo dipende da quante pagine, prodotti o processi il progetto deve coprire, da quante lingue e da quanti collegamenti con altri programmi. I tempi dipendono anche da voi, perché fotografie, testi da approvare e accessi arrivano dall\'azienda. Agria System scrive prezzo, tempi e perimetro nella proposta, dopo una prima telefonata gratuita.',
+      q: 'Quanto costa un progetto digitale e da che cosa dipende?',
+      a: `Una landing page parte da ${prices.landing}, un\'automazione da ${prices.automazione}, un e-commerce da ${prices.shop}, un software da ${prices.software}. La cifra finale dipende da pagine, prodotti o processi, lingue e collegamenti. I tempi dipendono anche da quando arrivano foto, testi e accessi. Agria System scrive prezzo, tempi e perimetro nella proposta, dopo una telefonata gratuita.`,
     },
     table: {
-      title: ['Che cosa fa salire il prezzo,', 'e che cosa lo tiene basso'],
-      text: 'Quando due preventivi sono molto diversi, di solito comprendono cose diverse. Queste sono le voci da confrontare.',
+      title: ['Da quanto si parte,', 'e che cosa fa salire il prezzo'],
+      text: 'Sono prezzi finali: in fattura si aggiunge solo la marca da bollo da 2 €. Quando due preventivi sono molto diversi, di solito comprendono cose diverse, e queste sono le voci da confrontare.',
       columns: ['Fa salire il costo', 'Si può partire da', 'Costi a parte, a vostro nome'],
       rows: [
         {
           icon: 'web',
           name: 'Sito web',
           line: 'Landing page, restyling, sito completo',
+          from: `Da ${prices.landing}`,
+          fromNote: `Una landing page. Il restyling parte da ${prices.restyling}, un sito completo da ${prices.sito}.`,
           cells: ['Più lingue, molte pagine o schede, fotografie da organizzare e testi da scrivere da zero.', 'Una landing page per una sola offerta, o il restyling di un sito che ha già buoni contenuti.', 'Il dominio e, se non scegliete Agria Care, l\'hosting.'],
           href: { label: 'Sviluppo siti web', href: '/servizi/sviluppo-siti-web' },
         },
@@ -187,6 +190,8 @@ export const guides = [
           icon: 'cart',
           name: 'E-commerce',
           line: 'Negozio su Shopify',
+          from: `Da ${prices.shop}`,
+          fromNote: 'Fino a 20 prodotti con i testi scritti da noi, in una lingua.',
           cells: ['Molti prodotti con varianti, più mercati esteri, un listino riservato a ristoranti ed enoteche.', 'Un e-commerce monopagina per un vino, un olio o un\'edizione limitata.', 'Il piano mensile di Shopify, le commissioni sui pagamenti e le spedizioni.'],
           href: { label: 'Sviluppo e-commerce', href: '/servizi/sviluppo-ecommerce' },
         },
@@ -194,20 +199,26 @@ export const guides = [
           icon: 'chat',
           name: 'Assistente AI e automazioni',
           line: 'Sul sito o su WhatsApp',
-          cells: ['Più canali, risposte che richiedono dati da altri programmi, prenotazioni e preventivi preparati in automatico.', 'Un solo canale e le domande che i clienti vi fanno ogni giorno.', 'I consumi dell\'AI e di WhatsApp, intestati a voi e senza ricarichi.'],
+          from: `Da ${prices.automazione}`,
+          fromNote: `Due automazioni. Un assistente AI parte da ${prices.assistente}.`,
+          cells: ['Più canali, risposte che richiedono dati da altri programmi, prenotazioni e preventivi preparati in automatico.', 'Un solo canale e le domande che i clienti vi fanno ogni giorno.', `I consumi dell\'AI e di WhatsApp, intestati a voi e senza ricarichi. Con un assistente AI, Agria Care è compreso per tre mesi e poi parte da ${prices.careAssistente} al mese.`],
           href: { label: 'Chatbot e integrazioni AI', href: '/servizi/chatbot-e-integrazioni-ai' },
         },
         {
           icon: 'software',
           name: 'Gestionale o software',
           line: 'CRM, portali, web app',
-          cells: ['Molti processi diversi, più ruoli con permessi separati, dati vecchi da recuperare, collegamenti con altri programmi.', 'Un processo solo, quello che oggi vi costa più ore, da ampliare quando serve.', 'Agria Care, che per i software è compreso per i primi tre mesi e poi si paga ogni mese.'],
+          from: `Da ${prices.software}`,
+          fromNote: 'Un processo solo, con utenti, permessi e documenti in PDF.',
+          cells: ['Molti processi diversi, più ruoli con permessi separati, dati vecchi da recuperare, collegamenti con altri programmi.', 'Un processo solo, quello che oggi vi costa più ore, da ampliare quando serve.', `Agria Care, che per i software è compreso per i primi tre mesi e poi parte da ${prices.careSoftware} al mese.`],
           href: { label: 'Gestionali e software', href: '/servizi/gestionali-e-software' },
         },
         {
           icon: 'search',
           name: 'Posizionamento su Google e AI',
           line: 'SEO, GEO e AEO',
+          from: `Da ${prices.analisi}`,
+          fromNote: `L\'analisi iniziale, scalata dal lavoro. L\'intervento parte da ${prices.visibilita}.`,
           cells: ['Molte pagine da correggere, più lingue, contenuti da creare e concorrenti già forti.', 'Un\'analisi iniziale, che vi dice che cosa conviene fare e in che ordine.', 'Eventuali campagne pubblicitarie, che decidete e pagate voi.'],
           href: { label: 'Posizionamento su Google e AI', href: '/servizi/seo-geo-aeo' },
         },
@@ -228,8 +239,8 @@ export const guides = [
     },
     faq: [
       {
-        q: 'Perché non pubblicate un listino?',
-        a: 'Perché due siti con lo stesso numero di pagine possono richiedere lavori molto diversi, e una cifra senza perimetro non vi aiuta a decidere. Dopo la prima telefonata ricevete un prezzo scritto, riferito al vostro progetto.',
+        q: 'Il prezzo finale può essere più alto di quello di partenza?',
+        a: 'Sì, se servono più pagine, più lingue o altri collegamenti. Lo sapete prima di iniziare: dopo la prima telefonata ricevete un prezzo scritto, riferito al vostro progetto, che cambia solo se decidete di aggiungere qualcosa.',
       },
       {
         q: 'Come si confrontano due preventivi per un sito?',

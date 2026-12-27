@@ -35,6 +35,7 @@
 //  @property {{title:string, text:string}} [measure]  sezione «Come misuriamo»
 // =====================================================================
 
+import { prices } from './prices.js';
 import { AI, CARE, COMMON, COMMON_FACTS, ECOMMERCE, FORMAZIONE, SECTOR, SEO, SITI, SOFTWARE } from './terms.js';
 
 export const LA_MORA_CONCIERGE = 'https://www.lamoraassisi.com/';
@@ -146,7 +147,7 @@ export const services = [
     faq: [
       {
         q: 'Quanto costa sviluppare un sito web per un\'azienda?',
-        a: 'Il costo dipende dal numero di pagine, dalle lingue, dalle schede di catalogo e dalla presenza di un sistema di prenotazione da richiamare. Dopo la prima telefonata ricevete una proposta scritta con il prezzo, il perimetro e i tempi.',
+        a: `Una landing page parte da ${prices.landing}, il restyling da ${prices.restyling} e un sito completo da ${prices.sito}. La cifra finale dipende dal numero di pagine, dalle lingue, dalle schede di catalogo e dal collegamento al sistema di prenotazione. Dopo la prima telefonata ricevete una proposta scritta con il prezzo, il perimetro e i tempi.`,
       },
       {
         q: 'Quanto tempo serve per avere il sito online?',
@@ -262,7 +263,7 @@ export const services = [
     faq: [
       {
         q: 'Quanto costa un e-commerce per vendere vino o olio?',
-        a: 'Il costo di sviluppo dipende dal numero di prodotti, dalle lingue, dai mercati e dalle funzioni aggiuntive, e lo trovate scritto nella proposta. A questo si aggiungono il piano mensile di Shopify e le commissioni sui pagamenti, che pagate direttamente a Shopify.',
+        a: `Un e-commerce parte da ${prices.shop}. La cifra finale dipende dal numero di prodotti, dalle lingue, dai mercati e dalle funzioni aggiuntive, e la trovate scritta nella proposta. A questo si aggiungono il piano mensile di Shopify e le commissioni sui pagamenti, che pagate direttamente a Shopify.`,
       },
       {
         q: 'Perché costruite gli e-commerce su Shopify?',
@@ -385,7 +386,7 @@ export const services = [
     faq: [
       {
         q: 'Quanto costa un assistente AI per un\'azienda?',
-        a: 'Il costo dipende da quanti canali, automazioni e sistemi servono, e lo trovate scritto nella proposta. A questo si aggiungono Agria Care e i consumi dell\'AI e di WhatsApp, che pagate direttamente ai fornitori, senza ricarichi da parte nostra.',
+        a: `Un assistente AI parte da ${prices.assistente}, un\'automazione senza assistente da ${prices.automazione}. La cifra finale dipende da quanti canali e sistemi servono. Per l\'assistente Agria Care è compreso per tre mesi, poi parte da ${prices.careAssistente} al mese, e i consumi dell\'AI e di WhatsApp li pagate direttamente ai fornitori, senza ricarichi.`,
       },
       {
         q: 'Un assistente AI può dare risposte sbagliate?',
@@ -502,7 +503,7 @@ export const services = [
     faq: [
       {
         q: 'Quanto costa un gestionale per una cantina o un frantoio?',
-        a: 'Il costo dipende da quanti processi deve seguire, da quante persone lo usano e dai collegamenti con altri sistemi. L\'analisi iniziale serve proprio a definire il perimetro, e il prezzo è scritto nella proposta insieme ai tempi.',
+        a: `Un gestionale parte da ${prices.software}, con Agria Care compreso per tre mesi e poi da ${prices.careSoftware} al mese. La cifra finale dipende da quanti processi deve seguire, da quante persone lo usano e dai collegamenti con altri sistemi. L\'analisi iniziale serve proprio a definire il perimetro.`,
       },
       {
         q: 'Dobbiamo cambiare il gestionale fiscale?',
@@ -717,7 +718,7 @@ export const services = [
       },
       {
         q: 'Quanto costa un lavoro di SEO, GEO e AEO?',
-        a: 'Il costo dipende dal livello, dalle lingue e da ciò che la piattaforma del sito permette di modificare. Per i siti fatti da altri si parte dall\'analisi, il cui costo si scala dal lavoro se decidete di procedere.',
+        a: `Il lavoro parte da ${prices.visibilita}. Per i siti fatti da altri si inizia dall\'analisi, che costa ${prices.analisi} e si scala dal lavoro se decidete di procedere entro 60 giorni. La cifra finale dipende dal livello, dalle lingue e da ciò che la piattaforma del sito permette di modificare.`,
       },
       {
         q: 'Lavorate anche su un sito che non avete fatto voi?',

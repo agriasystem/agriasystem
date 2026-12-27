@@ -3,7 +3,7 @@
 //  Ordine delle sezioni: app/(site)/page.jsx.
 //
 //  Regole dei testi: frasi complete, registro «voi», nessun numero senza
-//  fonte, nessun prezzo. Software di terzi nominati: solo Shopify, Stripe e
+//  fonte, prezzi solo da prices.js. Software di terzi nominati: solo Shopify, Stripe e
 //  WhatsApp Business. I motori di prenotazione si raggiungono con un link o un
 //  widget: niente promesse di collegamento al channel manager. Nessuna
 //  schermata né nome di cliente fuori dalla sezione progetti (26/12/2026).
@@ -12,6 +12,7 @@
 //  e si leggono come una frase sola.
 // =====================================================================
 
+import { prices } from './prices.js';
 import { COMMON } from './terms.js';
 import { ASSISTANT_DEMO } from './services.js';
 
@@ -465,7 +466,7 @@ export const faq = {
     },
     {
       q: 'Quanto costa un progetto con Agria System?',
-      a: 'Il costo dipende dal numero di pagine o di prodotti, dalle lingue, dalle funzioni e dai collegamenti che servono. Dopo la prima telefonata ricevete una proposta scritta con perimetro, tempi, condizioni e prezzo, così potete decidere con tutti gli elementi davanti.',
+      a: `Una landing page parte da ${prices.landing}, un\'automazione da ${prices.automazione}, un e-commerce da ${prices.shop} e un software da ${prices.software}. La cifra finale dipende da pagine o prodotti, lingue e collegamenti. Dopo la prima telefonata ricevete una proposta scritta con perimetro, tempi, condizioni e prezzo.`,
     },
     {
       q: 'Di chi sono i dati, il codice e il dominio?',
