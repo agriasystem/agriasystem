@@ -29,7 +29,7 @@ const post = {
   ],
   form: { sector: 'Cantina / Vitivinicolo', goal: 'Sviluppo e-commerce' },
   answer: {
-    text: 'Conviene **se il cliente compra almeno sei bottiglie**. Nel nostro esempio una bottiglia lascia 2,50 € se la vendete al distributore e 5,72 € se la vendete online in un ordine da sei. Con un ordine da due si scende a 2,64 €, perché spedizione e imballo si mangiano quasi tutto il vantaggio.',
+    text: 'Conviene **se il cliente compra almeno sei bottiglie**. Nel nostro esempio una bottiglia lascia 2,50 € se la vendete al distributore e 5,72 € se la vendete online in un ordine da sei. Con un ordine da due si scende a 2,64 €, perché spedizione e imballo si mangiano quasi tutto il vantaggio.',
     label: 'Guardate il conto completo',
     href: '#il-conto-di-una-bottiglia-voce-per-voce',
   },
@@ -40,7 +40,7 @@ const post = {
         'Il prezzo online sembra molto più alto di quello all’ingrosso. Prima di confrontarli vanno tolti l’IVA, la spedizione, l’imballo e il costo del pagamento, che nella vendita al distributore non ci sono.',
         {
           type: 'table',
-          caption: 'Esempio illustrativo, importi in euro. Ingrosso: 6 bottiglie a 6 € l’una. Online: ordini da 6 e da 2 bottiglie a 14 € l’una con IVA al 22%, spedizione e imballo a vostro carico, pagamento all’1,5% più 0,25 €. Produrre una bottiglia costa 3,50 €.',
+          caption: 'Esempio illustrativo, importi in euro. Ingrosso: 6 bottiglie a 6 € l’una. Online: ordini da 6 e da 2 bottiglie a 14 € l’una con IVA al 22%, spedizione e imballo a vostro carico, pagamento all’1,5% più 0,25 €. Produrre una bottiglia costa 3,50 €.',
           columns: ['Voce', 'Ingrosso', 'Online da 6', 'Online da 2'],
           rows: [
             ['Paga il cliente', '36,00', '84,00', '28,00'],
@@ -69,7 +69,7 @@ const post = {
           ],
         },
         { type: 'photo', ...imballo, caption: 'L’imballo va scelto e pagato prima di aprire il negozio: una bottiglia rotta vi costa il vino, il rimborso e una seconda spedizione.' },
-        'Nel 2025 l’ordine online medio delle cantine seguite da Wine Suite è stato di 197,90 €, per 8,9 bottiglie: chi compra dal produttore ordina volentieri più del minimo.',
+        'Nel 2025 l’ordine online medio delle cantine seguite da Wine Suite è stato di 197,90 €, per 8,9 bottiglie: chi compra dal produttore ordina volentieri più del minimo.',
         { type: 'cta', label: 'Vedete come costruiamo un negozio per il vino', href: '/servizi/sviluppo-ecommerce', cta: 'articolo-margini-vino-servizio' },
       ],
     },

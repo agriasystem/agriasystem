@@ -43,7 +43,7 @@ const post = {
           columns: ['Voce', 'Unione europea', 'Svizzera, Regno Unito e altri'],
           rows: [
             ['Dogana', 'Nessuna.', 'Dichiarazione per ogni spedizione, anche verso un privato.'],
-            ['IVA', 'Italiana fino a 10.000 € l’anno in tutta l’Unione, poi quella del cliente con lo sportello OSS.', 'Di norma quella del Paese di arrivo, che si paga all’importazione.'],
+            ['IVA', 'Italiana fino a 10.000 € l’anno in tutta l’Unione, poi quella del cliente con lo sportello OSS.', 'Di norma quella del Paese di arrivo, che si paga all’importazione.'],
             ['Accisa', 'Nel Paese del cliente, dove è prevista.', 'Secondo le regole del Paese di arrivo, insieme agli eventuali dazi.'],
             ['Chi se ne occupa', 'Rappresentante fiscale o spedizioniere specializzato.', 'Spedizioniere doganale o corriere che offre lo sdoganamento.'],
           ],
@@ -70,7 +70,7 @@ const post = {
     {
       h2: 'Quanto deve valere un ordine dall’estero',
       paragraphs: [
-        'Pratiche e trasporto costano di più, quindi serve un ordine più grande. La buona notizia è che gli stranieri comprano di più: secondo i dati Wine Suite del 2025 un loro ordine online vale in media 317 €, per 11,2 bottiglie, contro i 159,90 € degli italiani.',
+        'Pratiche e trasporto costano di più, quindi serve un ordine più grande. La buona notizia è che gli stranieri comprano di più: secondo i dati Wine Suite del 2025 un loro ordine online vale in media 317 €, per 11,2 bottiglie, contro i 159,90 € degli italiani.',
         'Per questo all’estero conviene vendere **solo cartoni**, con il prezzo che comprende già spedizione e imposte. Il cliente non deve trovare un conto da pagare alla consegna.',
         { type: 'cta', label: 'Vedete come costruiamo un negozio per il vino', href: '/servizi/sviluppo-ecommerce', cta: 'articolo-export-vino-servizio' },
       ],

@@ -26,7 +26,7 @@ const post = {
   ],
   form: { sector: 'Cantina / Vitivinicolo', goal: 'Chatbot e integrazioni AI' },
   answer: {
-    text: 'La vendita in cantina di solito c’è già: nel 2025 ha comprato vino il **77,4% dei visitatori**, con uno scontrino medio di **147 €**, secondo i dati Wine Suite. Quello che si perde è il secondo ordine. Per averlo servono **un contatto raccolto prima della visita** e un messaggio nei giorni dopo.',
+    text: 'La vendita in cantina di solito c’è già: nel 2025 ha comprato vino il **77,4% dei visitatori**, con uno scontrino medio di **147 €**, secondo i dati Wine Suite. Quello che si perde è il secondo ordine. Per averlo servono **un contatto raccolto prima della visita** e un messaggio nei giorni dopo.',
     label: 'Vedete che cosa fare, prima e dopo',
     href: '#prima-durante-e-dopo-la-visita',
   },

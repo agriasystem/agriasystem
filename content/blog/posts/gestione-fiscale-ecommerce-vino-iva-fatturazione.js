@@ -28,7 +28,7 @@ const post = {
   ],
   form: { sector: 'Cantina / Vitivinicolo', goal: 'Sviluppo e-commerce' },
   answer: {
-    text: 'Sul vino in bottiglia venduto a privati in Italia si applica l’**IVA al 22%** e l’**accisa è a zero**. Se spedite a privati in altri Paesi dell’Unione, l’accisa si paga nel Paese del cliente e oltre **10.000 € l’anno** si applica anche la sua IVA, che potete dichiarare dall’Italia.',
+    text: 'Sul vino in bottiglia venduto a privati in Italia si applica l’**IVA al 22%** e l’**accisa è a zero**. Se spedite a privati in altri Paesi dell’Unione, l’accisa si paga nel Paese del cliente e oltre **10.000 € l’anno** si applica anche la sua IVA, che potete dichiarare dall’Italia.',
     label: 'Guardate la tabella per Paese',
     href: '#iva-e-accise-sul-vino-che-cosa-si-applica',
   },
@@ -39,12 +39,12 @@ const post = {
       paragraphs: [
         {
           type: 'table',
-          caption: 'La soglia di 10.000 € è una sola per tutte le vendite a privati negli altri Paesi dell’Unione, sommate tra loro e al netto dell’IVA.',
+          caption: 'La soglia di 10.000 € è una sola per tutte le vendite a privati negli altri Paesi dell’Unione, sommate tra loro e al netto dell’IVA.',
           columns: ['A chi vendete', 'IVA', 'Accisa'],
           rows: [
             ['Privati in Italia', '22%, già compresa nel prezzo che mostrate.', 'Aliquota zero.'],
-            ['Privati nell’Unione europea, fino a 10.000 € l’anno', 'Potete applicare quella italiana.', 'Si paga nel Paese del cliente, dove è prevista.'],
-            ['Privati nell’Unione europea, oltre 10.000 € l’anno', 'Quella del Paese del cliente. Con lo sportello OSS la dichiarate in Italia ogni tre mesi.', 'Si paga nel Paese del cliente, dove è prevista.'],
+            ['Privati nell’Unione europea, fino a 10.000 € l’anno', 'Potete applicare quella italiana.', 'Si paga nel Paese del cliente, dove è prevista.'],
+            ['Privati nell’Unione europea, oltre 10.000 € l’anno', 'Quella del Paese del cliente. Con lo sportello OSS la dichiarate in Italia ogni tre mesi.', 'Si paga nel Paese del cliente, dove è prevista.'],
             ['Privati fuori dall’Unione', 'Di norma l’esportazione è senza IVA italiana.', 'Valgono dazi, imposte e regole del Paese di arrivo.'],
           ],
         },

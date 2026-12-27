@@ -60,7 +60,7 @@ const post = {
           caption: 'Indicazioni aggiornate a dicembre 2026. Prima di partire controllatele con il commercialista o con la vostra associazione agricola.',
           columns: ['Che cosa', 'Che cosa sapere'],
           rows: [
-            ['Partita IVA', 'Di norma serve, anche se avete un altro lavoro. Fino a 7.000 € l’anno esiste un regime di esonero che toglie quasi tutti gli adempimenti, ma la partita IVA resta necessaria.'],
+            ['Partita IVA', 'Di norma serve, anche se avete un altro lavoro. Fino a 7.000 € l’anno esiste un regime di esonero che toglie quasi tutti gli adempimenti, ma la partita IVA resta necessaria.'],
             ['Comunicazione al Comune', 'La vendita diretta dei prodotti agricoli, anche online, si può iniziare quando inviate la comunicazione (decreto legislativo 228 del 2001). I prodotti devono venire in prevalenza dalla vostra azienda.'],
             ['Recipienti', 'Chiusi, fino a 5 litri, con un tappo che non si ripristina dopo l’apertura. La vendita sfusa è vietata. Per ristoranti e mense si arriva a 25 litri.'],
             ['Etichetta', 'Categoria, origine e conservazione vanno scritte come chiede il [regolamento europeo 2022/2104](https://eur-lex.europa.eu/eli/reg_del/2022/2104/oj).'],

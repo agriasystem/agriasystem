@@ -33,7 +33,7 @@ const post = {
   ],
   form: { sector: 'Hospitality', goal: 'Sviluppo siti web' },
   answer: {
-    text: 'In Italia Booking.com applica una commissione di base del **15%**, che nelle località più richieste è quasi sempre del **18%** e arriva al **23%** con il programma Preferiti Plus. Su 100.000 € di prenotazioni sono da 15.000 a 23.000 € l’anno. Per legge potete offrire un prezzo migliore sul vostro sito.',
+    text: 'In Italia Booking.com applica una commissione di base del **15%**, che nelle località più richieste è quasi sempre del **18%** e arriva al **23%** con il programma Preferiti Plus. Su 100.000 € di prenotazioni sono da 15.000 a 23.000 € l’anno. Per legge potete offrire un prezzo migliore sul vostro sito.',
     label: 'Calcolate la vostra spesa',
     href: '#calcolatore',
   },
@@ -46,12 +46,12 @@ const post = {
         { type: 'tool', name: 'commissioni-booking', id: 'calcolatore', cta: 'articolo-commissioni-booking-calcolo', sector: 'Hospitality', goal: 'Sviluppo siti web' },
         {
           type: 'table',
-          caption: 'Esempio illustrativo: una struttura che riceve da Booking 100.000 € di prenotazioni l’anno.',
+          caption: 'Esempio illustrativo: una struttura che riceve da Booking 100.000 € di prenotazioni l’anno.',
           columns: ['Commissione', 'Spesa in un anno', 'Evitate se il 20% prenota da voi'],
           rows: [
-            ['15%', '15.000 €', '3.000 €'],
-            ['18%', '18.000 €', '3.600 €'],
-            ['23%', '23.000 €', '4.600 €'],
+            ['15%', '15.000 €', '3.000 €'],
+            ['18%', '18.000 €', '3.600 €'],
+            ['23%', '23.000 €', '4.600 €'],
           ],
           numbers: [1, 2],
         },
@@ -109,7 +109,7 @@ const post = {
             ['Partita IVA, regime ordinario o semplificato', 'Sì', 'Sono un costo dell’attività. L’IVA sulla commissione di norma si compensa.'],
             ['Partita IVA, regime forfettario', 'No', 'I costi sono già calcolati a forfait: si tassa il 40% dei ricavi. L’IVA al 22% sulla commissione resta a vostro carico.'],
             ['B&B familiare senza partita IVA', 'Sì', 'Dichiarate gli incassi lordi e le spese documentate, come le commissioni: le tasse si pagano sulla differenza. Conservate fatture e ricevute.'],
-            ['Affitto breve da privati, cedolare secca', 'No', 'Se l’ospite paga 1.000 € e Booking ne trattiene 180, le tasse si calcolano su 1.000 €.'],
+            ['Affitto breve da privati, cedolare secca', 'No', 'Se l’ospite paga 1.000 € e Booking ne trattiene 180, le tasse si calcolano su 1.000 €.'],
             ['Affitto breve da privati, IRPEF ordinaria', 'No', 'C’è solo una riduzione fissa del 5%, che sostituisce tutte le spese.'],
           ],
         },
@@ -124,7 +124,7 @@ const post = {
   ],
   faq: [
     { q: 'Booking può penalizzarci se facciamo un prezzo più basso sul sito?', a: 'Secondo la Commissione europea no. In tutto lo Spazio economico europeo i prezzi esterni non entrano nella posizione, né nei programmi di visibilità.' },
-    { q: 'Quanto prende Booking su una prenotazione da 1.000 €?', a: 'Con il 15% sono 150 €, con il 18% sono 180 €, con il 23% sono 230 €. La percentuale si applica anche agli extra che addebitate, non alla tassa di soggiorno.' },
+    { q: 'Quanto prende Booking su una prenotazione da 1.000 €?', a: 'Con il 15% sono 150 €, con il 18% sono 180 €, con il 23% sono 230 €. La percentuale si applica anche agli extra che addebitate, non alla tassa di soggiorno.' },
     { q: 'Conviene lasciare del tutto Booking?', a: 'Di solito no. Il portale vi fa scoprire, il sito fa prenotare chi vi ha già trovato.' },
   ],
   closing: {
