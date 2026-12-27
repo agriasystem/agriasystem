@@ -1,4 +1,4 @@
-// Indice degli articoli mantenuti dalla migration map (content/blog/kept.js):
+// Indice degli articoli pubblicati (content/blog/kept.js):
 // un file per articolo sotto ./posts. Gli articoli reindirizzati o eliminati
 // non hanno più un file: i loro indirizzi li gestisce il middleware.
 import post6 from './posts/ecommerce-vino-margini-vendita-diretta';
@@ -14,6 +14,7 @@ import post28 from './posts/software-per-cantine';
 import post29 from './posts/siti-web-per-agriturismi';
 import post30 from './posts/software-per-agriturismi';
 import post31 from './posts/ecommerce-per-frantoi';
+import commissioniBooking from './posts/commissioni-booking';
 
 export const posts = [
   post6,
@@ -29,6 +30,7 @@ export const posts = [
   post29,
   post30,
   post31,
+  commissioniBooking,
 ];
 
 export function getPost(slug) {

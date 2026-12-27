@@ -90,6 +90,7 @@ ${faq.items.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}
 - [Tutti i servizi](${SITE}/servizi)
 - [Tutti i progetti](${SITE}/progetti)
 - [Su di noi](${SITE}/su-di-noi): fondatori, metodo di lavoro e domande sull'azienda
-- [Blog](${SITE}/blog): guide per strutture ricettive, cantine e frantoi
+- [Blog](${SITE}/blog): guide per strutture ricettive, ristoranti, cantine e frantoi, firmate da Matteo Garuzzo
+- [Calcolatore delle commissioni Booking](${SITE}/blog/commissioni-booking): quanto costa Booking in un anno e quante prenotazioni possono passare dal sito della struttura
 - [Versione estesa di questo file](${SITE}/llms-full.txt): le risposte di tutte le pagine in un solo documento
 `;

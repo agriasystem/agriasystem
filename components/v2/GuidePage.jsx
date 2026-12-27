@@ -56,6 +56,12 @@ export default function GuidePage({ slug }) {
                       <span>
                         <span className="block text-xl font-medium leading-snug text-agria-graphite">{whole(row.name)}</span>
                         <span className="mt-0.5 block text-[0.9375rem] leading-snug text-agria-grey">{row.line}</span>
+                        {row.from && (
+                          <>
+                            <span className="mt-3 block text-[1.625rem] font-medium leading-none tracking-[-0.015em] text-agria-green-dark">{row.from}</span>
+                            <span className="mt-2 block text-[0.9375rem] leading-snug text-agria-graphite">{whole(row.fromNote)}</span>
+                          </>
+                        )}
                       </span>
                     </span>
                   </th>

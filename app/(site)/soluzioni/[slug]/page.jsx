@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import JsonLd from '@/components/agria/seo/JsonLd';
 import { Problem, SplitHero } from '@/components/v2/Illustrated';
 import { Arrow, Label, Section, TextLink, Wrap, ready, whole } from '@/components/v2/ui';
-import { BenefitsPanel, CtaFinal, DirectAnswer, Faq, FormDefaults, SectionHead, StepsRow } from '@/components/v2/sections';
+import { BenefitsPanel, CtaFinal, DirectAnswer, Faq, FormDefaults, Insights, SectionHead, StepsRow } from '@/components/v2/sections';
 import { common, getSolution, solutions, solutionPath } from '@/content/v2/solutions';
 import { getService, servicePath } from '@/content/v2/services';
 import { getSector, sectorPath } from '@/content/v2/sectors';
@@ -103,6 +103,7 @@ export default async function SolutionPage(props) {
       </Section>
 
       <Faq items={faq} />
+      <Insights slugs={solution.posts} />
       <CtaFinal path={path} cta={`${solution.key}-finale`} sector={solution.form?.sector} goal={solution.form?.goal} />
     </>
   );

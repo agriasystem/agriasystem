@@ -22,6 +22,299 @@
       "unsplashDescription": "a view of a city with a clock tower",
       "date": "2026-09-26"
     },
+    "blog/agriturismo-booking-casale": {
+      "key": "blog/agriturismo-booking-casale",
+      "destination": "blog",
+      "id": "fSfgZCofQz0",
+      "src": "https://images.unsplash.com/photo-1584605043414-e32fc1dc0566?ixlib=rb-4.1.0",
+      "alt": "Casale in mattoni con scala esterna, circondato da pini e cipressi, con i tavoli apparecchiati all’ombra",
+      "quality": 80,
+      "photographer": {
+        "name": "Mattia Bericchia",
+        "username": "mattiabericchia",
+        "profileUrl": "https://unsplash.com/@mattiabericchia?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/fSfgZCofQz0?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "tuscany farmhouse",
+      "date": "2026-12-27"
+    },
+    "blog/agriturismo-booking-terrazza": {
+      "key": "blog/agriturismo-booking-terrazza",
+      "destination": "blog",
+      "id": "pUor_oQHEG4",
+      "src": "https://images.unsplash.com/photo-1653228410470-9915c4cfca67?ixlib=rb-4.1.0",
+      "alt": "Tavolino e due sedie in ferro su una terrazza affacciata sulle colline, al tramonto",
+      "quality": 80,
+      "photographer": {
+        "name": "Flo P",
+        "username": "nattyflo",
+        "profileUrl": "https://unsplash.com/@nattyflo?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/pUor_oQHEG4?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "outdoor table countryside italy",
+      "date": "2026-12-27"
+    },
+    "blog/chatbot-cantina-botti": {
+      "key": "blog/chatbot-cantina-botti",
+      "destination": "blog",
+      "id": "M-82-KCzgMQ",
+      "src": "https://images.unsplash.com/photo-1669711517950-6418854389ca?ixlib=rb-4.1.0",
+      "alt": "Una persona di spalle guarda le file di botti in una cantina poco illuminata",
+      "quality": 80,
+      "photographer": {
+        "name": "Timothé Durand",
+        "username": "timothedurand01",
+        "profileUrl": "https://unsplash.com/@timothedurand01?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/M-82-KCzgMQ?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "winemaker cellar",
+      "date": "2026-12-27"
+    },
+    "blog/chatbot-cantina-telefono": {
+      "key": "blog/chatbot-cantina-telefono",
+      "destination": "blog",
+      "id": "A2kLFtg16tc",
+      "src": "https://images.unsplash.com/photo-1789724920121-0029639375a1?ixlib=rb-4.1.0",
+      "alt": "Mani che scrivono un messaggio sul telefono a un tavolino di marmo, accanto a un portatile e a un caffè",
+      "quality": 80,
+      "photographer": {
+        "name": "Swello",
+        "username": "getswello",
+        "profileUrl": "https://unsplash.com/@getswello?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/A2kLFtg16tc?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "typing message phone table",
+      "date": "2026-12-27"
+    },
+    "blog/commissioni-booking": {
+      "key": "blog/commissioni-booking",
+      "destination": "blog",
+      "id": "wOkEwfChQqM",
+      "src": "https://images.unsplash.com/photo-1724230758718-406bab979e67?ixlib=rb-4.1.0",
+      "width": 6000,
+      "height": 4000,
+      "alt": "Banco di accoglienza di un hotel con pavimento in cotto, lampade accese e un addetto alla reception",
+      "quality": 80,
+      "photographer": {
+        "name": "Zoshua Colah",
+        "username": "zoshuacolah",
+        "profileUrl": "https://unsplash.com/@zoshuacolah?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/una-donna-e-in-piedi-alla-reception-di-un-ristorante-wOkEwfChQqM?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "hotel reception",
+      "date": "2026-12-27"
+    },
+    "blog/commissioni-booking-colazione": {
+      "key": "blog/commissioni-booking-colazione",
+      "destination": "blog",
+      "id": "EUUNKGernp4",
+      "src": "https://images.unsplash.com/photo-1744731057799-be86ef10be54?ixlib=rb-4.1.0",
+      "width": 6240,
+      "height": 4160,
+      "alt": "Tavolo apparecchiato per la colazione su una terrazza affacciata su un lago, con le montagne sullo sfondo",
+      "quality": 80,
+      "photographer": {
+        "name": "Francesco Ungaro",
+        "username": "francesco_ungaro",
+        "profileUrl": "https://unsplash.com/@francesco_ungaro?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/la-colazione-viene-servita-su-una-terrazza-panoramica-EUUNKGernp4?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "hotel breakfast terrace",
+      "date": "2026-12-27"
+    },
+    "blog/degustazioni-cantina-calici": {
+      "key": "blog/degustazioni-cantina-calici",
+      "destination": "blog",
+      "id": "zRca6Utpbxk",
+      "src": "https://images.unsplash.com/photo-1695605302783-fd906b98389e?ixlib=rb-4.1.0",
+      "alt": "Una persona versa del vino rosso nei calici di un gruppo di visitatori, in piedi al bancone",
+      "quality": 80,
+      "photographer": {
+        "name": "Daniel",
+        "username": "unsplashbydan",
+        "profileUrl": "https://unsplash.com/@unsplashbydan?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/zRca6Utpbxk?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "wine tasting people",
+      "date": "2026-12-27"
+    },
+    "blog/ecommerce-per-frantoi-raccolta": {
+      "key": "blog/ecommerce-per-frantoi-raccolta",
+      "destination": "blog",
+      "id": "o8r7pMvtiFg",
+      "src": "https://images.unsplash.com/photo-1635097087993-1dbe24dbc2f9?ixlib=rb-4.1.0",
+      "alt": "Mani che scelgono le olive appena raccolte e tolgono le foglie",
+      "quality": 80,
+      "photographer": {
+        "name": "Tom Tvr",
+        "username": "ttvr",
+        "profileUrl": "https://unsplash.com/@ttvr?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/un-gruppo-di-persone-che-raccolgono-olive-da-un-albero-o8r7pMvtiFg?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "olive harvest",
+      "date": "2026-12-27"
+    },
+    "blog/ecommerce-per-frantoi-tavola": {
+      "key": "blog/ecommerce-per-frantoi-tavola",
+      "destination": "blog",
+      "id": "sE6ihVGSd1Q",
+      "src": "https://images.unsplash.com/photo-1527756898251-203e9ce0d9c4?ixlib=rb-4.1.0",
+      "alt": "Bottiglia di olio d’oliva su una tavola apparecchiata, davanti a una finestra",
+      "quality": 80,
+      "photographer": {
+        "name": "Juan Gomez",
+        "username": "nosoylasonia",
+        "profileUrl": "https://unsplash.com/@nosoylasonia?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/due-bicchieri-vuoti-di-clear-rocks-sE6ihVGSd1Q?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "olive oil bottle",
+      "date": "2026-12-27"
+    },
+    "blog/ecommerce-vino-imballo": {
+      "key": "blog/ecommerce-vino-imballo",
+      "destination": "blog",
+      "id": "pdFLNMuMuzk",
+      "src": "https://images.unsplash.com/photo-1613574203646-ffdae46ce3e9?ixlib=rb-4.1.0",
+      "alt": "Bottiglie avvolte nel pluriball e divise dai separatori dentro una scatola di cartone",
+      "quality": 80,
+      "photographer": {
+        "name": "Wander Fleur",
+        "username": "wanderfleur",
+        "profileUrl": "https://unsplash.com/@wanderfleur?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/pdFLNMuMuzk?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "wine bottles box packing",
+      "date": "2026-12-27"
+    },
+    "blog/ecommerce-vino-pacco": {
+      "key": "blog/ecommerce-vino-pacco",
+      "destination": "blog",
+      "id": "MGaFENpDCsw",
+      "src": "https://images.unsplash.com/photo-1449247666642-264389f5f5b1?ixlib=rb-4.1.0",
+      "alt": "Una persona chiude un pacco di cartone su un tavolo da lavoro, con un computer portatile alle spalle",
+      "quality": 80,
+      "photographer": {
+        "name": "Bench Accounting",
+        "username": "benchaccounting",
+        "profileUrl": "https://unsplash.com/@benchaccounting?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/MGaFENpDCsw?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "courier parcels delivery",
+      "date": "2026-12-27"
+    },
+    "blog/gestione-fiscale-vino-bottiglie": {
+      "key": "blog/gestione-fiscale-vino-bottiglie",
+      "destination": "blog",
+      "id": "aK6WGqxyHFw",
+      "src": "https://images.unsplash.com/photo-1562601579-599dec564e06?ixlib=rb-4.1.0",
+      "alt": "Colli di bottiglie di vino disposte in fila su uno scaffale",
+      "quality": 80,
+      "photographer": {
+        "name": "Hermes Rivera",
+        "username": "hermez777",
+        "profileUrl": "https://unsplash.com/@hermez777?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/aK6WGqxyHFw?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "wine bottles shelf cellar",
+      "date": "2026-12-27"
+    },
+    "blog/seo-locale-strada": {
+      "key": "blog/seo-locale-strada",
+      "destination": "blog",
+      "id": "lpYWtWpTwbs",
+      "src": "https://images.unsplash.com/photo-1684836571999-f3dc511935e7?ixlib=rb-4.1.0",
+      "alt": "Strada bianca fiancheggiata dai cipressi che sale verso un borgo in collina",
+      "quality": 80,
+      "photographer": {
+        "name": "Kristof Van Rentergem",
+        "username": "weblounge",
+        "profileUrl": "https://unsplash.com/@weblounge?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/lpYWtWpTwbs?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "outdoor table countryside italy",
+      "date": "2026-12-27"
+    },
+    "blog/seo-locale-telefono": {
+      "key": "blog/seo-locale-telefono",
+      "destination": "blog",
+      "id": "RUJYUXwj3s0",
+      "src": "https://images.unsplash.com/photo-1509576931792-214960705f8a?ixlib=rb-4.1.0",
+      "alt": "Due persone indicano un punto sulla mappa aperta sul telefono",
+      "quality": 80,
+      "photographer": {
+        "name": "Sebastian Hietsch",
+        "username": "s_hietsch",
+        "profileUrl": "https://unsplash.com/@s_hietsch?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/RUJYUXwj3s0?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "hands smartphone map travel",
+      "date": "2026-12-27"
+    },
+    "blog/siti-web-per-agriturismi-piscina": {
+      "key": "blog/siti-web-per-agriturismi-piscina",
+      "destination": "blog",
+      "id": "cCb5SMpxusA",
+      "src": "https://images.unsplash.com/photo-1678902177251-7ec8fea483a3?ixlib=rb-4.1.0",
+      "alt": "Piscina di un casale vista tra i cipressi e i pini del giardino",
+      "quality": 80,
+      "photographer": {
+        "name": "Nick George",
+        "username": "nickgeorgeofficial",
+        "profileUrl": "https://unsplash.com/@nickgeorgeofficial?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/cCb5SMpxusA?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "tuscany farmhouse",
+      "date": "2026-12-27"
+    },
+    "blog/siti-web-per-cantine-degustazione": {
+      "key": "blog/siti-web-per-cantine-degustazione",
+      "destination": "blog",
+      "id": "QdFC4z5UwJI",
+      "src": "https://images.unsplash.com/photo-1770453572726-f51592710ca6?ixlib=rb-4.1.0",
+      "alt": "Visitatori seduti a un tavolo di degustazione all’aperto, davanti a due grandi botti di legno",
+      "quality": 80,
+      "photographer": {
+        "name": "Sue Winston",
+        "username": "winniepix",
+        "profileUrl": "https://unsplash.com/@winniepix?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/QdFC4z5UwJI?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "wine tasting people",
+      "date": "2026-12-27"
+    },
+    "blog/software-per-agriturismi-terrazza": {
+      "key": "blog/software-per-agriturismi-terrazza",
+      "destination": "blog",
+      "id": "DZp5uVfRneI",
+      "src": "https://images.unsplash.com/photo-1631692993960-3d81dc7ec412?ixlib=rb-4.1.0",
+      "alt": "Tavolo e sedie sulla terrazza di un casale, sotto un grande albero, con la campagna sullo sfondo",
+      "quality": 80,
+      "photographer": {
+        "name": "Anastasia Saldatava",
+        "username": "asaldatava",
+        "profileUrl": "https://unsplash.com/@asaldatava?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/DZp5uVfRneI?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "outdoor table countryside italy",
+      "date": "2026-12-27"
+    },
     "blog/software-per-cantine": {
       "key": "blog/software-per-cantine",
       "destination": "blog",
@@ -43,6 +336,74 @@
       "query": null,
       "unsplashDescription": "a row of wine barrels in a wine cellar · brown · vineyard · winery · new mexico · albuquerque · distillery · whisky barrel · spanish architecture · gloomy day · usa",
       "date": "2026-09-29"
+    },
+    "blog/software-per-cantine-serbatoi": {
+      "key": "blog/software-per-cantine-serbatoi",
+      "destination": "blog",
+      "id": "sVothhm7iRI",
+      "src": "https://images.unsplash.com/photo-1528823872057-9c018a7a7553?ixlib=rb-4.1.0",
+      "alt": "Serbatoi in acciaio per il vino allineati lungo la galleria di una cantina",
+      "quality": 80,
+      "photographer": {
+        "name": "Daniel Vogel",
+        "username": "vogel11",
+        "profileUrl": "https://unsplash.com/@vogel11?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/sVothhm7iRI?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "winery tanks",
+      "date": "2026-12-27"
+    },
+    "blog/storytelling-vino-vendemmia": {
+      "key": "blog/storytelling-vino-vendemmia",
+      "destination": "blog",
+      "id": "rJuUTnD9Ei8",
+      "src": "https://images.unsplash.com/photo-1602491399366-770fb37c7c76?ixlib=rb-4.1.0",
+      "alt": "Un uomo solleva una cassetta piena d’uva durante la vendemmia, accanto ad altre cassette già cariche",
+      "quality": 80,
+      "photographer": {
+        "name": "Andrea Cairone",
+        "username": "kaicaironejpg",
+        "profileUrl": "https://unsplash.com/@kaicaironejpg?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/rJuUTnD9Ei8?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "grape harvest vineyard worker",
+      "date": "2026-12-27"
+    },
+    "blog/vendita-internazionale-vino-magazzino": {
+      "key": "blog/vendita-internazionale-vino-magazzino",
+      "destination": "blog",
+      "id": "WKMOPVvlLvo",
+      "src": "https://images.unsplash.com/photo-1643894440673-553350d13370?ixlib=rb-4.1.0",
+      "alt": "Corridoio di un magazzino di spedizioni tra alti scaffali pieni di scatole",
+      "quality": 80,
+      "photographer": {
+        "name": "Junseong Lee",
+        "username": "bearsnap",
+        "profileUrl": "https://unsplash.com/@bearsnap?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/WKMOPVvlLvo?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "parcel shipping boxes warehouse",
+      "date": "2026-12-27"
+    },
+    "blog/vendita-internazionale-vino-ospiti": {
+      "key": "blog/vendita-internazionale-vino-ospiti",
+      "destination": "blog",
+      "id": "sRl4Azjob8I",
+      "src": "https://images.unsplash.com/photo-1645518044920-59cacaddf528?ixlib=rb-4.1.0",
+      "alt": "Un gruppo di amici ride a un tavolo all’aperto, con i calici di vino davanti",
+      "quality": 80,
+      "photographer": {
+        "name": "Anna Fothergill",
+        "username": "anna_fothers",
+        "profileUrl": "https://unsplash.com/@anna_fothers?utm_source=agria_website&utm_medium=referral"
+      },
+      "photoUrl": "https://unsplash.com/photos/sRl4Azjob8I?utm_source=agria_website&utm_medium=referral",
+      "unsplashUrl": "https://unsplash.com/?utm_source=agria_website&utm_medium=referral",
+      "query": "wine tasting people",
+      "date": "2026-12-27"
     },
     "servizi/automation": {
       "key": "servizi/automation",

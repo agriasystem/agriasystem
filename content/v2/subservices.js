@@ -31,6 +31,7 @@
 //  @property {{q:string, a:string}[]} faq
 // =====================================================================
 
+import { prices } from './prices.js';
 import { AI, COMMON, SECTOR, SOFTWARE } from './terms.js';
 
 const UPDATED = '2026-12-26';
@@ -141,7 +142,7 @@ export const subServices = [
       },
       {
         q: 'Quanto costa rifare un sito?',
-        a: 'Il costo dipende dal numero di pagine, dalle lingue e da quanto dei testi attuali si può conservare. Dopo l\'esame del sito ricevete una proposta scritta con prezzo, perimetro e tempi.',
+        a: `Il restyling parte da ${prices.restyling}. La cifra finale dipende dal numero di pagine, dalle lingue e da quanto dei testi attuali si può conservare. Dopo l\'esame del sito ricevete una proposta scritta con prezzo, perimetro e tempi.`,
       },
     ],
   },
@@ -227,7 +228,7 @@ export const subServices = [
       },
       {
         q: 'Quanto costa una landing page?',
-        a: 'Il costo dipende dalle lingue e dalle funzioni che servono, ed è più contenuto di quello di un sito completo. Il prezzo è scritto nella proposta che ricevete dopo la prima telefonata.',
+        a: `Una landing page parte da ${prices.landing}. La cifra finale dipende dalle lingue e dalle funzioni che servono, ed è scritta nella proposta che ricevete dopo la prima telefonata.`,
       },
     ],
   },
@@ -395,7 +396,7 @@ export const subServices = [
       },
       {
         q: 'Quanto costa un e-commerce monopagina?',
-        a: 'È il modo più contenuto di iniziare a vendere online. Il prezzo è scritto nella proposta, e a parte ci sono il piano mensile di Shopify e le commissioni sui pagamenti.',
+        a: `Parte da ${prices.shop} ed è il modo più contenuto di iniziare a vendere online. A parte ci sono il piano mensile di Shopify e le commissioni sui pagamenti.`,
       },
     ],
   },
@@ -471,7 +472,7 @@ export const subServices = [
     faq: [
       {
         q: 'Quanto costa un software su misura?',
-        a: 'Il costo dipende da quanti processi copre, da quante persone lo usano e dai collegamenti. L\'analisi iniziale serve a definirlo con precisione, e per i progetti più grandi si può pagare a tappe.',
+        a: `Un software parte da ${prices.software}, con Agria Care compreso per tre mesi e poi da ${prices.careSoftware} al mese. La cifra finale dipende da quanti processi copre, da quante persone lo usano e dai collegamenti. L\'analisi iniziale serve a definirla con precisione, e per i progetti più grandi si può pagare a tappe.`,
       },
       {
         q: 'Quanto tempo serve per svilupparlo?',
@@ -845,7 +846,7 @@ export const subServices = [
       },
       {
         q: 'Quanto costa un chatbot AI?',
-        a: `Il costo dipende da canali, documenti e collegamenti. ${AI.consumi} Agria Care è necessario, e i primi tre mesi sono compresi nel progetto.`,
+        a: `Un chatbot AI parte da ${prices.assistente}. La cifra finale dipende da canali, documenti e collegamenti. ${AI.consumi} Agria Care è necessario: i primi tre mesi sono compresi nel progetto, poi parte da ${prices.careAssistente} al mese.`,
       },
     ],
   },
@@ -1102,7 +1103,7 @@ export const subServices = [
       },
       {
         q: 'Quanto costa automatizzare un processo?',
-        a: 'Dipende da quante automazioni e sistemi servono. La mappa iniziale chiarisce da dove conviene partire, e il prezzo è scritto nella proposta.',
+        a: `Si parte da ${prices.automazione}. La cifra finale dipende da quante automazioni e sistemi servono. La mappa iniziale chiarisce da dove conviene partire, e il prezzo è scritto nella proposta.`,
       },
     ],
   },
