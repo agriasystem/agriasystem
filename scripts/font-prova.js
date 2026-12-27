@@ -1,7 +1,7 @@
 // Solo per le build di prova dove fonts.googleapis.com non è raggiungibile
 // (sessioni in cloud): next/font legge da qui invece che da Google. In
 // produzione non serve. Prima: npm i --prefix /tmp/font @fontsource-variable/inter @fontsource/ibm-plex-mono
-// Poi: NEXT_FONT_GOOGLE_MOCKED_RESPONSES=$PWD/scripts/font-prova.cjs npm run build
+// Poi: NEXT_FONT_GOOGLE_MOCKED_RESPONSES=$PWD/scripts/font-prova.js npm run build
 const nm = `${process.env.FONT_PROVA || '/tmp/font'}/node_modules`;
 const inter=nm+'/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2';
 const p4=nm+'/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2';

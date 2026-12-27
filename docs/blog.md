@@ -46,6 +46,6 @@ node scripts/verify-migration.mjs
 node scripts/verifica-produzione.mjs http://localhost:3107
 ```
 
-Se la build non raggiunge Google Fonts, usate `scripts/font-prova.cjs` (istruzioni in testa al file).
+Se la build non raggiunge Google Fonts, usate `scripts/font-prova.js` (istruzioni in testa al file).
 
 In locale `/promo/brochure.pdf` non passa: dipende da Agria Commercial e si controlla solo in produzione. Guardate sempre l'articolo e l'indice a 390 e a 1366 px.
