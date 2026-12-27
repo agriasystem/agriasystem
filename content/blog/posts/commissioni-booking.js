@@ -103,11 +103,12 @@ const post = {
         'Dipende da come siete inquadrati. Queste sono le regole in vigore a dicembre 2026.',
         {
           type: 'table',
-          caption: 'I B&B familiari senza partita IVA seguono un’altra strada: secondo ANBBA dichiarano sia gli incassi sia le spese sostenute. Prima di decidere sentite il vostro commercialista.',
+          caption: 'Prima di decidere sentite il vostro commercialista: la risposta dipende dalla vostra situazione.',
           columns: ['Come lavorate', 'Si deducono?', 'Che cosa sapere'],
           rows: [
             ['Partita IVA, regime ordinario o semplificato', 'Sì', 'Sono un costo dell’attività. L’IVA sulla commissione di norma si compensa.'],
             ['Partita IVA, regime forfettario', 'No', 'I costi sono già calcolati a forfait: si tassa il 40% dei ricavi. L’IVA al 22% sulla commissione resta a vostro carico.'],
+            ['B&B familiare senza partita IVA', 'Sì', 'Dichiarate gli incassi lordi e le spese documentate, come le commissioni: le tasse si pagano sulla differenza. Conservate fatture e ricevute.'],
             ['Affitto breve da privati, cedolare secca', 'No', 'Se l’ospite paga 1.000 € e Booking ne trattiene 180, le tasse si calcolano su 1.000 €.'],
             ['Affitto breve da privati, IRPEF ordinaria', 'No', 'C’è solo una riduzione fissa del 5%, che sostituisce tutte le spese.'],
           ],

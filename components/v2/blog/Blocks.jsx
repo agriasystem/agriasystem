@@ -4,7 +4,7 @@ import AgriaImage from '@/components/agria/media/AgriaImage';
 import PhotoCredit from '@/components/agria/media/PhotoCredit';
 import Scene from '../Scene';
 import CommissionCalculator from './CommissionCalculator';
-import { ButtonLink, cx, whole } from '../ui';
+import { ButtonLink, FormButton, cx, whole } from '../ui';
 import { RICH_TEXT_AGRIA, renderRichText } from '@/lib/richtext';
 
 // =====================================================================
@@ -19,7 +19,11 @@ import { RICH_TEXT_AGRIA, renderRichText } from '@/lib/richtext';
 //  - { type: 'photo', ...agriaImage(chiave), caption? }   foto vera, con l'autore
 //  - { type: 'case', title, text, label, href, image? }   un progetto vero
 //  - { type: 'cta', label, href, cta }                     invito a una pagina
-//  Regola: tre inviti per articolo (risposta, metà, fine), mai di più.
+//  - { type: 'invite', title, text, label? }              riquadro nero che apre il
+//                                                          modulo, con le risposte di
+//                                                          `form` già date
+//  Regola: un riquadro `invite` e un `cta` per articolo, oltre alla risposta in
+//  apertura e al modulo in fondo. Mai due inviti nella stessa sezione.
 // =====================================================================
 
 const TOOLS = { 'commissioni-booking': CommissionCalculator };
@@ -44,6 +48,7 @@ const BLOCKS = {
   // le tabelle di solo testo, sul telefono, diventano una scheda per riga
   table: ({ caption, columns, rows, numbers = [] }) => {
     const cards = !numbers.length;
+    const pad = numbers.length > 2 ? 'px-2.5 sm:px-5' : 'px-3.5 sm:px-5'; // quattro colonne stanno su un telefono
     return (
     <figure className="m-0 overflow-hidden rounded-v2-card border border-agria-border">
       <div tabIndex={0} role="group" aria-label={caption} className="v2-focus overflow-x-auto">
@@ -51,7 +56,7 @@ const BLOCKS = {
           <thead className={cards ? 'max-sm:sr-only' : undefined}>
             <tr className="bg-agria-offwhite align-bottom">
               {columns.map((column, c) => (
-                <th key={column} scope="col" className={cx('px-3.5 py-3 font-medium sm:px-5', numbers.includes(c) && 'text-right')}>
+                <th key={column} scope="col" className={cx(pad, 'py-3 font-medium', numbers.includes(c) && 'text-right')}>
                   {whole(column)}
                 </th>
               ))}
@@ -63,7 +68,7 @@ const BLOCKS = {
                 {row.map((cell, c) => {
                   const Cell = c === 0 ? 'th' : 'td';
                   return (
-                    <Cell key={c} {...(c === 0 ? { scope: 'row' } : { 'data-label': columns[c] })} className={cx('px-3.5 sm:px-5', cards ? 'max-sm:block max-sm:pb-2 sm:py-3.5' : 'py-3.5', c === 0 ? 'font-medium' : 'text-agria-graphite/90', cards && c === 0 && 'max-sm:text-[1.0625rem]', cards && c > 0 && 'max-sm:text-base max-sm:leading-relaxed max-sm:before:block max-sm:before:text-sm max-sm:before:text-agria-grey max-sm:before:content-[attr(data-label)]', numbers.includes(c) && 'whitespace-nowrap text-right tabular-nums')}>
+                    <Cell key={c} {...(c === 0 ? { scope: 'row' } : { 'data-label': columns[c] })} className={cx(pad, cards ? 'max-sm:block max-sm:pb-2 sm:py-3.5' : 'py-3.5', c === 0 ? 'font-medium' : 'text-agria-graphite/90', cards && c === 0 && 'max-sm:text-[1.0625rem]', cards && c > 0 && 'max-sm:text-base max-sm:leading-relaxed max-sm:before:block max-sm:before:text-sm max-sm:before:text-agria-grey max-sm:before:content-[attr(data-label)]', numbers.includes(c) && 'whitespace-nowrap text-right tabular-nums')}>
                       {renderRichText(cell, RICH_TEXT_AGRIA)}
                     </Cell>
                   );
@@ -117,11 +122,23 @@ const BLOCKS = {
       </ButtonLink>
     </p>
   ),
+  invite: ({ title, text: body, label, cta, form }) => (
+    <aside data-concierge-off="" className="flex flex-col gap-5 rounded-v2-panel bg-agria-ink p-5 text-agria-white sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:p-7">
+      <div className="min-w-0">
+        <p className="text-xl font-medium leading-snug">{whole(title)}</p>
+        <p className="mt-2 text-pretty text-base leading-relaxed text-agria-white/75">{body}</p>
+      </div>
+      <FormButton cta={cta} sector={form?.sector} goal={form?.goal} className="w-full shrink-0 sm:w-auto">
+        {label}
+      </FormButton>
+    </aside>
+  ),
 };
 
-export default function Block({ block }) {
+export default function Block({ block, post }) {
   const Type = BLOCKS[block.type];
-  return Type ? <Type {...block} /> : null;
+  if (!Type) return null;
+  return block.type === 'invite' ? <Type cta={`articolo-${post.slug}-meta`.slice(0, 60)} form={post.form} {...block} /> : <Type {...block} />;
 }
 
 // Testo semplice di un blocco, per contare le parole

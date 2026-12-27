@@ -146,6 +146,159 @@
       "alt": "Mani che scelgono le olive appena raccolte e tolgono le foglie",
       "exclude": [],
       "id": "o8r7pMvtiFg"
+    },
+    {
+      "key": "blog/agriturismo-booking-casale",
+      "query": "tuscany farmhouse",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Casale in mattoni con scala esterna, circondato da pini e cipressi, con i tavoli apparecchiati all’ombra",
+      "exclude": [],
+      "id": "fSfgZCofQz0"
+    },
+    {
+      "key": "blog/agriturismo-booking-terrazza",
+      "query": "outdoor table countryside italy",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Tavolino e due sedie in ferro su una terrazza affacciata sulle colline, al tramonto",
+      "exclude": [],
+      "id": "pUor_oQHEG4"
+    },
+    {
+      "key": "blog/siti-web-per-agriturismi-piscina",
+      "query": "tuscany farmhouse",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Piscina di un casale vista tra i cipressi e i pini del giardino",
+      "exclude": [],
+      "id": "cCb5SMpxusA"
+    },
+    {
+      "key": "blog/software-per-agriturismi-terrazza",
+      "query": "outdoor table countryside italy",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Tavolo e sedie sulla terrazza di un casale, sotto un grande albero, con la campagna sullo sfondo",
+      "exclude": [],
+      "id": "DZp5uVfRneI"
+    },
+    {
+      "key": "blog/ecommerce-vino-pacco",
+      "query": "courier parcels delivery",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Una persona chiude un pacco di cartone su un tavolo da lavoro, con un computer portatile alle spalle",
+      "exclude": [],
+      "id": "MGaFENpDCsw"
+    },
+    {
+      "key": "blog/ecommerce-vino-imballo",
+      "query": "wine bottles box packing",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Bottiglie avvolte nel pluriball e divise dai separatori dentro una scatola di cartone",
+      "exclude": [],
+      "id": "pdFLNMuMuzk"
+    },
+    {
+      "key": "blog/vendita-internazionale-vino-magazzino",
+      "query": "parcel shipping boxes warehouse",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Corridoio di un magazzino di spedizioni tra alti scaffali pieni di scatole",
+      "exclude": [],
+      "id": "WKMOPVvlLvo"
+    },
+    {
+      "key": "blog/vendita-internazionale-vino-ospiti",
+      "query": "wine tasting people",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Un gruppo di amici ride a un tavolo all’aperto, con i calici di vino davanti",
+      "exclude": [],
+      "id": "sRl4Azjob8I"
+    },
+    {
+      "key": "blog/gestione-fiscale-vino-bottiglie",
+      "query": "wine bottles shelf cellar",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Colli di bottiglie di vino disposte in fila su uno scaffale",
+      "exclude": [],
+      "id": "aK6WGqxyHFw"
+    },
+    {
+      "key": "blog/siti-web-per-cantine-degustazione",
+      "query": "wine tasting people",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Visitatori seduti a un tavolo di degustazione all’aperto, davanti a due grandi botti di legno",
+      "exclude": [],
+      "id": "QdFC4z5UwJI"
+    },
+    {
+      "key": "blog/degustazioni-cantina-calici",
+      "query": "wine tasting people",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Una persona versa del vino rosso nei calici di un gruppo di visitatori, in piedi al bancone",
+      "exclude": [],
+      "id": "zRca6Utpbxk"
+    },
+    {
+      "key": "blog/storytelling-vino-vendemmia",
+      "query": "grape harvest vineyard worker",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Un uomo solleva una cassetta piena d’uva durante la vendemmia, accanto ad altre cassette già cariche",
+      "exclude": [],
+      "id": "rJuUTnD9Ei8"
+    },
+    {
+      "key": "blog/chatbot-cantina-telefono",
+      "query": "typing message phone table",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Mani che scrivono un messaggio sul telefono a un tavolino di marmo, accanto a un portatile e a un caffè",
+      "exclude": [],
+      "id": "A2kLFtg16tc"
+    },
+    {
+      "key": "blog/chatbot-cantina-botti",
+      "query": "winemaker cellar",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Una persona di spalle guarda le file di botti in una cantina poco illuminata",
+      "exclude": [],
+      "id": "M-82-KCzgMQ"
+    },
+    {
+      "key": "blog/seo-locale-telefono",
+      "query": "hands smartphone map travel",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Due persone indicano un punto sulla mappa aperta sul telefono",
+      "exclude": [],
+      "id": "RUJYUXwj3s0"
+    },
+    {
+      "key": "blog/seo-locale-strada",
+      "query": "outdoor table countryside italy",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Strada bianca fiancheggiata dai cipressi che sale verso un borgo in collina",
+      "exclude": [],
+      "id": "lpYWtWpTwbs"
+    },
+    {
+      "key": "blog/software-per-cantine-serbatoi",
+      "query": "winery tanks",
+      "orientation": "landscape",
+      "destination": "blog",
+      "alt": "Serbatoi in acciaio per il vino allineati lungo la galleria di una cantina",
+      "exclude": [],
+      "id": "sVothhm7iRI"
     }
   ]
 }

@@ -303,7 +303,7 @@ export default async function Post(props) {
                           <Paragraph key={j} text={para} />
                         ) : (
                           <div key={j} {...(para.type === 'tool' ? { 'data-wide': '' } : {})} className="my-3">
-                            <Block block={para} />
+                            <Block block={para} post={p} />
                           </div>
                         )
                       )}
