@@ -1,6 +1,7 @@
-// Articoli mantenuti dalla migration map (KEEP + REWRITE, docs/agria/migration-map-v1.md):
-// restano allo stesso indirizzo nel layout Agria, in attesa della riscrittura.
-// Gli altri articoli sono reindirizzati (MERGE, 301) o rispondono 410.
+// Articoli pubblicati, nell'ordine in cui sono entrati. I primi tredici sono
+// quelli mantenuti dalla migration map (docs/agria/migration-map-v1.md); dal
+// 27/12/2026 si aggiungono in fondo quelli del piano editoriale. Gli articoli
+// non più in elenco sono reindirizzati (301) o rispondono 410 (lib/migration.js).
 export const KEPT_POSTS = [
   'ecommerce-per-frantoi',
   'software-per-agriturismi',
@@ -15,4 +16,5 @@ export const KEPT_POSTS = [
   'storytelling-vino-marketing-vendite',
   'chatbot-cantina-ai-customer-service',
   'seo-locale-agroalimentare-google-maps',
+  'commissioni-booking',
 ];

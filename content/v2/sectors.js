@@ -53,7 +53,7 @@ export const sectors = [
     cardLine: 'Un sito che accompagna l\'ospite alla prenotazione diretta e riduce le commissioni ai portali.',
     clients: 'Agriturismi, hotel, B&B, masserie, relais, strutture con spa',
     formSector: 'Hospitality',
-    updated: '2026-12-26',
+    updated: '2026-12-27',
     meta: {
       title: 'Siti e AI per hotel, agriturismi e B&B | Agria System',
       description:
@@ -159,7 +159,7 @@ export const sectors = [
         },
       ],
     },
-    posts: ['siti-web-per-agriturismi', 'agriturismo-booking-online-prenotazioni', 'software-per-agriturismi'],
+    posts: ['commissioni-booking', 'siti-web-per-agriturismi', 'software-per-agriturismi'],
     photo: { key: 'settori/hospitality' },
   },
   {

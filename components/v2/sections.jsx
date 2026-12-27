@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Icon from './Icon';
+import PostCover from './blog/PostCover';
 import LazyForm from './form/LazyForm';
 import Swipe from './Swipe';
 import AgriaImage from '@/components/agria/media/AgriaImage';
@@ -136,9 +137,17 @@ export function Faq({ title = labels.faq, items, tone = 'white', id = 'faq' }) {
 }
 
 // CTA finale a due schede: modulo (si carica quando entra in vista) e WhatsApp
-export function CtaFinal({ path, cta = 'cta-finale', sector, goal }) {
+export function CtaFinal({ path, cta = 'cta-finale', sector, goal, head }) {
   return (
     <Section tone="white" id="parliamone" aria-label={finalCta.form.title}>
+      {head && (
+        <Wrap className="mb-7 sm:mb-9">
+          <div data-reveal>
+            <Title title={head.title} className="max-w-[18em] text-balance" />
+            <p className="mt-4 max-w-[40rem] text-pretty text-lg leading-relaxed text-agria-grey">{whole(head.text)}</p>
+          </div>
+        </Wrap>
+      )}
       <Wrap className="grid gap-4 lg:grid-cols-[1.55fr_1fr]">
         <div data-reveal className="v2-panel p-2.5 sm:p-4">
           <LazyForm cta={cta} sector={sector} goal={goal}>
@@ -290,6 +299,7 @@ export const formatDate = (value) => new Date(value).toLocaleDateString('it-IT',
 export function PostCard({ post, i = 0, heading: Heading = 'h3', compact = false }) {
   return (
     <article data-reveal style={stagger(i)} className={cx('v2-hover relative overflow-hidden rounded-v2-card border border-agria-border bg-agria-white', compact ? 'grid grid-cols-[112px_1fr] sm:flex sm:flex-col' : 'flex flex-col')}>
+      {!post.featuredImage && post.cover && <PostCover cover={post.cover} small={compact} className={compact ? 'h-full sm:aspect-[16/10] sm:h-auto' : 'aspect-[16/10]'} />}
       {post.featuredImage && (
         <div className={cx('overflow-hidden bg-agria-offwhite', compact && 'relative sm:static')}>
           <AgriaImage
@@ -305,8 +315,8 @@ export function PostCard({ post, i = 0, heading: Heading = 'h3', compact = false
       <div className={cx('flex flex-1 flex-col', compact ? 'p-4 sm:p-5' : 'p-5')}>
         <p className="v2-label flex flex-wrap gap-x-3 !tracking-[0.04em]">
           <span className="text-agria-green-dark">{post.category}</span>
-          <time dateTime={post.date} className="whitespace-nowrap">
-            {formatDate(post.date)}
+          <time dateTime={post.updated || post.date} className="whitespace-nowrap">
+            {formatDate(post.updated || post.date)}
           </time>
         </p>
         <Heading className={cx('font-medium leading-snug text-agria-graphite', compact ? 'mt-2 text-[1.0625rem] sm:mt-3 sm:text-lg' : 'mt-3 text-lg')}>

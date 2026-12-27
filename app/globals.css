@@ -513,6 +513,20 @@ button:hover > .v2-arrow,
   transition: transform 0.2s ease;
 }
 
+/* cursore degli strumenti negli articoli (components/v2/blog) */
+.v2-range {
+  display: block;
+  width: 100%;
+  height: 44px;
+  cursor: pointer;
+  accent-color: rgb(var(--agria-green-dark));
+}
+.v2-range:focus-visible {
+  outline: 2px solid rgb(var(--agria-green-dark));
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
 /* ---- v2: scene illustrate (components/v2/Scene.jsx, components/v2/home) ----
    Fondo con la trama a filari e schede in HTML: il testo resta leggibile da
    motori di ricerca e lettori di schermo. */

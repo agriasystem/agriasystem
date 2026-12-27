@@ -1,0 +1,49 @@
+# Articoli del blog: come si aggiungono
+
+Guida tecnica. Il piano editoriale e i dati di ricerca non stanno in questo repository, che è pubblico.
+
+## Aggiungere un articolo
+
+1. `content/blog/posts/<slug>.js`: copiate la struttura di `commissioni-booking.js`.
+2. `content/blog/index.js`: importatelo e aggiungetelo all'elenco `posts`.
+3. `content/blog/kept.js`: aggiungete lo slug in fondo.
+4. Collegatelo da almeno una pagina: campo `posts` del settore (`content/v2/sectors.js`) o della soluzione (`content/v2/solutions.js`), con il loro `updated`.
+5. `date` è il giorno di pubblicazione, `updated` quello dell'ultima revisione vera del testo.
+
+Un solo articolo alla volta ha `featured` (etichetta breve): è quello in evidenza nell'indice. Spostatelo sul nuovo articolo solo se ha uno strumento o vale più del precedente.
+
+## Campi del modello breve
+
+| Campo | Contenuto |
+| --- | --- |
+| `answer` | 40–60 parole con una cifra o una regola, più il primo invito (`#ancora` nella pagina) |
+| `sectors` | slug dei settori, per il filtro dell'indice |
+| `cover` | copertina disegnata: `tone`, `icon`, `figure`, `caption`. Senza `featuredImage` l'immagine social si crea da sola |
+| `form` | `sector` e `goal`, valori di `lib/contact/fields.js`: saltano le domande a cui la pagina ha già risposto |
+| `faq` | tre domande |
+| `closing` | la richiesta concreta sopra il modulo finale |
+| `sources` | fonti aperte davvero, con la data del controllo |
+
+Nel corpo, accanto alle stringhe, si usano i blocchi di `components/v2/blog/Blocks.jsx`: `steps`, `table`, `scene`, `tool`, `case`, `cta`.
+
+## Regole di testo
+
+- «Voi», frasi complete, 600–950 parole. Il titolo è la domanda del cliente, con le sue parole.
+- Tre inviti al massimo: dopo la risposta, a metà, alla fine.
+- Ogni numero ha una fonte apribile. Se due fonti si contraddicono, il numero si toglie.
+- Gli esempi inventati portano la scritta «Esempio illustrativo». I casi veri usano solo dati già pubblicati nella pagina del progetto.
+- Nessuna promessa di risultato, nessun nome di concorrente, nessuna parola vietata da `scripts/verify-copy.mjs`.
+- Firma: Matteo Garuzzo, automatica (`components/v2/blog/Byline.jsx`).
+
+## Controlli prima di aprire la richiesta di unione
+
+```
+NEXT_PUBLIC_SITE_URL=https://agriasystem.com npm run build
+npx next start -p 3107
+node scripts/verify-copy.mjs
+node scripts/verify-fields.mjs
+node scripts/verify-migration.mjs
+node scripts/verifica-produzione.mjs http://localhost:3107
+```
+
+In locale `/promo/brochure.pdf` non passa: dipende da Agria Commercial e si controlla solo in produzione. Guardate sempre l'articolo e l'indice a 390 e a 1366 px.

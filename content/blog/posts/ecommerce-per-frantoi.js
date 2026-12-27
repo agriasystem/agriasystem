@@ -1,15 +1,16 @@
 const post = {
     slug: 'ecommerce-per-frantoi',
-    title: 'Vendere olio online: come costruire l’e-commerce di un frantoio',
-    seoTitle: 'Vendere olio online: requisiti, spedizioni, prezzi',
+    title: 'Vendere olio online: dove farlo, come e che cosa serve',
+    seoTitle: 'Vendere olio online: dove, come e che cosa serve',
     description:
-      'Partita IVA agricola, recipienti fino a 5 litri, spedizioni e listini: cosa serve a chi produce olio per venderlo online a privati e ristoranti.',
+      'Dove vendere olio extravergine, quali canali convengono e che cosa serve prima di partire: partita IVA, comunicazione al Comune, etichetta e spedizioni.',
     excerpt:
-      'Una guida per frantoi e aziende olivicole che vogliono vendere olio online: formati e spedizioni, listini per privati e ristorazione, preordini dell’olio nuovo.',
+      'Dove vendere l’olio extravergine, che cosa serve prima di aprire un negozio online e come gestire formati, spedizioni, ristoranti e olio nuovo.',
     date: '2026-08-05',
     updated: '2026-12-27',
     readingMinutes: 10,
-    category: 'E-commerce',
+    category: 'Frantoi',
+    sectors: ['frantoi'],
     featuredImage: '/images/blog/ecommerce-per-frantoi.jpg',
     imageAlt: 'Olive su un cucchiaio da cui cola un filo d’olio',
     tags: ['E-commerce', 'Olio', 'Frantoi'],
@@ -20,16 +21,55 @@ const post = {
       { href: '/costi-e-tempi', label: 'Quanto costa un e-commerce e da cosa dipende' },
       { href: '/settori/frantoi', label: 'Settore Frantoi' },
     ],
+    form: { sector: 'Frantoio / Olivicolo', goal: 'Sviluppo e-commerce' },
+    answer: {
+      text: 'Per vendere olio online servono di norma una **partita IVA**, la **comunicazione al Comune**, recipienti chiusi fino a **5 litri** e un’etichetta in regola. Potete vendere dal vostro e-commerce, sui marketplace o ai ristoranti. Il negozio proprio costa più lavoro all’inizio, ma il cliente resta vostro e non pagate commissioni a un marketplace.',
+      label: 'Confrontate i canali',
+      href: '#dove-vendere-olio-extravergine-quattro-canali-a-confronto',
+    },
+    faq: [
+      { q: 'Si può vendere olio senza partita IVA?', a: 'Di norma no, se l’olio viene dai propri terreni ed è destinato alla vendita. Per i piccoli produttori c’è però il regime di esonero, che fino a 7.000 euro l’anno riduce gli adempimenti al minimo. Un commercialista vi dice in poco tempo se fa al caso vostro.' },
+      { q: 'Quale piattaforma serve per vendere olio?', a: 'Una che calcoli la spedizione in base al peso, gestisca formati e lotti e permetta un listino riservato ai ristoranti. Noi costruiamo i negozi su Shopify, con l’account intestato all’azienda. Se avete un solo olio può bastare un [e-commerce monopagina](/servizi/sviluppo-ecommerce/ecommerce-monopagina).' },
+      { q: 'Serve una piattaforma e-commerce diversa per privati e ristorazione?', a: 'No. Lo stesso negozio può gestire listini separati, accesso riservato ai clienti professionali e condizioni differenziate tra privati e clienti professionali. Due siti separati significano due cataloghi e due magazzini da tenere allineati.' },
+      { q: 'Conviene vendere anche sui marketplace?', a: 'Possono dare visibilità e portare clienti nuovi, ma restano un canale complementare. Sul proprio e-commerce non si pagano commissioni al marketplace sul venduto e i dati dei clienti restano vostri.' },
+      { q: 'Come si evita che le spedizioni mangino il margine?', a: 'Calcolando il costo per peso e formato, fissando una soglia per la spedizione gratuita coerente con i prezzi e proponendo confezioni multiple che rendono conveniente un ordine più grande.' },
+      { q: 'Si possono vendere online i preordini dell’olio nuovo?', a: 'Sì, a patto di indicare chiaramente la data prevista di spedizione, le condizioni di pagamento e cosa succede se la campagna va diversamente dal previsto.' },
+      { q: 'Quanto tempo serve per vedere risultati?', a: 'Dipende da quanti clienti avete già e da come promuovete il sito. Chi ha una clientela in frantoio può portarla online in fretta; il posizionamento sui motori di ricerca richiede mesi di lavoro costante.' },
+    ],
+    closing: {
+      title: 'Volete vendere il vostro olio online?',
+      text: 'Diteci come vendete oggi, a chi e in quali formati. Nella consulenza gratuita vediamo che cosa conviene mettere online per primo e che cosa può aspettare.',
+    },
+    sources: {
+      checked: '2026-12-27',
+      items: [
+        ['Regolamento europeo 2022/2104, etichettatura e commercializzazione dell’olio', 'https://eur-lex.europa.eu/eli/reg_del/2022/2104/oj'],
+      ],
+    },
     midLink: {
       text: 'Listini distinti, preordini dell’olio nuovo e lotti che si esauriscono: sono i punti da cui partiamo quando lavoriamo con un frantoio.',
       label: 'Come lavoriamo con i frantoi',
       href: '/settori/frantoi',
     },
-    cta: {
-      title: 'Volete vendere il vostro olio online?',
-      text: 'Scriveteci come vendete oggi, a chi e in quali formati. Vi rispondiamo con una prima analisi concreta: cosa conviene mettere online, in che ordine e cosa invece può aspettare.',
-    },
     body: [
+      {
+        h2: 'Dove vendere olio extravergine: quattro canali a confronto',
+        paragraphs: [
+          'Non c’è un canale migliore per tutti. Dipende da quanto olio avete, da chi lo compra oggi e da quanto tempo potete dedicare agli ordini.',
+          {
+            type: 'table',
+            caption: 'I canali si possono unire: chi vende già in azienda può aggiungere il negozio online per i riordini.',
+            columns: ['Canale', 'Quando conviene', 'A che cosa fare attenzione'],
+            rows: [
+              ['Il vostro e-commerce', 'Avete già clienti che tornano, o turisti che chiedono di riordinare da casa.', 'All’inizio dovete portarci voi le persone. In cambio i contatti restano vostri.'],
+              ['Marketplace', 'Volete farvi trovare da chi non vi conosce.', 'Pagate una commissione e il confronto avviene soprattutto sul prezzo.'],
+              ['Ristoranti e negozi', 'Avete quantità costanti e formati grandi.', 'Servono un listino riservato, minimi d’ordine e fattura.'],
+              ['Vendita in azienda', 'Siete su una strada di passaggio o fate visite e assaggi.', 'Chi compra una volta va richiamato, altrimenti l’anno dopo si dimentica.'],
+            ],
+          },
+          { type: 'cta', label: 'Vedete come costruiamo un e-commerce per l’olio', href: '/servizi/sviluppo-ecommerce', cta: 'articolo-ecommerce-per-frantoi-servizio' },
+        ],
+      },
       {
         h2: 'Cosa cambia quando a vendere olio online è un frantoio',
         paragraphs: [
@@ -93,18 +133,6 @@ const post = {
           'Il margine migliore raramente sta nella bottiglia singola. Un assortimento di varietà da provare insieme, o una confezione regalo, alza il valore dell’ordine più facilmente di uno sconto, perché risponde a un bisogno diverso: scoprire, regalare. Distribuisce anche il costo della spedizione su più prodotti.',
           'L’olio si consuma con regolarità e finisce in tempi prevedibili. Un abbonamento con consegna periodica trasforma un acquisto isolato in un rapporto che continua. Non serve attivarlo subito: ha senso quando c’è già una base di clienti che riordina.',
           'Anche senza abbonamento, il dopo-vendita conta. Un messaggio quando la latta sta probabilmente per finire, l’avviso dell’apertura dei preordini, la comunicazione dell’olio nuovo in arrivo. Senza questi promemoria, un cliente soddisfatto ricompra altrove per semplice comodità.',
-        ],
-      },
-      {
-        h2: 'Domande frequenti su come vendere olio online',
-        paragraphs: [
-          '**Si può vendere olio senza partita IVA?** Di norma no, se l’olio viene dai propri terreni ed è destinato alla vendita. Per i piccoli produttori c’è però il regime di esonero, che fino a 7.000 euro l’anno riduce gli adempimenti al minimo. Un commercialista vi dice in poco tempo se fa al caso vostro.',
-          '**Quale piattaforma serve per vendere olio?** Una che calcoli la spedizione in base al peso, gestisca formati e lotti e permetta un listino riservato ai ristoranti. Noi costruiamo i negozi su Shopify, con l’account intestato all’azienda. Se avete un solo olio può bastare un [e-commerce monopagina](/servizi/sviluppo-ecommerce/ecommerce-monopagina).',
-          '**Serve una piattaforma e-commerce diversa per privati e ristorazione?** No. Lo stesso negozio può gestire listini separati, accesso riservato ai clienti professionali e condizioni differenziate tra privati e clienti professionali. Due siti separati significano due cataloghi e due magazzini da tenere allineati.',
-          '**Conviene vendere anche sui marketplace?** Possono dare visibilità e portare clienti nuovi, ma restano un canale complementare. Sul proprio e-commerce non si pagano commissioni al marketplace sul venduto e i dati dei clienti restano vostri.',
-          '**Come si evita che le spedizioni mangino il margine?** Calcolando il costo per peso e formato, fissando una soglia per la spedizione gratuita coerente con i prezzi e proponendo confezioni multiple che rendono conveniente un ordine più grande.',
-          '**Si possono vendere online i preordini dell’olio nuovo?** Sì, a patto di indicare chiaramente la data prevista di spedizione, le condizioni di pagamento e cosa succede se la campagna va diversamente dal previsto.',
-          '**Quanto tempo serve per vedere risultati?** Dipende da quanti clienti avete già e da come promuovete il sito. Chi ha una clientela in frantoio può portarla online in fretta; il posizionamento sui motori di ricerca richiede mesi di lavoro costante.',
         ],
       },
       {

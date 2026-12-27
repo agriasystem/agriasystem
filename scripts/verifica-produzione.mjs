@@ -288,7 +288,7 @@ for (const src of scriptsOf(pages.get('/'))) {
   const blog = await page('/blog');
   const kept = readFileSync(join(ROOT, 'content/blog/kept.js'), 'utf8').match(/'[a-z0-9-]+'/g).map((slug) => slug.slice(1, -1));
   const missing = kept.filter((slug) => !blog.includes(`href="/blog/${slug}"`));
-  check(`/blog: i ${kept.length} articoli, agli stessi indirizzi`, kept.length === 13 && missing.length === 0, missing.join(' '));
+  check(`/blog: i ${kept.length} articoli, agli stessi indirizzi`, kept.length >= 14 && missing.length === 0, missing.join(' '));
   const article = await page(`/blog/${kept[0]}`);
   check(`/blog/${kept[0]}: title senza marchio, dati strutturati BlogPosting e nessun link interno a un indirizzo reindirizzato`, !titleOf(article).includes('| Agria System') && ldTypes(article).includes('BlogPosting') && ![...main(article).matchAll(/href="(\/[^"#?]*)"/g)].some((m) => resolvePath(m[1])));
 }

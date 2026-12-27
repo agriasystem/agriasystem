@@ -48,7 +48,8 @@ export const solutions = [
     crumb: 'Prenotazioni dirette',
     line: 'Un sito che fa prenotare da voi chi vi ha già trovato.',
     icon: 'calendar',
-    updated: '2026-12-26',
+    updated: '2026-12-27',
+    posts: ['commissioni-booking', 'siti-web-per-agriturismi', 'software-per-agriturismi'],
     form: { sector: 'Hospitality', goal: 'Sviluppo siti web' },
     serviceType: 'Soluzione per le prenotazioni dirette di strutture ricettive',
     meta: {
