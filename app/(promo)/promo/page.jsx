@@ -1,9 +1,9 @@
 import PromoPage from '@/components/agria/promo/PromoPage';
 import VisitBeacon from '@/components/agria/promo/VisitBeacon';
-import { courtesy } from '@/content/agria/promo';
+import { courtesy, preview } from '@/content/agria/promo';
 import { site } from '@/lib/data';
 import { getPromo } from '@/lib/promo';
-import { pageMetadata } from '@/lib/seo';
+import { absoluteUrl, pageMetadata } from '@/lib/seo';
 
 // Promo del mese: contenuti da Agria Commercial (lib/promo.js), rigenerati ogni
 // 5 minuti. Esclusa dai motori di ricerca (qui e in next.config.js, con
@@ -17,8 +17,9 @@ export async function generateMetadata() {
     title: promo?.titolo ?? 'Agria System',
     description: promo ? promo.sottotitolo ?? promo.invito ?? site.positioning : courtesy.title,
     path: '/promo',
-    // 1080 × 1350: il formato fisso dell'immagine principale del kit
-    image: promo?.immagine ? { url: promo.immagine, width: 1080, height: 1350 } : undefined,
+    // anteprima del link: sempre l'immagine orizzontale fissa (content/agria/promo.js)
+    image: preview,
+    twitter: { images: [{ url: absoluteUrl(preview.url), alt: preview.alt }] },
     robots: { index: false, follow: false },
   });
 }

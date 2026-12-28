@@ -76,6 +76,16 @@ export const contact = {
   pdfLink: 'Aprite la promo in PDF',
 };
 
+// Anteprima del link (Open Graph e Twitter), quella che si vede su WhatsApp:
+// immagine orizzontale fissa, 1200 × 630. L'immagine del kit (promo.immagine)
+// è verticale e nelle anteprime viene tagliata.
+export const preview = {
+  url: '/images/brand/promo-og.png',
+  width: 1200,
+  height: 630,
+  alt: 'Promo del mese di Agria System: 30% in meno sul pacchetto ampliato',
+};
+
 // Nessuna promo attiva nel gestionale: chi è Agria System e i contatti.
 export const courtesy = {
   label: 'Chi siamo',
