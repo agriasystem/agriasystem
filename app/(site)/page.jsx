@@ -1,8 +1,9 @@
 import JsonLd from '@/components/agria/seo/JsonLd';
 import { CtaFinal, DirectAnswer, Faq } from '@/components/v2/sections';
 import { HomeConnect, HomeDemo, HomeFilm, HomeHero, HomeMethod, HomeProjects, HomeQuotes, HomeServices, HomeTeam, HomeWorlds, SectorStrip } from '@/components/v2/home/sections';
+import HomeSocial from '@/components/v2/home/HomeSocial';
 import VillaShowcase from '@/components/v2/villa/VillaShowcase';
-import { definition, faq, film, meta } from '@/content/v2/home';
+import { definition, faq, feed, film, meta } from '@/content/v2/home';
 import { pageMetadata } from '@/lib/seo';
 import { faqNode, graph, videoNode, webPageNode } from '@/lib/schema';
 
@@ -22,6 +23,7 @@ export default function Home() {
       <HomeFilm />
       <HomeServices />
       <HomeConnect />
+      <HomeSocial copy={feed} />
       <HomeWorlds />
       <VillaShowcase />
       <HomeDemo />

@@ -60,6 +60,7 @@ export const a11y = {
   main: 'Navigazione principale',
   mobile: 'Menu del sito',
   contactBar: 'Contatti rapidi',
+  follow: 'Seguiteci',
 };
 
 export const footer = {

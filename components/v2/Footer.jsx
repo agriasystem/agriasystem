@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import Icon from './Icon';
 import Logo from './Logo';
+import SocialLinks from './SocialLinks';
 import { footer } from '@/content/v2/navigation';
 import { whole } from './ui';
-import { contact, labels, social, whatsappHref } from '@/content/v2/site';
+import { contact, labels, whatsappHref } from '@/content/v2/site';
 import { allServices, servicePath } from '@/content/v2/services';
 import { projects, projectPath, labels as projectLabels } from '@/content/v2/projects';
 import { guidePath, guides } from '@/content/v2/guides';
@@ -110,17 +110,7 @@ export default function Footer() {
             <p className="mt-3 max-w-[34rem] text-sm leading-relaxed text-agria-grey">{footer.about}</p>
           </div>
           <div className="sm:text-right">
-            <ul aria-label={footer.social} className="mb-1.5 flex flex-wrap gap-x-6 sm:mb-3 sm:justify-end">
-              {social.map((item) => (
-                <li key={item.href}>
-                  <a href={item.href} target="_blank" rel="noopener noreferrer" data-cta="footer-social" className={`${LINK} gap-1.5 sm:!inline-flex`}>
-                    {item.label}
-                    <Icon name="external" size={16} />
-                    <span className="sr-only"> {labels.newTab}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <SocialLinks label={footer.social} cta="footer-social" className="mb-4 sm:justify-end" />
             <p className="font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-grey">
               {footer.right} · <span className="whitespace-nowrap">P.IVA {site.vat}</span> · © {new Date().getFullYear()}
             </p>

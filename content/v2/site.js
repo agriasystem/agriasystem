@@ -92,9 +92,9 @@ export const location = 'Perugia, Italia';
 // Profili ufficiali: visibili nel piè di pagina e ripetuti nei dati strutturati.
 /** @type {{label:string, href:string}[]} */
 export const social = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/agriasystem' },
-  { label: 'Instagram', href: 'https://www.instagram.com/agriasystem' },
-  { label: 'Facebook', href: 'https://www.facebook.com/agriasystem' },
+  { key: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/agriasystem' },
+  { key: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/agriasystem' },
+  { key: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/agriasystem' },
 ];
 
 // sameAs: i profili qui sopra più la scheda Google Business Profile (cid: il
