@@ -94,6 +94,7 @@ export const location = 'Perugia, Italia';
 export const social = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/agriasystem' },
   { label: 'Instagram', href: 'https://www.instagram.com/agriasystem' },
+  { label: 'Facebook', href: 'https://www.facebook.com/agriasystem' },
 ];
 
 // sameAs: i profili qui sopra più la scheda Google Business Profile (cid: il

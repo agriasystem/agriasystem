@@ -34,7 +34,7 @@ export const legalPages = {
     },
     // rifacimento 2027 (Prompt 38, punto 10): escono Google Analytics 4 e HubSpot, entra Vercel Web
     // Analytics, il modulo scrive su Agria Commercial.
-    updated: '2026-12-27',
+    updated: '2027-01-11',
     title: 'Privacy policy',
     lead: 'Come trattiamo i dati di chi visita il sito, di chi ci contatta e delle aziende che contattiamo noi, ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (GDPR).',
     sections: [
@@ -162,7 +162,7 @@ export const legalPages = {
     },
     // rifacimento 2027 (Prompt 38, punto 10): escono Google Analytics 4, l'avviso sui cookie, l'assistente e
     // il calendario di HubSpot.
-    updated: '2026-12-26',
+    updated: '2027-01-11',
     title: 'Cookie policy',
     lead: 'Solo strumenti tecnici necessari. Nessun cookie statistico, nessuna pubblicità, nessuna profilazione.',
     sections: [
@@ -219,8 +219,8 @@ export const legalPages = {
       description: 'Condizioni di uso del sito di Agria System: contenuti, proprietà intellettuale, servizi di terze parti, responsabilità e legge applicabile.',
       path: '/termini-e-condizioni',
     },
-    // ultimo cambiamento del testo: 9a3edf2 (numero civico della sede, da content/site.js)
-    updated: '2026-12-26',
+    // ultimo cambiamento del testo: indirizzo email unico, da content/site.js
+    updated: '2027-01-11',
     title: 'Termini e condizioni',
     lead: 'Le condizioni di uso di questo sito.',
     sections: [
@@ -281,8 +281,8 @@ export const legalPages = {
       description: 'I dati di chi gestisce il sito di Agria System: titolare, partita IVA, sede a Perugia e recapiti per comunicazioni e richieste.',
       path: '/note-legali',
     },
-    // ultimo cambiamento del testo: 9a3edf2 (numero civico della sede, da content/site.js)
-    updated: '2026-10-10',
+    // ultimo cambiamento del testo: indirizzo email unico, da content/site.js
+    updated: '2027-01-11',
     title: 'Note legali',
     lead: 'I dati di chi gestisce questo sito.',
     sections: [

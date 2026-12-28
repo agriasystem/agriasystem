@@ -110,7 +110,7 @@ export default function Footer() {
             <p className="mt-3 max-w-[34rem] text-sm leading-relaxed text-agria-grey">{footer.about}</p>
           </div>
           <div className="sm:text-right">
-            <ul aria-label={footer.social} className="mb-1.5 flex gap-6 sm:mb-3 sm:justify-end">
+            <ul aria-label={footer.social} className="mb-1.5 flex flex-wrap gap-x-6 sm:mb-3 sm:justify-end">
               {social.map((item) => (
                 <li key={item.href}>
                   <a href={item.href} target="_blank" rel="noopener noreferrer" data-cta="footer-social" className={`${LINK} gap-1.5 sm:!inline-flex`}>

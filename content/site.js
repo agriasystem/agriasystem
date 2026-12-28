@@ -7,10 +7,9 @@ export const site = {
   founder: 'Matteo Garuzzo',
   legalForm: 'libero professionista',
   vat: 'IT04006460549',
-  // recapiti: email aziendale, email diretta di Matteo Garuzzo (in /contatti),
-  // telefono generale anche per WhatsApp
-  email: 'info@agriasystem.com',
-  directEmail: 'matteo.garuzzo@agriasystem.com',
+  // recapiti: un solo indirizzo in tutto il sito, telefono generale anche per
+  // WhatsApp
+  email: 'matteo.garuzzo@agriasystem.com',
   phone: '+39 366 344 5417',
   location: 'Perugia, Italia',
   address: {
