@@ -1,8 +1,9 @@
 import Link from 'next/link';
+import Icon from './Icon';
 import Logo from './Logo';
 import { footer } from '@/content/v2/navigation';
 import { whole } from './ui';
-import { contact, labels, whatsappHref } from '@/content/v2/site';
+import { contact, labels, social, whatsappHref } from '@/content/v2/site';
 import { allServices, servicePath } from '@/content/v2/services';
 import { projects, projectPath, labels as projectLabels } from '@/content/v2/projects';
 import { guidePath, guides } from '@/content/v2/guides';
@@ -21,7 +22,7 @@ function Column({ title, className = '', children }) {
 }
 
 // Footer a pannello su #E4E8E3 (Prompt 38, punto 4.2.9): voci grandi a
-// sinistra, tre colonne, riga finale con marchio e partita IVA.
+// sinistra, tre colonne, riga finale con marchio, profili social e partita IVA.
 export default function Footer() {
   return (
     <footer className="bg-agria-white px-3 pb-3 sm:px-6 sm:pb-6">
@@ -108,9 +109,22 @@ export default function Footer() {
             <Logo />
             <p className="mt-3 max-w-[34rem] text-sm leading-relaxed text-agria-grey">{footer.about}</p>
           </div>
-          <p className="font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-grey">
-            {footer.right} · <span className="whitespace-nowrap">P.IVA {site.vat}</span> · © {new Date().getFullYear()}
-          </p>
+          <div className="sm:text-right">
+            <ul aria-label={footer.social} className="mb-1.5 flex gap-6 sm:mb-3 sm:justify-end">
+              {social.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} target="_blank" rel="noopener noreferrer" data-cta="footer-social" className={`${LINK} gap-1.5 sm:!inline-flex`}>
+                    {item.label}
+                    <Icon name="external" size={16} />
+                    <span className="sr-only"> {labels.newTab}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-grey">
+              {footer.right} · <span className="whitespace-nowrap">P.IVA {site.vat}</span> · © {new Date().getFullYear()}
+            </p>
+          </div>
         </div>
       </div>
     </footer>

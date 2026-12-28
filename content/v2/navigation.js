@@ -88,6 +88,7 @@ export const footer = {
   },
   // riga sotto il marchio, uguale in tutte le pagine
   about: 'Agria System sviluppa siti, e-commerce, gestionali e assistenti AI per strutture ricettive, ristoranti, cantine e frantoi in tutta Italia.',
+  social: 'Profili social di Agria System',
   right: 'Agria System · Perugia',
 };
 
