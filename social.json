@@ -1,39 +1,6 @@
 {
  "voci": [
   {
-   "titolo": "Pasqua è tra 81 giorni",
-   "formato": "post",
-   "miniatura": "2027-01-06-pasqua.webp",
-   "uscite": {
-    "linkedin": "2027-01-06T08:40:00+01:00",
-    "instagram": "2027-01-06T14:45:00+01:00",
-    "facebook": "2027-01-06T14:45:00+01:00"
-   },
-   "link": {}
-  },
-  {
-   "titolo": "Quanto vi costa Booking in un anno",
-   "formato": "carosello",
-   "miniatura": "2027-01-07-booking-costo.webp",
-   "uscite": {
-    "linkedin": "2027-01-07T08:40:00+01:00",
-    "instagram": "2027-01-07T14:45:00+01:00",
-    "facebook": "2027-01-07T14:45:00+01:00"
-   },
-   "link": {}
-  },
-  {
-   "titolo": "Il vostro sito fa ancora gli auguri?",
-   "formato": "post",
-   "miniatura": "2027-01-08-auguri-scaduti.webp",
-   "uscite": {
-    "linkedin": "2027-01-08T08:40:00+01:00",
-    "instagram": "2027-01-08T14:45:00+01:00",
-    "facebook": "2027-01-08T14:45:00+01:00"
-   },
-   "link": {}
-  },
-  {
    "titolo": "Il menù che si aggiorna dal telefono",
    "formato": "reel",
    "miniatura": "2027-01-09-menu-telefono.webp",
@@ -96,6 +63,39 @@
     "linkedin": "2027-01-18T08:40:00+01:00",
     "instagram": "2027-01-16T14:45:00+01:00",
     "facebook": "2027-01-16T14:45:00+01:00"
+   },
+   "link": {}
+  },
+  {
+   "titolo": "E se i messaggi del sito arrivassero qui?",
+   "formato": "post",
+   "miniatura": "2027-01-20-vecchia-email.webp",
+   "uscite": {
+    "linkedin": "2027-01-20T08:40:00+01:00",
+    "instagram": "2027-01-20T14:45:00+01:00",
+    "facebook": "2027-01-20T14:45:00+01:00"
+   },
+   "link": {}
+  },
+  {
+   "titolo": "Nel ragù c'è il sedano?",
+   "formato": "carosello",
+   "miniatura": "2027-01-21-sedano-nel-ragu.webp",
+   "uscite": {
+    "linkedin": "2027-01-21T08:40:00+01:00",
+    "instagram": "2027-01-21T14:45:00+01:00",
+    "facebook": "2027-01-21T14:45:00+01:00"
+   },
+   "link": {}
+  },
+  {
+   "titolo": "Sette errori in un sito",
+   "formato": "post",
+   "miniatura": "2027-01-27-sette-errori.webp",
+   "uscite": {
+    "linkedin": "2027-01-27T08:40:00+01:00",
+    "instagram": "2027-01-27T14:45:00+01:00",
+    "facebook": "2027-01-27T14:45:00+01:00"
    },
    "link": {}
   }
