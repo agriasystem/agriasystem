@@ -64,7 +64,7 @@ export const how = {
     { title: 'Proposta', text: 'Analizziamo l’azienda e vi presentiamo la Proposta in una seconda videocall.' },
     { title: 'Si parte', text: 'Si paga in due o tre rate. Dalla consegna, 60 giorni di garanzia.' },
   ],
-  facts: ['Sviluppiamo tutto internamente.', 'Codice e dati restano vostri.'],
+  facts: ['Un solo referente per tutto il progetto.', 'Codice e dati restano vostri.'],
 };
 
 export const contact = {

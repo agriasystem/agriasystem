@@ -1,13 +1,14 @@
 import JsonLd from '@/components/agria/seo/JsonLd';
 import Icon from './Icon';
 import { Section, TextLink, Wrap, cx, stagger, whole } from './ui';
-import { BenefitsPanel, CtaFinal, DirectAnswer, Faq, HeroButtons, PageHero, SectionHead, StepsRow } from './sections';
-import { getGuide, guidePath } from '@/content/v2/guides';
+import { BenefitsPanel, CtaFinal, DirectAnswer, Faq, HeroButtons, PageHero, ProjectCard, SectionHead, StepsRow } from './sections';
+import { getGuide, guidePath, labels as guideLabels } from '@/content/v2/guides';
+import { projects } from '@/content/v2/projects';
 import { labels } from '@/content/v2/site';
 import { pageMetadata } from '@/lib/seo';
 import { breadcrumbNode, faqNode, graph, webPageNode } from '@/lib/schema';
 
-// Pagina guida (/integrazioni, /costi-e-tempi): risposta diretta, confronto voce
+// Pagina guida (/integrazioni, /costi-e-tempi, /progetti-complessi): risposta diretta, confronto voce
 // per voce, passi, domande. Il confronto è una vera tabella: da telefono ogni
 // riga diventa una scheda, con il nome della colonna sopra ogni testo.
 // Testi: content/v2/guides.js.
@@ -91,6 +92,18 @@ export default function GuidePage({ slug }) {
           <BenefitsPanel title={guide.box.title} items={guide.box.items} />
         </Wrap>
       </Section>
+      {guide.projects && (
+        <Section aria-labelledby="progetti" className="!pt-0">
+          <Wrap>
+            <SectionHead title={guideLabels.projects} text={guideLabels.projectsText} id="progetti" />
+            <div className="grid gap-4">
+              {projects.map((project, i) => (
+                <ProjectCard key={project.slug} project={project} flip={i % 2 === 1} />
+              ))}
+            </div>
+          </Wrap>
+        </Section>
+      )}
       <Faq items={guide.faq} />
       <CtaFinal path={path} cta={`${guide.key}-finale`} />
     </>

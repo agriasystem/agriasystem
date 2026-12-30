@@ -405,32 +405,32 @@ export const sectors = [
     label: 'PER LA RISTORAZIONE',
     icon: 'fork',
     menuLine: 'Ristoranti, trattorie, osterie e pizzerie.',
-    cardLine: 'Un sito e un menù digitale che il titolare aggiorna dal telefono, in più lingue.',
+    cardLine: 'Un sito e un menu digitale che il titolare aggiorna dal telefono, in più lingue.',
     clients: 'Ristoranti, trattorie, osterie, pizzerie',
     formSector: 'Ristorazione',
     updated: '2026-12-26',
     meta: {
-      title: 'Siti e menù digitali per ristoranti | Agria System',
+      title: 'Siti e menu digitali per ristoranti | Agria System',
       description:
-        'Siti veloci e menù digitali dal QR per ristoranti, trattorie e pizzerie, in più lingue e con allergeni e piatti che il titolare aggiorna dal telefono.',
+        'Siti veloci e menu digitali dal QR per ristoranti, trattorie e pizzerie, in più lingue e con allergeni e piatti che il titolare aggiorna dal telefono.',
     },
     hero: {
-      h1: 'Siti e menù digitali per ristoranti, da aggiornare dal telefono',
-      sub: 'Sito e menù dal QR fanno parte della stessa piattaforma, così un piatto esaurito o un allergene si modifica una volta sola e i clienti leggono sempre la versione corretta.',
+      h1: 'Siti e menu digitali per ristoranti, da aggiornare dal telefono',
+      sub: 'Sito e menu dal QR fanno parte della stessa piattaforma, così un piatto esaurito o un allergene si modifica una volta sola e i clienti leggono sempre la versione corretta.',
     },
     answer: {
       q: 'Che cosa serve oggi al sito di un ristorante?',
-      a: 'Serve un sito che si apra in fretta dal telefono, mostri il menù aggiornato e porti alla prenotazione del tavolo. Agria System costruisce un\'unica piattaforma per sito, menù digitale dal QR e pannello del titolare, che modifica piatti, prezzi e allergeni in autonomia e pubblica la modifica ovunque nello stesso momento.',
+      a: 'Serve un sito che si apra in fretta dal telefono, mostri il menu aggiornato e porti alla prenotazione del tavolo. Agria System costruisce un\'unica piattaforma per sito, menu digitale dal QR e pannello del titolare, che modifica piatti, prezzi e allergeni in autonomia e pubblica la modifica ovunque nello stesso momento.',
     },
     economics: {
-      title: ['Un menù non aggiornato', 'costa tempo in sala e clienti al telefono'],
-      text: 'Ogni ristampa ha un costo, ogni piatto finito va spiegato al tavolo e ogni domanda su orari e allergeni toglie una persona dal servizio. Anche chi cerca dove cenare guarda il menù dal telefono, e se non trova il menù può scegliere un altro locale.',
+      title: ['Un menu non aggiornato', 'costa tempo in sala e clienti al telefono'],
+      text: 'Ogni ristampa ha un costo, ogni piatto finito va spiegato al tavolo e ogni domanda su orari e allergeni toglie una persona dal servizio. Anche chi cerca dove cenare guarda il menu dal telefono, e se non trova il menu può scegliere un altro locale.',
     },
     problems: [
       {
-        title: 'Il menù che cambia',
-        day: 'Un piatto finisce a metà servizio, ma sul menù stampato e sul sito c\'è ancora.',
-        change: 'Lo segnate come esaurito dal telefono e la modifica compare insieme sul sito e sul menù al tavolo.',
+        title: 'Il menu che cambia',
+        day: 'Un piatto finisce a metà servizio, ma sul menu stampato e sul sito c\'è ancora.',
+        change: 'Lo segnate come esaurito dal telefono e la modifica compare insieme sul sito e sul menu al tavolo.',
       },
       {
         title: 'Gli allergeni',
@@ -439,8 +439,8 @@ export const sectors = [
       },
       {
         title: 'I clienti stranieri',
-        day: 'Durante il servizio qualcuno deve tradurre il menù a voce, tavolo per tavolo.',
-        change: 'Il cliente inquadra il QR e legge il menù nella sua lingua.',
+        day: 'Durante il servizio qualcuno deve tradurre il menu a voce, tavolo per tavolo.',
+        change: 'Il cliente inquadra il QR e legge il menu nella sua lingua.',
       },
       {
         title: 'Le telefonate durante il servizio',
@@ -457,58 +457,58 @@ export const sectors = [
       title: 'Come il cliente arriva al vostro tavolo',
       steps: [
         { title: 'Vi trova', text: 'Cerca un piatto, una zona o un\'esigenza come il senza glutine e incontra il vostro ristorante.' },
-        { title: 'Legge il menù', text: 'Trova piatti, prezzi e allergeni aggiornati, senza scaricare un PDF.' },
+        { title: 'Legge il menu', text: 'Trova piatti, prezzi e allergeni aggiornati, senza scaricare un PDF.' },
         { title: 'Prenota il tavolo', text: 'Un pulsante in primo piano lo porta al sistema di prenotazione che usate già.' },
-        { title: 'Ordina al tavolo', text: 'Con il QR ritrova lo stesso menù del sito, nella lingua che preferisce.' },
+        { title: 'Ordina al tavolo', text: 'Con il QR ritrova lo stesso menu del sito, nella lingua che preferisce.' },
       ],
     },
     benefits: {
       title: 'Che cosa cambia nel lavoro del ristorante',
       items: [
-        'Una modifica dal telefono aggiorna sito e menù insieme.',
-        'Cambiare un prezzo sul menù dal QR non richiede ristampe.',
-        'I clienti stranieri leggono il menù senza aiuto.',
+        'Una modifica dal telefono aggiorna sito e menu insieme.',
+        'Cambiare un prezzo sul menu dal QR non richiede ristampe.',
+        'I clienti stranieri leggono il menu senza aiuto.',
         'Il sistema di prenotazione dei tavoli resta il vostro.',
       ],
     },
     services: {
       title: 'I servizi di Agria System per la ristorazione',
       items: [
-        { service: 'sviluppo-siti-web', text: 'Il sito veloce dal telefono, con menù e prenotazione in primo piano.' },
+        { service: 'sviluppo-siti-web', text: 'Il sito veloce dal telefono, con menu e prenotazione in primo piano.' },
         { service: 'gestionali-e-software', text: 'Il pannello da cui aggiornate piatti, prezzi e allergeni.' },
         { service: 'seo-geo-aeo', text: 'Il lavoro per farsi trovare per i vostri piatti e per richieste precise, come il senza glutine.' },
         { service: 'chatbot-e-integrazioni-ai', text: 'L\'assistente che risponde su orari, tavolate e richieste particolari.' },
-        { service: 'agria-care', text: 'L\'assistenza che mantiene sito e menù attivi, sicuri e aggiornati.' },
+        { service: 'agria-care', text: 'L\'assistenza che mantiene sito e menu attivi, sicuri e aggiornati.' },
       ],
       solutions: [],
     },
-    schema: { serviceType: 'Siti e menù digitali per ristoranti', audience: 'Ristoranti, trattorie, osterie e pizzerie' },
+    schema: { serviceType: 'Siti e menu digitali per ristoranti', audience: 'Ristoranti, trattorie, osterie e pizzerie' },
     project: 'ristorantino',
     faq: {
       title: 'Domande frequenti dei ristoranti',
       items: [
         {
-          q: 'Come funziona un menù digitale dal QR per un ristorante?',
-          a: 'Il cliente inquadra il codice al tavolo e apre il menù nel browser, senza scaricare applicazioni. Il codice resta sempre lo stesso anche quando cambiate i piatti, quindi non serve ristamparlo.',
+          q: 'Come funziona un menu digitale dal QR per un ristorante?',
+          a: 'Il cliente inquadra il codice al tavolo e apre il menu nel browser, senza scaricare applicazioni. Il codice resta sempre lo stesso anche quando cambiate i piatti, quindi non serve ristamparlo.',
         },
         {
           q: 'Chi aggiorna piatti, prezzi e allergeni?',
-          a: 'Li aggiornate voi dal telefono, con un pannello pensato per chi non è pratico di informatica. La modifica compare insieme sul sito e sul menù dal QR. La correttezza delle informazioni sugli allergeni resta responsabilità del ristorante.',
+          a: 'Li aggiornate voi dal telefono, con un pannello pensato per chi non è pratico di informatica. La modifica compare insieme sul sito e sul menu dal QR. La correttezza delle informazioni sugli allergeni resta responsabilità del ristorante.',
         },
         {
-          q: 'In quante lingue può essere il menù?',
-          a: 'Può essere nelle lingue dei vostri clienti, che scegliamo insieme all\'inizio del progetto. Il menù del Ristorantino della Carne di Milano, per esempio, si legge in cinque lingue.',
+          q: 'In quante lingue può essere il menu?',
+          a: 'Può essere nelle lingue dei vostri clienti, che scegliamo insieme all\'inizio del progetto. Il menu del Ristorantino della Carne di Milano, per esempio, si legge in cinque lingue.',
         },
         {
           q: 'Dobbiamo cambiare il sistema di prenotazione dei tavoli?',
           a: 'No. Il sito porta il cliente al sistema che usate già con un pulsante sempre visibile, e voi continuate a gestire i tavoli come oggi.',
         },
         {
-          q: 'Quanto costa un sito con menù digitale per un ristorante?',
-          a: 'Il costo dipende dal numero di pagine, dalle lingue e dalle funzioni del pannello con cui aggiornate il menù. Dopo la prima telefonata ricevete una proposta scritta con il prezzo, il perimetro e i tempi.',
+          q: 'Quanto costa un sito con menu digitale per un ristorante?',
+          a: 'Il costo dipende dal numero di pagine, dalle lingue e dalle funzioni del pannello con cui aggiornate il menu. Dopo la prima telefonata ricevete una proposta scritta con il prezzo, il perimetro e i tempi.',
         },
         {
-          q: 'Il menù digitale aiuta a gestire allergeni e piatti senza glutine?',
+          q: 'Il menu digitale aiuta a gestire allergeni e piatti senza glutine?',
           a: 'Sì. Ogni piatto può mostrare i suoi allergeni e l\'indicazione senza glutine, e quando cambia una ricetta li aggiornate dal pannello, anche su più piatti insieme. Il cliente li legge prima di ordinare.',
         },
       ],
@@ -532,7 +532,7 @@ export const index = {
   cardLink: 'Scoprite come lavoriamo',
   answer: {
     q: 'Per quali aziende lavora Agria System?',
-    a: 'Agria System lavora con strutture ricettive, ristoranti, cantine e frantoi in tutta Italia. Per ognuno sviluppa siti, e-commerce, gestionali e assistenti AI adatti al modo in cui quel settore vende: prenotazioni dirette per chi ospita, menù e tavoli per chi cucina, visite, ordini e vendita online per chi produce vino e olio.',
+    a: 'Agria System lavora con strutture ricettive, ristoranti, cantine e frantoi in tutta Italia. Per ognuno sviluppa siti, e-commerce, gestionali e assistenti AI adatti al modo in cui quel settore vende: prenotazioni dirette per chi ospita, menu e tavoli per chi cucina, visite, ordini e vendita online per chi produce vino e olio.',
   },
 };
 

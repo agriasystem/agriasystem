@@ -146,10 +146,10 @@ export const illustrations = {
       scene: {
         type: 'chat', tone: 'grano', channel: 'Richiesta di assistenza',
         messages: [
-          { me: true, text: 'Possiamo aggiungere il menù di Pasqua al sito?' },
+          { me: true, text: 'Possiamo aggiungere il menu di Pasqua al sito?' },
           { text: 'Certo, rientra nelle ore del piano. Mandateci il testo e vi avvisiamo quando è online.' },
         ],
-        card: { icon: 'check', title: 'Modifica pubblicata', text: 'Menù di Pasqua, approvato da voi' },
+        card: { icon: 'check', title: 'Modifica pubblicata', text: 'Menu di Pasqua, approvato da voi' },
       },
     },
   },
@@ -158,8 +158,8 @@ export const illustrations = {
   'restyling-sito-web': {
     problem: {
       type: 'compare', tone: 'terra',
-      before: { title: 'Il sito di oggi', items: ['Testi piccoli da telefono', 'Menù in un file PDF', 'Offerte di anni fa'] },
-      after: { title: 'Il sito rifatto', items: ['Si legge con una mano', 'Menù e orari in chiaro', 'Un pulsante per prenotare'] },
+      before: { title: 'Il sito di oggi', items: ['Testi piccoli da telefono', 'Menu in un file PDF', 'Offerte di anni fa'] },
+      after: { title: 'Il sito rifatto', items: ['Si legge con una mano', 'Menu e orari in chiaro', 'Un pulsante per prenotare'] },
     },
     feature: {
       title: ['Vedete il nuovo sito', 'mentre il vecchio resta online'],
@@ -276,7 +276,7 @@ export const illustrations = {
       title: ['Scrivete un piatto una volta,', 'i clienti lo leggono nella loro lingua'],
       text: 'Il contenuto è uno solo e la web app lo mostra in ogni lingua che avete scelto. Le traduzioni si controllano prima della pubblicazione.',
       scene: {
-        type: 'langs', tone: 'olio', title: 'Lo stesso piatto nel menù',
+        type: 'langs', tone: 'olio', title: 'Lo stesso piatto nel menu',
         rows: [
           ['it', 'Italiano', 'Zuppa di farro e ceci'],
           ['en', 'Inglese', 'Spelt and chickpea soup'],
@@ -295,7 +295,7 @@ export const illustrations = {
     },
     feature: {
       title: ['Ogni risposta parte', 'da un documento che avete approvato'],
-      text: 'Prepariamo insieme le informazioni da cui il chatbot può attingere, come orari, camere, menù e condizioni. Quando la risposta non è lì, è istruito a passare la domanda a voi.',
+      text: 'Prepariamo insieme le informazioni da cui il chatbot può attingere, come orari, camere, menu e condizioni. Quando la risposta non è lì, è istruito a passare la domanda a voi.',
       scene: {
         type: 'checklist', tone: 'grano', title: 'Base di conoscenza',
         rows: [['Camere e servizi', 'Approvato', 'ok'], ['Colazione e cena', 'Approvato', 'ok'], ['Regole per gli animali', 'Approvato', 'ok'], ['Listino 2027', 'Da approvare', 'todo']],
@@ -320,7 +320,7 @@ export const illustrations = {
   'agenti-ai': {
     problem: {
       type: 'log', tone: 'terra', title: 'Un preventivo per ottanta persone',
-      rows: [['Lunedì', 'Arriva la richiesta'], ['Martedì', 'Cercate date, sale e menù'], ['Giovedì', 'Scrivete la proposta'], ['Venerdì', 'Il cliente ha già scelto']],
+      rows: [['Lunedì', 'Arriva la richiesta'], ['Martedì', 'Cercate date, sale e menu'], ['Giovedì', 'Scrivete la proposta'], ['Venerdì', 'Il cliente ha già scelto']],
     },
     feature: {
       title: ['Tutto quello che fa l\'agente', 'resta scritto'],
