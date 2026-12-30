@@ -1,61 +1,6 @@
 {
  "voci": [
   {
-   "titolo": "Il menu che si aggiorna dal telefono",
-   "formato": "reel",
-   "miniatura": "2027-01-09-menu-telefono.webp",
-   "uscite": {
-    "linkedin": "2027-01-11T08:40:00+01:00",
-    "instagram": "2027-01-09T14:45:00+01:00",
-    "facebook": "2027-01-09T14:45:00+01:00"
-   },
-   "link": {}
-  },
-  {
-   "titolo": "Ore 23, chi risponde",
-   "formato": "reel",
-   "miniatura": "2027-01-12-ore-23.webp",
-   "uscite": {
-    "linkedin": "2027-01-12T08:40:00+01:00",
-    "instagram": "2027-01-12T14:45:00+01:00",
-    "facebook": "2027-01-12T14:45:00+01:00"
-   },
-   "link": {}
-  },
-  {
-   "titolo": "È gennaio, il sito mostra la piscina",
-   "formato": "post",
-   "miniatura": "2027-01-13-piscina-gennaio.webp",
-   "uscite": {
-    "linkedin": "2027-01-13T08:40:00+01:00",
-    "instagram": "2027-01-13T14:45:00+01:00",
-    "facebook": "2027-01-13T14:45:00+01:00"
-   },
-   "link": {}
-  },
-  {
-   "titolo": "Stessa camera, sul vostro sito costa meno?",
-   "formato": "carosello",
-   "miniatura": "2027-01-14-stessa-camera.webp",
-   "uscite": {
-    "linkedin": "2027-01-14T08:40:00+01:00",
-    "instagram": "2027-01-14T14:45:00+01:00",
-    "facebook": "2027-01-14T14:45:00+01:00"
-   },
-   "link": {}
-  },
-  {
-   "titolo": "Due lattine, chieste di domenica",
-   "formato": "reel",
-   "miniatura": "2027-01-15-due-lattine.webp",
-   "uscite": {
-    "linkedin": "2027-01-15T08:40:00+01:00",
-    "instagram": "2027-01-15T14:45:00+01:00",
-    "facebook": "2027-01-15T14:45:00+01:00"
-   },
-   "link": {}
-  },
-  {
    "titolo": "Le bottiglie le ordiniamo da casa",
    "formato": "reel",
    "miniatura": "2027-01-16-bottiglie-da-casa.webp",
@@ -63,6 +8,17 @@
     "linkedin": "2027-01-18T08:40:00+01:00",
     "instagram": "2027-01-16T14:45:00+01:00",
     "facebook": "2027-01-16T14:45:00+01:00"
+   },
+   "link": {}
+  },
+  {
+   "titolo": "Dodici ospiti, otto calici",
+   "formato": "reel",
+   "miniatura": "2027-01-19-calici-pronti.webp",
+   "uscite": {
+    "linkedin": "2027-01-19T08:40:00+01:00",
+    "instagram": "2027-01-19T14:45:00+01:00",
+    "facebook": "2027-01-19T14:45:00+01:00"
    },
    "link": {}
   },
@@ -89,6 +45,39 @@
    "link": {}
   },
   {
+   "titolo": "Quanto olio hanno fatto le mie olive?",
+   "formato": "reel",
+   "miniatura": "2027-01-22-resa-novembre.webp",
+   "uscite": {
+    "linkedin": "2027-01-22T08:40:00+01:00",
+    "instagram": "2027-01-22T14:45:00+01:00",
+    "facebook": "2027-01-22T14:45:00+01:00"
+   },
+   "link": {}
+  },
+  {
+   "titolo": "Su 50.000 euro di Booking, 9.000 a loro",
+   "formato": "reel",
+   "miniatura": "2027-01-23-novemila-euro.webp",
+   "uscite": {
+    "linkedin": "2027-01-25T08:40:00+01:00",
+    "instagram": "2027-01-23T14:45:00+01:00",
+    "facebook": "2027-01-23T14:45:00+01:00"
+   },
+   "link": {}
+  },
+  {
+   "titolo": "Il cane può venire?",
+   "formato": "reel",
+   "miniatura": "2027-01-26-il-cane.webp",
+   "uscite": {
+    "linkedin": "2027-01-26T08:40:00+01:00",
+    "instagram": "2027-01-26T14:45:00+01:00",
+    "facebook": "2027-01-26T14:45:00+01:00"
+   },
+   "link": {}
+  },
+  {
    "titolo": "Sette errori in un sito",
    "formato": "post",
    "miniatura": "2027-01-27-sette-errori.webp",
@@ -96,6 +85,17 @@
     "linkedin": "2027-01-27T08:40:00+01:00",
     "instagram": "2027-01-27T14:45:00+01:00",
     "facebook": "2027-01-27T14:45:00+01:00"
+   },
+   "link": {}
+  },
+  {
+   "titolo": "Se chiedono all'AI dove dormire, fa il vostro nome?",
+   "formato": "carosello",
+   "miniatura": "2027-01-28-fa-il-vostro-nome.webp",
+   "uscite": {
+    "linkedin": "2027-01-28T08:40:00+01:00",
+    "instagram": "2027-01-28T14:45:00+01:00",
+    "facebook": "2027-01-28T14:45:00+01:00"
    },
    "link": {}
   }
