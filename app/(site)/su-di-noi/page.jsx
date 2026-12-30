@@ -124,6 +124,7 @@ export default function AboutPage() {
             </Chapter>
 
             <Chapter id="team" label={chapters.team} title={founders.title}>
+              <p data-reveal className="mt-6 max-w-[46rem] text-pretty text-[1.0625rem] leading-relaxed text-agria-grey sm:text-lg">{whole(founders.text)}</p>
               <Founders ids className="mt-8" />
             </Chapter>
           </div>

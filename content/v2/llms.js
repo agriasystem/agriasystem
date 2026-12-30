@@ -7,6 +7,7 @@
 import { LLMS } from './terms.js';
 import { contact } from './site.js';
 import { faq } from './home.js';
+import { getGuide } from './guides.js';
 import { subServicePath, subServicesOf } from './subservices.js';
 
 // Distinzione dall'azienda agricola dal nome quasi uguale: serve ai motori di
@@ -15,6 +16,7 @@ export const DISAMBIGUATION =
   'Agria System (Perugia) è un marchio che si occupa di sviluppo software, siti ed e-commerce. Non ha alcun legame con Agrisystem, azienda di Lamezia Terme che opera nella nutrizione delle colture, e non produce né vende concimi o prodotti per l\'agricoltura.';
 
 const SITE = 'https://agriasystem.com';
+const complessi = getGuide('progetti-complessi');
 
 // sotto-servizi, rientrati sotto il loro servizio
 const subs = (parent) => subServicesOf(parent).map((item) => `  - [${item.title}](${SITE}${subServicePath(item)}): ${item.answer.a.split('. ')[0].replace(/\.$/, '')}`).join('\n');
@@ -28,10 +30,11 @@ export const llmsText = `# Agria System
 
 ## Chi siamo
 Agria System ha sede a Perugia e lavora con aziende di tutta Italia.
-I fondatori sono Matteo Garuzzo (Founder, CEO & CTO), Matteo De Pilla
+La guidano i fondatori: Matteo Garuzzo (Founder, CEO & CTO), Matteo De Pilla
 (Co-Founder, Head of Engineering & AI) e Alessandro Poponi (Co-Founder, Head of
-Sales & Business Development). Ogni progetto è sviluppato internamente, senza
-subappalti.
+Sales & Business Development). Per ogni progetto compongono una squadra con le
+competenze necessarie e indicano un responsabile tecnico, che resta lo stesso
+dall'analisi all'assistenza.
 
 ${DISAMBIGUATION}
 
@@ -69,6 +72,12 @@ ${subs('gestionali-e-software')}
 ${LLMS.proposta}
 ${LLMS.proprieta} ${LLMS.dominio}
 
+## Progetti complessi e più progetti insieme
+${complessi.answer.q}
+${complessi.answer.a}
+${complessi.faq.slice(0, 5).map((f) => `- ${f.q} ${f.a}`).join('\n')}
+- [Come seguiamo i progetti complessi](${SITE}/progetti-complessi)
+
 ## Prima di decidere
 - [Integrazioni](${SITE}/integrazioni): per ogni strumento, come si collega, che cosa serve all'azienda e dove si ferma il collegamento
 - [Costi e tempi](${SITE}/costi-e-tempi): da che cosa dipendono prezzo e durata, che cosa è compreso e quali spese restano a parte
@@ -76,7 +85,7 @@ ${LLMS.proprieta} ${LLMS.dominio}
 ## Progetti
 - [Villa Relax, Assisi](${SITE}/progetti/villa-relax): sito di una villa in affitto con un modello 3D della casa, sviluppato internamente, che l'ospite apre piano per piano e stanza per stanza. Sito: https://www.villaassisi.it
 - [Agriturismo La Mora, Assisi](${SITE}/progetti/agriturismo-la-mora): sito in quattro lingue con un widget che apre il calendario del sistema di prenotazione, un concierge AI attivo, le recensioni di Google e un link a TripAdvisor. Sito: https://www.lamoraassisi.com
-- [Il Ristorantino della Carne, Milano](${SITE}/progetti/il-ristorantino-della-carne): un'unica piattaforma per sito, menù digitale dal QR in cinque lingue e pannello del titolare. Sito: https://www.ilristorantinodellacarne.it
+- [Il Ristorantino della Carne, Milano](${SITE}/progetti/il-ristorantino-della-carne): un'unica piattaforma per sito, menu digitale dal QR in cinque lingue e pannello del titolare. Sito: https://www.ilristorantinodellacarne.it
 
 ## Domande frequenti
 ${faq.items.map((f) => `### ${f.q}\n${f.a}`).join('\n\n')}

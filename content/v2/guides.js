@@ -1,7 +1,8 @@
 // =====================================================================
-//  GUIDE v2 — due pagine che rispondono alle domande di chi sta decidendo:
-//  che cosa si può collegare (/integrazioni) e da che cosa dipendono costo e
-//  tempi (/costi-e-tempi). Modello: components/v2/GuidePage.jsx.
+//  GUIDE v2 — tre pagine che rispondono alle domande di chi sta decidendo:
+//  che cosa si può collegare (/integrazioni), da che cosa dipendono costo e
+//  tempi (/costi-e-tempi) e come seguiamo un lavoro grande o più lavori insieme
+//  (/progetti-complessi). Modello: components/v2/GuidePage.jsx.
 //
 //  Regole: nessun prezzo e nessuna durata in giorni (li scrive la proposta),
 //  nessun nome di gestionale o di portale. Software di terzi nominati: solo
@@ -21,10 +22,11 @@
 //  @property {{title:string|string[], steps:{title:string, text:string}[]}} steps
 //  @property {{title:string, items:string[]}} box
 //  @property {{q:string, a:string}[]} faq
+//  @property {boolean} [projects]   mostra le schede dei progetti prima delle domande
 // =====================================================================
 
 import { prices } from './prices.js';
-import { AI, COMMON } from './terms.js';
+import { AI, CARE, COMMON, FORMAZIONE } from './terms.js';
 
 /** @type {Guide[]} */
 export const guides = [
@@ -229,7 +231,7 @@ export const guides = [
       steps: [
         { title: 'Il perimetro', text: 'Più è chiaro che cosa entra e che cosa resta fuori, meno il progetto si allunga strada facendo.' },
         { title: 'I vostri materiali', text: 'Fotografie, listini, accessi e informazioni sono la prima causa di ritardo. Vi mandiamo subito l\'elenco completo.' },
-        { title: 'Lo sviluppo', text: 'Lo svolgiamo internamente e ve lo mostriamo mentre avanza, così non ci sono sorprese alla fine.' },
+        { title: 'Lo sviluppo', text: 'Vi mostriamo il lavoro mentre avanza, una parte alla volta, così non ci sono sorprese alla fine.' },
         { title: 'Le vostre approvazioni', text: `${COMMON.revisioni} Più le risposte sono raccolte in una volta sola, prima si pubblica.` },
       ],
     },
@@ -256,8 +258,126 @@ export const guides = [
       },
     ],
   },
+  {
+    slug: 'progetti-complessi',
+    key: 'complessi',
+    crumb: 'Progetti complessi',
+    menu: 'Progetti complessi e gruppi',
+    updated: '2026-12-30',
+    projects: true,
+    meta: {
+      title: 'Progetti complessi e gruppi con più sedi | Agria System',
+      description:
+        'Come Agria System segue progetti con più sedi, più programmi da collegare e più reparti: squadra composta sul lavoro, tappe scritte e un responsabile tecnico.',
+    },
+    hero: {
+      label: 'PRIMA DI DECIDERE',
+      h1: 'Progetti complessi, divisi in tappe che funzionano da subito',
+      sub: 'Più sedi, più programmi da collegare, più reparti che devono lavorare sugli stessi dati. Qui trovate come organizziamo il lavoro e che cosa vi garantiamo per iscritto.',
+    },
+    answer: {
+      q: 'Agria System può seguire progetti complessi, gruppi con più sedi e più lavori insieme?',
+      a: 'Sì. Agria System sviluppa progetti che uniscono sito, vendite online, gestionale e assistenti AI, anche per aziende con più sedi, e ne porta avanti più d\'uno nello stesso periodo. Per ciascuno compone una squadra con le competenze necessarie e indica un responsabile tecnico, che resta lo stesso dall\'analisi all\'assistenza.',
+    },
+    table: {
+      title: ['Che cosa rende difficile un progetto,', 'e come lo affrontiamo'],
+      text: 'La difficoltà raramente sta nel codice. Di solito nasce da sedi che lavorano in modo diverso, programmi che non si parlano e scadenze che la stagione non sposta.',
+      columns: ['Dove si complica', 'Come lavoriamo', 'Che cosa ottenete'],
+      rows: [
+        {
+          icon: 'layers',
+          name: 'Più sedi o più marchi',
+          line: 'Gruppi, catene, aziende agricole con ospitalità',
+          cells: [
+            'Ogni sede ha orari, listini e abitudini proprie, mentre la direzione ha bisogno di un quadro unico.',
+            'Costruiamo una base comune con accessi separati per sede, reparto e direzione. Si comincia da una sede e si estende alle altre quando funziona.',
+            'Un impianto già provato sul campo, che le sedi successive adottano senza ripartire da zero.',
+          ],
+          href: { label: 'Gestionali e software', href: '/servizi/gestionali-e-software' },
+        },
+        {
+          icon: 'database',
+          name: 'Più programmi da collegare',
+          line: 'Gestionale, prenotazioni, pagamenti, posta',
+          cells: [
+            'Gli stessi dati vivono in posti diversi, e ogni programma permette collegamenti diversi.',
+            'Disegniamo la mappa dei sistemi e verifichiamo, uno per uno, che cosa si può collegare prima di scrivere la proposta.',
+            'Un documento che dice che cosa si collega, che cosa resta separato e perché.',
+          ],
+          href: { label: 'Integrazioni e limiti', href: '/integrazioni' },
+        },
+        {
+          icon: 'users',
+          name: 'Più reparti che lo usano',
+          line: 'Reception, sala, magazzino, ufficio',
+          cells: [
+            'Chi sta in sala ha bisogno di tre pulsanti, chi sta in ufficio di un elenco completo.',
+            'Definiamo ruoli e permessi con chi userà lo strumento, e lo facciamo provare a loro prima della pubblicazione.',
+            `Schermate diverse sugli stessi dati. ${FORMAZIONE}`,
+          ],
+          href: { label: 'Sviluppo CRM', href: '/servizi/gestionali-e-software/sviluppo-crm' },
+        },
+        {
+          icon: 'calendar',
+          name: 'Una stagione che non aspetta',
+          line: 'Apertura, vendemmia, campagna olearia',
+          cells: [
+            'Il progetto è ampio, ma una parte deve essere pronta per una data precisa.',
+            'Mettiamo per prima la parte che serve entro quella data e programmiamo le altre dopo il picco di lavoro.',
+            'Uno strumento già in uso durante la stagione, mentre il resto prosegue.',
+          ],
+          href: { label: 'Costi e tempi', href: '/costi-e-tempi' },
+        },
+      ],
+    },
+    steps: {
+      title: ['Quattro tappe,', 'dalla mappa all\'assistenza'],
+      steps: [
+        { title: 'La mappa', text: 'Parliamo con chi decide e con chi userà lo strumento, poi disegniamo sistemi, dati e passaggi di oggi.' },
+        { title: 'La proposta a tappe', text: `Ricevete un documento con ${COMMON.proposta} per ogni tappa, così sapete che cosa arriva prima e che cosa dopo.` },
+        { title: 'Lo sviluppo', text: 'Ogni parte si prova in un ambiente separato, con dati di prova, e va online solo dopo la vostra approvazione.' },
+        { title: 'L\'assistenza', text: 'Con Agria Care lo strumento resta aggiornato, e chi risponde conosce già il vostro progetto.' },
+      ],
+    },
+    box: {
+      title: 'Che cosa vi garantiamo per iscritto',
+      items: ['Un responsabile tecnico, lo stesso dall\'analisi all\'assistenza.', COMMON.proprieta, COMMON.dominio, COMMON.garanzia, 'Per gestionali e software, backup su due livelli e una prova di ripristino ogni tre mesi.'],
+    },
+    faq: [
+      {
+        q: 'Quante persone seguono un progetto?',
+        a: 'Dipende dal progetto. Un responsabile tecnico e un referente commerciale ci sono sempre e restano gli stessi. Le altre competenze, dal design allo sviluppo ai contenuti, si aggiungono in base a ciò che c\'è da costruire e alle scadenze.',
+      },
+      {
+        q: 'Seguite più progetti nello stesso periodo?',
+        a: 'Sì. Ogni progetto ha il suo responsabile, le sue tappe e un calendario scritto nella proposta. Prima di indicare una data controlliamo i lavori già avviati. Fra settembre e dicembre 2026, per esempio, sono andati online un sito in quattro lingue con un concierge AI, una piattaforma per sito e menu in cinque lingue e un sito con il modello 3D di una villa.',
+      },
+      {
+        q: 'Che cosa succede al progetto se un domani cambiamo fornitore?',
+        a: `${COMMON.proprieta} ${COMMON.dominio} Usiamo tecnologie diffuse, quindi un altro sviluppatore può proseguire il lavoro senza rifarlo.`,
+      },
+      {
+        q: 'Potete sostituire il PMS o il gestionale fiscale di un gruppo?',
+        a: 'No, quelli restano al loro posto. Costruiamo ciò che manca intorno: un CRM comune a tutte le sedi, un portale per i clienti professionali, un listino riservato, un assistente AI che risponde sul sito e su WhatsApp. Se per voi conviene un prodotto già pronto, ve lo diciamo durante l\'analisi.',
+      },
+      {
+        q: 'Si può partire da una sola sede o da un solo reparto?',
+        a: 'Sì, ed è la strada che consigliamo. La prima sede fa emergere ciò che sulla carta non si vede, e le correzioni costano meno. Quando lo strumento funziona lì, lo estendiamo alle altre.',
+      },
+      {
+        q: 'Entro quanto rispondete se qualcosa si ferma?',
+        a: CARE.tempi,
+      },
+    ],
+  },
 ];
 
-export const labels = { all: 'Per decidere', steps: 'Come funziona', tableNote: 'Scorrete la tabella' };
+export const labels = {
+  all: 'Per decidere',
+  steps: 'Come funziona',
+  tableNote: 'Scorrete la tabella',
+  projects: ['Progetti già online,', 'che potete aprire e provare'],
+  projectsText: 'Per ognuno trovate il problema di partenza, le scelte fatte e i risultati misurati finora.',
+};
 export const getGuide = (slug) => guides.find((guide) => guide.slug === slug);
 export const guidePath = (slug) => `/${slug}`;
