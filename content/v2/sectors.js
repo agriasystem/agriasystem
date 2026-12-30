@@ -418,6 +418,7 @@ export const sectors = [
       h1: 'Siti e menu digitali per ristoranti, da aggiornare dal telefono',
       sub: 'Sito e menu dal QR fanno parte della stessa piattaforma, così un piatto esaurito o un allergene si modifica una volta sola e i clienti leggono sempre la versione corretta.',
     },
+    heroLink: { label: 'Provate il menu dimostrativo', href: '/demo/menu' },
     answer: {
       q: 'Che cosa serve oggi al sito di un ristorante?',
       a: 'Serve un sito che si apra in fretta dal telefono, mostri il menu aggiornato e porti alla prenotazione del tavolo. Agria System costruisce un\'unica piattaforma per sito, menu digitale dal QR e pannello del titolare, che modifica piatti, prezzi e allergeni in autonomia e pubblica la modifica ovunque nello stesso momento.',
