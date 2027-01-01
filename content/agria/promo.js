@@ -64,7 +64,7 @@ export const how = {
     { title: 'Proposta', text: 'Analizziamo l’azienda e vi presentiamo la Proposta in una seconda videocall.' },
     { title: 'Si parte', text: 'Si paga in due o tre rate. Dalla consegna, 60 giorni di garanzia.' },
   ],
-  facts: ['Sviluppiamo tutto internamente.', 'Codice e dati restano vostri.'],
+  facts: ['Un solo referente per tutto il progetto.', 'Codice e dati restano vostri.'],
 };
 
 export const contact = {
@@ -74,6 +74,16 @@ export const contact = {
   email: 'Email',
   pdf: 'PDF',
   pdfLink: 'Aprite la promo in PDF',
+};
+
+// Anteprima del link (Open Graph e Twitter), quella che si vede su WhatsApp:
+// immagine orizzontale fissa, 1200 × 630. L'immagine del kit (promo.immagine)
+// è verticale e nelle anteprime viene tagliata.
+export const preview = {
+  url: '/images/brand/promo-og.png',
+  width: 1200,
+  height: 630,
+  alt: 'Promo del mese di Agria System: 30% in meno sul pacchetto ampliato',
 };
 
 // Nessuna promo attiva nel gestionale: chi è Agria System e i contatti.

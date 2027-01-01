@@ -52,7 +52,7 @@ export const common = {
     steps: [
       { title: 'Vi ascoltiamo', text: 'Capiamo come lavorate oggi, quali strumenti usate e quali passaggi vi fanno perdere tempo o clienti.' },
       { title: 'Ricevete la proposta', text: `Vi mandiamo un documento con ${COMMON.proposta}, da leggere con calma.` },
-      { title: 'Sviluppiamo', text: 'Costruiamo tutto internamente e vi mostriamo il lavoro mentre avanza.' },
+      { title: 'Sviluppiamo', text: 'Costruiamo una parte alla volta e vi mostriamo il lavoro mentre avanza.' },
       { title: 'Rivediamo insieme', text: COMMON.revisioni },
       { title: 'Consegniamo', text: COMMON.proprieta },
     ],
@@ -84,7 +84,7 @@ export const services = [
     },
     hero: {
       h1: 'Sviluppo di siti web per ricevere richieste e prenotazioni dirette',
-      sub: 'Progettiamo, scriviamo e sviluppiamo il vostro sito internamente, così chi vi cerca trova subito le informazioni che gli servono e vi contatta senza passare da un intermediario.',
+      sub: 'Progettiamo il vostro sito, ne scriviamo i testi e lo sviluppiamo, così chi vi cerca trova subito le informazioni che gli servono e vi contatta senza passare da un intermediario.',
     },
     answer: {
       q: 'Che cosa comprende lo sviluppo di un sito web?',
@@ -98,7 +98,7 @@ export const services = [
       { sector: SECTOR.ricettive, text: 'L\'ospite trova camere, servizi e indicazioni nella sua lingua e arriva con un pulsante al vostro sistema di prenotazione.' },
       { sector: SECTOR.vino, text: 'Il visitatore conosce la cantina e i vini, poi chiede una degustazione senza dover telefonare.' },
       { sector: SECTOR.olio, text: 'Privati, negozi e ristoranti leggono come nascono i vostri oli e vi mandano una richiesta già completa.' },
-      { sector: SECTOR.ristorazione, text: 'Il cliente apre il sito dal telefono e trova subito menù, orari e prenotazione del tavolo.' },
+      { sector: SECTOR.ristorazione, text: 'Il cliente apre il sito dal telefono e trova subito menu, orari e prenotazione del tavolo.' },
     ],
     flow: {
       title: 'Come il sito porta un cliente fino a voi',
@@ -437,7 +437,7 @@ export const services = [
       { sector: SECTOR.vino, text: 'Un unico elenco raccoglie ordini, conferimenti e degustazioni con gruppi e caparre.' },
       { sector: SECTOR.olio, text: 'Le prenotazioni della molitura e i conferimenti si ritrovano per cliente, data e quantità.' },
       { sector: SECTOR.ricettive, text: 'Esperienze, servizi extra e fornitori hanno il loro strumento, accanto al sistema di prenotazione che usate già.' },
-      { sector: SECTOR.ristorazione, text: 'Un pannello semplice aggiorna menù, allergeni e piatti esauriti dal telefono.' },
+      { sector: SECTOR.ristorazione, text: 'Un pannello semplice aggiorna menu, allergeni e piatti esauriti dal telefono.' },
     ],
     flow: {
       title: 'Come funziona il gestionale',
@@ -499,7 +499,7 @@ export const services = [
     training: FORMAZIONE,
     care: { label: 'AGRIA CARE · OBBLIGATORIO DALLA PUBBLICAZIONE', text: SOFTWARE.care },
     project: 'ristorantino',
-    projectNote: { text: 'Con il pannello del Ristorantino della Carne il titolare aggiorna menù e allergeni dal telefono.' },
+    projectNote: { text: 'Con il pannello del Ristorantino della Carne il titolare aggiorna menu e allergeni dal telefono.' },
     faq: [
       {
         q: 'Quanto costa un gestionale per una cantina o un frantoio?',

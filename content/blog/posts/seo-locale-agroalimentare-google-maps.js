@@ -64,7 +64,7 @@ const post = {
             ['Orari', 'Fermi all’anno scorso.', 'Aggiornateli per feste, vendemmia, raccolta e chiusura.'],
             ['Servizi', 'Vuoti.', 'Visite, degustazioni, vendita diretta, cene, con il prezzo se lo pubblicate.'],
             ['Foto', 'Tre foto dell’apertura.', 'Dieci foto recenti: ingresso, sala, prodotti, persone al lavoro, parcheggio.'],
-            ['Collegamenti', 'Solo la pagina iniziale.', 'Il link per prenotare porta alla pagina di prenotazione, il menù al menù.'],
+            ['Collegamenti', 'Solo la pagina iniziale.', 'Il link per prenotare porta alla pagina di prenotazione, il menu al menu.'],
             ['Nome, indirizzo, telefono', 'Diversi dal sito.', 'Identici ovunque, compresi portali ed elenchi.'],
           ],
         },

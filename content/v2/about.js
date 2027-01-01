@@ -22,7 +22,7 @@ export const meta = {
     'Agria System progetta e sviluppa siti, e-commerce, gestionali e assistenti AI per ospitalità, ristorazione, vino e olio. Sede a Perugia, clienti in Italia.',
   path: '/su-di-noi',
 };
-export const updated = '2026-12-27';
+export const updated = '2026-12-30';
 
 export const hero = {
   label: 'L\'AZIENDA',
@@ -49,19 +49,19 @@ export const film = {
 };
 
 // Capitoli della pagina, nell'ordine dell'indice a sinistra
-export const chapters = { company: 'L\'azienda', mission: 'Missione', vision: 'Visione', principles: 'Principi', team: 'Team' };
+export const chapters = { company: 'L\'azienda', mission: 'Missione', vision: 'Visione', principles: 'Principi', team: 'Direzione' };
 
 export const company = {
   title: 'Quattro settori, per scelta',
   paragraphs: [
     'Ospitalità, ristorazione, vino e olio hanno stagioni, margini e abitudini che un fornitore generico scopre a progetto iniziato. Abbiamo scelto di lavorare solo qui, così ogni strumento nasce già sapendo che cos\'è una prenotazione di agosto, una vendemmia o una campagna olearia.',
-    'La sede è a Perugia, i clienti sono in tutta Italia. Siti, e-commerce, gestionali e assistenti AI vengono progettati e sviluppati internamente: chi scrive il codice è la stessa persona che risponde quando serve una modifica.',
+    'La sede è a Perugia, i clienti sono in tutta Italia. Per ogni progetto componiamo la squadra in base alle competenze che servono, e il responsabile tecnico resta lo stesso dall\'analisi all\'assistenza: quando chiedete una modifica, parlate con chi conosce già il vostro lavoro.',
   ],
   // solo fatti verificabili
   facts: [
     { value: '4', label: 'settori in cui lavoriamo' },
-    { value: '0', label: 'progetti affidati a terzi' },
-    { value: '1', label: 'referente tecnico per ogni progetto' },
+    { value: '60', label: 'giorni di garanzia dal collaudo' },
+    { value: '1', label: 'responsabile tecnico per ogni progetto' },
     { value: '100%', label: 'dei dati resta della vostra azienda' },
   ],
 };
@@ -86,8 +86,8 @@ export const method = {
   items: [
     {
       icon: 'code',
-      title: 'Sviluppiamo tutto internamente',
-      text: 'Chi costruisce il vostro strumento lo conosce, e vi risponde quando serve una modifica.',
+      title: 'Rispondiamo noi di tutto il progetto',
+      text: 'Avete un solo interlocutore, dalla prima analisi all\'assistenza, e un responsabile tecnico che conosce ogni parte del lavoro.',
     },
     {
       icon: 'target',
@@ -118,7 +118,11 @@ export const faq = {
     },
     {
       q: 'Chi sviluppa i progetti?',
-      a: 'Li sviluppiamo internamente, senza affidarli a terzi. Matteo Garuzzo guida la strategia e l\'architettura tecnica, Matteo De Pilla lo sviluppo e l\'intelligenza artificiale, mentre Alessandro Poponi segue i clienti fin dalla prima telefonata.',
+      a: 'Il team di Agria System, che si compone in base al progetto. Matteo Garuzzo guida la strategia e l\'architettura tecnica, Matteo De Pilla lo sviluppo e l\'intelligenza artificiale, Alessandro Poponi segue i clienti fin dalla prima telefonata. Le altre competenze si aggiungono in base a ciò che c\'è da costruire.',
+    },
+    {
+      q: 'Agria System può seguire progetti complessi e più progetti insieme?',
+      a: 'Sì. Ogni progetto ha un responsabile tecnico, tappe definite e un calendario scritto nella proposta. I lavori più ampi, con più sedi o più programmi da collegare, si dividono in parti che si provano e si usano una dopo l\'altra.',
     },
     {
       q: 'Lavorate anche per altri settori?',
@@ -128,7 +132,8 @@ export const faq = {
 };
 
 export const founders = {
-  title: 'Il team che guida Agria System',
+  title: 'Chi guida Agria System',
+  text: 'Definiscono la direzione di ogni progetto, compongono la squadra che serve e ne restano responsabili fino alla consegna e dopo.',
   linkedin: 'LinkedIn',
   /** @type {Founder[]} */
   people: [

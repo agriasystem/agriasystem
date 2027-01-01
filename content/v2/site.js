@@ -53,6 +53,7 @@ export const contact = {
     '/progetti': 'progetti',
     '/integrazioni': 'integrazioni',
     '/costi-e-tempi': 'costi e tempi',
+    '/progetti-complessi': 'progetti complessi',
     '/progetti/villa-relax': 'progetto Villa Relax',
     '/progetti/agriturismo-la-mora': 'progetto La Mora',
     '/progetti/il-ristorantino-della-carne': 'progetto Il Ristorantino della Carne',

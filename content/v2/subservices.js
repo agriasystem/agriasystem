@@ -110,7 +110,7 @@ export const subServices = [
     ],
     uses: [
       { sector: SECTOR.ricettive, text: 'Un sito nato prima degli smartphone diventa facile da leggere e da prenotare dal telefono.' },
-      { sector: SECTOR.ristorazione, text: 'Il menù in PDF lascia il posto a pagine che si aprono subito, con orari e allergeni in chiaro.' },
+      { sector: SECTOR.ristorazione, text: 'Il menu in PDF lascia il posto a pagine che si aprono subito, con orari e allergeni in chiaro.' },
       { sector: SECTOR.vino, text: 'Le schede dei vini e la pagina delle degustazioni tornano a rispondere a chi cerca la vostra zona.' },
       { sector: SECTOR.olio, text: 'Il racconto dell\'azienda si aggiorna e porta alla richiesta o all\'acquisto dell\'olio.' },
     ],
@@ -200,7 +200,7 @@ export const subServices = [
     ],
     uses: [
       { sector: SECTOR.ricettive, text: 'Un pacchetto per il ponte, i matrimoni in struttura o l\'apertura della nuova spa.' },
-      { sector: SECTOR.ristorazione, text: 'Il menù delle feste, una serata a tema o l\'apertura di un secondo locale.' },
+      { sector: SECTOR.ristorazione, text: 'Il menu delle feste, una serata a tema o l\'apertura di un secondo locale.' },
       { sector: SECTOR.vino, text: 'La nuova annata, una verticale o un evento in cantina con i posti contati.' },
       { sector: SECTOR.olio, text: 'La prevendita dell\'olio nuovo, nelle settimane in cui viene cercato.' },
     ],
@@ -457,7 +457,7 @@ export const subServices = [
     ],
     uses: [
       { sector: SECTOR.ricettive, text: 'Esperienze, transfer, turni e fornitori si gestiscono accanto al sistema di prenotazione, senza sostituirlo.' },
-      { sector: SECTOR.ristorazione, text: 'Menù, allergeni, eventi e tavolate si aggiornano da un solo pannello.' },
+      { sector: SECTOR.ristorazione, text: 'Menu, allergeni, eventi e tavolate si aggiornano da un solo pannello.' },
       { sector: SECTOR.vino, text: 'Ordini degli agenti, degustazioni e disponibilità stanno nello stesso posto.' },
       { sector: SECTOR.olio, text: 'Prenotazioni della molitura, conferimenti e ritiri si seguono per cliente e per data.' },
     ],
@@ -466,7 +466,7 @@ export const subServices = [
       text: 'Contabilità, fatture elettroniche e registro SIAN hanno già ottimi programmi, e rifarli non vi conviene. Costruiamo quello che manca intorno a loro, e se un prodotto in commercio risolve il vostro caso ve lo diciamo.',
     },
     proof: {
-      text: 'Per un ristorante di Milano abbiamo costruito il pannello con cui il titolare aggiorna piatti e allergeni dal telefono, insieme sul sito e sul menù al tavolo.',
+      text: 'Per un ristorante di Milano abbiamo costruito il pannello con cui il titolare aggiorna piatti e allergeni dal telefono, insieme sul sito e sul menu al tavolo.',
       link: { label: 'Il progetto del ristorante di Milano', href: '/progetti/il-ristorantino-della-carne' },
     },
     faq: [
@@ -640,7 +640,7 @@ export const subServices = [
       { sector: SECTOR.vino, text: 'Agenti e importatori scaricano schede e listini e vedono le etichette disponibili.' },
       { sector: SECTOR.olio, text: 'Chi conferisce le olive ritrova quantità, date e documenti della propria campagna.' },
       { sector: SECTOR.ricettive, text: 'Gruppi e tour operator seguono contratti, liste ospiti e scadenze in un solo posto.' },
-      { sector: SECTOR.ristorazione, text: 'Chi organizza un evento approva menù, numeri e orari senza decine di email.' },
+      { sector: SECTOR.ristorazione, text: 'Chi organizza un evento approva menu, numeri e orari senza decine di email.' },
     ],
     advice: {
       title: 'Quando basta un listino riservato',
@@ -683,7 +683,7 @@ export const subServices = [
     meta: {
       title: 'Sviluppo web app per ristoranti e hotel | Agria System',
       description:
-        'Menù digitali, pannelli e strumenti di lavoro che si aprono dal telefono come un\'app, senza store né installazioni, per ristoranti, hotel, cantine e frantoi.',
+        'Menu digitali, pannelli e strumenti di lavoro che si aprono dal telefono come un\'app, senza store né installazioni, per ristoranti, hotel, cantine e frantoi.',
     },
     hero: {
       h1: 'Sviluppo web app che si aprono dal telefono, senza store',
@@ -692,7 +692,7 @@ export const subServices = [
     scene: {
       type: 'phone',
       tone: 'terra',
-      title: 'Menù della sera',
+      title: 'Menu della sera',
       rows: [
         ['Tagliatelle al ragù', 'Glutine, uova'],
         ['Tagliata di manzo', 'Senza glutine'],
@@ -702,7 +702,7 @@ export const subServices = [
     },
     answer: {
       q: 'Che cos\'è una web app?',
-      a: 'È un\'applicazione che si apre da un indirizzo o da un codice QR e funziona nel browser del telefono o del computer, come un\'app ma senza installazione. Agria System sviluppa web app per ristoranti, strutture ricettive, cantine e frantoi, dal menù digitale agli strumenti con cui il personale lavora ogni giorno.',
+      a: 'È un\'applicazione che si apre da un indirizzo o da un codice QR e funziona nel browser del telefono o del computer, come un\'app ma senza installazione. Agria System sviluppa web app per ristoranti, strutture ricettive, cantine e frantoi, dal menu digitale agli strumenti con cui il personale lavora ogni giorno.',
     },
     economics: {
       title: ['Un\'app negli store costa di più,', 'e molti clienti non la scaricano'],
@@ -724,7 +724,7 @@ export const subServices = [
       { title: 'La mettiamo al lavoro', text: 'Prepariamo codici QR e accessi, e la teniamo aggiornata con Agria Care.' },
     ],
     uses: [
-      { sector: SECTOR.ristorazione, text: 'Il menù al tavolo mostra piatti, allergeni e lingue, e si aggiorna dal telefono del titolare.' },
+      { sector: SECTOR.ristorazione, text: 'Il menu al tavolo mostra piatti, allergeni e lingue, e si aggiorna dal telefono del titolare.' },
       { sector: SECTOR.ricettive, text: 'La guida della struttura raccoglie orari, servizi e consigli sulla zona, nella lingua dell\'ospite.' },
       { sector: SECTOR.vino, text: 'Chi accoglie i visitatori registra gruppi, degustazioni e ordini mentre cammina in cantina.' },
       { sector: SECTOR.olio, text: 'Il peso delle olive si inserisce al momento dello scarico, non la sera in ufficio.' },
@@ -734,7 +734,7 @@ export const subServices = [
       text: 'Un\'app tradizionale ha senso se dovete usare funzioni particolari del telefono o lavorare a lungo senza connessione. È un progetto diverso, più lungo e costoso, e prima di consigliarvelo verifichiamo che serva davvero.',
     },
     proof: {
-      text: 'In un ristorante di Milano i clienti inquadrano il QR e leggono il menù in cinque lingue, con gli allergeni che il titolare aggiorna dal telefono.',
+      text: 'In un ristorante di Milano i clienti inquadrano il QR e leggono il menu in cinque lingue, con gli allergeni che il titolare aggiorna dal telefono.',
       link: { label: 'Il progetto del ristorante di Milano', href: '/progetti/il-ristorantino-della-carne' },
     },
     faq: [
@@ -815,7 +815,7 @@ export const subServices = [
     ],
     uses: [
       { sector: SECTOR.ricettive, text: 'Risponde su camere, colazione, animali e dintorni, e raccoglie le richieste di soggiorno.' },
-      { sector: SECTOR.ristorazione, text: 'Spiega orari, allergeni e menù mentre la sala è piena, e indica come prenotare.' },
+      { sector: SECTOR.ristorazione, text: 'Spiega orari, allergeni e menu mentre la sala è piena, e indica come prenotare.' },
       { sector: SECTOR.vino, text: 'Racconta vini e visite, propone gli orari delle degustazioni e chiarisce le spedizioni.' },
       { sector: SECTOR.olio, text: 'Aiuta a scegliere formato e quantità e dice quando arriva l\'olio nuovo.' },
     ],
@@ -875,7 +875,7 @@ export const subServices = [
       channel: 'WhatsApp Business',
       messages: [
         { me: true, text: 'Ciao, avete posto sabato sera per 8? Una persona è celiaca.' },
-        { text: 'Buonasera! Per otto persone passo la richiesta al ristorante. Il menù senza glutine c\'è: le mando i piatti?' },
+        { text: 'Buonasera! Per otto persone passo la richiesta al ristorante. Il menu senza glutine c\'è: le mando i piatti?' },
       ],
       card: { icon: 'calendar', title: 'Tavolo da confermare', text: 'Sabato, 8 persone, una senza glutine.' },
     },
@@ -903,7 +903,7 @@ export const subServices = [
       { title: 'Lo attiviamo', text: 'Restate liberi di rispondere di persona in qualsiasi conversazione.' },
     ],
     uses: [
-      { sector: SECTOR.ristorazione, text: 'Raccoglie prenotazioni e tavolate, risponde sugli allergeni e manda il collegamento al menù.' },
+      { sector: SECTOR.ristorazione, text: 'Raccoglie prenotazioni e tavolate, risponde sugli allergeni e manda il collegamento al menu.' },
       { sector: SECTOR.ricettive, text: 'Risponde prima e durante il soggiorno su orari, indicazioni e servizi della struttura.' },
       { sector: SECTOR.vino, text: 'Fissa le richieste di visita e informa sulle spedizioni in corso.' },
       { sector: SECTOR.olio, text: 'Avvisa sulla disponibilità e raccoglie gli ordini dei clienti abituali.' },
@@ -960,7 +960,7 @@ export const subServices = [
       tone: 'notte',
       steps: [
         { icon: 'inbox', title: 'Richiesta', text: 'Matrimonio per 80 persone, a settembre' },
-        { icon: 'calendar', title: 'L\'agente controlla', text: 'Date libere, sale e menù' },
+        { icon: 'calendar', title: 'L\'agente controlla', text: 'Date libere, sale e menu' },
         { icon: 'doc', title: 'Preventivo pronto', text: 'Con tre date e due proposte' },
         { icon: 'click', title: 'Confermate voi', text: 'Poi parte l\'email al cliente', human: true },
       ],
@@ -990,7 +990,7 @@ export const subServices = [
     ],
     uses: [
       { sector: SECTOR.ricettive, text: 'Prepara preventivi per gruppi e soggiorni con extra, con date e servizi già controllati.' },
-      { sector: SECTOR.ristorazione, text: 'Raccoglie numeri, menù e intolleranze per un evento e compila la proposta.' },
+      { sector: SECTOR.ristorazione, text: 'Raccoglie numeri, menu e intolleranze per un evento e compila la proposta.' },
       { sector: SECTOR.vino, text: 'Trasforma l\'email di un\'enoteca in un ordine pronto, con il suo listino.' },
       { sector: SECTOR.olio, text: 'Organizza le prenotazioni della molitura in base a quantità e giorni liberi.' },
     ],

@@ -97,7 +97,7 @@ export const hero = {
 // /llms.txt (content/v2/llms.js), non nella pagina.
 export const definition = {
   q: 'Di che cosa si occupa Agria System',
-  a: 'Agria System sviluppa siti web, e-commerce, gestionali e assistenti AI per strutture ricettive, ristoranti, cantine e frantoi. Ha sede a Perugia, lavora con aziende di tutta Italia e si occupa esclusivamente di soluzioni tecnologiche per il settore ricettivo ed enogastronomico. Sviluppiamo internamente ogni progetto, garantendo alla vostra azienda la piena proprietà dei dati e del codice sorgente.',
+  a: 'Agria System sviluppa siti web, e-commerce, gestionali e assistenti AI per strutture ricettive, ristoranti, cantine e frantoi. Ha sede a Perugia, lavora con aziende di tutta Italia e si occupa esclusivamente di soluzioni tecnologiche per il settore ricettivo ed enogastronomico. Segue anche progetti complessi, con più sedi e più programmi da collegare, garantendo alla vostra azienda la piena proprietà dei dati e del codice sorgente.',
 };
 
 // Video di presentazione, subito sotto la definizione (components/v2/Film.jsx).
@@ -113,7 +113,7 @@ export const film = {
   posterTall: '/video/agria-system-verticale.webp',
   duration: 'PT18S',
   uploadDate: '2026-12-27',
-  alt: 'Video di presentazione senza audio: una prenotazione diretta in agriturismo, la visita di una villa in 3D, il menù aggiornato dal telefono, la degustazione prenotata dal sito, l\'olio nuovo venduto online e i servizi di Agria System collegati tra loro.',
+  alt: 'Video di presentazione senza audio: una prenotazione diretta in agriturismo, la visita di una villa in 3D, il menu aggiornato dal telefono, la degustazione prenotata dal sito, l\'olio nuovo venduto online e i servizi di Agria System collegati tra loro.',
 };
 
 // I quattro settori, ognuno con il percorso che porta valore all'azienda.
@@ -139,8 +139,8 @@ export const worlds = {
     {
       slug: 'ristorazione',
       tone: 'terra',
-      title: 'Il menù è aggiornato, la sala resta concentrata',
-      text: 'Menù, allergeni e richieste di prenotazione si gestiscono da un solo pannello.',
+      title: 'Il menu è aggiornato, la sala resta concentrata',
+      text: 'Menu, allergeni e richieste di prenotazione si gestiscono da un solo pannello.',
       photo: { src: '/images/settori/ristorazione-sala.webp', width: 1680, height: 1120, position: '50% 60%' },
       steps: [
         { icon: 'qr', title: 'Inquadra il codice', text: 'Dal tavolo o da casa' },
@@ -333,7 +333,7 @@ export const demo = {
         },
         {
           q: 'Avete piatti senza glutine?',
-          a: 'Sì, nel menù sono segnati uno per uno. Se si tratta di celiachia avviso la cucina, che le conferma come vengono preparati.',
+          a: 'Sì, nel menu sono segnati uno per uno. Se si tratta di celiachia avviso la cucina, che le conferma come vengono preparati.',
           card: { icon: 'fork', title: 'Da segnalare alla cucina', text: 'Il cliente chiede dei piatti senza glutine.' },
         },
         {
@@ -342,7 +342,7 @@ export const demo = {
           a: 'Tonight the kitchen closes at 10:30 pm. If you tell me when you\'d arrive, I\'ll let the restaurant know.',
         },
         {
-          q: 'Fate menù per le cene aziendali?',
+          q: 'Fate menu per le cene aziendali?',
           a: 'Sì, prepariamo proposte per i gruppi. Mi dice quante persone siete e in quale periodo? Chi segue gli eventi la ricontatta.',
           card: { icon: 'users', title: 'Cena aziendale', text: 'Un contatto da richiamare, con le sue richieste.' },
         },
@@ -436,7 +436,7 @@ export const method = {
   items: [
     { icon: 'search', title: 'Analisi', text: 'Ascoltiamo come lavorate, guardiamo gli strumenti che usate e vi diciamo anche che cosa non conviene fare.' },
     { icon: 'doc', title: 'Proposta', text: `Ricevete un documento con ${COMMON.proposta}, e decidete con calma.` },
-    { icon: 'code', title: 'Sviluppo', text: 'Costruiamo tutto internamente e vi mostriamo il lavoro mentre avanza, fino alla vostra approvazione.' },
+    { icon: 'code', title: 'Sviluppo', text: 'Costruiamo una parte alla volta e ve la mostriamo mentre avanza, fino alla vostra approvazione.' },
     { icon: 'care', title: 'Continuità', text: 'Formiamo chi userà lo strumento e, con Agria Care, lo teniamo attivo e aggiornato.' },
   ],
   link: { label: 'Come lavoriamo', href: '/su-di-noi' },
@@ -445,7 +445,7 @@ export const method = {
 // Le tre fotografie arrivano da content/v2/about.js (founders)
 export const team = {
   label: 'SU DI NOI',
-  title: ['Il team di Agria System', 'segue il progetto dall\'inizio alla consegna'],
+  title: ['Chi guida Agria System', 'risponde in prima persona del vostro progetto'],
   cta: { label: 'Conoscete Agria System', href: '/su-di-noi' },
 };
 
@@ -467,8 +467,13 @@ export const faq = {
     },
     {
       q: 'Con quali piattaforme lavorate?',
-      a: 'Costruiamo gli e-commerce su Shopify, gestiamo i pagamenti online con Stripe e usiamo WhatsApp Business per i messaggi con i clienti. I siti e i gestionali li sviluppiamo internamente.',
+      a: 'Costruiamo gli e-commerce su Shopify, gestiamo i pagamenti online con Stripe e usiamo WhatsApp Business per i messaggi con i clienti. Siti e gestionali li sviluppiamo noi, partendo dal modo in cui lavorate.',
       link: { label: 'Tutte le integrazioni e i loro limiti', href: '/integrazioni' },
+    },
+    {
+      q: 'Potete seguire un progetto complesso o più sedi insieme?',
+      a: 'Sì. Per ogni progetto componiamo una squadra con le competenze necessarie e indichiamo un responsabile tecnico, che resta lo stesso dall\'analisi all\'assistenza. I lavori più ampi si dividono in tappe: ognuna si prova e si usa mentre le altre proseguono.',
+      link: { label: 'Come seguiamo i progetti complessi', href: '/progetti-complessi' },
     },
     {
       q: 'Quanto costa un progetto con Agria System?',

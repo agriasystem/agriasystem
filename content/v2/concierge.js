@@ -73,8 +73,9 @@ export const suggested = {
   '/servizi/gestionali-e-software': ['Che cosa fa un gestionale costruito da Agria System?', 'Quanto costa un gestionale per una cantina o un frantoio?', 'Dobbiamo cambiare il gestionale fiscale?', 'Di chi sono il software e i dati?'],
   '/servizi/seo-geo-aeo': ['Come ci si fa trovare su Google e dagli assistenti AI?', 'Quanto tempo serve per vedere i primi risultati?', 'Lavorate anche su un sito che non avete fatto voi?', 'Quanto costa un lavoro di SEO, GEO e AEO?'],
   '/servizi/agria-care': ['Che cos\'è Agria Care?', 'Agria Care è obbligatorio?', 'Che cosa succede se disdiciamo Agria Care?', 'Entro quanto rispondete a una richiesta?'],
+  '/progetti-complessi': ['Quante persone seguono un progetto?', 'Seguite più progetti nello stesso periodo?', 'Si può partire da una sola sede o da un solo reparto?', 'Che cosa succede al progetto se un domani cambiamo fornitore?'],
   '/contatti': ['Che cosa succede dopo l\'invio del modulo?', 'Che cosa serve per la prima telefonata?', 'Come trattate i dati che vi inviamo?', 'Quanto costa un progetto con Agria System?'],
-  '/su-di-noi': ['Chi sviluppa i progetti?', 'Dove si trova Agria System e con quali aziende lavora?', 'Lavorate anche per altri settori?', 'Quanto costa un progetto con Agria System?'],
+  '/su-di-noi': ['Chi sviluppa i progetti?', 'Agria System può seguire progetti complessi e più progetti insieme?', 'Dove si trova Agria System e con quali aziende lavora?', 'Quanto costa un progetto con Agria System?'],
 };
 
 // Risposte che le pagine non hanno in forma di domanda. Solo fatti già scritti
@@ -105,7 +106,7 @@ export const answers = [
   },
   {
     q: 'Possiamo vedere i progetti che avete realizzato?',
-    a: 'Sì, nella pagina Progetti trovate il lavoro per l\'Agriturismo La Mora di Assisi e quello per Il Ristorantino della Carne di Milano.',
+    a: 'Sì, nella pagina Progetti trovate i lavori per Villa Relax e per l\'Agriturismo La Mora, ad Assisi, e quello per Il Ristorantino della Carne di Milano.',
     href: '/progetti',
     ask: ['portfolio', 'esempi di lavori', 'referenze', 'clienti con cui avete lavorato', 'lavori fatti'],
   },
@@ -162,5 +163,9 @@ export const aliases = {
   'La consulenza AI è gratuita?': ['quanto costa la consulenza ai'],
   'Come trattate i dati che vi inviamo?': ['privacy', 'siete in regola con il gdpr', 'siete a norma gdpr', 'cosa fate con i miei dati'],
   'Di che cosa si occupa Agria System?': ['chi siete', 'cosa è agria system', 'che azienda siete'],
-  'Chi sviluppa i progetti?': ['chi c\'è nel team', 'chi lavora in agria system', 'chi sono i soci', 'quanti siete'],
+  'Chi sviluppa i progetti?': ['chi c\'è nel team', 'chi lavora in agria system', 'chi sono i soci'],
+  'Quante persone seguono un progetto?': ['quanti siete', 'quanto è grande il team', 'siete in pochi', 'quante persone lavorano al progetto'],
+  'Seguite più progetti nello stesso periodo?': ['quanti progetti seguite', 'avete tempo per il nostro progetto', 'quanti clienti seguite insieme'],
+  'Potete seguire un progetto complesso o più sedi insieme?': ['siete in grado di seguire un progetto grande', 'progetto complesso', 'lavorate con catene di hotel', 'abbiamo più sedi', 'gruppo alberghiero'],
+  'Entro quanto rispondete se qualcosa si ferma?': ['se il gestionale si blocca', 'assistenza urgente'],
 };
