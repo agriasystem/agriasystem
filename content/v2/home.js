@@ -424,6 +424,12 @@ export const connect = {
   alt: 'Schema con la vostra azienda al centro, circondata da sito ed e-commerce, sistema di prenotazione, pagamenti, email, WhatsApp Business e assistente AI.',
 };
 
+// Sezione piccola sotto le integrazioni: i contenuti arrivano da /api/social
+export const feed = {
+  title: 'Gli ultimi contenuti sui nostri social',
+  kinds: { reel: 'Reel', post: 'Post', carosello: 'Carosello' },
+};
+
 export const method = {
   label: 'METODO',
   title: ['Quattro fasi, una proposta scritta', 'e un referente che resta lo stesso'],

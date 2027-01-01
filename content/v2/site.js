@@ -90,6 +90,14 @@ export const labels = {
 
 export const location = 'Perugia, Italia';
 
-// Profili ufficiali per i dati strutturati (sameAs): LinkedIn, Instagram e la
-// scheda Google Business Profile (cid: il numero fisso della scheda su Maps).
-export const sameAs = ['https://linkedin.com/company/agriasystem', 'https://instagram.com/agriasystem', 'https://www.google.com/maps?cid=10945014377467991577'];
+// Profili ufficiali: visibili nel piè di pagina e ripetuti nei dati strutturati.
+/** @type {{label:string, href:string}[]} */
+export const social = [
+  { key: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/agriasystem' },
+  { key: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/agriasystem' },
+  { key: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/agriasystem' },
+];
+
+// sameAs: i profili qui sopra più la scheda Google Business Profile (cid: il
+// numero fisso della scheda su Maps).
+export const sameAs = [...social.map((item) => item.href), 'https://www.google.com/maps?cid=10945014377467991577'];

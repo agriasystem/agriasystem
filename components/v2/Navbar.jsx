@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
 import Icon from './Icon';
+import SocialLinks from './SocialLinks';
 import { whatsappHref } from '@/content/v2/site';
 import { lockScroll, trapTab } from '@/lib/scrollLock';
 import { useAway } from '@/lib/useAway';
@@ -154,6 +155,14 @@ function ServicesPanel({ data, onNavigate }) {
     </div>
   );
 }
+
+// Profili social in fondo ai menu: la barra resta pulita
+const Follow = ({ label, className }) => (
+  <div className={`flex items-center justify-between px-3 ${className}`}>
+    <p className="text-[0.9375rem] font-medium text-white/75">{label}</p>
+    <SocialLinks label={label} cta="menu-social" dark />
+  </div>
+);
 
 const PANELS = { sectors: SectorsPanel, services: ServicesPanel };
 
@@ -333,6 +342,7 @@ export default function Navbar({ data, logo }) {
           >
             <div className="v2-scroll max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain rounded-v2-panel border border-white/10 bg-agria-ink p-3 text-agria-white shadow-v2-pop">
               <Panel data={data} onNavigate={closeAll} />
+              <Follow label={data.a11y.follow} className="mt-3 border-t border-white/10 pt-3 [@media(max-height:760px)]:hidden" />
             </div>
           </div>
         ))}
@@ -380,6 +390,7 @@ export default function Navbar({ data, logo }) {
               {data.labels.form}
               <span aria-hidden="true" className="v2-arrow">→</span>
             </a>
+            <Follow label={data.a11y.follow} className="mt-3 pb-1" />
           </nav>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Logo from './Logo';
+import SocialLinks from './SocialLinks';
 import { footer } from '@/content/v2/navigation';
 import { whole } from './ui';
 import { contact, labels, whatsappHref } from '@/content/v2/site';
@@ -21,7 +22,7 @@ function Column({ title, className = '', children }) {
 }
 
 // Footer a pannello su #E4E8E3 (Prompt 38, punto 4.2.9): voci grandi a
-// sinistra, tre colonne, riga finale con marchio e partita IVA.
+// sinistra, tre colonne, riga finale con marchio, profili social e partita IVA.
 export default function Footer() {
   return (
     <footer className="bg-agria-white px-3 pb-3 sm:px-6 sm:pb-6">
@@ -108,9 +109,12 @@ export default function Footer() {
             <Logo />
             <p className="mt-3 max-w-[34rem] text-sm leading-relaxed text-agria-grey">{footer.about}</p>
           </div>
-          <p className="font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-grey">
-            {footer.right} · <span className="whitespace-nowrap">P.IVA {site.vat}</span> · © {new Date().getFullYear()}
-          </p>
+          <div className="sm:text-right">
+            <SocialLinks label={footer.social} cta="footer-social" className="mb-4 sm:justify-end" />
+            <p className="font-agria-mono text-xs uppercase tracking-[0.06em] text-agria-grey">
+              {footer.right} · <span className="whitespace-nowrap">P.IVA {site.vat}</span> · © {new Date().getFullYear()}
+            </p>
+          </div>
         </div>
       </div>
     </footer>

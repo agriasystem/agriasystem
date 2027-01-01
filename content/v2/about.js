@@ -143,7 +143,7 @@ export const founders = {
       role: 'Founder, CEO & CTO',
       text: 'Guida la strategia di Agria System e definisce l\'architettura tecnica di ogni progetto.',
       photo: { src: '/images/team/matteo-garuzzo.jpg', width: 800, height: 800 },
-      linkedin: null,
+      linkedin: 'https://www.linkedin.com/in/matteogaruzzo',
     },
     {
       id: 'matteo-de-pilla',
